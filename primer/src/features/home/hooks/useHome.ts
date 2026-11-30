@@ -138,7 +138,7 @@ export function useHome() {
     return currentPct > 0 ? `과 전체 약 ${min}분 · ${chunks}마디` : `약 ${min}분 · ${chunks}마디 — 한 마디씩 나눠 해도 좋아요`
   }, [currentLesson.stepCount, currentPct])
 
-  // 대문(/palistudy/)의 '이어 하기' 표시용 — 같은 사이트라 대문이 읽음
+  // 대문(/)의 '이어 하기' 표시용 — 같은 사이트라 대문이 읽음
   useEffect(() => {
     const any = Object.keys(progress).length > 0 || Object.keys(completed).length > 0
     try {

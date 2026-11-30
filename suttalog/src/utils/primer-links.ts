@@ -4,7 +4,7 @@
 // - 프라이머 과 id·제목은 primer/src/features/grammar/lesson-sources.ts 기준입니다.
 //   (프라이머 과 번호는 교재 번호를 따르므로 id 숫자와 'n과'가 다를 수 있음: lesson-11 = 12과)
 
-const PRIMER_BASE = '/palistudy/primer/#/learn/'
+const PRIMER_BASE = '/primer/#/learn/'
 
 type PrimerLesson = { id: string; title: string }
 const P = {

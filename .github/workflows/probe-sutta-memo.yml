@@ -15,7 +15,7 @@ jobs:
           mkdir t && cd t && npm init -y >/dev/null && npm i -s playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null 2>&1
           cat > t.mjs <<'JS'
           import { chromium } from 'playwright'
-          const B = 'https://dhammapiya3-lab.github.io/palistudy/suttalog'
+          const B = 'https://palistudy.dhammadana.kr/suttalog'
           const b = await chromium.launch()
           const pg = await b.newPage({ viewport: { width: 390, height: 780 } })
           pg.on('pageerror', e => console.log('[페이지오류]', e.message))
@@ -43,7 +43,7 @@ jobs:
           console.log('메모 화면 시험 메모 수:', await pg.locator('text=자동 시험 메모').count())
           // 프라이머 목록에는 안 보여야 함
           const pp = await b.newPage()
-          await pp.goto('https://dhammapiya3-lab.github.io/palistudy/primer/#/'); await pp.waitForTimeout(3000)
+          await pp.goto('https://palistudy.dhammadana.kr/primer/#/'); await pp.waitForTimeout(3000)
           await pp.click('[aria-label="메모"]'); await pp.waitForTimeout(800)
           await pp.click('text=전체 메모'); await pp.waitForTimeout(300)
           await pp.click('button:has-text("전체")').catch(() => {}); await pp.waitForTimeout(5000)

@@ -9,7 +9,7 @@ import { applyTheme } from './utils/theme'
 // 새로고침 복원: 404.html이 ?p=원래경로(+?쿼리 +#해시) 로 보내주면 그 주소로 되돌림
 try {
   const p = new URLSearchParams(window.location.search).get('p')
-  if (p && p.startsWith('/palistudy/suttalog/')) {
+  if (p && p.startsWith('/suttalog/')) {
     window.history.replaceState(null, '', p)
   }
 } catch (e) {
@@ -37,7 +37,7 @@ if ('serviceWorker' in navigator) {
   if (__BUILD_TIME__ === 'dev') {
     // 개발 중: 등록하지 않고, 남아 있는 이 앱의 서비스워커·캐시만 정리
     navigator.serviceWorker.getRegistrations().then(regs => {
-      regs.filter(r => r.scope.includes('/palistudy/suttalog/')).forEach(r => r.unregister())
+      regs.filter(r => r.scope.includes('/suttalog/')).forEach(r => r.unregister())
     })
     if (window.caches) {
       caches.keys().then(keys => keys.filter(k => k.startsWith('suttalog-')).forEach(k => caches.delete(k)))
@@ -50,7 +50,7 @@ if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (hadController && !reloaded) { reloaded = true; window.location.reload() }
       })
-      navigator.serviceWorker.register(`/palistudy/suttalog/sw.js?v=${__BUILD_TIME__}`, { scope: '/palistudy/suttalog/' })
+      navigator.serviceWorker.register(`/suttalog/sw.js?v=${__BUILD_TIME__}`, { scope: '/suttalog/' })
         .catch(e => console.warn('서비스워커 등록 실패', e))
     })
   }

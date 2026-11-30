@@ -59,14 +59,14 @@ export default function App() {
 
   if (!onboarded) {
     return (
-      <BrowserRouter basename="/palistudy/suttalog">
+      <BrowserRouter basename="/suttalog">
         <Onboarding onComplete={completeOnboarding} />
       </BrowserRouter>
     )
   }
 
   return (
-    <BrowserRouter basename="/palistudy/suttalog">
+    <BrowserRouter basename="/suttalog">
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route element={<Layout />}>

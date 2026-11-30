@@ -20,7 +20,7 @@ export default function SuttaShortcuts({ suggestion }: { suggestion: SuttaLink |
         <a href={SUTTA_APP} className={cell} style={cellStyle}>
           <span><span aria-hidden="true">🪷 </span>경전으로 배우기</span><span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </a>
-        <a href="/palistudy/" className={cell} style={cellStyle}>
+        <a href="/" className={cell} style={cellStyle}>
           <span><span aria-hidden="true">🏠 </span>빠알리어 공부 대문</span><span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </a>
       </div>

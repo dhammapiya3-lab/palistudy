@@ -294,8 +294,8 @@ export default function Settings() {
         <section>
           <h2 className={sectionTitle} style={sectionTitleStyle}>다른 공부 앱</h2>
           <div className="space-y-3">
-            <LinkRow href="/palistudy/suttalog/" icon="🪷" title="경전으로 배우기" desc="경전 구절을 한 낱말씩 읽으며 배우기" />
-            <LinkRow href="/palistudy/" icon="🏠" title="처음 화면 (빠알리어 공부)" desc="모든 공부 앱을 모아 둔 첫 화면" />
+            <LinkRow href="/suttalog/" icon="🪷" title="경전으로 배우기" desc="경전 구절을 한 낱말씩 읽으며 배우기" />
+            <LinkRow href="/" icon="🏠" title="처음 화면 (빠알리어 공부)" desc="모든 공부 앱을 모아 둔 첫 화면" />
           </div>
         </section>
 

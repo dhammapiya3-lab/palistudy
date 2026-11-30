@@ -1,6 +1,6 @@
 # 빠알리어 발음 소리 만들기 — 텔루구어 목소리 방식
 
-[palistudy](https://dhammapiya3-lab.github.io/palistudy/)(빠알리 프라이머 · 경전으로 배우기)에서 빠알리어 발음 소리를 만드는 방식입니다. 법보시로 공개하니 자유롭게 가져다 쓰세요.
+[palistudy](https://palistudy.dhammadana.kr/)(빠알리 프라이머 · 경전으로 배우기)에서 빠알리어 발음 소리를 만드는 방식입니다. 법보시로 공개하니 자유롭게 가져다 쓰세요.
 
 ## 한눈에
 

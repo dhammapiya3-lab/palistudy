@@ -116,8 +116,8 @@ export function useSettings() {
     localStorage.removeItem('pali-review-order')
     // 로그인 중이면 클라우드도 비움 (그러지 않으면 다음 동기화 때 진도가 되살아남)
     if (syncLoggedIn) await overwriteCloud()
-    // 앱 첫 화면으로 (사이트 최상위가 아니라 /palistudy/primer/)
-    window.location.href = import.meta.env.BASE_URL || '/palistudy/primer/'
+    // 앱 첫 화면으로 (사이트 최상위가 아니라 /primer/)
+    window.location.href = import.meta.env.BASE_URL || '/primer/'
   }
 
   return {

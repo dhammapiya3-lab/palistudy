@@ -1,9 +1,9 @@
 // 프라이머 문법 ↔ '경전으로 배우기' 연결 — 이 문법이 실제로 나오는 경전 구절
-// 경전 앱 주소: /palistudy/suttalog/learn/scripture/<id> (같은 사이트 안)
+// 경전 앱 주소: /suttalog/learn/scripture/<id> (같은 사이트 안)
 // 구절은 경전 앱 데이터에 실제로 있는 것만 골랐다 (낱말 하나만 보여 주고, 문법 설명은 짧게)
 
-export const SUTTA_APP = '/palistudy/suttalog/'
-export const suttaLessonUrl = (id: string) => `/palistudy/suttalog/learn/scripture/${id}`
+export const SUTTA_APP = '/suttalog/'
+export const suttaLessonUrl = (id: string) => `/suttalog/learn/scripture/${id}`
 
 export interface SuttaLink {
   /** 경전 앱 과 ID */

@@ -1,9 +1,9 @@
 {
   "name": "경전으로 배우기",
   "short_name": "경전으로 배우기",
-  "id": "/palistudy/suttalog/",
-  "start_url": "/palistudy/suttalog/",
-  "scope": "/palistudy/suttalog/",
+  "id": "/suttalog/",
+  "start_url": "/suttalog/",
+  "scope": "/suttalog/",
   "display": "standalone",
   "background_color": "#FBF8F0",
   "theme_color": "#C06B0A",

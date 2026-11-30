@@ -7,8 +7,8 @@ const AUDIO_CACHE = 'pali-audio-v6'  // 2026-11-05 텔루구어 목소리로 전
 
 // 앱 셸: 핵심 파일 (빌드 시 해시 포함되므로 index만 사전 캐싱)
 const APP_SHELL = [
-  '/palistudy/primer/',
-  '/palistudy/primer/manifest.json',
+  '/primer/',
+  '/primer/manifest.json',
 ]
 
 // 설치: 앱 셸 사전 캐싱
@@ -47,7 +47,7 @@ self.addEventListener('fetch', (event) => {
   // 다른 주소(Firebase·Google·글꼴 등)는 가로채지 않음
   if (url.origin !== self.location.origin) return
   // 이 앱 밖(대문·경전으로 배우기)은 건드리지 않음
-  if (!url.pathname.startsWith('/palistudy/primer/')) return
+  if (!url.pathname.startsWith('/primer/')) return
   // 새 판 확인용 파일은 항상 서버에서
   if (url.pathname.endsWith('/version.json')) return
 
@@ -90,11 +90,11 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response.ok) {
             const clone = response.clone()
-            caches.open(CACHE_NAME).then((cache) => cache.put('/palistudy/primer/', clone))
+            caches.open(CACHE_NAME).then((cache) => cache.put('/primer/', clone))
           }
           return response
         })
-        .catch(() => caches.match('/palistudy/primer/'))
+        .catch(() => caches.match('/primer/'))
     )
     return
   }

@@ -6,7 +6,7 @@
 const params = new URL(self.location.href).searchParams
 const CACHE_VERSION = params.get('v') || 'v1'
 const CACHE_NAME = `suttalog-${CACHE_VERSION}`
-const SHELL_URL = '/palistudy/suttalog/'
+const SHELL_URL = '/suttalog/'
 // 음성 파일(mp3)은 배포와 상관없이 유지 — 녹음을 통째로 다시 만들면 이름 끝 번호를 올려 예전 소리를 지움
 const AUDIO_CACHE = 'suttalog-audio-v2' // 2026-11-05 빠알리 프라이머와 같은 목소리(텔루구어 남성) 녹음으로 바꿈
 
@@ -36,7 +36,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   // 다른 도메인(글꼴, GitHub API 등)과 이 앱 밖의 경로는 가로채지 않음
-  if (url.origin !== self.location.origin || !url.pathname.startsWith('/palistudy/suttalog/')) return
+  if (url.origin !== self.location.origin || !url.pathname.startsWith('/suttalog/')) return
 
   // 페이지 이동(HTML): 네트워크 우선 → 받으면 앱 셸로 저장, 오프라인이면 저장된 앱 셸
   // (BrowserRouter라 어느 깊은 주소든 같은 index.html로 열림)

@@ -1,5 +1,5 @@
 // 피드백 메모 관리자 — 관리자 암호를 한 번 넣은 기기만 모든 메모를 보고 검토 상태를 바꿀 수 있음
-// 두 앱이 같은 주소(dhammapiya3-lab.github.io)라 이 기기 표시는 두 앱이 함께 씀
+// 두 앱이 같은 주소(palistudy.dhammadana.kr)라 이 기기 표시는 두 앱이 함께 씀
 // 저장소(Supabase)가 암호를 직접 확인하므로, 암호를 모르면 다른 사람의 메모를 읽을 수 없음
 import { getAdminCode, setAdminCode } from './memo-store'
 

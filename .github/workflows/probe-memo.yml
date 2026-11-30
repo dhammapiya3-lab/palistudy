@@ -23,7 +23,7 @@ jobs:
           pg.on('pageerror', e => console.log('[페이지오류]', e.message))
           pg.on('requestfailed', r => console.log('[요청실패]', r.url().slice(0, 120), r.failure()?.errorText))
           pg.on('response', r => { if (r.url().includes('firestore')) console.log('[firestore]', r.status(), r.url().slice(0, 140)) })
-          for (const url of ['https://dhammapiya3-lab.github.io/palistudy/primer/#/', 'https://dhammapiya3-lab.github.io/palistudy/primer/#/learn/lesson-02']) {
+          for (const url of ['https://palistudy.dhammadana.kr/primer/#/', 'https://palistudy.dhammadana.kr/primer/#/learn/lesson-02']) {
             console.log('===== ', url)
             await pg.goto(url); await pg.waitForTimeout(3000)
             await pg.click('[aria-label="메모"]'); await pg.waitForTimeout(800)

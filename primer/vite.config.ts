@@ -31,7 +31,7 @@ function versionPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), versionPlugin()],
-  base: '/palistudy/primer/',
+  base: '/primer/',
   server: {
     port: 3023,
     host: true,

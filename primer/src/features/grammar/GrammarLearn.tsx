@@ -46,7 +46,7 @@ function useSuttaBack(lid: string): string | null {
     try {
       const q = window.location.hash.split('?')[1] || ''
       const b = new URLSearchParams(q).get('back')
-      if (b && b.startsWith('/palistudy/suttalog/')) {
+      if (b && b.startsWith('/suttalog/')) {
         sessionStorage.setItem('primer-back-to-sutta', JSON.stringify({ lid, b }))
         return b
       }

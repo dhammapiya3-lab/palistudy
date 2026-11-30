@@ -92,7 +92,7 @@ export default function SettingsPage() {
   // 처음 안내 다시 보기 — 첫 화면으로 가면 안내가 다시 뜸(진도는 그대로)
   const replayOnboarding = () => {
     localStorage.removeItem('suttalog-onboarded')
-    window.location.href = '/palistudy/suttalog/'
+    window.location.href = '/suttalog/'
   }
   const [soundOn, setSoundOn] = useState(localStorage.getItem('suttalog-sound') !== 'off')
   const [audioRate, setAudioRate] = useState<'0.75' | '1'>(localStorage.getItem('suttalog-audio-rate') === '0.75' ? '0.75' : '1')
@@ -246,7 +246,7 @@ export default function SettingsPage() {
     indexedDB.deleteDatabase('suttalog')
     // 로그인 중이면 클라우드도 비움 (그러지 않으면 다음 동기화 때 진도가 되살아남)
     if (syncLoggedIn) await overwriteCloud()
-    window.location.href = '/palistudy/suttalog/'
+    window.location.href = '/suttalog/'
   }
 
   const sectionTitle = 'text-xs font-semibold tracking-wider px-1 mb-2'
@@ -560,7 +560,7 @@ export default function SettingsPage() {
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>다른 공부 앱</h2>
         <div className="space-y-3">
-          <a href="/palistudy/primer/" className="flex items-center gap-3 w-full p-4 rounded-2xl active:scale-[0.98] transition-transform" style={{ ...card, color: 'var(--color-text)' }}>
+          <a href="/primer/" className="flex items-center gap-3 w-full p-4 rounded-2xl active:scale-[0.98] transition-transform" style={{ ...card, color: 'var(--color-text)' }}>
             <span aria-hidden="true" className="flex items-center justify-center w-9 h-9 rounded-xl text-base shrink-0" style={{ backgroundColor: 'var(--color-bg)' }}>📿</span>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold">빠알리 프라이머</p>
@@ -568,7 +568,7 @@ export default function SettingsPage() {
             </div>
             {chevron}
           </a>
-          <a href="/palistudy/" className="flex items-center gap-3 w-full p-4 rounded-2xl active:scale-[0.98] transition-transform" style={{ ...card, color: 'var(--color-text)' }}>
+          <a href="/" className="flex items-center gap-3 w-full p-4 rounded-2xl active:scale-[0.98] transition-transform" style={{ ...card, color: 'var(--color-text)' }}>
             <span aria-hidden="true" className="flex items-center justify-center w-9 h-9 rounded-xl text-base shrink-0" style={{ backgroundColor: 'var(--color-bg)' }}>🏠</span>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold">처음 화면 (빠알리어 공부)</p>

@@ -185,11 +185,11 @@ export default function Home() {
 
       {/* 다른 공부 앱 */}
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <a href="/palistudy/primer/" className="rounded-xl px-3 py-2.5 text-xs font-semibold flex items-center justify-between"
+        <a href="/primer/" className="rounded-xl px-3 py-2.5 text-xs font-semibold flex items-center justify-between"
           style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-light)', color: 'var(--color-text)' }}>
           <span><span aria-hidden="true">📿 </span>빠알리 프라이머<span className="block text-[10px] font-normal" style={{ color: 'var(--color-text-tertiary)' }}>문법이 막히면 여기서</span></span><span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </a>
-        <a href="/palistudy/" className="rounded-xl px-3 py-2.5 text-xs font-semibold flex items-center justify-between"
+        <a href="/" className="rounded-xl px-3 py-2.5 text-xs font-semibold flex items-center justify-between"
           style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-light)', color: 'var(--color-text)' }}>
           <span><span aria-hidden="true">🏠 </span>빠알리어 공부 대문</span><span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </a>
