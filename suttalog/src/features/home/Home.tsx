@@ -197,7 +197,7 @@ export default function Home() {
 
       {/* 푸터 */}
       <div className="pt-4 pb-2 text-center">
-        <p className="text-[11px]" style={{ color: 'var(--color-text-tertiary)' }}>제작: 정성광, 담마삐야</p>
+        <p className="text-[11px]" style={{ color: 'var(--color-text-tertiary)' }}>제작: 혜통, 담마삐야</p>
       </div>
     </div>
   )

@@ -591,7 +591,7 @@ export default function SettingsPage() {
         <button onClick={tapVersion} className="text-xs py-1 -my-1 select-none" style={sub}
           aria-label="버전 0.1.0">버전 0.1.0{admin ? ' · 관리자 모드' : ''}</button>
         <p className="text-xs mt-1" style={sub}>빠알리 원문: 미얀마 제6차 결집본(VRI) 대조</p>
-        <p className="text-xs mt-1" style={sub}>한국어 번역·해설: 정성광, 담마삐야</p>
+        <p className="text-xs mt-1" style={sub}>제작: 혜통, 담마삐야</p>
       </div>
         </div>
       </section>

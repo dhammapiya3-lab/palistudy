@@ -104,7 +104,7 @@ export default function Home() {
       {/* ── 푸터 ── */}
       <div className="pt-6 pb-4 text-center">
         <p className="text-[11px]" style={{ color: 'var(--color-text-tertiary)' }}>
-          제작: 혜통 · De Silva&apos;s Pali Primer 기반
+          제작: 혜통, 담마삐야 · De Silva&apos;s Pali Primer 기반
         </p>
       </div>
 
