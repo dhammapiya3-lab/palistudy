@@ -106,6 +106,9 @@ export default function Home() {
         <p className="text-[11px]" style={{ color: 'var(--color-text-tertiary)' }}>
           제작: 혜통, 담마삐야 · De Silva&apos;s Pali Primer 기반
         </p>
+        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
+          의견·오류 알리기: <a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a>
+        </p>
       </div>
 
       {celebrate && <MilestoneCelebration m={celebrate} onClose={closeCelebrate} />}

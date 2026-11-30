@@ -315,7 +315,8 @@ export default function Settings() {
               <hr className="border-[var(--color-border)]" />
               <div className="space-y-1 text-xs">
                 <p className="flex justify-between"><span style={{ color: 'var(--color-text-secondary)' }}>교재</span><span>Pāli Primer (2008)</span></p>
-                <p className="flex justify-between"><span style={{ color: 'var(--color-text-secondary)' }}>개발</span><span>SuttaLog2 Project</span></p>
+                <p className="flex justify-between"><span style={{ color: 'var(--color-text-secondary)' }}>제작</span><span>혜통, 담마삐야</span></p>
+                <p className="flex justify-between gap-3"><span style={{ color: 'var(--color-text-secondary)' }}>의견·오류 알리기</span><a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a></p>
               </div>
             </div>
           </div>

@@ -592,6 +592,7 @@ export default function SettingsPage() {
           aria-label="버전 0.1.0">버전 0.1.0{admin ? ' · 관리자 모드' : ''}</button>
         <p className="text-xs mt-1" style={sub}>빠알리 원문: 미얀마 제6차 결집본(VRI) 대조</p>
         <p className="text-xs mt-1" style={sub}>제작: 혜통, 담마삐야</p>
+        <p className="text-xs mt-1" style={sub}>의견·오류 알리기: <a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a></p>
       </div>
         </div>
       </section>
