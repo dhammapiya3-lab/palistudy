@@ -8,6 +8,9 @@ import { applyFontSize } from './utils/font-size'
 import { applyTheme } from './utils/theme'
 import { useStore } from './store/useStore'
 import { normalizeProgress } from './utils/lesson-progress'
+import { adminFromUrl } from './utils/admin'
+
+adminFromUrl()
 
 // 글씨 크기 적용 (localStorage에서 읽어 html font-size 설정)
 applyFontSize()

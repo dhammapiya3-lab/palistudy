@@ -5,6 +5,9 @@ import App from './App.tsx'
 import { runMigrations } from './utils/migrate'
 import { applySavedDisplayPrefs } from './utils/display-prefs'
 import { applyTheme } from './utils/theme'
+import { adminFromUrl } from './utils/admin'
+
+adminFromUrl()
 
 // 새로고침 복원: 404.html이 ?p=원래경로(+?쿼리 +#해시) 로 보내주면 그 주소로 되돌림
 try {
