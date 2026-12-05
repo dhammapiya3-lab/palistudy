@@ -166,7 +166,20 @@ export function initSync(onStateChange?: (loggedIn: boolean) => void): Promise<v
 }
 
 // 로그인 중에는 진도·설정이 바뀔 때마다 몇 초 뒤 자동 저장
+// 앱을 벗어날 때 바로 저장하고, 앱으로 돌아오면 다른 기기 기록을 가져옴 (한 번만 등록)
+let visibilityHooked = false
+function hookVisibility() {
+  if (visibilityHooked) return
+  visibilityHooked = true
+  document.addEventListener('visibilitychange', () => {
+    if (!isSyncLoggedIn()) return
+    if (document.visibilityState === 'hidden') { if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; pushToCloud() } }
+    else pullFromCloud()
+  })
+}
+
 function startAutoSave() {
+  hookVisibility()
   if (unsubscribeStore) return
   const a = useStore.subscribe(() => debouncedPush())
   const b = useWordSrs.subscribe(() => debouncedPush())

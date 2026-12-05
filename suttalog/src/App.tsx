@@ -7,6 +7,7 @@ import { schedulePrefetch } from './features/settings/offline-prefetch'
 import MemoFab from './components/memo/MemoFab'
 import { migrateLocalMemos } from './utils/memo-cloud'
 import { getLessonTitle } from './utils/lessons-meta'
+import { initSyncOnStart } from './utils/sync'
 
 // 홈 외의 화면은 필요할 때 불러옴(첫 로딩을 가볍게). 경전 데이터(약 2MB)는 경전 학습 화면을 열 때만 받음.
 const StudyMap = lazy(() => import('./features/studymap/StudyMap'))
@@ -50,6 +51,16 @@ export default function App() {
     return () => window.clearTimeout(t)
   }, [])
 
+  // 로그인한 적이 있으면 앱을 열 때 다른 기기의 학습 기록을 가져오고 자동 저장을 켬
+  // 가져온 기록이 이 기기와 다르면 화면을 새로 그림 (공부 중인 화면은 그대로 둠)
+  const [syncTick, setSyncTick] = useState(0)
+  useEffect(() => {
+    initSyncOnStart()
+    const onSynced = () => { if (!/\/(learn|lesson|recite|review\/words)/.test(window.location.pathname)) setSyncTick(t => t + 1) }
+    window.addEventListener('suttalog-synced', onSynced)
+    return () => window.removeEventListener('suttalog-synced', onSynced)
+  }, [])
+
   const completeOnboarding = () => {
     // 처음 쓰는 분: 쓰기 문제는 꺼 둔 채로 시작(설정 → 더 자세한 학습 설정에서 켤 수 있음)
     if (localStorage.getItem('suttalog-writing') === null) localStorage.setItem('suttalog-writing', 'off')
@@ -68,7 +79,7 @@ export default function App() {
   return (
     <BrowserRouter basename="/suttalog">
       <Suspense fallback={<Loading />}>
-        <Routes>
+        <Routes key={syncTick}>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/map" element={<StudyMap />} />

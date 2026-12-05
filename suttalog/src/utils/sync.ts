@@ -56,6 +56,8 @@ async function writeDoc(data: Record<string, string>, merge: boolean) {
 export async function syncLoginLibrary(id: string, pw: string): Promise<string | null> {
   const err = await libraryLogin(id, pw)
   if (err) return err
+  listeners.forEach(fn => fn(true))
+  startAutoSave()
   await pullFromCloud()
   return null
 }
@@ -83,10 +85,16 @@ async function loadFirebase() {
 }
 
 let fb: Awaited<ReturnType<typeof loadFirebase>> | null = null
+const SIGNED_IN_FLAG = 'suttalog-sync-google' // 구글로 로그인한 적이 있으면 앱 시작 때 동기화 준비
+const listeners = new Set<(loggedIn: boolean) => void>()
+let initStarted = false
 
-export async function initSync(onStateChange: (loggedIn: boolean) => void) {
+export async function initSync(onStateChange?: (loggedIn: boolean) => void) {
   if (!isSyncConfigured()) return
-  if (libraryUser()) { onStateChange(true); pullFromCloud() }
+  if (onStateChange) { listeners.add(onStateChange); if (isSyncLoggedIn()) onStateChange(true) }
+  if (initStarted) return
+  initStarted = true
+  if (libraryUser()) { startAutoSave(); pullFromCloud() }
   try {
     fb = await loadFirebase()
     const app = fb.initializeApp(FIREBASE_CONFIG)
@@ -94,12 +102,39 @@ export async function initSync(onStateChange: (loggedIn: boolean) => void) {
     db = fb.gfs(app)
     fb.oasc(auth, async (user: unknown) => {
       currentUser = user
-      onStateChange(isSyncLoggedIn())
-      if (user) await pullFromCloud()
+      try { if (user) localStorage.setItem(SIGNED_IN_FLAG, '1'); else localStorage.removeItem(SIGNED_IN_FLAG) } catch { /* 무시 */ }
+      listeners.forEach(fn => fn(isSyncLoggedIn()))
+      if (user) { startAutoSave(); await pullFromCloud() }
     })
   } catch (e) {
     console.error('Firebase 초기화 실패:', e)
   }
+}
+
+/** 앱 시작 때: 로그인한 적이 있을 때만 동기화 준비 (설정 화면을 열지 않아도 진도를 맞춤) */
+export function initSyncOnStart() {
+  let google = false
+  try { google = localStorage.getItem(SIGNED_IN_FLAG) === '1' } catch { /* 무시 */ }
+  if (google || libraryUser()) initSync()
+}
+
+// ── 자동 저장: 로그인 중에 suttalog- 기록이 바뀌면 몇 초 뒤 저장, 앱을 벗어날 때 바로 저장,
+//    앱으로 돌아오면 다른 기기 기록을 가져옴 ──
+let applying = false // 클라우드 기록을 이 기기에 넣는 중에는 저장하지 않음
+let autoSaveOn = false
+const isSyncKey = (k: string) => k.startsWith('suttalog-') && !isSecretStorageKey(k) && k !== SIGNED_IN_FLAG
+function startAutoSave() {
+  if (autoSaveOn) return
+  autoSaveOn = true
+  const set = localStorage.setItem.bind(localStorage)
+  const del = localStorage.removeItem.bind(localStorage)
+  localStorage.setItem = (k: string, v: string) => { set(k, v); if (!applying && isSyncKey(k)) debouncedPush() }
+  localStorage.removeItem = (k: string) => { del(k); if (!applying && isSyncKey(k)) debouncedPush() }
+  document.addEventListener('visibilitychange', () => {
+    if (!isSyncLoggedIn()) return
+    if (document.visibilityState === 'hidden') { if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; pushToCloud() } }
+    else pullFromCloud()
+  })
 }
 
 export async function syncLogin(): Promise<boolean> {
@@ -112,52 +147,65 @@ export async function syncLogin(): Promise<boolean> {
 }
 
 export async function syncLogout() {
-  if (usingLibrary()) { await libraryLogout(); return }
+  if (usingLibrary()) { await libraryLogout(); listeners.forEach(fn => fn(false)); return }
   if (!auth || !fb) return
   await fb.so(auth)
   currentUser = null
+  try { localStorage.removeItem(SIGNED_IN_FLAG) } catch { /* 무시 */ }
 }
 
+/** 클라우드 기록을 이 기기에 넣음 (진도는 더 많이 한 쪽) */
+function applyCloud(data: Record<string, unknown>, all: boolean): boolean {
+  let changed = false
+  const put = (k: string, v: string) => { if (localStorage.getItem(k) !== v) { localStorage.setItem(k, v); changed = true } }
+  applying = true
+  try {
+    for (const [key, value] of Object.entries(data)) {
+      if (!isSyncKey(key) || typeof value !== 'string') continue
+      if (key.startsWith('suttalog-progress-')) {
+        const local = Number(localStorage.getItem(key) || '0')
+        put(key, String(Math.max(local, Number(value) || 0)))
+      } else if (all || localStorage.getItem(key) === null) {
+        put(key, value)
+      }
+    }
+  } finally { applying = false }
+  return changed
+}
+
+async function writeLocal() {
+  const data: Record<string, string> = {}
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i)
+    // GitHub 토큰 같은 비밀 값은 클라우드에 올리지 않음
+    if (key && isSyncKey(key)) data[key] = localStorage.getItem(key) || ''
+  }
+  data['lastSyncAt'] = new Date().toISOString()
+  await writeDoc(data, true)
+}
+
+/** 클라우드에서 가져오기 — 합친 결과를 다시 올려 두 기기가 같아지게 */
 export async function pullFromCloud(): Promise<boolean> {
   if (!cloudReady()) return false
   try {
     const data = await readDoc()
-    if (data) {
-      for (const [key, value] of Object.entries(data)) {
-        if (key.startsWith('suttalog-') && !isSecretStorageKey(key) && typeof value === 'string') {
-          if (key.startsWith('suttalog-progress-')) {
-            const local = Number(localStorage.getItem(key) || '0')
-            const cloud = Number(value)
-            localStorage.setItem(key, String(Math.max(local, cloud)))
-          } else {
-            localStorage.setItem(key, value)
-          }
-        }
-      }
-      return true
-    } else {
-      await pushToCloud()
-      return true
-    }
+    const changed = data ? applyCloud(data, true) : false
+    await writeLocal()
+    if (changed) window.dispatchEvent(new Event('suttalog-synced'))
+    return true
   } catch (e) {
     console.error('동기화 실패:', e)
     return false
   }
 }
 
+/** 클라우드에 저장 — 먼저 클라우드 진도와 합친 뒤 올림 (다른 기기의 진도를 덮어쓰지 않게) */
 export async function pushToCloud(): Promise<boolean> {
   if (!cloudReady()) return false
   try {
-    const data: Record<string, string> = {}
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i)
-      // GitHub 토큰 같은 비밀 값은 클라우드에 올리지 않음
-      if (key?.startsWith('suttalog-') && !isSecretStorageKey(key)) {
-        data[key] = localStorage.getItem(key) || ''
-      }
-    }
-    data['lastSyncAt'] = new Date().toISOString()
-    await writeDoc(data, true)
+    const data = await readDoc()
+    if (data) applyCloud(data, false)
+    await writeLocal()
     return true
   } catch (e) {
     console.error('클라우드 저장 실패:', e)
@@ -169,7 +217,7 @@ let syncTimer: ReturnType<typeof setTimeout> | null = null
 export function debouncedPush() {
   if (!isSyncLoggedIn()) return
   if (syncTimer) clearTimeout(syncTimer)
-  syncTimer = setTimeout(() => pushToCloud(), 3000)
+  syncTimer = setTimeout(() => { syncTimer = null; pushToCloud() }, 3000)
 }
 
 /** 클라우드 기록을 지금 기기 내용으로 통째로 바꿈(진도 초기화 때 — 그러지 않으면 다음 동기화 때 진도가 되살아남) */
