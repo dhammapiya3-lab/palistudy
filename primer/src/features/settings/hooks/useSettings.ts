@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLoginLibrary, syncLogout, pushToCloud, pullFromCloud, overwriteCloud } from '../../../utils/sync'
+import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLoginLibrary, syncLogout, pushToCloud, pullFromCloud, overwriteCloud, lastSyncError } from '../../../utils/sync'
 import { setFontSize as applyFontSize, getSavedFontSize, type FontSizeKey } from '../../../utils/font-size'
 import { isDarkTheme } from '../../../utils/theme'
 import { useStore } from '../../../store/useStore'
@@ -90,16 +90,16 @@ export function useSettings() {
     setSyncLoading(true)
     const ok = await pushToCloud()
     setSyncLoading(false)
-    setSyncMessage(ok ? '클라우드에 저장했어요. (다른 기기의 진도와 합쳐서 저장)' : '저장하지 못했어요. 인터넷 연결을 확인해 주세요.')
-    setTimeout(() => setSyncMessage(''), 3000)
+    setSyncMessage(ok ? '클라우드에 저장했어요. (다른 기기의 진도와 합쳐서 저장)' : ('저장하지 못했어요. ' + (lastSyncError || '인터넷 연결을 확인해 주세요.')))
+    setTimeout(() => setSyncMessage(''), ok ? 3000 : 15000)
   }
 
   const handlePull = async () => {
     setSyncLoading(true)
     const ok = await pullFromCloud()
     setSyncLoading(false)
-    setSyncMessage(ok ? '클라우드에서 가져왔어요. 진도는 더 많이 한 쪽으로 맞췄습니다.' : '가져오지 못했어요. 인터넷 연결을 확인해 주세요.')
-    setTimeout(() => setSyncMessage(''), 3000)
+    setSyncMessage(ok ? '클라우드에서 가져왔어요. 진도는 더 많이 한 쪽으로 맞췄습니다.' : ('가져오지 못했어요. ' + (lastSyncError || '인터넷 연결을 확인해 주세요.')))
+    setTimeout(() => setSyncMessage(''), ok ? 3000 : 15000)
   }
 
   const resetAllData = async () => {

@@ -61,6 +61,8 @@ const LIB_DOC = 'ps-primer'
 const usingLibrary = () => !currentUser && !!libraryUser()
 const cloudReady = () => usingLibrary() || (!!currentUser && !!db && !!fb)
 let lastLibDoc: Record<string, unknown> = {}
+/** 마지막 동기화 실패 이유 (설정 화면에 보여 줌) */
+export let lastSyncError = ''
 
 async function readDoc(): Promise<Record<string, unknown> | null> {
   if (usingLibrary()) { const d = await libraryRead(LIB_DOC); lastLibDoc = d || {}; return d }
@@ -397,6 +399,7 @@ function mergeCloudData(data: Record<string, unknown>, adoptSettings: boolean) {
 /** 클라우드에서 가져오기 — 진도는 더 많이 한 쪽, 설정은 클라우드 값 */
 export async function pullFromCloud(): Promise<boolean> {
   if (!cloudReady()) return false
+  lastSyncError = ''
   try {
     const cloud = await readDoc()
     if (cloud) {
@@ -411,6 +414,7 @@ export async function pullFromCloud(): Promise<boolean> {
     }
   } catch (e) {
     console.error('동기화 실패:', e)
+    lastSyncError = e instanceof Error ? e.message : String(e)
     return false
   }
 }
@@ -448,6 +452,7 @@ export async function overwriteCloud(): Promise<boolean> {
 /** 클라우드에 저장 — 먼저 클라우드 진도와 합친 뒤 올림 (다른 기기의 진도를 덮어쓰지 않도록) */
 export async function pushToCloud(): Promise<boolean> {
   if (!cloudReady()) return false
+  lastSyncError = ''
   try {
     const cloud = await readDoc()
     if (cloud) mergeCloudData(cloud, false)
@@ -455,6 +460,7 @@ export async function pushToCloud(): Promise<boolean> {
     return true
   } catch (e) {
     console.error('클라우드 저장 실패:', e)
+    lastSyncError = e instanceof Error ? e.message : String(e)
     return false
   }
 }
