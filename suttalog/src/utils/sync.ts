@@ -1,6 +1,7 @@
 // Firebase 동기화 모듈 (빤디따라마 참고)
 // Google 로그인 + Firestore로 기기간 학습 데이터 동기화
 import { isSecretStorageKey } from './memo-github'
+import { library } from './library'
 import { libraryUser, libraryLogin, libraryLogout, libraryRead, libraryWrite } from '../shared/library-account'
 
 // palistudy 전용 Firebase 프로젝트 (빠알리 프라이머와 같은 로그인, 저장 칸만 suttalog-users로 분리)
@@ -165,8 +166,13 @@ function applyCloud(data: Record<string, unknown>, all: boolean): boolean {
   const put = (k: string, v: string) => { if (localStorage.getItem(k) !== v) { localStorage.setItem(k, v); changed = true } }
   applying = true
   try {
+    // 내 서재: 통째로 바꾸지 않고 양쪽 것을 모두 남김 (지운 것은 지운 채로)
+    if (data['suttalog-library'] !== undefined || data['suttalog-library-removed'] !== undefined) {
+      if (library.mergeFrom(data['suttalog-library'], data['suttalog-library-removed'])) changed = true
+    }
     for (const [key, value] of Object.entries(data)) {
       if (!isSyncKey(key) || typeof value !== 'string') continue
+      if (key === 'suttalog-library' || key === 'suttalog-library-removed') continue
       if (key.startsWith('suttalog-progress-')) {
         const local = Number(localStorage.getItem(key) || '0')
         put(key, String(Math.max(local, Number(value) || 0)))

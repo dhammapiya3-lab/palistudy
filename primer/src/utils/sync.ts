@@ -9,6 +9,7 @@ import { applyTheme } from './theme'
 import { applyFontSize } from './font-size'
 import { normalizeProgress } from './lesson-progress'
 import { useWordSrs, mergeWordCards, WORD_SRS_KEY, type WordCard } from '../store/useWordSrs'
+import { library } from './library'
 import { libraryUser, libraryLogin, libraryLogout, libraryRead, libraryWrite } from '../shared/library-account'
 
 // palistudy 전용 Firebase 프로젝트 (경전 앱과 공유 — 컬렉션만 분리)
@@ -36,7 +37,9 @@ const MILESTONES_KEY = 'primer-milestones-seen' // 이미 축하한 이정표
 // WORD_SRS_KEY ('primer-word-srs')          // 내 단어장 낱말 카드 복습 상태
 
 /** 클라우드에 올리는 키 */
-const SYNC_KEYS = [STORE_KEY, LOG_KEY, DATES_KEY, ORDER_KEY, FONT_KEY, SOUND_KEY, WORD_SRS_KEY, MILESTONES_KEY]
+const LIB_KEY = 'primer-library'          // 내 서재 (책갈피·붙여넣은 글)
+const LIB_REMOVED_KEY = 'primer-library-removed' // 내 서재에서 지운 것
+const SYNC_KEYS = [STORE_KEY, LOG_KEY, DATES_KEY, ORDER_KEY, FONT_KEY, SOUND_KEY, WORD_SRS_KEY, MILESTONES_KEY, LIB_KEY, LIB_REMOVED_KEY]
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let auth: any = null
@@ -189,7 +192,8 @@ function startAutoSave() {
   if (unsubscribeStore) return
   const a = useStore.subscribe(() => debouncedPush())
   const b = useWordSrs.subscribe(() => debouncedPush())
-  unsubscribeStore = () => { a(); b() }
+  const c = library.onChange(() => debouncedPush())
+  unsubscribeStore = () => { a(); b(); c() }
 }
 function stopAutoSave() {
   if (!unsubscribeStore) return
@@ -387,6 +391,9 @@ function mergeCloudData(data: Record<string, unknown>, adoptSettings: boolean) {
     const all = Array.from(new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]))
     localStorage.setItem(MILESTONES_KEY, JSON.stringify(all))
   }
+
+  // 3-3) 내 서재: 양쪽 것을 모두 남김 (지운 것은 지운 채로)
+  if (data[LIB_KEY] !== undefined || data[LIB_REMOVED_KEY] !== undefined) library.mergeFrom(data[LIB_KEY], data[LIB_REMOVED_KEY])
 
   // 4) 기타 설정
   if (adoptSettings) {
