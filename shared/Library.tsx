@@ -50,6 +50,7 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
   const [items, setItems] = useState<Bookmark[]>(store.read)
   const [filter, setFilter] = useState<Filter>('all')
   const [q, setQ] = useState('')
+  const [expanded, setExpanded] = useState(false) // 처음에는 가장 최근 것 하나만, '더 보기'로 전부
   const [adding, setAdding] = useState(false)
   const [playing, setPlaying] = useState<string | null>(null)   // 이어 듣기 중인 항목 id
   const [undo, setUndo] = useState<Bookmark | null>(null)
@@ -154,7 +155,7 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
             <button onClick={playAll} aria-pressed={!!playing}
               className="w-full py-2.5 rounded-xl text-sm font-bold mb-3 text-white active:scale-[0.98]"
               style={{ backgroundColor: 'var(--color-accent)' }}>
-              {playing ? '■ 이어 듣기 멈춤' : `🎧 보이는 ${shown.length}개 이어 듣기`}
+              {playing ? '■ 이어 듣기 멈춤' : `🎧 ${shown.length}개 이어 듣기`}
             </button>
           )}
         </>
@@ -173,12 +174,20 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
       )}
 
       <ul className="space-y-3">
-        {shown.map(b => (
+        {(expanded || query || playing ? shown : shown.slice(0, 1)).map(b => (
           <ItemCard key={b.id} b={b} store={store} tts={tts} canSpeak={canSpeak} active={playing === b.id} gender={gender}
             source={b.kind === 'lesson' ? sourceOf(b) : null}
             onRemove={() => remove(b.id)} />
         ))}
       </ul>
+
+      {!query && !playing && shown.length > 1 && (
+        <button onClick={() => setExpanded(v => !v)} aria-expanded={expanded}
+          className="w-full py-2.5 mt-3 rounded-xl text-sm font-semibold active:scale-[0.98]"
+          style={{ ...box, color: 'var(--color-primary)' }}>
+          {expanded ? '접기 ▲' : `더 보기 (${shown.length - 1}개 더) ▼`}
+        </button>
+      )}
 
       {undo && (
         <div role="status" className="fixed left-1/2 z-50 px-4 py-2.5 rounded-full text-sm shadow-lg flex items-center gap-3"

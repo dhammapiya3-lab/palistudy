@@ -1,4 +1,4 @@
-// 내 서재 (경전으로 배우기) — 위에는 나의 공부(통계·업적), 아래는 책갈피·붙여넣은 글. — 화면은 공용 코드 shared/Library.tsx, 이 앱의 소리·과 이름만 넘겨줌
+// 내 서재 (경전으로 배우기) — 위에는 책갈피·붙여넣은 글, 아래는 나의 공부(통계·업적). — 화면은 공용 코드 shared/Library.tsx, 이 앱의 소리·과 이름만 넘겨줌
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Library, { type LibraryTts } from '../../shared/Library'
@@ -24,9 +24,9 @@ export default function LibraryPage() {
   }), [nav])
   return (
     <>
-      <MyStudy />
       <Library store={library} tts={tts} sourceOf={sourceOf}
         lessonTabLabel="경전 책갈피" bookmarkWhere="경전 공부 화면의 구절 카드" />
+      <MyStudy />
     </>
   )
 }
