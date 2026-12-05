@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLogout, pushToCloud, pullFromCloud, overwriteCloud } from '../../../utils/sync'
+import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLoginLibrary, syncLogout, pushToCloud, pullFromCloud, overwriteCloud } from '../../../utils/sync'
 import { setFontSize as applyFontSize, getSavedFontSize, type FontSizeKey } from '../../../utils/font-size'
 import { isDarkTheme } from '../../../utils/theme'
 import { useStore } from '../../../store/useStore'
@@ -67,6 +67,16 @@ export function useSettings() {
     if (ok) { setSyncLoggedIn(true); setSyncMessage('로그인했어요. 진도·연속 학습일·설정을 맞추는 중입니다.') }
     else setSyncMessage('로그인하지 못했어요. 다시 시도해 주세요.')
     setTimeout(() => setSyncMessage(''), 3000)
+  }
+
+  // 법보시 도서관 아이디로 로그인 (실패하면 알려 줄 말을 돌려줌 — 칸 아래에 보임)
+  const handleLibraryLogin = async (id: string, pw: string): Promise<string | null> => {
+    const err = await syncLoginLibrary(id, pw)
+    if (err) return err
+    setSyncLoggedIn(true)
+    setSyncMessage('로그인했어요. 진도·연속 학습일·설정을 맞추는 중입니다.')
+    setTimeout(() => setSyncMessage(''), 3000)
+    return null
   }
 
   const handleSyncLogout = async () => {
@@ -149,6 +159,7 @@ export function useSettings() {
       followSystemTheme,
       changeFontSize,
       handleSyncLogin,
+      handleLibraryLogin,
       handleSyncLogout,
       handlePush,
       handlePull,

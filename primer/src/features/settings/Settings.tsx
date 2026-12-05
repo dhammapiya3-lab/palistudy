@@ -7,6 +7,7 @@ import { useSettings } from './hooks/useSettings'
 import { setVoiceGender, stopPali } from '../../utils/pali-tts'
 import { readVoiceGender } from '../../shared/voice-setting'
 import type { VoiceGender } from '../../shared/pali-voice'
+import LibraryLogin from '../../shared/LibraryLogin'
 
 /** 애니메이션 토글 스위치 */
 function Toggle({ value, onChange, label }: { value: boolean; onChange: () => void; label: string }) {
@@ -264,8 +265,11 @@ export default function Settings() {
               Firebase 설정이 필요합니다.
             </div>
           ) : !sync.loggedIn ? (
-            <SettingRow icon={<span>☁️</span>} title="Google 로그인" desc="다른 기기와 진도·연속 학습일·설정을 함께 씀" onClick={actions.handleSyncLogin}
-              right={sync.loading ? <span className="animate-spin text-sm" aria-label="처리 중">⏳</span> : <span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>} />
+            <div className="space-y-2">
+              <SettingRow icon={<span>☁️</span>} title="Google 로그인" desc="다른 기기와 진도·연속 학습일·설정을 함께 씀" onClick={actions.handleSyncLogin}
+                right={sync.loading ? <span className="animate-spin text-sm" aria-label="처리 중">⏳</span> : <span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>} />
+              <LibraryLogin onLogin={actions.handleLibraryLogin} />
+            </div>
           ) : (
             <div className="space-y-3">
               <div className="flex items-center gap-3 p-4 rounded-2xl" style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-accent)' }}>

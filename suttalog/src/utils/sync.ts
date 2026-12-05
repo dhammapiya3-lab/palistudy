@@ -1,6 +1,7 @@
 // Firebase 동기화 모듈 (빤디따라마 참고)
 // Google 로그인 + Firestore로 기기간 학습 데이터 동기화
 import { isSecretStorageKey } from './memo-github'
+import { libraryUser, libraryLogin, libraryLogout, libraryRead, libraryWrite } from '../shared/library-account'
 
 // palistudy 전용 Firebase 프로젝트 (빠알리 프라이머와 같은 로그인, 저장 칸만 suttalog-users로 분리)
 const FIREBASE_CONFIG = {
@@ -24,11 +25,46 @@ export function isSyncConfigured(): boolean {
 }
 
 export function isSyncLoggedIn(): boolean {
-  return !!currentUser
+  return !!currentUser || !!libraryUser()
+}
+
+// ── 법보시 도서관 회원 로그인 (구글 계정이 없는 분) — 기록은 도서관 서버의 ps-sutta 칸 ──
+const LIB_DOC = 'ps-sutta'
+const usingLibrary = () => !currentUser && !!libraryUser()
+const cloudReady = () => usingLibrary() || (!!currentUser && !!db && !!fb)
+let lastLibDoc: Record<string, unknown> = {}
+
+async function readDoc(): Promise<Record<string, unknown> | null> {
+  if (usingLibrary()) { const d = await libraryRead(LIB_DOC); lastLibDoc = d || {}; return d }
+  const snap = await fb!.gd(fb!.d(db, 'suttalog-users', currentUser.uid))
+  return snap.exists() ? snap.data() : null
+}
+
+async function writeDoc(data: Record<string, string>, merge: boolean) {
+  if (usingLibrary()) {
+    const doc = merge ? { ...lastLibDoc, ...data } : data
+    await libraryWrite(LIB_DOC, doc)
+    lastLibDoc = doc
+    return
+  }
+  const ref = fb!.d(db, 'suttalog-users', currentUser.uid)
+  if (merge) await fb!.sd(ref, data, { merge: true })
+  else await fb!.sd(ref, data)
+}
+
+/** 도서관 아이디로 로그인 — 성공하면 null, 실패하면 알려 줄 말 */
+export async function syncLoginLibrary(id: string, pw: string): Promise<string | null> {
+  const err = await libraryLogin(id, pw)
+  if (err) return err
+  await pullFromCloud()
+  return null
 }
 
 export function getSyncUser() {
-  if (!currentUser) return null
+  if (!currentUser) {
+    const lib = libraryUser()
+    return lib ? { displayName: lib.id, email: '법보시 도서관 회원', photoURL: '' } : null
+  }
   return {
     displayName: currentUser.displayName || '',
     email: currentUser.email || '',
@@ -50,6 +86,7 @@ let fb: Awaited<ReturnType<typeof loadFirebase>> | null = null
 
 export async function initSync(onStateChange: (loggedIn: boolean) => void) {
   if (!isSyncConfigured()) return
+  if (libraryUser()) { onStateChange(true); pullFromCloud() }
   try {
     fb = await loadFirebase()
     const app = fb.initializeApp(FIREBASE_CONFIG)
@@ -57,7 +94,7 @@ export async function initSync(onStateChange: (loggedIn: boolean) => void) {
     db = fb.gfs(app)
     fb.oasc(auth, async (user: unknown) => {
       currentUser = user
-      onStateChange(!!user)
+      onStateChange(isSyncLoggedIn())
       if (user) await pullFromCloud()
     })
   } catch (e) {
@@ -75,18 +112,17 @@ export async function syncLogin(): Promise<boolean> {
 }
 
 export async function syncLogout() {
+  if (usingLibrary()) { await libraryLogout(); return }
   if (!auth || !fb) return
   await fb.so(auth)
   currentUser = null
 }
 
 export async function pullFromCloud(): Promise<boolean> {
-  if (!currentUser || !db || !fb) return false
+  if (!cloudReady()) return false
   try {
-    const docRef = fb.d(db, 'suttalog-users', currentUser.uid)
-    const docSnap = await fb.gd(docRef)
-    if (docSnap.exists()) {
-      const data = docSnap.data()
+    const data = await readDoc()
+    if (data) {
       for (const [key, value] of Object.entries(data)) {
         if (key.startsWith('suttalog-') && !isSecretStorageKey(key) && typeof value === 'string') {
           if (key.startsWith('suttalog-progress-')) {
@@ -110,9 +146,8 @@ export async function pullFromCloud(): Promise<boolean> {
 }
 
 export async function pushToCloud(): Promise<boolean> {
-  if (!currentUser || !db || !fb) return false
+  if (!cloudReady()) return false
   try {
-    const docRef = fb.d(db, 'suttalog-users', currentUser.uid)
     const data: Record<string, string> = {}
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i)
@@ -122,7 +157,7 @@ export async function pushToCloud(): Promise<boolean> {
       }
     }
     data['lastSyncAt'] = new Date().toISOString()
-    await fb.sd(docRef, data, { merge: true })
+    await writeDoc(data, true)
     return true
   } catch (e) {
     console.error('클라우드 저장 실패:', e)
@@ -132,17 +167,16 @@ export async function pushToCloud(): Promise<boolean> {
 
 let syncTimer: ReturnType<typeof setTimeout> | null = null
 export function debouncedPush() {
-  if (!currentUser) return
+  if (!isSyncLoggedIn()) return
   if (syncTimer) clearTimeout(syncTimer)
   syncTimer = setTimeout(() => pushToCloud(), 3000)
 }
 
 /** 클라우드 기록을 지금 기기 내용으로 통째로 바꿈(진도 초기화 때 — 그러지 않으면 다음 동기화 때 진도가 되살아남) */
 export async function overwriteCloud(): Promise<boolean> {
-  if (!currentUser || !db || !fb) return false
+  if (!cloudReady()) return false
   try {
-    const docRef = fb.d(db, 'suttalog-users', currentUser.uid)
-    await fb.sd(docRef, { lastSyncAt: new Date().toISOString() })
+    await writeDoc({ lastSyncAt: new Date().toISOString() }, false)
     return true
   } catch (e) {
     console.error('클라우드 초기화 실패:', e)

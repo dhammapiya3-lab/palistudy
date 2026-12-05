@@ -9,6 +9,7 @@ import { applyTheme } from './theme'
 import { applyFontSize } from './font-size'
 import { normalizeProgress } from './lesson-progress'
 import { useWordSrs, mergeWordCards, WORD_SRS_KEY, type WordCard } from '../store/useWordSrs'
+import { libraryUser, libraryLogin, libraryLogout, libraryRead, libraryWrite } from '../shared/library-account'
 
 // palistudy 전용 Firebase 프로젝트 (경전 앱과 공유 — 컬렉션만 분리)
 const FIREBASE_CONFIG = {
@@ -49,7 +50,44 @@ export function isSyncConfigured(): boolean {
 }
 
 export function isSyncLoggedIn(): boolean {
-  return !!currentUser
+  return !!currentUser || !!libraryUser()
+}
+
+// ─────────────────────────────────────────────
+// 법보시 도서관 회원 로그인 (구글 계정이 없는 분) — 기록은 도서관 서버의 ps-primer 칸
+// ─────────────────────────────────────────────
+const LIB_DOC = 'ps-primer'
+/** 구글로 로그인하지 않았고 도서관 회원으로 로그인했으면 도서관에 저장 */
+const usingLibrary = () => !currentUser && !!libraryUser()
+const cloudReady = () => usingLibrary() || (!!currentUser && !!db && !!fb)
+let lastLibDoc: Record<string, unknown> = {}
+
+async function readDoc(): Promise<Record<string, unknown> | null> {
+  if (usingLibrary()) { const d = await libraryRead(LIB_DOC); lastLibDoc = d || {}; return d }
+  const snap = await fb!.getDoc(fb!.doc(db, COLLECTION, currentUser.uid))
+  return snap.exists() ? snap.data() : null
+}
+
+async function writeDoc(data: Record<string, string>, merge: boolean) {
+  if (usingLibrary()) {
+    const doc = merge ? { ...lastLibDoc, ...data } : data
+    await libraryWrite(LIB_DOC, doc)
+    lastLibDoc = doc
+    return
+  }
+  const ref = fb!.doc(db, COLLECTION, currentUser.uid)
+  if (merge) await fb!.setDoc(ref, data, { merge: true })
+  else await fb!.setDoc(ref, data)
+}
+
+/** 도서관 아이디로 로그인 — 성공하면 null, 실패하면 알려 줄 말 */
+export async function syncLoginLibrary(id: string, pw: string): Promise<string | null> {
+  const err = await libraryLogin(id, pw)
+  if (err) return err
+  listeners.forEach(fn => fn(true))
+  startAutoSave()
+  await pullFromCloud()
+  return null
 }
 
 /** 이 기기에서 로그인한 적이 있는지 (앱 시작 때 Firebase를 불러올지 결정) */
@@ -58,7 +96,10 @@ export function hasSyncLoginRecord(): boolean {
 }
 
 export function getSyncUser() {
-  if (!currentUser) return null
+  if (!currentUser) {
+    const lib = libraryUser()
+    return lib ? { displayName: lib.id, email: '법보시 도서관 회원', photoURL: '', uid: '' } : null
+  }
   return {
     displayName: currentUser.displayName || '',
     email: currentUser.email || '',
@@ -86,7 +127,7 @@ let unsubscribeStore: (() => void) | null = null
 export function initSync(onStateChange?: (loggedIn: boolean) => void): Promise<void> {
   if (onStateChange) {
     listeners.add(onStateChange)
-    if (auth) onStateChange(!!currentUser)
+    if (auth || libraryUser()) onStateChange(isSyncLoggedIn())
   }
   if (!isSyncConfigured()) return Promise.resolve()
   if (initPromise) return initPromise
@@ -108,18 +149,12 @@ export function initSync(onStateChange?: (loggedIn: boolean) => void): Promise<v
           if (user) localStorage.setItem(SIGNED_IN_FLAG, '1')
           else localStorage.removeItem(SIGNED_IN_FLAG)
         } catch { /* 무시 */ }
-        listeners.forEach(fn => fn(!!user))
+        listeners.forEach(fn => fn(isSyncLoggedIn()))
         if (user) {
           await pullFromCloud()
-          // 로그인 중에는 진도·설정이 바뀔 때마다 몇 초 뒤 자동 저장
-          if (!unsubscribeStore) {
-            const a = useStore.subscribe(() => debouncedPush())
-            const b = useWordSrs.subscribe(() => debouncedPush())
-            unsubscribeStore = () => { a(); b() }
-          }
-        } else if (unsubscribeStore) {
-          unsubscribeStore()
-          unsubscribeStore = null
+          startAutoSave()
+        } else if (!libraryUser()) {
+          stopAutoSave()
         }
       })
     } catch (e) {
@@ -130,9 +165,27 @@ export function initSync(onStateChange?: (loggedIn: boolean) => void): Promise<v
   return initPromise
 }
 
-/** 앱 시작 시: 로그인 기록이 있을 때만 Firebase를 불러옴 */
+// 로그인 중에는 진도·설정이 바뀔 때마다 몇 초 뒤 자동 저장
+function startAutoSave() {
+  if (unsubscribeStore) return
+  const a = useStore.subscribe(() => debouncedPush())
+  const b = useWordSrs.subscribe(() => debouncedPush())
+  unsubscribeStore = () => { a(); b() }
+}
+function stopAutoSave() {
+  if (!unsubscribeStore) return
+  unsubscribeStore()
+  unsubscribeStore = null
+}
+
+/** 앱 시작 시: 로그인 기록이 있을 때만 Firebase를 불러옴 (도서관 회원이면 바로 맞춤) */
 export function initSyncIfSignedIn(onStateChange?: (loggedIn: boolean) => void) {
   if (hasSyncLoginRecord()) initSync(onStateChange)
+  else if (libraryUser()) {
+    if (onStateChange) { listeners.add(onStateChange); onStateChange(true) }
+    startAutoSave()
+    pullFromCloud()
+  }
 }
 
 // Google 로그인
@@ -148,6 +201,12 @@ export async function syncLogin(): Promise<boolean> {
 
 // 로그아웃
 export async function syncLogout() {
+  if (usingLibrary()) {
+    await libraryLogout()
+    stopAutoSave()
+    listeners.forEach(fn => fn(false))
+    return
+  }
   if (!auth || !fb) return
   await fb.signOut(auth)
   currentUser = null
@@ -324,12 +383,11 @@ function mergeCloudData(data: Record<string, unknown>, adoptSettings: boolean) {
 
 /** 클라우드에서 가져오기 — 진도는 더 많이 한 쪽, 설정은 클라우드 값 */
 export async function pullFromCloud(): Promise<boolean> {
-  if (!currentUser || !db || !fb) return false
+  if (!cloudReady()) return false
   try {
-    const docRef = fb.doc(db, COLLECTION, currentUser.uid)
-    const docSnap = await fb.getDoc(docRef)
-    if (docSnap.exists()) {
-      mergeCloudData(docSnap.data(), true)
+    const cloud = await readDoc()
+    if (cloud) {
+      mergeCloudData(cloud, true)
       // 합친 결과를 다시 올려 두 기기가 같은 상태가 되게
       await writeLocalToCloud()
       return true
@@ -345,8 +403,7 @@ export async function pullFromCloud(): Promise<boolean> {
 }
 
 async function writeLocalToCloud() {
-  if (!currentUser || !db || !fb) return
-  const docRef = fb.doc(db, COLLECTION, currentUser.uid)
+  if (!cloudReady()) return
   const data: Record<string, string> = {}
   for (const key of SYNC_KEYS) {
     const v = localStorage.getItem(key)
@@ -354,21 +411,20 @@ async function writeLocalToCloud() {
   }
   data['lastSyncAt'] = new Date().toISOString()
   data['deviceInfo'] = navigator.userAgent.slice(0, 100)
-  await fb.setDoc(docRef, data, { merge: true })
+  await writeDoc(data, true)
 }
 
 /** 이 기기 데이터로 클라우드를 덮어씀 (진도 초기화 때 — 합치면 지운 진도가 되살아나므로) */
 export async function overwriteCloud(): Promise<boolean> {
-  if (!currentUser || !db || !fb) return false
+  if (!cloudReady()) return false
   try {
-    const docRef = fb.doc(db, COLLECTION, currentUser.uid)
     const data: Record<string, string> = {}
     for (const key of SYNC_KEYS) {
       data[key] = localStorage.getItem(key) ?? ''
     }
     data['lastSyncAt'] = new Date().toISOString()
     data['deviceInfo'] = navigator.userAgent.slice(0, 100)
-    await fb.setDoc(docRef, data) // 합치지 않고 통째로 바꿈 (예전 판의 진도 키도 지워짐)
+    await writeDoc(data, false) // 합치지 않고 통째로 바꿈 (예전 판의 진도 키도 지워짐)
     return true
   } catch (e) {
     console.error('클라우드 초기화 실패:', e)
@@ -378,11 +434,10 @@ export async function overwriteCloud(): Promise<boolean> {
 
 /** 클라우드에 저장 — 먼저 클라우드 진도와 합친 뒤 올림 (다른 기기의 진도를 덮어쓰지 않도록) */
 export async function pushToCloud(): Promise<boolean> {
-  if (!currentUser || !db || !fb) return false
+  if (!cloudReady()) return false
   try {
-    const docRef = fb.doc(db, COLLECTION, currentUser.uid)
-    const docSnap = await fb.getDoc(docRef)
-    if (docSnap.exists()) mergeCloudData(docSnap.data(), false)
+    const cloud = await readDoc()
+    if (cloud) mergeCloudData(cloud, false)
     await writeLocalToCloud()
     return true
   } catch (e) {
@@ -395,7 +450,7 @@ export async function pushToCloud(): Promise<boolean> {
 let syncTimer: ReturnType<typeof setTimeout> | null = null
 let pushing = false
 export function debouncedPush() {
-  if (!currentUser || pushing) return
+  if (!isSyncLoggedIn() || pushing) return
   if (syncTimer) clearTimeout(syncTimer)
   syncTimer = setTimeout(async () => {
     pushing = true

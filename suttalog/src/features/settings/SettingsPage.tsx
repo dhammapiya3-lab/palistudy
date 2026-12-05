@@ -3,13 +3,14 @@ import { setVoiceGender, stopSpeech } from '../../utils/pali-tts'
 import { readVoiceGender } from '../../shared/voice-setting'
 import type { VoiceGender } from '../../shared/pali-voice'
 import { useState, useEffect, type ReactNode } from 'react'
-import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLogout, pullFromCloud, pushToCloud, overwriteCloud } from '../../utils/sync'
+import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLoginLibrary, syncLogout, pullFromCloud, pushToCloud, overwriteCloud } from '../../utils/sync'
 import { clearGithubConfig, getGithubUser, githubIsConfigured, setGithubConfig } from '../../utils/memo-github'
 import { GOAL_OPTIONS, getDailyGoal, setDailyGoal, type DailyGoal } from '../../utils/study-time'
 import { applyLargeText } from '../../utils/display-prefs'
 import { getSavedTheme, isDarkTheme, setTheme, type ThemeSetting } from '../../utils/theme'
 import { isEasyMode, setEasyMode } from '../../utils/easy-mode'
 import { isPrefetchEnabled, setPrefetchEnabled } from './offline-prefetch'
+import LibraryLogin from '../../shared/LibraryLogin'
 
 // 여러 개 중 하나 고르기(작은 단추 묶음)
 function Segmented<T extends string | number>({ value, options, onChange, label }: {
@@ -486,12 +487,21 @@ export default function SettingsPage() {
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>클라우드 동기화</h2>
         {!syncLoggedIn ? (
+          <div className="space-y-2">
           <SettingRow icon="☁️" title="Google 로그인" desc="다른 기기와 진도·연속 학습일·설정을 함께 씀"
             onClick={async () => {
               const ok = await syncLogin()
               setSyncLoggedIn(isSyncLoggedIn()); setSyncUser(getSyncUser())
               flashSync(ok ? '로그인했어요. 진도·설정을 맞추는 중입니다.' : '로그인하지 못했어요. 다시 시도해 주세요.')
             }} right={chevron} />
+          <LibraryLogin onLogin={async (id, pw) => {
+            const err = await syncLoginLibrary(id, pw)
+            if (err) return err
+            setSyncLoggedIn(true); setSyncUser(getSyncUser())
+            flashSync('로그인했어요. 진도·설정을 맞추는 중입니다.')
+            return null
+          }} />
+          </div>
         ) : (
           <div className="space-y-3">
             <div className="flex items-center gap-3 p-4 rounded-2xl" style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-accent)' }}>

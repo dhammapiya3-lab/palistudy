@@ -12,3 +12,5 @@
 | `pali-voice.ts` | 기기 목소리로 읽을 때의 목소리 고르기·글자 변환 (녹음 mp3와 같은 규칙) |
 | `library-store.ts` | 내 서재 저장소 (책갈피·붙여넣은 글) |
 | `Library.tsx` | 내 서재 화면 |
+| `library-account.ts` | 법보시 도서관(dhammadana.kr) 회원 로그인·학습 기록 저장 (프라이머 ps-primer, 경전 ps-sutta 칸) |
+| `LibraryLogin.tsx` | 설정 화면의 '법보시 도서관 아이디로 로그인' 칸 (회원 가입은 도서관으로 보냄) |
