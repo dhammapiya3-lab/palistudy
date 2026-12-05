@@ -88,6 +88,9 @@ export default function ReferenceSheet({
                   </tbody>
                 </table>
               </div>
+              {tbl.note && (
+                <p className="text-xs mt-1.5 px-1" style={{ color: 'var(--color-text-secondary)' }}>{tbl.note}</p>
+              )}
             </div>
           ))}
         </div>

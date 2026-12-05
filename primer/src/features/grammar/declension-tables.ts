@@ -7,6 +7,8 @@ export interface DeclensionTable {
   word: string
   meaning: string
   gender: string
+  /** 도표 아래 한 줄 설명(출처 등) */
+  note?: string
   rows: { case: string; sg: string; pl: string }[]
 }
 
@@ -82,6 +84,7 @@ export const DECLENSION_TABLES: DeclensionTable[] = [
   },
   {
     id: 'ii-m', title: '§7 -ī 남성', word: 'senānī', meaning: '사령관', gender: 'm.',
+    note: 'daṇḍī(-in 어간)와 같이 변화하되 처소격 -ni 꼴만 없음 (Padarūpasiddhi·Payogasiddhi)',
     rows: [
       { case: '주/호격(N./V.)', sg: 'senānī', pl: 'senānī / senānino' },
       { case: '목적격(Ac.)', sg: 'senāniṃ', pl: 'senānī / senānino' },

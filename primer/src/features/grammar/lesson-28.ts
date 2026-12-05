@@ -27,7 +27,7 @@ export const LESSON_28: StepWithoutId[] = [
   { type: 'quiz', question: '2. Mayhaṃ bhaginī gilānaṃ pitaraṃ posesi.', options: ['나의 여동생은 아픈 아버지를 돌보았다', '나의 형은 아픈 어머니를 돌보았다', '나의 여동생은 아버지를 방문했다', '나에게 여동생이 아버지를 보내었다'], answer: 0, hint: 'mayhaṃ = 나의, bhaginī = 여동생, gilānaṃ = 아픈' },
   { type: 'quiz', question: '3. Dātāro bhikkhūnaṃ dānaṃ dentā amhe pi bhojāpesuṃ.', options: ['보시자들은 비구들에게 보시를 하면서 우리도 먹였다', '보시자들은 비구들에게 음식을 주면서 우리를 불렀다', '우리는 비구들에게 보시를 했다', '비구들은 우리에게 보시를 행했다'], answer: 0, hint: 'amhe = 우리를, pi = ~도, bhojāpesuṃ = 먹였다' },
   { type: 'quiz', question: '4. Tvaṃ mayā saha āgaccha.', options: ['너는 나와 함께 오너라', '나는 너와 함께 간다', '너는 나에게 오너라', '우리는 함께 가자'], answer: 0, hint: 'tvaṃ = 너, mayā saha = 나와 함께, āgaccha = 오라' },
-  { type: 'quiz', question: '5. Tuyhaṃ puttā tumhe upaṭṭhahanti.', options: ['너의 아들들이 너희를 시중든다', '나의 아들들이 우리를 시중든다', '너의 아들이 너를 시중든다', '너희 아들들이 나를 시중든다'], answer: 0, hint: 'tuyhaṃ = 너의, puttā = 아들들, tumhe = 너희를' },
+  { type: 'quiz', question: '5. Tumhākaṃ puttā tumhe upaṭṭhahanti.', options: ['너희의 아들들이 너희를 시중든다', '나의 아들들이 우리를 시중든다', '너의 아들이 너를 시중든다', '너희 아들들이 나를 시중든다'], answer: 0, hint: 'tumhākaṃ = 너희의, puttā = 아들들, tumhe = 너희를' },
   { type: 'quiz', question: '6. "나를"의 빠알리어는?', options: ['maṃ', 'mayā', 'mama', 'mayi'], answer: 0, hint: '목적격 단수 = maṃ, mamaṃ' },
   { type: 'quiz', question: '7. "너희에게"의 빠알리어 단축형은?', options: ['vo', 'te', 'no', 'me'], answer: 0, hint: '2인칭 복수 단축형 = vo' },
   { type: 'quiz', question: '8. Mayaṃ Bhagavato sāvakā.', options: ['우리는 세존의 제자들이다', '나는 세존의 제자이다', '너희는 세존의 제자들이다', '그들은 세존의 제자들이다'], answer: 0, hint: 'mayaṃ = 우리, Bhagavato = 세존의' },

@@ -22,7 +22,7 @@ interface Row { label: string; sg: string; pl: string }
 interface TableView { id: string; title: string; word: string; meaning: string; lessonId: string; note?: string; head: string; rows: Row[] }
 
 const NOUNS: TableView[] = DECLENSION_TABLES.filter(t => !t.id.startsWith('pron')).map(t => ({
-  id: t.id, title: t.title.replace(/^§\d+\s*/, '') + ' 명사', word: t.word, meaning: t.meaning, lessonId: NOUN_LESSON[t.id] || 'lesson-01',
+  id: t.id, title: t.title.replace(/^§\d+\s*/, '') + ' 명사', word: t.word, meaning: t.meaning, lessonId: NOUN_LESSON[t.id] || 'lesson-01', note: t.note,
   head: '격', rows: t.rows.map(r => ({ label: r.case, sg: r.sg, pl: r.pl })),
 }))
 const PRONOUNS: TableView[] = DECLENSION_TABLES.filter(t => t.id.startsWith('pron')).map(t => ({

@@ -26,7 +26,7 @@ export const LESSON_24: StepWithoutId[] = [
   { type: 'teach', word: 'susu', pronKo: '수수', meaning: '청년', icon: '👦', grammar: '-u 남성명사', formNote: '주격: susu / susū' },
 
   // === -ū 남성명사 격변화표 (vidū 현자) ===
-  { type: 'teach-grammar', title: '-ū 남성명사 격변화 (vidū 현자)', example: '주격: vidū / vidū,viduno\n목적격: viduṃ,vidunaṃ / vidū,viduno\n도구격: vidunā / vidūhi\n여격: viduno,vidussa / vidūnaṃ\n탈격: vidunā,vidumhā / vidūhi\n소유격: viduno,vidussa / vidūnaṃ\n처소격: vidumhi,vidusmiṃ / vidūsu\n호격: vidu / vidū,viduno', exampleKo: '-u 남성과 유사, 주격이 -ū(장음)', explanation: '-ū 남성명사는 -u 남성과 거의 동일:\n• 주격 단수: -ū (장음)\n• 나머지 격변화는 -u 남성과 같은 패턴\n\n복수 주격/목적격에 -uno 형태 추가\n(목적격 단수 이형 vidunaṃ은 일부 문법서에만 제시되며,\n보통은 viduṃ)' },
+  { type: 'teach-grammar', title: '-ū 남성명사 격변화 (vidū 현자)', example: '주격: vidū / vidū,viduno\n목적격: viduṃ / vidū,viduno\n도구격: vidunā / vidūhi\n여격: viduno,vidussa / vidūnaṃ\n탈격: vidunā,vidumhā / vidūhi\n소유격: viduno,vidussa / vidūnaṃ\n처소격: vidumhi,vidusmiṃ / vidūsu\n호격: vidu / vidū,viduno', exampleKo: '-u 남성과 유사, 주격이 -ū(장음)', explanation: '-ū 남성명사는 -u 남성과 거의 동일:\n• 주격 단수: -ū (장음)\n• 나머지 격변화는 -u 남성과 같은 패턴\n\n복수 주격/목적격에 -uno 형태 추가' },
 
   // === -ū 남성명사 단어 ===
   { type: 'teach', word: 'vidū', pronKo: '위두-', meaning: '현자', icon: '🦉', grammar: '-ū 남성명사', formNote: '주격: vidū / vidū,viduno' },
