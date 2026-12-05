@@ -287,7 +287,7 @@ P3 = [
  ('ratana','gambhīrapaññena',[K('gambhīra'),('paññena','지혜','여성명사가 복합어 끝 낱말로 쓰임, 남성 도구격 단수 — gambhīrapaññena의 끝 낱말','paññā (지혜)')]),
  ('ratana','sudesitāni',[K('su'),('desitāni','설해진','과거분사, 중성 목적격 복수 — sudesitāni의 끝 낱말','desita (설해진)')]),
  ('ratana','dassanasampadāya',[K('dassana'),('sampadāya','성취로','여성명사, 도구격 단수 — dassanasampadāya의 끝 낱말','sampadā (성취)')]),
- ('ratana','sakkāyadiṭṭhī',[K('sakkāya'),('diṭṭhī','견해','여성명사, 주격 단수 — sakkāyadiṭṭhī의 끝 낱말','diṭṭhi (견해)')]),
+ ('ratana','sakkāyadiṭṭhi',[K('sakkāya'),('diṭṭhi','견해','여성명사, 주격 단수 — sakkāyadiṭṭhi의 끝 낱말','diṭṭhi (견해)')]),
  ('ratana','catūhapāyehi',[K('catūhi'),K('apāyehi')]),
  ('ratana','diṭṭhapadassa',[K('diṭṭha'),('padassa','경지의, 자리의','중성명사, 소유격 단수 — diṭṭhapadassa의 끝 낱말','pada (경지, 자리)')]),
  ('ratana','Vanappagumbe',[K('vana'),('pagumbe','덤불','남성명사, 주격 단수 — Vanappagumbe의 끝 낱말','pagumba (덤불)')]),
