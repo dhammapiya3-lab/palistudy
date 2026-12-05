@@ -25,7 +25,7 @@ export default function LibraryPage() {
   return (
     <>
       <Library store={library} tts={tts} sourceOf={sourceOf}
-        lessonTabLabel="경전 책갈피" bookmarkWhere="경전 공부 화면의 구절 카드" />
+        lessonTabLabel="경전 책갈피" bookmarkWhere="경전 공부 화면의 구절·낱말 카드" />
       <MyStudy />
     </>
   )

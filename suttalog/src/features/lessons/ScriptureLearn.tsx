@@ -398,7 +398,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   // 지금 문제의 원본 단계 번호(확인 문제는 낱말 카드 번호)
   const curRaw = vItem ? (vItem.kind === 'step' ? vItem.raw : vItem.teachRaw) : entry.raw
   const optSeed = vItem ? (vItem.kind === 'step' ? vItem.raw : 5000 + vItem.teachRaw * 3) : entry.raw
-  // 내 서재 책갈피 (경전 구절·따라 읽기 카드)
+  // 내 서재 책갈피 (경전 구절·따라 읽기·낱말 카드)
   const [marked, setMarked] = useState(false)
   useEffect(() => {
     const check = () => setMarked(!!library.findLesson(lid, curRaw))
@@ -406,8 +406,11 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     return library.onChange(check)
   }, [lid, curRaw])
   const toggleMark = () => {
-    if (step.type !== 'verse' && step.type !== 'speak') return
-    const on = library.toggleLesson({ lessonId: lid, raw: curRaw, pali: step.pali, pronKo: step.pronKo, translation: step.translation })
+    let m: { pali: string; pronKo?: string; translation?: string }
+    if (step.type === 'verse' || step.type === 'speak') m = { pali: step.pali, pronKo: step.pronKo, translation: step.translation }
+    else if (step.type === 'teach') m = { pali: step.word, pronKo: step.pronKo, translation: step.grammar ? `${step.meaning} · ${step.grammar}` : step.meaning }
+    else return
+    const on = library.toggleLesson({ lessonId: lid, raw: curRaw, ...m })
     setToast(on ? '🔖 내 서재에 저장했어요' : '책갈피를 뺐어요')
   }
   const markBtn = (
@@ -1046,6 +1049,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
                 <hr className="my-3" style={{ borderColor: 'var(--color-border)' }} />
                 <p className="text-lg font-bold">{step.meaning}</p>
                 {step.grammar && <GrammarChip grammar={step.grammar} />}
+                {!vItem && <div className="flex justify-center mt-3">{markBtn}</div>}
               </div>
               {step.parts && step.parts.length > 1 && (
                 <div className="rounded-xl p-3 mt-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>

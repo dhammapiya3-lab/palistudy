@@ -24,7 +24,7 @@ export default function LibraryPage() {
   return (
     <div className="pb-24 min-h-screen" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
       <Library store={library} tts={tts} sourceOf={sourceOf}
-        lessonTabLabel="공부 책갈피" bookmarkWhere="공부 화면의 예문·따라 읽기 카드" />
+        lessonTabLabel="공부 책갈피" bookmarkWhere="공부 화면의 예문·따라 읽기·낱말 카드" />
     </div>
   )
 }

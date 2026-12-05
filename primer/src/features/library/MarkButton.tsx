@@ -1,4 +1,4 @@
-// 공부 화면의 '🔖 책갈피' 단추 — 예문(구절)·따라 읽기 카드를 내 서재에 넣거나 뺌
+// 공부 화면의 '🔖 책갈피' 단추 — 예문(구절)·따라 읽기·낱말 카드를 내 서재에 넣거나 뺌
 import { useEffect, useState } from 'react'
 import { library } from '../../utils/library'
 

@@ -264,6 +264,10 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
             <MarkButton key={`${lid}:${stepIdx}`} lessonId={lid} raw={stepIdx}
               pali={step.pali} pronKo={step.pronKo} translation={step.translation} />
           )}
+          {step.type === 'teach' && (
+            <MarkButton key={`${lid}:${stepIdx}`} lessonId={lid} raw={stepIdx}
+              pali={step.word} pronKo={step.pronKo} translation={step.grammar ? `${step.meaning} · ${step.grammar}` : step.meaning} />
+          )}
 
           {/* 바로 뒤에 붙은 '더 알아보기' — 원할 때만 */}
           {inlineMore && (
