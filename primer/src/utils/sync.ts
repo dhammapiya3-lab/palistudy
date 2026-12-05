@@ -10,14 +10,14 @@ import { applyFontSize } from './font-size'
 import { normalizeProgress } from './lesson-progress'
 import { useWordSrs, mergeWordCards, WORD_SRS_KEY, type WordCard } from '../store/useWordSrs'
 
-// panditarama-video Firebase 프로젝트 공유 (컬렉션만 분리)
+// palistudy 전용 Firebase 프로젝트 (경전 앱과 공유 — 컬렉션만 분리)
 const FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyDDNRL69ugkKb6mJPnJb2kQud0_3b97viA',
-  authDomain: 'panditarama-video.firebaseapp.com',
-  projectId: 'panditarama-video',
-  storageBucket: 'panditarama-video.firebasestorage.app',
-  messagingSenderId: '504794613271',
-  appId: '1:504794613271:web:ac565d6c6e82d9b72c7e52',
+  apiKey: 'AIzaSyAa3vmdhPGMJsn3u2TDP5VWTkaz4WfUPGM',
+  authDomain: 'palistudy-6ff40.firebaseapp.com',
+  projectId: 'palistudy-6ff40',
+  storageBucket: 'palistudy-6ff40.firebasestorage.app',
+  messagingSenderId: '402524639896',
+  appId: '1:402524639896:web:67c26fed6dddf8f105f6ed',
 }
 
 const COLLECTION = 'pali-primer-users'

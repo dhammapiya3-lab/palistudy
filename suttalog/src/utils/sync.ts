@@ -2,14 +2,14 @@
 // Google 로그인 + Firestore로 기기간 학습 데이터 동기화
 import { isSecretStorageKey } from './memo-github'
 
-// panditarama-video Firebase 프로젝트 공유 (빠알리 프라이머와 같은 로그인, 저장 칸만 suttalog-users로 분리)
+// palistudy 전용 Firebase 프로젝트 (빠알리 프라이머와 같은 로그인, 저장 칸만 suttalog-users로 분리)
 const FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyDDNRL69ugkKb6mJPnJb2kQud0_3b97viA',
-  authDomain: 'panditarama-video.firebaseapp.com',
-  projectId: 'panditarama-video',
-  storageBucket: 'panditarama-video.firebasestorage.app',
-  messagingSenderId: '504794613271',
-  appId: '1:504794613271:web:ac565d6c6e82d9b72c7e52',
+  apiKey: 'AIzaSyAa3vmdhPGMJsn3u2TDP5VWTkaz4WfUPGM',
+  authDomain: 'palistudy-6ff40.firebaseapp.com',
+  projectId: 'palistudy-6ff40',
+  storageBucket: 'palistudy-6ff40.firebasestorage.app',
+  messagingSenderId: '402524639896',
+  appId: '1:402524639896:web:67c26fed6dddf8f105f6ed',
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
