@@ -1,8 +1,9 @@
-// 내 서재 (빠알리 프라이머) — 화면은 공용 코드 shared/Library.tsx, 이 앱의 소리·과 이름만 넘겨줌
+// 내 서재 (빠알리 프라이머) — 위에는 책갈피·붙여넣은 글(공용 코드 shared/Library.tsx), 아래는 나의 공부(통계·업적)
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Library, { type LibraryTts } from '../../shared/Library'
 import { library } from '../../utils/library'
+import MyStudy from './MyStudy'
 import { getLessonMeta } from '../grammar/lessons'
 import { hasRecording, setVoiceGender, speakPali, speakSequence, stopPali } from '../../utils/pali-tts'
 
@@ -25,6 +26,7 @@ export default function LibraryPage() {
     <div className="pb-24 min-h-screen" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
       <Library store={library} tts={tts} sourceOf={sourceOf}
         lessonTabLabel="공부 책갈피" bookmarkWhere="공부 화면의 예문·따라 읽기·낱말 카드" />
+      <MyStudy />
     </div>
   )
 }
