@@ -1,6 +1,6 @@
 """'이루는 낱말'(🧩) 카드를 경전에 실제로 쓰인 꼴로 (연성 덩어리) — 원형은 문법 더 보기(baseForm·formNote)에
 P = (과, 덩어리 낱말, [(실제 꼴, 뜻, 문법, 원형 설명)])  ※ 원형 설명이 None이면 원형=실제 꼴
-실행: python3 scripts/surface-parts-sandhi.py [단계]  (sandhi=1단계 연성 — 이미 적용됨, phrase=2단계 띄어 쓴 구절, comp=3단계 복합어)"""
+실행: python3 scripts/surface-parts-sandhi.py [단계]  (sandhi=1단계 연성 — 이미 적용됨, phrase=2단계 띄어 쓴 구절 — 이미 적용됨, comp=3단계 복합어)"""
 import json, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -53,7 +53,7 @@ P = [
  ('trisarana','Tatiyampi',[('tatiyaṃ','셋째로','부사, 목적격 단수','tatiya (셋째의)'),('pi','~도','불변화사 (api의 줄임꼴)','api (~도)')]),
 ]
 
-def run(P, tag):
+def run(P, tag, keep_note=False):
     by = {}
     for p in P: by.setdefault(p[0], []).append(p)
     total = {'changed': 0, 'added': 0, 'removed': 0, 'skipped': 0}
@@ -74,6 +74,9 @@ def run(P, tag):
                 after = [K(x['word']) for x in objs[j:j + 6] if x['type'] == 'teach' and not x.get('label', '').startswith(M)]
                 used = set()
                 for (w, mean, gram, orig) in pieces:
+                    if orig == 'KEEP':  # 3단계: 이미 있는 낱말 카드를 그대로 둠
+                        k, c = next((k, c) for k, c in kids if k not in used and K(c['word']) == K(w))
+                        used.add(k); old2new[k] = len(new); new.append(c); continue
                     # 같은 원형/꼴의 옛 카드 찾기
                     cand = [(k, c) for k, c in kids if k not in used and (K(c['word']) == K(w) or (orig and K(c['word']) == K(orig.split(' ')[0])))]
                     if K(w) in after:  # 바로 뒤에 본 카드로 나오면 이 낱말 카드는 만들지 않음
@@ -88,6 +91,8 @@ def run(P, tag):
                     base['audio'] = True
                     note = []
                     if orig: note.append(f'· 원형: {orig}')
+                    if keep_note and cand:  # 옛 설명(복합어 종류·어원 등)은 살림
+                        note += [x for x in c.get('formNote', '').split('\n') if x and not x.startswith(('· 원형', '· 경전 속에서는'))]
                     old_b = c.get('baseForm') if cand else None
                     if old_b and old_b not in (orig or ''): base['baseForm'] = old_b
                     elif orig: base['baseForm'] = orig
@@ -120,6 +125,7 @@ def run(P, tag):
     print(tag, total)
 
 from surface_parts_phrase import P2
-STAGES = {'sandhi': (P, '연성'), 'phrase': (P2, '구절')}
+from surface_parts_comp import P3
+STAGES = {'sandhi': (P, '연성'), 'phrase': (P2, '구절'), 'comp': (P3, '복합어', True)}
 if __name__ == '__main__':
     run(*STAGES[sys.argv[1]])
