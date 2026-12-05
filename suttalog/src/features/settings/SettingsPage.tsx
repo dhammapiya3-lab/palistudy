@@ -3,7 +3,8 @@ import { setVoiceGender, stopSpeech } from '../../utils/pali-tts'
 import { readVoiceGender } from '../../shared/voice-setting'
 import type { VoiceGender } from '../../shared/pali-voice'
 import { useState, useEffect, type ReactNode } from 'react'
-import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLoginLibrary, syncLogout, pullFromCloud, pushToCloud, overwriteCloud } from '../../utils/sync'
+import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLoginLibrary, syncLogout, overwriteCloud, syncStatus } from '../../utils/sync'
+import { useSyncStatusText } from '../../shared/useSyncStatus'
 import { clearGithubConfig, getGithubUser, githubIsConfigured, setGithubConfig } from '../../utils/memo-github'
 import { GOAL_OPTIONS, getDailyGoal, setDailyGoal, type DailyGoal } from '../../utils/study-time'
 import { applyLargeText } from '../../utils/display-prefs'
@@ -141,7 +142,7 @@ export default function SettingsPage() {
   const changeGoal = (g: DailyGoal) => { setGoal(g); setDailyGoal(g) }
   const [syncLoggedIn, setSyncLoggedIn] = useState(isSyncLoggedIn())
   const [syncUser, setSyncUser] = useState(getSyncUser())
-  const [syncing, setSyncing] = useState(false)
+  const syncStatusText = useSyncStatusText(syncStatus)
   const [syncMsg, setSyncMsg] = useState('')
   const flashSync = (m: string) => { setSyncMsg(m); window.setTimeout(() => setSyncMsg(''), 3000) }
   const syncReady = isSyncConfigured()
@@ -512,16 +513,7 @@ export default function SettingsPage() {
               </div>
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full" style={{ color: 'var(--color-accent)', backgroundColor: 'color-mix(in srgb, var(--color-accent) 12%, var(--color-surface))' }}>연결됨</span>
             </div>
-            <div className="flex gap-2">
-              <button disabled={syncing} onClick={async () => { setSyncing(true); const ok = await pushToCloud(); setSyncing(false); flashSync(ok ? '클라우드에 저장했어요.' : '저장하지 못했어요. 인터넷 연결을 확인해 주세요.') }}
-                className="flex-1 py-3 rounded-xl text-sm font-bold active:scale-95 transition-transform" style={{ ...card, color: 'var(--color-text)' }}>
-                {syncing ? '⏳' : '⬆️'} 업로드
-              </button>
-              <button disabled={syncing} onClick={async () => { setSyncing(true); const ok = await pullFromCloud(); setSyncing(false); flashSync(ok ? '클라우드에서 가져왔어요. 진도는 더 많이 한 쪽으로 맞췄습니다.' : '가져오지 못했어요. 인터넷 연결을 확인해 주세요.') }}
-                className="flex-1 py-3 rounded-xl text-sm font-bold active:scale-95 transition-transform" style={{ ...card, color: 'var(--color-text)' }}>
-                {syncing ? '⏳' : '⬇️'} 다운로드
-              </button>
-            </div>
+            <p className="text-xs px-1" role="status" style={sub}>{syncStatusText}</p>
             <SettingRow icon="🚪" title="로그아웃" desc="동기화 연결 해제"
               onClick={async () => { await syncLogout(); setSyncLoggedIn(false); setSyncUser(null); flashSync('로그아웃되었습니다.') }} />
           </div>

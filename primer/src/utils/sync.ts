@@ -62,7 +62,11 @@ const usingLibrary = () => !currentUser && !!libraryUser()
 const cloudReady = () => usingLibrary() || (!!currentUser && !!db && !!fb)
 let lastLibDoc: Record<string, unknown> = {}
 /** 마지막 동기화 실패 이유 (설정 화면에 보여 줌) */
-export let lastSyncError = ''
+let lastSyncError = ''
+/** 동기화 상태 (설정 화면에 보여 줌): 마지막으로 맞춘 시각, 마지막 실패 이유 */
+let lastSyncOkAt = 0
+export function syncStatus(): { at: number; error: string } { return { at: lastSyncOkAt, error: lastSyncError } }
+
 
 async function readDoc(): Promise<Record<string, unknown> | null> {
   if (usingLibrary()) { const d = await libraryRead(LIB_DOC); lastLibDoc = d || {}; return d }
@@ -406,10 +410,12 @@ export async function pullFromCloud(): Promise<boolean> {
       mergeCloudData(cloud, true)
       // 합친 결과를 다시 올려 두 기기가 같은 상태가 되게
       await writeLocalToCloud()
+      lastSyncOkAt = Date.now()
       return true
     } else {
       // 클라우드에 데이터 없으면 로컬 데이터 업로드
       await writeLocalToCloud()
+      lastSyncOkAt = Date.now()
       return true
     }
   } catch (e) {
@@ -457,6 +463,7 @@ export async function pushToCloud(): Promise<boolean> {
     const cloud = await readDoc()
     if (cloud) mergeCloudData(cloud, false)
     await writeLocalToCloud()
+    lastSyncOkAt = Date.now()
     return true
   } catch (e) {
     console.error('클라우드 저장 실패:', e)

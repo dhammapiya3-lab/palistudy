@@ -8,6 +8,8 @@ import { setVoiceGender, stopPali } from '../../utils/pali-tts'
 import { readVoiceGender } from '../../shared/voice-setting'
 import type { VoiceGender } from '../../shared/pali-voice'
 import LibraryLogin from '../../shared/LibraryLogin'
+import { useSyncStatusText } from '../../shared/useSyncStatus'
+import { syncStatus } from '../../utils/sync'
 
 /** 애니메이션 토글 스위치 */
 function Toggle({ value, onChange, label }: { value: boolean; onChange: () => void; label: string }) {
@@ -136,6 +138,7 @@ function LinkRow({ href, icon, title, desc }: { href: string; icon: string; titl
 export default function Settings() {
   const nav = useNavigate()
   const { settings, sync, actions } = useSettings()
+  const syncStatusText = useSyncStatusText(syncStatus)
   // 주소로 바로 들어와 앞 화면이 없으면 홈으로
   const goBack = () => {
     const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0
@@ -280,14 +283,7 @@ export default function Settings() {
                 </div>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full" style={{ color: 'var(--color-accent)', backgroundColor: 'var(--color-success-bg)' }}>연결됨</span>
               </div>
-              <div className="flex gap-2">
-                <button onClick={actions.handlePush} disabled={sync.loading} className="flex-1 py-3 rounded-xl text-sm font-bold bg-[var(--color-surface)] border border-[var(--color-border)] active:scale-95 transition-transform">
-                  {sync.loading ? '⏳' : '⬆️'} 업로드
-                </button>
-                <button onClick={actions.handlePull} disabled={sync.loading} className="flex-1 py-3 rounded-xl text-sm font-bold bg-[var(--color-surface)] border border-[var(--color-border)] active:scale-95 transition-transform">
-                  {sync.loading ? '⏳' : '⬇️'} 다운로드
-                </button>
-              </div>
+              <p className="text-xs px-1" role="status" style={{ color: 'var(--color-text-secondary)' }}>{syncStatusText}</p>
               <SettingRow icon={<span>🚪</span>} title="로그아웃" desc="동기화 연결 해제" onClick={actions.handleSyncLogout} />
             </div>
           )}

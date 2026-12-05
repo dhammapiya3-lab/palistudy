@@ -33,6 +33,11 @@ const LIB_DOC = 'ps-sutta'
 const usingLibrary = () => !currentUser && !!libraryUser()
 const cloudReady = () => usingLibrary() || (!!currentUser && !!db && !!fb)
 let lastLibDoc: Record<string, unknown> = {}
+let lastSyncError = ''
+/** 동기화 상태 (설정 화면에 보여 줌): 마지막으로 맞춘 시각, 마지막 실패 이유 */
+let lastSyncOkAt = 0
+export function syncStatus(): { at: number; error: string } { return { at: lastSyncOkAt, error: lastSyncError } }
+
 
 async function readDoc(): Promise<Record<string, unknown> | null> {
   if (usingLibrary()) { const d = await libraryRead(LIB_DOC); lastLibDoc = d || {}; return d }
@@ -191,10 +196,12 @@ export async function pullFromCloud(): Promise<boolean> {
     const data = await readDoc()
     const changed = data ? applyCloud(data, true) : false
     await writeLocal()
+    lastSyncOkAt = Date.now(); lastSyncError = ''
     if (changed) window.dispatchEvent(new Event('suttalog-synced'))
     return true
   } catch (e) {
     console.error('동기화 실패:', e)
+    lastSyncError = e instanceof Error ? e.message : String(e)
     return false
   }
 }
@@ -206,9 +213,11 @@ export async function pushToCloud(): Promise<boolean> {
     const data = await readDoc()
     if (data) applyCloud(data, false)
     await writeLocal()
+    lastSyncOkAt = Date.now(); lastSyncError = ''
     return true
   } catch (e) {
     console.error('클라우드 저장 실패:', e)
+    lastSyncError = e instanceof Error ? e.message : String(e)
     return false
   }
 }
