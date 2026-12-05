@@ -3,8 +3,8 @@ import { getMemoContext } from '../../utils/memo-cloud'
 import { getLessonTitle } from '../../utils/lessons-meta'
 
 const PAGE_NAMES: Record<string, string> = {
-  '/': '홈', '/map': '학습 지도', '/review': '복습', '/profile': '내 정보',
-  '/settings': '설정', '/memos': '메모', '/words': '단어장', '/review/words': '단어 복습',
+  '/': '홈', '/map': '학습 지도', '/review': '복습', '/profile': '설정',
+  '/settings': '설정', '/library': '내 서재', '/memos': '메모', '/words': '단어장', '/review/words': '단어 복습',
 }
 
 /** 사람이 읽는 위치 이름 */

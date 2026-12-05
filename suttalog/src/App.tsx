@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import Layout from './components/Layout'
 import Onboarding from './features/onboarding/Onboarding'
@@ -20,7 +20,6 @@ const ScriptureLearn = lazy(() => import('./features/lessons/ScriptureLearn'))
 const Lesson = lazy(() => import('./features/lesson/Lesson'))
 const LessonComplete = lazy(() => import('./features/lesson/LessonComplete'))
 const Review = lazy(() => import('./features/review/Review'))
-const Profile = lazy(() => import('./features/profile/Profile'))
 const Settings = lazy(() => import('./features/settings/SettingsPage'))
 const MemoList = lazy(() => import('./features/memo/MemoList'))
 const NotFound = lazy(() => import('./features/notfound/NotFound'))
@@ -85,7 +84,7 @@ export default function App() {
             <Route path="/map" element={<StudyMap />} />
             <Route path="/skill/:skillId" element={<SkillDetail />} />
             <Route path="/review" element={<Review />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile" element={<Navigate to="/settings" replace />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/memos" element={<MemoList />} />
             <Route path="/words" element={<WordBook />} />

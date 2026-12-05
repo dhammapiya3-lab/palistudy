@@ -12,6 +12,8 @@ import { getSavedTheme, isDarkTheme, setTheme, type ThemeSetting } from '../../u
 import { isEasyMode, setEasyMode } from '../../utils/easy-mode'
 import { isPrefetchEnabled, setPrefetchEnabled } from './offline-prefetch'
 import LibraryLogin from '../../shared/LibraryLogin'
+import { useNavigate } from 'react-router-dom'
+import { HELP, exportData, importData } from './study-data'
 
 // 여러 개 중 하나 고르기(작은 단추 묶음)
 function Segmented<T extends string | number>({ value, options, onChange, label }: {
@@ -77,6 +79,8 @@ const stepBtn = 'w-11 h-11 rounded-full flex items-center justify-center text-lg
 
 export default function SettingsPage() {
   // 쉬운 화면 · 한 번 학습한 단어는 건너뛰기 · 다크 모드 · 미리 받기 (빠알리 프라이머와 같은 설정)
+  const navTo = useNavigate()
+  const [showHelp, setShowHelp] = useState(false)
   const [easy, setEasy] = useState(isEasyMode())
   const [skipLearned, setSkipLearned] = useState(localStorage.getItem('suttalog-skip-learned-words') === 'on')
   const [theme, setThemeState] = useState<ThemeSetting>(getSavedTheme())
@@ -582,6 +586,32 @@ export default function SettingsPage() {
       </section>
 
       {/* ── 기타: 진도 초기화 · 앱 정보 ── */}
+      {/* ── 메모 · 학습 기록 · 묻고 답하기 (예전 '프로필' 화면의 메뉴) ── */}
+      <section>
+        <h2 className={sectionTitle} style={sectionTitleStyle}>메모 · 학습 기록</h2>
+        <div className="space-y-3">
+          <SettingRow icon="📝" title="피드백 메모" desc="학습 화면에서 남긴 메모 모아 보기" onClick={() => navTo('/memos')} right={chevron} />
+          <SettingRow icon="📤" title="학습 데이터 내보내기" desc="진도·메모·내 서재를 파일로 저장 (로그인 없이 다른 기기로 옮길 때)" onClick={exportData} right={chevron} />
+          <label className="block cursor-pointer">
+            <input type="file" accept=".json,application/json" className="sr-only"
+              onChange={e => { const f = e.target.files?.[0]; if (f) importData(f); e.target.value = '' }} />
+            <SettingRow icon="📥" title="학습 데이터 가져오기" desc="내보낸 파일로 진도를 불러옴" right={chevron} />
+          </label>
+          <SettingRow icon="❓" title="자주 묻는 질문" desc="공부 방법·메모·기기 옮기기" onClick={() => setShowHelp(v => !v)}
+            right={<span aria-hidden="true" style={sub}>{showHelp ? '▲' : '▼'}</span>} />
+          {showHelp && (
+            <div className="rounded-2xl p-4 space-y-3" style={card}>
+              {HELP.map(h => (
+                <div key={h.q}>
+                  <p className="text-sm font-bold">Q. {h.q}</p>
+                  <p className="text-sm mt-0.5" style={sub}>{h.a}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>기타</h2>
         <div className="space-y-3">
