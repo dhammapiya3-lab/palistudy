@@ -1,11 +1,11 @@
 """'이루는 낱말'(🧩) 카드를 경전에 실제로 쓰인 꼴로 (연성 덩어리) — 원형은 문법 더 보기(baseForm·formNote)에
 P = (과, 덩어리 낱말, [(실제 꼴, 뜻, 문법, 원형 설명)])  ※ 원형 설명이 None이면 원형=실제 꼴
-실행: python3 scripts/surface-parts-sandhi.py"""
+실행: python3 scripts/surface-parts-sandhi.py [단계]  (sandhi=1단계 연성 — 이미 적용됨, phrase=2단계 띄어 쓴 구절, comp=3단계 복합어)"""
 import json, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 L = HERE.parent / 'src/features/lessons'; C = HERE / 'commentary'
-sys.path.insert(0, str(HERE.parent.parent / 'scripts'))
+sys.path.insert(0, str(HERE.parent.parent / 'scripts')); sys.path.insert(0, str(HERE))
 from pali_hangul import to_hangul
 M = '이루는 낱말'
 K = lambda w: re.sub(r'[^a-zāīūṃṅñṭḍṇḷ]', '', w.lower())
@@ -76,7 +76,7 @@ def run(P, tag):
                 for (w, mean, gram, orig) in pieces:
                     # 같은 원형/꼴의 옛 카드 찾기
                     cand = [(k, c) for k, c in kids if k not in used and (K(c['word']) == K(w) or (orig and K(c['word']) == K(orig.split(' ')[0])))]
-                    if not cand and K(w) in after:
+                    if K(w) in after:  # 바로 뒤에 본 카드로 나오면 이 낱말 카드는 만들지 않음
                         total['skipped'] += 1; continue
                     if cand: k, c = cand[0]; used.add(k); c = dict(c); old2new[k] = len(new)
                     else: c = {kk: v for kk, v in kids[0][1].items()} if kids else {}
@@ -119,5 +119,7 @@ def run(P, tag):
             cf.write_text('[\n' + ',\n'.join(json.dumps(e, ensure_ascii=False) for e in d2) + '\n]\n', encoding='utf-8')
     print(tag, total)
 
+from surface_parts_phrase import P2
+STAGES = {'sandhi': (P, '연성'), 'phrase': (P2, '구절')}
 if __name__ == '__main__':
-    run(P, '연성')
+    run(*STAGES[sys.argv[1]])
