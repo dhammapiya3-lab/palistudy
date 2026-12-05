@@ -56,7 +56,7 @@ FILES = {
     'sn56-11': ('lesson-data-sn56-11', 'LESSON_SN56_11', '7과: 초전법륜경 (SN 56.11)'),
     'metta': ('lesson-data-metta', 'LESSON_METTA', '8과: 자애경 (Snp 1.8)'),
     'sn22-59': ('lesson-data-sn22-59', 'LESSON_SN22_59', '9과: 무아상경 (SN 22.59)'),
-    'ratana': ('lesson-data-ratana', 'LESSON_RATANA', '10과: 보배경 (Snp 2.1)'),
+    'ratana': ('lesson-data-ratana', 'LESSON_RATANA', '10과: 보배경 (Khp 6)'),
     'mn10': ('lesson-data-mn10', 'LESSON_MN10', '11과: 대념처경 (DN 22)'),
 }
 REBUILD = {'sn56-11', 'sn22-59', 'sn45-8'}

@@ -55,7 +55,7 @@ export const LESSON_META: Record<string, LessonMeta> = {
   'sn56-11':       { title: '초전법륜경',   subtitle: '사성제와 팔정도 · 첫 설법',     source: 'SN 56.11',   icon: '☸️' },
   'metta':         { title: '자애경',       subtitle: '자애의 마음 수행',               source: 'Khp 9',      icon: '💛' },
   'sn22-59':       { title: '무아의 특징경', subtitle: '오온과 무아',                   source: 'SN 22.59',   icon: '🔍' },
-  'ratana':        { title: '보배경',       subtitle: '삼보의 공덕과 가피',             source: 'Snp 2.1',    icon: '💎' },
+  'ratana':        { title: '보배경',       subtitle: '삼보의 공덕과 가피',             source: 'Khp 6',    icon: '💎' },
   'mn10':          { title: '대념처경',     subtitle: '마음챙김 확립의 큰 경 · 사념처 전문(全文)', source: 'DN 22', icon: '🧘' },
 }
 
