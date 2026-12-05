@@ -2,7 +2,7 @@
 // 경전: "bhikkhave!" (호격), "Rūpaṃ bhikkhave anattā" (SN 22.59)
 import type { StepWithoutId } from './types'
 
-const V_RUPA = 'Rūpaṃ bhikkhave anattā.'
+const V_RUPA = 'Rūpaṃ, bhikkhave, anattā.'
 const V_RUPA_K = '비구들이여, 물질은 무아이다.'
 // bhikkhave 호격은 V_RUPA 안에서 사용
 
@@ -51,7 +51,7 @@ export const LESSON_08: StepWithoutId[] = [
   { type: 'teach', word: 'anusāsati', pronKo: '아누사-사띠', meaning: '가르치다, 교훈하다', icon: '👨‍🏫', grammar: '동사 · 현재 3인칭 단수', baseForm: 'anusāsati', formNote: '복수: anusāsanti\nanu + sās(가르치다)' },
   { type: 'teach', word: 'ovadati', pronKo: '오-와다띠', meaning: '충고하다, 훈계하다', icon: '🗣️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'ovadati', formNote: '복수: ovadanti\no(= ava) + vad(말하다)\novāda = 훈계', buddhism: 'ovāda-pāṭimokkha = 교계 빠띠목카(교계 계본, Dhp 183–185)' },
   { type: 'teach', word: 'saṃharati', pronKo: '상하라띠', meaning: '모으다, 거두다', icon: '🧺', grammar: '동사 · 현재 3인칭 단수', baseForm: 'saṃharati', formNote: '복수: saṃharanti\nsaṃ + har(운반하다)' },
-  { type: 'teach', word: 'āsiñcati', pronKo: '아-신짜띠', meaning: '물을 뿌리다, 관개하다', icon: '🚿', grammar: '동사 · 현재 3인칭 단수', baseForm: 'āsiñcati', formNote: '복수: āsiñcanti\nā + siñc(뿌리다)' },
+  { type: 'teach', word: 'āsiñcati', pronKo: '아-신짜띠', meaning: '물을 뿌리다, 관개하다', icon: '🚿', grammar: '동사 · 현재 3인칭 단수', baseForm: 'āsiñcati', formNote: '복수: āsiñcanti\nā + √sic(뿌리다)' },
   { type: 'teach', word: 'akkosati', pronKo: '악꼬-사띠', meaning: '꾸짖다, 욕하다', icon: '😤', grammar: '동사 · 현재 3인칭 단수', baseForm: 'akkosati', formNote: '복수: akkosanti\nā + kus(꾸짖다)' },
   { type: 'teach', word: 'bhindati', pronKo: '빈다띠', meaning: '깨다, 부수다, 쪼개다', icon: '🪓', grammar: '동사 · 현재 3인칭 단수', baseForm: 'bhindati', formNote: '복수: bhindanti\nbhid(부수다)에서 파생' },
   { type: 'teach', word: 'pibati / pivati', pronKo: '삐바띠 / 삐와띠', meaning: '마시다', icon: '🍵', grammar: '동사 · 현재 3인칭 단수', baseForm: 'pibati, pivati', formNote: '복수: pibanti/pivanti\n두 형태 모두 사용' },
@@ -74,5 +74,5 @@ export const LESSON_08: StepWithoutId[] = [
   { type: 'quiz', question: '10. Samaṇā araññe viharanti.', options: ['사문들은 숲에서 머문다', '사문은 숲에서 머문다', '사문들은 숲으로 간다', '사문들은 마을에서 머문다'], answer: 0, hint: 'araññe=숲에서(처소격), viharanti=머물다(복수)' },
 
   // === 마무리 ===
-  { type: 'speak', pali: 'Rūpaṃ bhikkhave anattā', pronKo: '루-빵 빅카웨- 아낫따-', translation: '비구들이여, 물질은 무아이다.' },
+  { type: 'speak', pali: 'Rūpaṃ, bhikkhave, anattā', pronKo: '루-빵 빅카웨- 아낫따-', translation: '비구들이여, 물질은 무아이다.' },
 ]

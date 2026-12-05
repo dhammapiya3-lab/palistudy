@@ -9,7 +9,7 @@ export const LESSON_29: StepWithoutId[] = [
   { type: 'teach-grammar', title: '관계대명사 남성 격변화 (yo)', example: '       단수      복수\n주격: yo        ye\n목적격: yaṃ      ye\n도구격: yena      yehi\n여격: yassa     yesaṃ,yesānaṃ\n탈격: yasmā,yamhā  yehi\n소유격: yassa    yesaṃ,yesānaṃ\n처소격: yasmiṃ,yamhi  yesu\n호격: —         —', exampleKo: 'yo = …하는 그 자, …하는 바의', explanation: '관계대명사 yo는 뒤에 오는 지시대명사 so와 쌍으로 사용:\n• yo … so … = …하는 그 자는 …하다\n• yaṃ … taṃ … = …하는 그것은 …하다\n\n남성·중성·여성 3성 변화' },
 
   // === 관계대명사 중성/여성 ===
-  { type: 'teach-grammar', title: '관계대명사 중성·여성 격변화', example: '【중성】\n주격: yaṃ / ye,yāni\n목적격: yaṃ / ye,yāni\n(나머지 남성과 동일)\n\n【여성】\n주격: yā / yā,yāyo\n목적격: yaṃ / yā,yāyo\n도구격: yāya / yāhi\n여격: yāya,yassā / yāsaṃ,yāsānaṃ\n탈격: yāya / yāhi\n소유격: yāya,yassā / yāsaṃ,yāsānaṃ\n처소격: yāyaṃ,yassaṃ / yāsu', exampleKo: '중성: 주·목적격만 다름 (yaṃ/yāni)\n여성: yā- 어간', explanation: '중성: 남성과 거의 동일, 주·목적격만 yaṃ/yāni\n여성: -ā 여성명사 패턴과 유사\n• yāya = 구·여·탈·소유격 단수 공통' },
+  { type: 'teach-grammar', title: '관계대명사 중성·여성 격변화', example: '【중성】\n주격: yaṃ / ye,yāni\n목적격: yaṃ / ye,yāni\n(나머지 남성과 동일)\n\n【여성】\n주격: yā / yā,yāyo\n목적격: yaṃ / yā,yāyo\n도구격: yāya / yāhi\n여격: yāya,yassā / yāsaṃ,yāsānaṃ\n탈격: yāya / yāhi\n소유격: yāya,yassā / yāsaṃ,yāsānaṃ\n처소격: yāyaṃ,yassaṃ / yāsu', exampleKo: '중성: 주·목적격만 다름 (yaṃ/yāni)\n여성: yā- 어간', explanation: '중성: 남성과 거의 동일, 주·목적격만 yaṃ/yāni\n여성: -ā 여성명사 패턴과 유사\n• yāya = 도구·여·탈·소유격 단수 공통' },
 
   // === 지시대명사 so 격변화 (남성) ===
   { type: 'teach-grammar', title: '지시대명사 남성 격변화 (so 그)', example: '       단수      복수\n주격: so        te\n목적격: taṃ      te\n도구격: tena      tehi\n여격: tassa     tesaṃ,tesānaṃ\n탈격: tasmā,tamhā  tehi\n소유격: tassa    tesaṃ,tesānaṃ\n처소격: tasmiṃ,tamhi  tesu\n호격: —         —', exampleKo: 'so = 그(남성 단수), te = 그들(복수)', explanation: '지시대명사 so는 관계대명사 yo와 구조 대응:\n• yo → so (y- → s-/t-)\n• yaṃ → taṃ, yena → tena\n• yassa → tassa, yesu → tesu\n\n주의: te(그들)와 te(너에게) 구분은 문맥으로!' },
@@ -18,7 +18,7 @@ export const LESSON_29: StepWithoutId[] = [
   { type: 'teach-grammar', title: '지시대명사 중성·여성 격변화', example: '【중성】\n주격: taṃ / te,tāni\n목적격: taṃ / te,tāni\n(나머지 남성과 동일)\n\n【여성】\n주격: sā / tā,tāyo\n목적격: taṃ / tā,tāyo\n도구격: tāya / tāhi\n여격: tāya,tassā / tāsaṃ,tāsānaṃ\n탈격: tāya / tāhi\n소유격: tāya,tassā / tāsaṃ,tāsānaṃ\n처소격: tāyaṃ,tassaṃ / tāsu', exampleKo: '여성 주격: sā(그녀), 복수: tā(그녀들)', explanation: '여성 지시대명사:\n• sā = 그녀 (주격 단수만 특수)\n• 나머지: tā- 어간 + 관계대명사 yā-와 동일 패턴' },
 
   // === 의문대명사 ko 격변화 ===
-  { type: 'teach-grammar', title: '의문대명사 격변화 (ko 누구)', example: '【남성】\n주격: ko / ke\n목적격: kaṃ / ke\n도구격: kena / kehi\n여격: kassa,kissa / kesaṃ,kesānaṃ\n탈격: kasmā,kamhā / kehi\n소유격: kassa,kissa / kesaṃ\n처소격: kasmiṃ,kamhi / kesu\n\n【중성】주·목적: kiṃ / ke,kāni\n【여성】주격: kā / kā,kāyo', exampleKo: 'ko = 누구(남성), kā = 누구(여성), kiṃ = 무엇(중성)', explanation: '의문대명사 ko도 yo/so와 동일 구조:\n• yo → so → ko (y- → t- → k-)\n• yassa → tassa → kassa\n• yasmiṃ → tasmiṃ → kasmiṃ\n\n3대명사 어간 대응: y- / t-(s-) / k-' },
+  { type: 'teach-grammar', title: '의문대명사 격변화 (ko 누구)', example: '【남성】\n주격: ko / ke\n목적격: kaṃ / ke\n도구격: kena / kehi\n여격: kassa,kissa / kesaṃ,kesānaṃ\n탈격: kasmā,kamhā / kehi\n소유격: kassa,kissa / kesaṃ,kesānaṃ\n처소격: kasmiṃ,kamhi / kesu\n\n【중성】주·목적: kiṃ / ke,kāni\n【여성】주격: kā / kā,kāyo', exampleKo: 'ko = 누구(남성), kā = 누구(여성), kiṃ = 무엇(중성)', explanation: '의문대명사 ko도 yo/so와 동일 구조:\n• yo → so → ko (y- → t- → k-)\n• yassa → tassa → kassa\n• yasmiṃ → tasmiṃ → kasmiṃ\n\n3대명사 어간 대응: y- / t-(s-) / k-' },
 
   // === 3대명사 대조 ===
   { type: 'teach-grammar', title: '관계·지시·의문 대명사 대조 (남성 단수)', example: '       관계(yo)  지시(so)  의문(ko)\n주격: yo       so       ko\n목적: yaṃ      taṃ      kaṃ\n도구격: yena     tena     kena\n여격: yassa    tassa    kassa\n탈격: yasmā    tasmā    kasmā\n소유: yassa    tassa    kassa\n처소: yasmiṃ   tasmiṃ   kasmiṃ', exampleKo: 'y- / t-(s-) / k- 규칙적 대응', explanation: '어간만 바꾸면 3대명사 완성!\ny- → t- → k-\n\n예: yena maggena → tena maggena\n(어떤 길로 → 그 길로)' },
@@ -44,7 +44,7 @@ export const LESSON_29: StepWithoutId[] = [
   { type: 'quiz', question: '12. Kuto āgato asi?', options: ['어디서 왔느냐?', '왜 왔느냐?', '언제 왔느냐?', '누구와 왔느냐?'], answer: 0, hint: 'kuto = 어디로부터, āgato = 온, asi = 너는 ~이다(2인칭)' },
 
   // === 경전 구절 ===
-  { type: 'verse', pali: 'Yathā Bhagavā dhammaṃ deseti,\ntathā tumhehi paṭipajjitabbaṃ.', pronKo: '야타- 바가와- 담망 데-세-띠,\n따타- 뚬헤-히 빠띠빳지땁방.', translation: '세존께서 법을 가르치신 대로\n그처럼 당신들은 실천해야 한다.', highlight: ['Yathā', 'tathā', 'tumhehi'], note: 'yathā…tathā = …하는 대로…그렇게\ntumhehi = 너희에 의해 (도구격, 수동문)\npaṭipajjitabbaṃ = 실천되어야 할 것 (미래수동분사(의무분사))' },
+  { type: 'verse', pali: 'Yathā Bhagavā dhammaṃ deseti,\ntathā tumhehi paṭipajjitabbaṃ.', pronKo: '야타- 바가와- 담망 데-세-띠,\n따타- 뚬헤-히 빠띠빳지땁방.', translation: '세존께서 법을 가르치시는 대로\n그처럼 당신들은 실천해야 한다.', highlight: ['Yathā', 'tathā', 'tumhehi'], note: 'yathā…tathā = …하는 대로…그렇게\ntumhehi = 너희에 의해 (도구격, 수동문)\npaṭipajjitabbaṃ = 실천되어야 할 것 (미래수동분사(의무분사))' },
 
   // === 마무리 ===
   { type: 'speak', pali: 'Yathā Bhagavā dhammaṃ deseti tathā paṭipajjatha', pronKo: '야타- 바가와- 담망 데-세-띠 따타- 빠띠빳자타', translation: '세존께서 법을 설하시는 대로 그렇게 실천하라.' },

@@ -64,7 +64,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
       'vi + ākaroti → vyākaroti\nanu + āgacchati → anvāgacchati',
     exampleKo:
       '그의 ~않다\n잘 설해진\n' +
-      '장작과 물\n분별하다\n따라오다',
+      '장작과 물\n설명하다, 답하다\n따라오다',
     explanation:
       '두 모음이 합쳐서 새로운 소리가 됩니다.\n\n' +
       '• a + a → ā: na + assa → nāssa\n' +
@@ -148,7 +148,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
     exampleKo:
       '그대에게 나는\n나에게 이것이\n' +
       '그것들에서 나는\n그런 나는\n' +
-      '참으로 거기서\n그가 바로',
+      '참으로 여기서\n그가 바로',
     explanation:
       '흔히 짧은 대명사·불변화사(te, me, so, kho, yesu…)\n끝의 i/e, u/o가 뒤 모음 앞에서:\n' +
       '• i, e → y로 변하고 뒤 a가 장음화\n' +
@@ -517,7 +517,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   },
   {
     type: 'speak',
-    pali: 'Dveme bhikkhave antā pabbajitena na sevitabbā',
+    pali: 'Dveme, bhikkhave, antā pabbajitena na sevitabbā',
     pronKo: '드웨-메- 빅카웨- 안따- 빱바지떼-나 나 세-위땁바-', translation: '"비구들이여, 출가자가 따르지 말아야 할 두 극단이 있다."',
   },
 ]

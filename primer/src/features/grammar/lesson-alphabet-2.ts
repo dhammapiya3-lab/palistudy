@@ -431,7 +431,7 @@ export const LESSON_ALPHABET_2: StepWithoutId[] = [
     "pronKo": "타(반)",
     "meaning": "혀를 말아 \"타\"",
     "icon": "🔊",
-    "verseLine": "santuṭṭhī [산뚯티-]",
+    "verseLine": "santuṭṭhi [산뚯티]",
     "verseLineKo": "만족 (축복경)"
   },
   {

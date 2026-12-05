@@ -9,7 +9,7 @@ export const LESSON_18: StepWithoutId[] = [
   { type: 'teach-grammar', title: '과거분사 -(i)ta 형태', example: 'pac(요리하다) → pacita (요리된)\nbhās(말하다) → bhāsita (말해진)\nrakkh(지키다) → rakkhita (지켜진)\nlikh(쓰다) → likhita (쓰인)', exampleKo: '어근 + ita = 과거분사', explanation: '과거분사는 동작의 완료를 나타냅니다.\n\n타동사 과거분사 → 수동 의미:\n• pacita = 요리된 (pac + ita)\n• bhāsita = 말해진 (bhās + ita)\n\n자동사 과거분사 → 능동 의미:\n• gata = 간 (gam + ta)\n• ṭhita = 선 (ṭhā + ta, ā→i)' },
 
   // === 규칙적 과거분사 -na ===
-  { type: 'teach-grammar', title: '과거분사 -na 형태', example: 'chid(자르다) → chinna (잘린)\nbhid(부수다) → bhinna (파괴된)\nnis+sad → nisinna (앉은)\ntarati → tiṇṇa (건넌)', exampleKo: '어근이 변형되며 -na/-ṇṇa 붙음', explanation: '-na 과거분사는 어근이 변형됩니다:\n• chinna = 잘린 (chid + na → nn)\n• bhinna = 파괴된 (bhid + na → nn)\n• nisinna = 앉은 (ni + sad + na)\n• tiṇṇa = 건넌 (tar + na → ṇṇa)\n\n※ hata = 죽인/죽은 (han + ta)는 -na형이 아니라\n-ta형입니다(불규칙: 어근 끝 비음 탈락).' },
+  { type: 'teach-grammar', title: '과거분사 -na 형태', example: 'chid(자르다) → chinna (잘린)\nbhid(부수다) → bhinna (파괴된)\nni+sad → nisinna (앉은)\ntarati → tiṇṇa (건넌)', exampleKo: '어근이 변형되며 -na/-ṇṇa 붙음', explanation: '-na 과거분사는 어근이 변형됩니다:\n• chinna = 잘린 (chid + na → nn)\n• bhinna = 파괴된 (bhid + na → nn)\n• nisinna = 앉은 (ni + sad + na)\n• tiṇṇa = 건넌 (tar + na → ṇṇa)\n\n※ hata = 죽인/죽은 (han + ta)는 -na형이 아니라\n-ta형입니다(불규칙: 어근 끝 비음 탈락).' },
 
   // === 불규칙 과거분사 ===
   { type: 'teach-grammar', title: '불규칙 과거분사 (특별 형태)', example: 'passati (√dis) → diṭṭha (보인/본)\ndadāti → dinna (준)\nkaroti → kata (행해진)\nbhuñjati → bhutta (먹은)\nvapati → vutta (심은)\nlabhati → laddha (얻은)', exampleKo: '어근 변화가 큰 불규칙형', explanation: '자주 쓰이는 불규칙 과거분사:\n• diṭṭha = 보인 (dis → diṭṭha)\n• dinna = 준 (dā → dinna)\n• kata = 행해진 (kar → kata)\n• bhutta = 먹은 (bhuj → bhutta)\n• vutta = 심은 (vap → vutta)\n• laddha = 얻은 (labh → laddha)\n• daṭṭha = 물은 (ḍaṃs → daṭṭha)\n• phuṭṭha = 접촉된 (phus → phuṭṭha)\n• bhūta = 된 (bhū → bhūta)\n• dhota = 씻긴 (dhov → dhota)\n• pahīna = 멸해진 (pa+hā → pahīna)\n• mutta = 해탈된 (muc → mutta)' },
@@ -25,7 +25,7 @@ export const LESSON_18: StepWithoutId[] = [
   { type: 'teach', word: 'mutta', pronKo: '뭇따', meaning: '해탈된, 풀린', icon: '🕊️', grammar: '불규칙 과거분사 (muc)', formNote: 'muc → mutta (불규칙)', buddhism: 'vimutta = 완전히 해탈된' },
 
   // === 교재 예문 6개 ===
-  { type: 'verse', pali: 'Buddhena bhāsitaṃ dhammaṃ suṇāma.', pronKo: '붓데-나 바-시땅 담망 수나-마', translation: '우리는 붓다에 의해 말씀하신 법을 듣는다.', highlight: ['bhāsitaṃ'], note: 'bhāsitaṃ = 말해진 (과거분사, 수동)' },
+  { type: 'verse', pali: 'Buddhena bhāsitaṃ dhammaṃ suṇāma.', pronKo: '붓데-나 바-시땅 담망 수나-마', translation: '우리는 붓다에 의해 말해진 법을 듣는다.', highlight: ['bhāsitaṃ'], note: 'bhāsitaṃ = 말해진 (과거분사, 수동)' },
   { type: 'verse', pali: 'Corena dinnaṃ dhanaṃ na gaṇhāmi.', pronKo: '쪼-레-나 딘낭 다낭 나 간하-미', translation: '나는 도둑에 의해 주어진 재물을 받지 않는다.', highlight: ['dinnaṃ'], note: 'dinnaṃ = 주어진 (dinna의 중성 목적격 단수, dhanaṃ 수식)' },
   { type: 'verse', pali: 'Gato so puriso nagaraṃ.', pronKo: '가또- 소- 뿌리소- 나가랑', translation: '그 사람은 도시로 갔다.', highlight: ['Gato'], note: 'gato = 간 (자동사 → 능동 의미)' },
   { type: 'verse', pali: 'Nisinnā bhikkhū dhammaṃ suṇanti.', pronKo: '니신나- 빅쿠- 담망 수난띠', translation: '앉은 비구들은 법을 듣는다.', highlight: ['Nisinnā'], note: 'nisinnā = 앉은 (복수 주격)' },
@@ -45,5 +45,5 @@ export const LESSON_18: StepWithoutId[] = [
   { type: 'quiz', question: '10. Pahīnā kilesā arahato.', options: ['아라한의 번뇌들은 멸해졌다', '아라한은 번뇌를 멸한다', '아라한의 번뇌들은 남아있다', '번뇌가 아라한을 멸했다'], answer: 0, hint: 'pahīnā = 멸해진 (복수), arahato = 아라한의' },
 
   // === 마무리 ===
-  { type: 'speak', pali: 'Buddhena bhāsitaṃ dhammaṃ suṇāma', pronKo: '붓데-나 바-시땅 담망 수나-마', translation: '우리는 붓다에 의해 말씀하신 법을 듣는다.' },
+  { type: 'speak', pali: 'Buddhena bhāsitaṃ dhammaṃ suṇāma', pronKo: '붓데-나 바-시땅 담망 수나-마', translation: '우리는 붓다에 의해 말해진 법을 듣는다.' },
 ]

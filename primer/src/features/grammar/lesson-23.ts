@@ -6,7 +6,7 @@ export const LESSON_23: StepWithoutId[] = [
   { type: 'intro', title: '24-26과: -i/-ī 남성명사 + -u 여성명사', subtitle: 'Puliṅga -i/-ī + Itthiliṅga -u nāma', description: '-u 여성명사 (dhenu 기준)\n-i 남성명사 (aggi 기준)\n-ī 남성명사 (pakkhī 기준)\n\n3과 통합 학습', icon: '📚' },
 
   // === -u 여성명사 격변화 (dhenu) ===
-  { type: 'teach-grammar', title: '-u 여성명사 격변화 (dhenu 소)', example: '주격: dhenu / dhenuyo\n목적격: dhenuṃ / dhenuyo\n도구격: dhenuyā / dhenūhi\n여격: dhenuyā / dhenūnaṃ\n탈격: dhenuyā / dhenūhi\n소유격: dhenuyā / dhenūnaṃ\n처소격: dhenuyā,dhenuyaṃ / dhenūsu\n호격: dhenu / dhenuyo', exampleKo: '단수: -uyā (구~처소격)\n복수: -uyo/-ūhi/-ūnaṃ/-ūsu', explanation: '-u 여성명사는 -i 여성명사(bhūmi)와 패턴 동일:\n• 단수 도구격~처소격 = -uyā\n• 복수 주격/목적격 = -uyo\n• 복수 도구격/탈격 = -ūhi\n• 복수 여격/소유격 = -ūnaṃ\n• 복수 처소격 = -ūsu' },
+  { type: 'teach-grammar', title: '-u 여성명사 격변화 (dhenu 소)', example: '주격: dhenu / dhenuyo\n목적격: dhenuṃ / dhenuyo\n도구격: dhenuyā / dhenūhi\n여격: dhenuyā / dhenūnaṃ\n탈격: dhenuyā / dhenūhi\n소유격: dhenuyā / dhenūnaṃ\n처소격: dhenuyā,dhenuyaṃ / dhenūsu\n호격: dhenu / dhenuyo', exampleKo: '단수: -uyā (도구격~처소격)\n복수: -uyo/-ūhi/-ūnaṃ/-ūsu', explanation: '-u 여성명사는 -i 여성명사(bhūmi)와 패턴 동일:\n• 단수 도구격~처소격 = -uyā\n• 복수 주격/목적격 = -uyo\n• 복수 도구격/탈격 = -ūhi\n• 복수 여격/소유격 = -ūnaṃ\n• 복수 처소격 = -ūsu' },
 
   // === -u 여성명사 단어 ===
   { type: 'teach', word: 'dhenu', pronKo: '데-누', meaning: '(젖 짜는) 소', icon: '🐄', grammar: '-u 여성명사', formNote: '주격: dhenu / dhenuyo' },
@@ -43,7 +43,7 @@ export const LESSON_23: StepWithoutId[] = [
 
   // === 연습문제 15개 (3과 합산) ===
   { type: 'quiz', question: '1. Dhenuyo khette tiṇaṃ khādanti.', options: ['소들은 들에서 풀을 먹는다', '소는 들에서 풀을 먹는다', '소들은 숲에서 풀을 먹는다', '소들은 들에서 물을 마신다'], answer: 0, hint: 'dhenuyo = 소들(복수), khādanti = 먹다' },
-  { type: 'quiz', question: '2. dhenu의 소유격 단수는?', options: ['dhenuyā', 'dhenussa', 'dhenūnaṃ', 'dhenuno'], answer: 0, hint: '-u 여성명사 단수 구~처소격 = -uyā' },
+  { type: 'quiz', question: '2. dhenu의 소유격 단수는?', options: ['dhenuyā', 'dhenussa', 'dhenūnaṃ', 'dhenuno'], answer: 0, hint: '-u 여성명사 단수 도구격~처소격 = -uyā' },
   { type: 'quiz', question: '3. Muni araññe viharati.', options: ['성자는 숲에서 머문다', '성자들은 숲에서 머문다', '성자는 숲으로 간다', '성자는 마을에서 머문다'], answer: 0, hint: 'muni = 성자(단수), araññe = 숲에서' },
   { type: 'quiz', question: '4. aggi의 도구격 단수는?', options: ['agginā', 'aggena', 'aggissa', 'aggīhi'], answer: 0, hint: '-i 남성명사 도구격 단수 = -inā' },
   { type: 'quiz', question: '5. Hatthī nagaraṃ gacchati.', options: ['코끼리는 도시로 간다', '코끼리들은 도시로 간다', '코끼리는 도시에서 온다', '코끼리는 숲으로 간다'], answer: 0, hint: 'hatthī = 코끼리(단수), nagaraṃ = 도시로' },
@@ -56,7 +56,7 @@ export const LESSON_23: StepWithoutId[] = [
   { type: 'quiz', question: '12. aggi의 처소격 단수는?', options: ['aggimhi 또는 aggismiṃ', 'agge', 'aggiyā', 'aggīsu'], answer: 0, hint: '-i 남성명사 처소격 = -imhi/-ismiṃ' },
   { type: 'quiz', question: '13. Vaḍḍhakī gehaṃ karoti.', options: ['목수는 집을 짓는다', '목수들은 집을 짓는다', '목수는 집에서 일한다', '목수는 집을 수리한다'], answer: 0, hint: 'vaḍḍhakī = 목수(단수), karoti = 만들다/짓다' },
   { type: 'quiz', question: '14. Yāguṃ pacanti dāsiyo.', options: ['하녀들은 죽을 끓인다', '하녀는 죽을 끓인다', '하녀들은 밥을 짓는다', '하녀들은 죽을 먹는다'], answer: 0, hint: 'yāguṃ = 죽을(목적격), dāsiyo = 하녀들' },
-  { type: 'quiz', question: '15. Sukhī puriso dhammaṃ suṇāti.', options: ['행복한 사람은 법을 듣는다', '행복한 사람들은 법을 듣는다', '사람은 행복한 법을 듣는다', '행복한 사람은 법을 설한다'], answer: 0, hint: 'sukhī = 행복한 자(남성 단수)' },
+  { type: 'quiz', question: '15. Sukhī puriso dhammaṃ suṇāti.', options: ['행복한 사람은 법을 듣는다', '행복한 사람들은 법을 듣는다', '사람은 행복한 법을 듣는다', '행복한 사람은 법을 설한다'], answer: 0, hint: 'sukhī = 행복한 (puriso 수식, 남성 주격 단수)' },
 
   // === 마무리 ===
   { type: 'speak', pali: 'Muni araññe viharati', pronKo: '무니 아란녜- 위하라띠', translation: '성자는 숲에서 머문다.' },

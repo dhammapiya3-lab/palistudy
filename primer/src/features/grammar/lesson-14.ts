@@ -7,13 +7,13 @@ const V_OPT_K = '만약 비구가 계를 지킨다면, 행복할 것이다.'
 
 export const LESSON_14: StepWithoutId[] = [
   // === 도입 ===
-  { type: 'intro', title: '15과: 원망형', subtitle: 'Sattamī (Optative)', description: '원망형: ~할 수 있다, ~해야 한다, ~한다면\n동사어근 + eyya\n\n• paceyya = 요리할 수 있다/해야 한다\n• sace paceyya = 만약 요리한다면\n\n부사: sace(만약), ca(그리고), pi(또한)', icon: '🌙' },
+  { type: 'intro', title: '15과: 원망형', subtitle: 'Sattamī (Optative)', description: '원망형: ~할 수 있다, ~해야 한다, ~한다면\n현재 어간 + eyya\n\n• paceyya = 요리할 수 있다/해야 한다\n• sace paceyya = 만약 요리한다면\n\n부사: sace(만약), ca(그리고), pi(또한)', icon: '🌙' },
 
   // === 대표 예문 (교재 작문) ===
   { type: 'verse', pali: V_OPT, pronKo: '사쩨- 빅쿠 실-랑 락케이야, 수키- 앗사', translation: V_OPT_K, highlight: ['Sace', 'rakkheyya', 'assa'], note: '※ 교재 작문 예문 (경전 구절 아님)\nsace = 만약 (조건 부사)\nrakkheyya = rakkhati(지키다)의 원망형\nassa = atthi(있다)의 원망형\n"만약 ~한다면, ~일 것이다"' },
 
   // === 원망형 문법 ===
-  { type: 'teach-grammar', title: '원망형 활용 — -eyya', example: '3인칭: paceyya / paceyyuṃ\n2인칭: paceyyāsi / paceyyātha\n1인칭: paceyyāmi / paceyyāma', exampleKo: '단수 / 복수', explanation: '원망형 공식: 어근 + eyya + 인칭어미\n\n인칭 | 단수 | 복수\n3인칭 | -eyya | -eyyuṃ\n2인칭 | -eyyāsi | -eyyātha\n1인칭 | -eyyāmi | -eyyāma\n\n의미:\n① 소원/희망: ~하기를 바란다\n② 가능: ~할 수 있다\n③ 당위: ~해야 한다\n④ 조건: sace/yadi와 함께 "만약 ~한다면"' },
+  { type: 'teach-grammar', title: '원망형 활용 — -eyya', example: '3인칭: paceyya / paceyyuṃ\n2인칭: paceyyāsi / paceyyātha\n1인칭: paceyyāmi / paceyyāma', exampleKo: '단수 / 복수', explanation: '원망형 공식: 현재 어간 + eyya + 인칭어미\n\n인칭 | 단수 | 복수\n3인칭 | -eyya | -eyyuṃ\n2인칭 | -eyyāsi | -eyyātha\n1인칭 | -eyyāmi | -eyyāma\n\n의미:\n① 소원/희망: ~하기를 바란다\n② 가능: ~할 수 있다\n③ 당위: ~해야 한다\n④ 조건: sace/yadi와 함께 "만약 ~한다면"' },
 
   // === 부사 학습 ===
   { type: 'teach-grammar', title: '부사 — 조건·접속·부정', example: 'sace / yadi = 만약 (~한다면)\nca = 그리고, 또한\npi = 또한, ~조차\nna = 아니다 (부정)\nviya = ~처럼, ~같이', exampleKo: '조건: sace, yadi\n접속: ca, pi\n부정: na\n비유: viya', explanation: '주요 부사 용법:\n\n• sace/yadi + 원망형: 조건문\n  sace gaccheyya = 만약 간다면\n• ca: 연결하는 각 단어 뒤에 붙는 후접 불변화사(nipāta)\n  naro ca nārī ca = 남자와 여자\n• pi: 강조 (~도, ~조차)\n  so pi gaccheyya = 그도 갈 것이다\n• na: 동사 앞에 위치\n  na gaccheyya = 가지 않을 것이다\n• viya: 비유 (~처럼)\n  sīho viya = 사자처럼' },
@@ -35,9 +35,9 @@ export const LESSON_14: StepWithoutId[] = [
   { type: 'verse', pali: 'Sace tvaṃ sīlaṃ rakkheyyāsi, sukhaṃ labheyyāsi.\nSace tumhe sīlaṃ rakkheyyātha, sukhaṃ labheyyātha.', pronKo: '사쩨- 뜨왕 실-랑 락케이야-시, 수캉 라베이야-시\n사쩨- 뚬헤- 실-랑 락케이야-타, 수캉 라베이야-타', translation: '만약 네가 계를 지킨다면, 행복을 얻을 것이다.\n만약 너희가 계를 지킨다면, 행복을 얻을 것이다.', highlight: ['rakkheyyāsi', 'rakkheyyātha', 'labheyyāsi', 'labheyyātha'], note: '2인칭: -eyyāsi(단수) / -eyyātha(복수)' },
 
   // === 연습문제 10개 ===
-  { type: 'quiz', question: '1. Sace puriso dhammaṃ suṇeyya, paññaṃ labheyya.', options: ['만약 사람이 법을 듣는다면, 지혜를 얻을 것이다', '사람은 법을 듣고 지혜를 얻는다', '만약 사람들이 법을 듣는다면, 지혜를 얻을 것이다', '사람이 법을 들어야 한다'], answer: 0, hint: 'sace + 원망형 = 조건문, suṇeyya=듣다면, labheyya=얻을 것이다' },
+  { type: 'quiz', question: '1. Sace puriso dhammaṃ suṇeyya, paññaṃ labheyya.', options: ['만약 사람이 법을 듣는다면, 지혜를 얻을 것이다', '사람은 법을 듣고 지혜를 얻는다', '만약 사람들이 법을 듣는다면, 지혜를 얻을 것이다', '사람이 법을 들어야 한다'], answer: 0, hint: 'sace + 원망형 = 조건문, suṇeyya=듣는다면, labheyya=얻을 것이다' },
   { type: 'quiz', question: '2. Bhikkhu sīlaṃ rakkheyya. (당위로 해석)', options: ['비구는 계를 지켜야 한다', '비구는 계를 지켰다', '비구들은 계를 지켜야 한다', '나는 계를 지켜야 한다'], answer: 0, hint: 'rakkheyya = 원망형 — 당위: ~해야 한다' },
-  { type: 'quiz', question: '3. Yadi kassako khettaṃ kaseyya, sassaṃ labheyya.', options: ['만약 농부가 밭을 갈면, 곡식을 얻을 것이다', '농부가 밭을 간다', '만약 농부들이 밭을 갈면, 곡식을 얻을 것이다', '농부는 밭을 갈아야 한다'], answer: 0, hint: 'yadi=만약, kaseyya=갈다면(원망형), labheyya=얻을 것이다' },
+  { type: 'quiz', question: '3. Yadi kassako khettaṃ kaseyya, sassaṃ labheyya.', options: ['만약 농부가 밭을 갈면, 곡식을 얻을 것이다', '농부가 밭을 간다', '만약 농부들이 밭을 갈면, 곡식을 얻을 것이다', '농부는 밭을 갈아야 한다'], answer: 0, hint: 'yadi=만약, kaseyya=간다면(원망형), labheyya=얻을 것이다' },
   { type: 'quiz', question: '4. Ahaṃ vihāraṃ gaccheyyāmi. (가능으로 해석)', options: ['나는 정사에 갈 수 있다', '나는 정사에 갔다', '너는 정사에 갈 수 있다', '우리는 정사에 갈 수 있다'], answer: 0, hint: 'gaccheyyāmi = 1인칭 단수 원망형 (가능: ~할 수 있다)' },
   { type: 'quiz', question: '5. Manussā sīho viya vīriyaṃ kareyyuṃ.', options: ['사람들은 사자처럼 노력을 해야 한다', '사람들은 사자처럼 걷는다', '사람은 사자처럼 노력을 해야 한다', '사람들은 사자처럼 노력한다'], answer: 0, hint: 'viya=~처럼, kareyyuṃ=해야 한다(원망형 복수)' },
   { type: 'quiz', question: '6. Upāsakā ca upāsikā ca dānaṃ dadeyyuṃ. (당위로 해석)', options: ['우바새들과 우바이들은 보시를 줘야 한다', '우바새와 우바이는 보시를 준다', '우바새들과 우바이들은 보시를 주었다', '우바새들은 보시를 줘야 한다'], answer: 0, hint: 'ca...ca = ~와 ~, dadeyyuṃ = 줘야 한다(원망형 복수)' },

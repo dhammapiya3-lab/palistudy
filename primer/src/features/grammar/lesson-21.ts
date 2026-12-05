@@ -14,7 +14,7 @@ export const LESSON_21: StepWithoutId[] = [
   // === 단어 학습 ===
   { type: 'teach', word: 'pacitabba / pacanīya', pronKo: '빠찌땁바 / 빠짜니-야', meaning: '요리되어야 할', icon: '🍳', grammar: '미래수동분사(의무분사) (pac)', formNote: '-tabba형 = -anīya형' },
   { type: 'teach', word: 'bhuñjitabba / bhojanīya', pronKo: '분지땁바 / 보-자니-야', meaning: '먹어져야 할', icon: '🍽️', grammar: '미래수동분사(의무분사) (bhuj)', formNote: 'bhojanīya → bhojana(음식)과 관련' },
-  { type: 'teach', word: 'kātabba / karaṇīya', pronKo: '까-땁바 / 까라니-야', meaning: '행해져야 할', icon: '✅', grammar: '미래수동분사(의무분사) (kar)', formNote: 'karaṇīya = 의무, 할 일', buddhism: 'Karaṇīya Mettā Sutta = 자비경' },
+  { type: 'teach', word: 'kātabba / karaṇīya', pronKo: '까-땁바 / 까라니-야', meaning: '행해져야 할', icon: '✅', grammar: '미래수동분사(의무분사) (kar)', formNote: 'karaṇīya = 의무, 할 일', buddhism: 'Karaṇīya Mettā Sutta = 자애경' },
   { type: 'teach', word: 'dātabba', pronKo: '다-땁바', meaning: '주어져야 할', icon: '🎁', grammar: '미래수동분사(의무분사) (dā)', formNote: 'dā + tabba' },
   { type: 'teach', word: 'gantabba', pronKo: '간땁바', meaning: '가야 할 / 도달되어야 할', icon: '🚶', grammar: '미래수동분사(의무분사) (gam)', formNote: 'gam + tabba' },
   { type: 'teach', word: 'pūjanīya', pronKo: '뿌-자니-야', meaning: '공경받아야 할', icon: '🙏', grammar: '미래수동분사(의무분사) (pūj)', formNote: 'pūj + anīya', buddhism: '부처님 = pūjanīya(공경 받을 분)' },

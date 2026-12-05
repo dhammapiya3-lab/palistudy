@@ -33,7 +33,7 @@ export const LESSON_07: StepWithoutId[] = [
   // === 동사 12개 ===
   { type: 'teach', word: 'āhiṇḍati', pronKo: '아-힌다띠', meaning: '방황하다, 돌아다니다', icon: '🚶', grammar: '동사 · 현재 3인칭 단수', baseForm: 'āhiṇḍati', formNote: '복수: āhiṇḍanti\nā + hiṇḍ(방황하다)' },
   { type: 'teach', word: 'carati', pronKo: '짜라띠', meaning: '걷다, 행하다', icon: '🚶‍♂️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'carati', formNote: '복수: caranti\n√car(가다, 행하다) → carati, cariyā(행위)', buddhism: 'brahmacariya(중성) = 청정한 행위(범행)' },
-  { type: 'teach', word: 'nisīdati', pronKo: '니시-다띠', meaning: '앉다', icon: '🪑', grammar: '동사 · 현재 3인칭 단수', baseForm: 'nisīdati', formNote: '복수: nisīdanti\nni + sīd(앉다)' },
+  { type: 'teach', word: 'nisīdati', pronKo: '니시-다띠', meaning: '앉다', icon: '🪑', grammar: '동사 · 현재 3인칭 단수', baseForm: 'nisīdati', formNote: '복수: nisīdanti\nni + √sad(앉다)' },
   { type: 'teach', word: 'sannipatati', pronKo: '산니빠따띠', meaning: '모이다, 집합하다', icon: '👥', grammar: '동사 · 현재 3인칭 단수', baseForm: 'sannipatati', formNote: '복수: sannipatanti\nsaṃ + ni + pat(떨어지다)' },
   { type: 'teach', word: 'viharati', pronKo: '위하라띠', meaning: '거주하다, 머물다', icon: '🏛️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'viharati', formNote: '복수: viharanti\nvi + har(운반하다)', buddhism: '경전 도입부 필수 동사\n"bhagavā viharati = 세존께서 머물다"' },
   { type: 'teach', word: 'vasati', pronKo: '와사띠', meaning: '살다, 거주하다', icon: '🏡', grammar: '동사 · 현재 3인칭 단수', baseForm: 'vasati', formNote: '복수: vasanti\nviharati와 유사 의미' },
@@ -42,7 +42,7 @@ export const LESSON_07: StepWithoutId[] = [
   { type: 'teach', word: 'uppatati', pronKo: '웁빠따띠', meaning: '날다, 날아오르다', icon: '🕊️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'uppatati', formNote: '복수: uppatanti\nud + pat(떨어지다/날다)' },
   { type: 'teach', word: 'tarati', pronKo: '따라띠', meaning: '건너다', icon: '🏊', grammar: '동사 · 현재 3인칭 단수', baseForm: 'tarati', formNote: '복수: taranti\ntarati=건너다 → ogha-taraṇa(폭류를 건넘)' },
   { type: 'teach', word: 'uttarati', pronKo: '웃따라띠', meaning: '(물에서) 나오다, 건너나오다', icon: '🏖️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'uttarati', formNote: '복수: uttaranti\nud + tar(건너다)' },
-  { type: 'teach', word: 'pasīdati', pronKo: '빠시-다띠', meaning: '기뻐하다, 정화되다', icon: '😊', grammar: '동사 · 현재 3인칭 단수', baseForm: 'pasīdati', formNote: '복수: pasīdanti\npa + sīd(가라앉다/맑아지다)', buddhism: 'pasāda = 정신의 맑음, 환희\nBuddhe pasīdati = 붓다에 대해 환희하다' },
+  { type: 'teach', word: 'pasīdati', pronKo: '빠시-다띠', meaning: '기뻐하다, 정화되다', icon: '😊', grammar: '동사 · 현재 3인칭 단수', baseForm: 'pasīdati', formNote: '복수: pasīdanti\npa + √sad(가라앉다/맑아지다)', buddhism: 'pasāda = 정신의 맑음, 환희\nBuddhe pasīdati = 붓다에 대해 환희하다' },
 
   // === 교재 예문 3쌍 ===
   { type: 'verse', pali: 'Nāviko samudde tarati.\nNāvikā samuddesu taranti.', pronKo: '나-위꼬- 사뭇데- 따라띠\n나-위까- 사뭇데-수 따란띠', translation: '선원은 바다에서 건넌다.\n선원들은 바다들에서 건넌다.', highlight: ['samudde', 'samuddesu'] },

@@ -39,7 +39,7 @@ export const LESSON_10: StepWithoutId[] = [
   { type: 'teach', word: 'sacca', pronKo: '삿짜', meaning: '진리, 진실', icon: '💎', grammar: '중성명사', baseForm: 'sacca', formNote: '주격: saccaṃ / saccā,saccāni', buddhism: 'cattāri ariya-saccāni = 사성제\n고·집·멸·도' },
   { type: 'teach', word: 'citta', pronKo: '찟따', meaning: '마음', icon: '🧠', grammar: '중성명사', baseForm: 'citta', formNote: '주격: cittaṃ / cittā,cittāni', buddhism: 'citta = 마음. 아비담마에서 89/121가지\ncittānupassanā = 마음관찰 (사념처 중 하나)' },
   { type: 'teach', word: 'pariyesati', pronKo: '빠리예-사띠', meaning: '찾다, 구하다', icon: '🔍', grammar: '동사 · 현재 3인칭 단수', baseForm: 'pariyesati', formNote: '복수: pariyesanti\npari + esati(구하다)' },
-  { type: 'teach', word: 'ārabhati', pronKo: '아-라바띠', meaning: '시작하다', icon: '🚀', grammar: '동사 · 현재 3인칭 단수', baseForm: 'ārabhati', formNote: '복수: ārabhanti\nā + rabhati\nviriyārambha = 정진(精進)' },
+  { type: 'teach', word: 'ārabhati', pronKo: '아-라바띠', meaning: '시작하다', icon: '🚀', grammar: '동사 · 현재 3인칭 단수', baseForm: 'ārabhati', formNote: '복수: ārabhanti\nā + rabhati\nvīriyārambha = 정진(精進)' },
 
   // === 연습문제 10과 (부정사) ===
   { type: 'quiz', question: '1. Dārako bhattaṃ bhuñjituṃ icchati.', options: ['아이는 밥을 먹기를 원한다', '아이는 밥을 요리하기를 원한다', '아이들은 밥을 먹기를 원한다', '아이는 밥을 먹고서 원한다'], answer: 0, hint: 'bhuñjituṃ=먹기를(부정사), icchati=원하다' },

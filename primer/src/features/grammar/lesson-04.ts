@@ -33,7 +33,7 @@ export const LESSON_04: StepWithoutId[] = [
 
   // === 동사 10개 (교재 전체) ===
   { type: 'teach', word: 'patati', pronKo: '빠따띠', meaning: '떨어지다', icon: '⬇️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'patati', formNote: '복수: patanti\n예: rukkhasmā patati (나무에서 떨어지다)' },
-  { type: 'teach', word: 'dhovati', pronKo: '도-와띠', meaning: '씻다', icon: '🫧', grammar: '동사 · 현재 3인칭 단수', baseForm: 'dhovati', formNote: '복수: dhovanti\n예: sāṭake dhovati (옷을 씻다)' },
+  { type: 'teach', word: 'dhovati', pronKo: '도-와띠', meaning: '씻다', icon: '🫧', grammar: '동사 · 현재 3인칭 단수', baseForm: 'dhovati', formNote: '복수: dhovanti\n예: sāṭake dhovati (옷들을 씻다)' },
   { type: 'teach', word: 'icchati', pronKo: '잇차띠', meaning: '원하다', icon: '💭', grammar: '동사 · 현재 3인칭 단수', baseForm: 'icchati', formNote: '복수: icchanti' },
   { type: 'teach', word: 'ḍasati', pronKo: '다사띠', meaning: '물다', icon: '🦷', grammar: '동사 · 현재 3인칭 단수', baseForm: 'ḍasati', formNote: '복수: ḍasanti\n예: sappā ḍasanti (뱀들이 문다)' },
   { type: 'teach', word: 'pucchati', pronKo: '뿟차띠', meaning: '묻다, 질문하다', icon: '🗣️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'pucchati', formNote: '복수: pucchanti\n예: pañhaṃ pucchati (질문을 묻다)' },

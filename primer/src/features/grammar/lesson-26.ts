@@ -41,7 +41,7 @@ export const LESSON_26: StepWithoutId[] = [
   { type: 'teach', word: 'vibhajati', pronKo: '위바자띠', meaning: '분배하다', icon: '⚖️', grammar: '동사 (vi + bhajati)', buddhism: 'vibhajjavāda = 분별설부' },
 
   // === 연습문제 10개 ===
-  { type: 'quiz', question: '1. Aṭṭhīni sarīre honti.', options: ['뼈들은 몸에 있다', '뼈는 몸에 있다', '뼈들은 몸을 만든다', '뼈들은 몸에서 나온다'], answer: 0, hint: 'aṭṭhīni = 뼈들(복수), sarīre = 몸에서' },
+  { type: 'quiz', question: '1. Aṭṭhīni sarīre honti.', options: ['뼈들은 몸에 있다', '뼈는 몸에 있다', '뼈들은 몸을 만든다', '뼈들은 몸에서 나온다'], answer: 0, hint: 'aṭṭhīni = 뼈들(복수), sarīre = 몸에(처소격)' },
   { type: 'quiz', question: '2. cakkhu의 도구격 단수는?', options: ['cakkhunā', 'cakkhuṃ', 'cakkhūhi', 'cakkhussa'], answer: 0, hint: '-u 중성명사 도구격 단수 = -unā' },
   { type: 'quiz', question: '3. Vārinā khettaṃ siñcati.', options: ['물로 밭에 물을 준다', '물을 밭에서 가져온다', '물이 밭으로 흐른다', '물로 밭을 씻는다'], answer: 0, hint: 'vārinā = 물로(도구격), siñcati = 물을 주다' },
   { type: 'quiz', question: '4. aṭṭhi의 처소격 단수는?', options: ['aṭṭhini 또는 aṭṭhimhi', 'aṭṭhīsu', 'aṭṭhiyā', 'aṭṭhe'], answer: 0, hint: '-i 중성명사 처소격 단수 = -ini/-imhi (-ismiṃ도 가능)' },
@@ -53,7 +53,7 @@ export const LESSON_26: StepWithoutId[] = [
   { type: 'quiz', question: '10. Cakkhuṃ aniccaṃ, cakkhuṃ anattā.', options: ['눈은 무상하고, 눈은 무아이다', '눈은 영원하고, 눈은 자아이다', '눈을 보고, 눈을 감는다', '눈이 아프고, 눈이 닫힌다'], answer: 0, hint: 'cakkhuṃ = 눈은(주격 단수 이형 -uṃ), aniccaṃ = 무상, anattā = 무아 (SN 35)' },
 
   // === 경전 구절 ===
-  { type: 'verse', pali: 'Cakkhuṃ bhikkhave anattā.\nYadanattā taṃ netaṃ mama,\nnesohamasmi, na meso attāti.', pronKo: '짝쿵 빅카웨- 아낫따-. 야다낫따- 땅 네-땅 마마, 네-소-하마스미, 나 메-소- 앗따-띠.', translation: '비구들이여, 눈은 무아이다.\n무아인 것, 그것은 나의 것이 아니고,\n그것은 내가 아니며, 그것은 나의 자아가 아니다.', highlight: ['Cakkhuṃ', 'anattā'], note: '여기서 cakkhuṃ은 cakkhu의 주격 단수.\n-u/-i 중성명사는 주격 단수에 -uṃ/-iṃ 이형이 있음 (cakkhuṃ, aṭṭhiṃ).' },
+  { type: 'verse', pali: 'Cakkhuṃ, bhikkhave, anattā.\nYadanattā taṃ ‘netaṃ mama,\nnesohamasmi, na meso attā’ti.', pronKo: '짝쿵 빅카웨- 아낫따-. 야다낫따- 땅 네-땅 마마, 네-소-하마스미, 나 메-소- 앗따-띠.', translation: '비구들이여, 눈은 무아이다.\n무아인 것, 그것은 나의 것이 아니고,\n그것은 내가 아니며, 그것은 나의 자아가 아니다.', highlight: ['Cakkhuṃ', 'anattā'], note: '여기서 cakkhuṃ은 cakkhu의 주격 단수.\n-u/-i 중성명사는 주격 단수에 -uṃ/-iṃ 이형이 있음 (cakkhuṃ, aṭṭhiṃ).' },
 
   // === 마무리 ===
   { type: 'speak', pali: 'Cakkhuṃ aniccaṃ, cakkhuṃ anattā', pronKo: '짝쿵 아닛짱, 짝쿵 아낫따-.', translation: '눈은 무상하고, 눈은 무아이다.' },

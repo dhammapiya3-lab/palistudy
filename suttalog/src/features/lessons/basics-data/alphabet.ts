@@ -77,11 +77,11 @@ export const ALPHABET_DATA: Record<string, {
     verse: 'Manopubbaṅgamā dhammā,\nmanoseṭṭhā manomayā;\nmanasā ce paduṭṭhena,\nbhāsati vā karoti vā.',
     roman: '',
     translation: '',
-    translationKo: '마음이 모든 법의 선구자이다.',
+    translationKo: '마음이 모든 법의 선구자이다.\n마음이 으뜸이며, 마음이 만들어낸다.\n더러운 마음으로\n말하거나 행하면,',
     source: 'Dhammapada 1게',
     focus: '점/꼬리가 붙은 특수 문자들',
     letters: [
-      { char: 'ṃ', ipa: '/ŋ/', ko: '"앙"의 받침 ㅇ', type: 'niggahīta', example: 'cakkaṃ' },
+      { char: 'ṃ', ipa: '/ŋ/', ko: '"앙"의 받침 ㅇ', type: 'niggahīta', example: '(이 4행에 없음) 예: cak-kaṃ (같은 게송 6행)' },
       { char: 'ṅ', ipa: '/ŋ/', ko: '"앙"의 ㅇ (k/g 앞)', type: '연구개 비음', example: 'pub-baṅ-ga-mā' },
       { char: 'ñ', ipa: '/ɲ/', ko: '"냐"의 초성', type: '경구개 비음', example: '(이 게송에 없음) 예: saññā, ñāṇa' },
       { char: 'ṭ', ipa: '/ʈ/', ko: '혀를 말아 ㄸ', type: '반설 무성무기', example: 'pa-duṭ-ṭhe-na' },
@@ -93,7 +93,7 @@ export const ALPHABET_DATA: Record<string, {
     ],
     steps: [
       { type: 'intro', content: '빠알리어에만 있는 특수 발음부호를 배웁니다.\n점·물결표 같은 부호가 붙은 문자들입니다 (ṭ ṭh ḍ ḍh ṇ ḷ ṃ: 아래 점, ṅ: 위 점, ñ: 물결표).' },
-      { type: 'quiz', content: '"seṭṭhā"의 ṭ는 어떻게 발음?', options: ['일반 ㄷ', '혀를 뒤로 말아서 ㄷ', '영어 th처럼', 'ㅌ처럼'], answer: 1 },
+      { type: 'quiz', content: '"seṭṭhā"의 ṭ는 어떻게 발음?', options: ['일반 ㄸ', '혀를 뒤로 말아서 ㄸ', '영어 th처럼', 'ㅌ처럼'], answer: 1 },
       { type: 'quiz', content: '"pubbaṅgamā"의 ṅ은?', options: ['"앙"의 받침 ㅇ 소리', '"능"의 ㄴ', '"밍"의 ㅁ', '묵음'], answer: 0 },
     ],
   },

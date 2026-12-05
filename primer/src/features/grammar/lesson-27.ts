@@ -17,7 +17,7 @@ export const LESSON_27: StepWithoutId[] = [
   // === -vantu 형용사 단어 ===
   { type: 'teach', word: 'guṇavantu', pronKo: '구나완뚜', meaning: '유덕한, 덕이 있는', icon: '🙏', grammar: '-vantu 형용사', formNote: '남성 주격: guṇavā' },
   { type: 'teach', word: 'dhanavantu', pronKo: '다나완뚜', meaning: '부유한', icon: '💰', grammar: '-vantu 형용사', formNote: '남성 주격: dhanavā' },
-  { type: 'teach', word: 'Bhagavantu', pronKo: '바가완뚜', meaning: '세존(世尊), 복된 분', icon: '🙏', grammar: '-vantu 형용사 → 존칭명사', formNote: '남성 주격: Bhagavā', buddhism: 'Bhagavā = 붓다의 호칭. 10가지 호칭 중 하나' },
+  { type: 'teach', word: 'Bhagavantu', pronKo: '바가완뚜', meaning: '세존(世尊), 복된 분', icon: '🙏', grammar: '-vantu 형용사 → 존칭명사', formNote: '남성 주격: Bhagavā', buddhism: 'Bhagavā = 붓다의 호칭. 붓다 9덕(Itipi so…)의 마지막' },
   { type: 'teach', word: 'yasavantu', pronKo: '야사완뚜', meaning: '유명한, 명성있는', icon: '⭐', grammar: '-vantu 형용사', formNote: '남성 주격: yasavā' },
   { type: 'teach', word: 'sīlavantu', pronKo: '실-라완뚜', meaning: '계행이 있는, 덕있는', icon: '📿', grammar: '-vantu 형용사', formNote: '남성 주격: sīlavā', buddhism: '오계(pañcasīla)를 지키는 자' },
   { type: 'teach', word: 'saddhāvantu', pronKo: '삿다-완뚜', meaning: '믿음이 있는', icon: '🕊️', grammar: '-vantu 형용사', formNote: '남성 주격: saddhāvā', buddhism: 'saddhā(믿음) = 오근(五根) 중 하나' },
@@ -46,10 +46,10 @@ export const LESSON_27: StepWithoutId[] = [
   { type: 'quiz', question: '10. Balavā puriso ariṃ parājeti.', options: ['힘센 사람은 적을 패배시킨다', '힘센 사람들은 적을 패배시킨다', '사람은 힘세게 적을 이긴다', '힘센 사람은 적에게 진다'], answer: 0, hint: 'balavā = balavantu 주격, parājeti = 패배시키다' },
 
   // === 경전 구절 ===
-  { type: 'verse', pali: 'Evaṃ me sutaṃ:\nekaṃ samayaṃ Bhagavā\nSāvatthiyaṃ viharati\nJetavane Anāthapiṇḍikassa ārāme.', pronKo: '에-왕 메- 수땅\n에-깡 사마양 바가와-\n사-왓티양 위하라띠\n제-따와네- 아나-타삔디깟사 아-라-메-', translation: '이와 같이 나는 들었다:\n한때 세존께서\n사왓티의\n제따 숲 아나타핀디카의 동산에 머무셨다.', highlight: ['Bhagavā'], note: '경전 첫 정형구. Bhagavā = Bhagavantu의 주격 단수. 대부분의 경이 \'Evaṃ me sutaṃ — ekaṃ samayaṃ Bhagavā …\'로 시작하며, 머문 장소는 경마다 다름(사왓티 제따 숲이 가장 흔함)' },
+  { type: 'verse', pali: 'Evaṃ me sutaṃ –\nekaṃ samayaṃ Bhagavā\nSāvatthiyaṃ viharati\nJetavane Anāthapiṇḍikassa ārāme.', pronKo: '에-왕 메- 수땅\n에-깡 사마양 바가와-\n사-왓티양 위하라띠\n제-따와네- 아나-타삔디깟사 아-라-메-', translation: '이와 같이 나는 들었다:\n한때 세존께서\n사왓티의\n제따 숲 아나타핀디카의 동산에 머무셨다.', highlight: ['Bhagavā'], note: '경전 첫 정형구. Bhagavā = Bhagavantu의 주격 단수. 대부분의 경이 \'Evaṃ me sutaṃ – ekaṃ samayaṃ Bhagavā …\'로 시작하며, 머문 장소는 경마다 다름(사왓티 제따 숲이 가장 흔함)' },
 
   { type: 'verse', pali: 'Bhagavatā desitaṃ dhammaṃ\ndhāremi.', pronKo: '바가와따- 데-시땅 담망\n다-레-미', translation: '세존에 의해 설해진 법을\n나는 수지한다.', highlight: ['Bhagavatā', 'desitaṃ'], note: 'Bhagavatā = 도구격(~에 의해). desitaṃ = 과거분사(설해진). 수동 구문의 전형' },
 
   // === 마무리 ===
-  { type: 'speak', pali: 'Evaṃ me sutaṃ: ekaṃ samayaṃ Bhagavā Sāvatthiyaṃ viharati', pronKo: '에-왕 메- 수땅: 에-깡 사마양 바가와- 사-왓티양 위하라띠', translation: '이와 같이 나는 들었다. 한때 세존께서는 사왓티에 머무셨다.' },
+  { type: 'speak', pali: 'Evaṃ me sutaṃ – ekaṃ samayaṃ Bhagavā Sāvatthiyaṃ viharati', pronKo: '에-왕 메- 수땅: 에-깡 사마양 바가와- 사-왓티양 위하라띠', translation: '이와 같이 나는 들었다. 한때 세존께서는 사왓티에 머무셨다.' },
 ]

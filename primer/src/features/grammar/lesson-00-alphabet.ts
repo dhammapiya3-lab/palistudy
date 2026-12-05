@@ -351,7 +351,7 @@ export const LESSON_00: StepWithoutId[] = [
     fixedId: 'lesson-00-writing-2',
     type: 'writing',
     instruction: '예경문 첫 단어를 써보세요',
-    meaning: '귀의합니다',
+    meaning: '경배합니다',
     pronKo: '나모-',
     answer: 'Namo',
     hint: '삼귀의 앞에 3번 읊는 예경문(vandanā)의 첫 단어',

@@ -10,13 +10,13 @@ export const LESSON_17: StepWithoutId[] = [
   { type: 'intro', title: '18과: -ā 여성명사', subtitle: 'Itthiliṅga -ā (Feminine Nouns in -ā)', description: '여성명사 -ā형 격변화:\nvanitā(여인)를 기준으로 8격 학습\n\n여성명사: kaññā(소녀), gaṅgā(갠지스강),\nnāvā(배), ammā(어머니), paññā(지혜)...\n\n경전: "parisā" (수행원/모임)', icon: '👩' },
 
   // === 경전 구절 ===
-  { type: 'verse', pali: V_PARISA, pronKo: '짜땃소- 이마- 빅카웨- 빠리사-', translation: V_PARISA_K, highlight: ['parisā'], note: 'parisā = 수행원, 모임 (여성명사 -ā)\ncatasso = 네 가지 (여성 복수)\nimā = 이 (여성 복수 지시대명사)\n— DN 16 등 경전에서 "네 가지 모임" 언급' },
+  { type: 'verse', pali: V_PARISA, pronKo: '짜땃소- 이마- 빅카웨- 빠리사-', translation: V_PARISA_K, highlight: ['parisā'], note: 'parisā = 수행원, 모임 (여성명사 -ā)\ncatasso = 네 가지 (여성 복수)\nimā = 이 (여성 복수 지시대명사)\n※ 교재 작문 예문 (경전 구절 아님)\n경전 용례: catasso parisā – bhikkhū, bhikkhuniyo, upāsakā, upāsikāyo (AN 8.8 Uttaravipattisutta)' },
 
   // === 격변화표 ===
   { type: 'teach-grammar', title: '여성명사 -ā 격변화 (vanitā)', example: '주격: vanitā / vanitā,vanitāyo\n목적격: vanitaṃ / vanitā,vanitāyo\n도구격: vanitāya / vanitāhi\n여격: vanitāya / vanitānaṃ\n탈격: vanitāya / vanitāhi\n소유격: vanitāya / vanitānaṃ\n처소격: vanitāya,vanitāyaṃ / vanitāsu\n호격: vanite / vanitā,vanitāyo', exampleKo: '8격 × 2수 = 16가지 형태', explanation: '여성명사 -ā형 격변화 총정리:\n\n격 | 단수 | 복수\n주격(~은) | -ā | -ā/-āyo\n목적격(~을) | -aṃ | -ā/-āyo\n도구격(~로) | -āya | -āhi/-ābhi\n여격(~에게) | -āya | -ānaṃ\n탈격(~에서) | -āya | -āhi/-ābhi\n소유격(~의) | -āya | -ānaṃ\n처소격(~에) | -āya/-āyaṃ | -āsu\n호격(~이여) | -e | -ā/-āyo\n\n특징: 도구격=여격=탈격=소유격=처소격 단수 모두 -āya!' },
 
   // === 남성 vs 여성 비교 ===
-  { type: 'teach-grammar', title: '남성 -a vs 여성 -ā 비교', example: '남성 nara: -o/-ā, -aṃ/-e, -ena/-ehi\n여성 vanitā: -ā/-āyo, -aṃ/-āyo, -āya/-āhi', exampleKo: '주격·목적격·도구격 단수/복수 비교', explanation: '핵심 차이:\n\n① 주격 단수: 남성 -o / 여성 -ā\n② 목적격 복수: 남성 -e / 여성 -ā/-āyo\n③ 도구격~처소격 단수: 남성 다양 / 여성 모두 -āya\n④ 호격 단수: 남성 -a / 여성 -e\n⑤ 처소격 복수: 남성 -esu / 여성 -āsu\n\n여성은 단수 사격(구·여·탈·소·처)이\n모두 -āya로 통일되어 상대적으로 단순합니다.' },
+  { type: 'teach-grammar', title: '남성 -a vs 여성 -ā 비교', example: '남성 nara: -o/-ā, -aṃ/-e, -ena/-ehi\n여성 vanitā: -ā/-āyo, -aṃ/-āyo, -āya/-āhi', exampleKo: '주격·목적격·도구격 단수/복수 비교', explanation: '핵심 차이:\n\n① 주격 단수: 남성 -o / 여성 -ā\n② 목적격 복수: 남성 -e / 여성 -ā/-āyo\n③ 도구격~처소격 단수: 남성 다양 / 여성 모두 -āya\n④ 호격 단수: 남성 -a / 여성 -e\n⑤ 처소격 복수: 남성 -esu / 여성 -āsu\n\n여성은 단수 사격(도·여·탈·소·처)이\n모두 -āya로 통일되어 상대적으로 단순합니다.' },
 
   // === 여성명사 어휘 ===
   { type: 'teach', word: 'kaññā / dārikā', pronKo: '깐냐- / 다-리까-', meaning: '소녀', icon: '👧', grammar: '여성명사 -ā', baseForm: 'kaññā, dārikā', formNote: '주격: kaññā / kaññā,kaññāyo\n두 동의어 모두 -ā형' },

@@ -26,7 +26,7 @@ export const LESSON_12: StepWithoutId[] = [
 
   // === -nā어간 동사 목록 ===
   { type: 'teach', word: 'kiṇāti', pronKo: '끼나-띠', meaning: '사다, 구매하다', icon: '🛒', grammar: '동사 · -nā어간 3인칭 단수', baseForm: 'kiṇāti', formNote: '복수: kiṇanti\nki + nā → kiṇā-\n절대분사: kiṇitvā (사고서)' },
-  { type: 'teach', word: 'suṇāti', pronKo: '수나-띠', meaning: '듣다', icon: '👂', grammar: '동사 · -nā어간 3인칭 단수', baseForm: 'suṇāti', formNote: '복수: suṇanti\nsu + nā → suṇā-\n절대분사: sutvā (듣고서)', buddhism: 'dhammaṃ suṇāti = 법을 듣다\n문·사·수(聞思修) 삼혜 중 첫째 (sutamayā paññā)' },
+  { type: 'teach', word: 'suṇāti', pronKo: '수나-띠', meaning: '듣다', icon: '👂', grammar: '동사 · -nā어간 3인칭 단수', baseForm: 'suṇāti', formNote: '복수: suṇanti\nsu + nā → suṇā-\n절대분사: sutvā (듣고서)', buddhism: 'dhammaṃ suṇāti = 법을 듣다\n문혜(聞慧, sutamayā paññā) — 세 가지 지혜 중 하나' },
   { type: 'teach', word: 'jānāti', pronKo: '자-나-띠', meaning: '알다', icon: '🧠', grammar: '동사 · -nā어간 3인칭 단수', baseForm: 'jānāti', formNote: '복수: jānanti\nñā + nā → jānā-\n절대분사: ñatvā (알고서)', buddhism: 'pajānāti = 꿰뚫어 알다\nabhijānāti = 최상으로/직접 알다 (abhiññā)\nparijānāti = 완전히 알다 (pariññā)' },
   { type: 'teach', word: 'gaṇhāti', pronKo: '간하-띠', meaning: '잡다, 취하다', icon: '✊', grammar: '동사 · -nā어간 3인칭 단수', baseForm: 'gaṇhāti', formNote: '복수: gaṇhanti\ngah + nā → gaṇhā-\n절대분사: gahetvā (잡고서)' },
 

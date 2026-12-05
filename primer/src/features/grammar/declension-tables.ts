@@ -167,7 +167,7 @@ export const DECLENSION_TABLES: DeclensionTable[] = [
       { case: '도구격(Ins.)', sg: 'raññā / rājena', pl: 'rājūhi / rājehi' },
       { case: '탈격(Abl.)', sg: 'raññā / rājasmā', pl: 'rājūhi / rājehi' },
       { case: '여/소유격(D./G.)', sg: 'rañño / rājino', pl: 'raññaṃ / rājūnaṃ' },
-      { case: '처소격(L.)', sg: 'raññi / rājini', pl: 'rājūsu / rājesu' },
+      { case: '처소격(L.)', sg: 'raññe / rājini', pl: 'rājūsu / rājesu' },
     ],
   },
   {
