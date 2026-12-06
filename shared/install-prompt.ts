@@ -97,3 +97,25 @@ export function detectDevice(): DeviceKind {
   if (/Android/i.test(ua)) return 'android'
   return 'desktop'
 }
+
+/** 이미 설치되어 있는지 알아보기 (운영자 요청 2026-12-06 — 누르기 전에 알 수 있게)
+ *  true = 확실(설치 기록 'installed' 또는 브라우저가 알려 줌 — manifest related_applications 필요)
+ *  'maybe' = 크롬·엣지·삼성 인터넷인데 설치 신호가 안 옴(대개 이미 설치함, 드물게 설치 창을 취소한 뒤 잠시 막힘)
+ *  false = 모름(아이폰·파이어폭스 등) */
+export async function probeInstalled(): Promise<true | 'maybe' | false> {
+  if (nudgeState() === 'installed') return true
+  try {
+    const nav = navigator as Navigator & { getInstalledRelatedApps?: () => Promise<unknown[]> }
+    if (nav.getInstalledRelatedApps) { const a = await nav.getInstalledRelatedApps(); if (a && a.length) { markInstalled(); return true } }
+  } catch { /* 지원하지 않는 브라우저 */ }
+  const d = detectDevice(); const ua = navigator.userAgent
+  const chromish = d === 'samsung' || (/Chrome|Edg\//.test(ua) && !/Firefox|OPR\/|YaBrowser|Whale/.test(ua))
+  return (d === 'desktop' || d === 'android' || d === 'samsung') && chromish && !saved ? 'maybe' : false
+}
+
+/** 지우고 다시 설치하는 법 (바로가기 아이콘만 지우면 앱은 남아 있음) */
+export function reinstallHint(pc: boolean): string {
+  return pc
+    ? '바탕화면 아이콘을 지워도 앱은 남아 있어요. 다시 설치하려면 주소창에 chrome://apps(엣지는 edge://apps)를 넣고, 이 앱을 오른쪽 단추로 눌러 삭제한 뒤 새로고침하세요.'
+    : '홈 화면 아이콘만 지우면 앱은 남아 있을 수 있어요. 다시 추가하려면 앱 목록에서 이 앱을 꾹 눌러 삭제한 뒤 이 화면을 새로고침하세요.'
+}
