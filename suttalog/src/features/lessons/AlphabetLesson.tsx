@@ -113,7 +113,7 @@ export default function AlphabetLesson() {
                       <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: 'var(--color-border)' }}>{l.type}</span>
                       <span className="text-xs font-mono" style={{ color: 'var(--color-text-secondary)' }}>{l.ipa}</span>
                     </div>
-                    <p className="font-semibold text-sm mt-1">🇰🇷 {l.ko}</p>
+                    <p className="font-semibold text-sm mt-1">{l.ko}</p>
                     <p className="text-xs mt-0.5 pali-font" style={{ color: 'var(--color-text-secondary)' }}>
                       예: {l.example}
                     </p>
