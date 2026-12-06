@@ -40,6 +40,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'nom-acc', title: '주격과 목적격 (-o, -aṃ)', desc: '누가(주격) 무엇을(목적격)' },
       { kind: 'grammar', id: 'sandhi', title: '연성 (dukkhamanveti = dukkhaṃ + anveti)', desc: '붙은 낱말 나누어 읽기' },
       { kind: 'grammar', id: 'simile', title: '비유 (va · iva · viya)', desc: '떠나지 않는 그림자처럼 · Dhp 2' },
+      { kind: 'grammar', id: 'emphasis', title: '강조하는 작은 낱말 (eva, pi, kho, hi)', desc: 'Na hi verena verāni · Dhp 5' },
       { kind: 'grammar', id: 'compound', title: '복합어 (buddhasāsana …)', desc: '여섯 가지 복합어' },
       { kind: 'grammar', id: 'derivation', title: '파생 접미사 (-ika, -tā)', desc: 'sandiṭṭhiko akāliko · DN 16' },
       { kind: 'grammar', id: 'abstract-noun', title: '추상명사 더 보기 (-tta, -anā, -ya)', desc: 'soko socanā socitattaṃ · DN 22' },
@@ -67,6 +68,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'case-dative', title: '여격의 쓰임 (~을 위해, ~에게)', desc: 'sattānaṃ visuddhiyā · DN 22' },
       { kind: 'grammar', id: 'case-ablative', title: '탈격의 쓰임 (~에서, ~때문에)', desc: 'uddhaṃ pādatalā · DN 22' },
       { kind: 'grammar', id: 'case-gen-loc', title: '소유격·처소격의 쓰임 (~의, ~에서)', desc: 'kurūsu viharati · DN 22' },
+      { kind: 'grammar', id: 'agreement', title: '형용사 일치 (ariyo maggo, majjhimā paṭipadā)', desc: '꾸미는 말은 이름씨를 따라간다 · SN 56.11' },
     ],
   },
   {
