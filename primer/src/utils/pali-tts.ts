@@ -3,6 +3,7 @@
 import { useStore } from '../store/useStore'
 import { pickPaliVoice, textForVoice, type VoiceGender } from '../shared/pali-voice'
 import { readVoiceGender, saveVoiceGender } from '../shared/voice-setting'
+import { cloudPlayer, cloudVoiceUrl, cloudVoiceUsable } from '../shared/cloud-voice'
 
 export { paliToDevanagari } from '../shared/pali-voice'
 
@@ -170,6 +171,29 @@ function tryPlayMp3(text: string, forcedFile?: string): boolean {
   } catch { return false }
 }
 
+/** 서버에서 받아 온 소리 재생 — 재생기를 다시 쓰므로 앞의 알림을 덮어씀 */
+function playCloud(text: string, url: string, audio: HTMLAudioElement): boolean {
+  try {
+    if (currentAudio) { currentAudio.pause(); currentAudio = null }
+    audio.src = url
+    currentAudio = audio
+    audio.playbackRate = audioRate()
+    ;(audio as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true
+    const id = playId
+    audio.onended = () => { if (currentAudio === audio) { currentAudio = null; finishCurrent(id) } }
+    audio.onerror = () => { if (currentAudio === audio && id === playId) { currentAudio = null; speakWithWebAPI(text) } }
+    const p = audio.play()
+    if (p && typeof p.catch === 'function') {
+      p.catch((e: unknown) => {
+        if (currentAudio !== audio || (e as { name?: string })?.name === 'AbortError') return
+        currentAudio = null
+        speakWithWebAPI(text)
+      })
+    }
+    return true
+  } catch { return false }
+}
+
 /** 재생 중인 소리 모두 멈춤 (다음 단계로 넘어가거나 과를 나갈 때) */
 export function stopPali() {
   seqToken++ // 이어 듣기 중이면 멈춤
@@ -229,10 +253,19 @@ function playOne(text: string, done?: () => void) {
   if (!text || !text.trim() || isSoundOff()) { done?.(); return }
   onDone = done || null
   const id = playId
+  const el = cloudPlayer() // 누른 순간에 깨워 둠 (아이폰)
   const go = () => {
     if (id !== playId) return
     // mp3 먼저 시도 (edge-tts 고품질)
     if (tryPlayMp3(text)) return
+    // 녹음이 없으면 녹음과 같은 목소리를 서버에서 받아 옴 (못 받으면 기기 목소리)
+    if (el && cloudVoiceUsable(text)) {
+      void cloudVoiceUrl(text, gender).then(url => {
+        if (id !== playId) return
+        if (!url || !playCloud(text, url, el)) speakWithWebAPI(text)
+      })
+      return
+    }
     // 폴백: Web Speech API
     try { speakWithWebAPI(text) } catch { finishCurrent() }
   }

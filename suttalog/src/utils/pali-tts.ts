@@ -5,6 +5,7 @@
 import { ttsKey } from './tts-key'
 import { pickPaliVoice, textForVoice, type VoiceGender } from '../shared/pali-voice'
 import { readVoiceGender, saveVoiceGender } from '../shared/voice-setting'
+import { cloudPlayer, cloudVoiceUrl, cloudVoiceUsable } from '../shared/cloud-voice'
 
 export { paliToDevanagari } from '../shared/pali-voice'
 
@@ -133,17 +134,24 @@ function speakOne(text: string, onEnd?: (failed: boolean) => void): number {
   try { getSynth()?.cancel() } catch { /* 무시 */ }
 
   const seq = ++requestSeq
+  const el = cloudPlayer() // 누른 순간에 깨워 둠 (아이폰)
   let ended = false
   const fire = (failed: boolean) => { if (!ended && seq === requestSeq) { ended = true; onEnd?.(failed) } }
 
   const go = () => {
     if (seq !== requestSeq) return
     const file = findMp3(text)
-    if (file) playMp3(seq, file, fire, () => speakSynth(seq, text, fire))
-    else speakSynth(seq, text, fire)
+    if (file) { playMp3(seq, `${BASE}${file}`, fire, () => speakSynth(seq, text, fire)); return }
+    // 녹음이 없으면 녹음과 같은 목소리를 서버에서 받아 옴 (못 받으면 기기 목소리)
+    if (!cloudVoiceUsable(text)) { speakSynth(seq, text, fire); return }
+    void cloudVoiceUrl(text, gender).then(url => {
+      if (seq !== requestSeq) return
+      if (url) playMp3(seq, url, fire, () => speakSynth(seq, text, fire), el)
+      else speakSynth(seq, text, fire)
+    })
   }
   if (manifestReady && (gender === 'm' || femaleManifest)) {
-    if (!findMp3(text) && !synthAvailable()) return -1
+    if (!findMp3(text) && !synthAvailable() && !cloudVoiceUsable(text)) return -1
     go()
   } else {
     void Promise.all([manifestLoading, gender === 'f' ? loadFemale() : null]).then(go)
@@ -152,9 +160,9 @@ function speakOne(text: string, onEnd?: (failed: boolean) => void): number {
 }
 
 /** 녹음 재생 — 끝나면 fire(false). 재생할 수 없으면 fallback(기기 목소리) */
-function playMp3(seq: number, file: string, fire: (failed: boolean) => void, fallback: () => void) {
+function playMp3(seq: number, src: string, fire: (failed: boolean) => void, fallback: () => void, el?: HTMLAudioElement | null) {
   let audio: HTMLAudioElement
-  try { audio = new Audio(`${BASE}${file}`) } catch { fallback(); return }
+  try { if (el) { audio = el; audio.src = src } else audio = new Audio(src) } catch { fallback(); return }
   currentAudio = audio
   audio.playbackRate = audioRate()
   // 느리게 들어도 음높이는 그대로
@@ -166,8 +174,9 @@ function playMp3(seq: number, file: string, fire: (failed: boolean) => void, fal
     currentAudio = null
     fallback()
   }
-  audio.addEventListener('ended', () => { if (currentAudio === audio) { currentAudio = null; fire(false) } })
-  audio.addEventListener('error', fail)
+  // 재생기를 다시 쓰는 경우가 있어(클라우드 목소리) 앞의 알림을 덮어씀
+  audio.onended = () => { if (currentAudio === audio) { currentAudio = null; fire(false) } }
+  audio.onerror = fail
   const p = audio.play()
   if (p && typeof p.catch === 'function') {
     p.catch((e: unknown) => {
@@ -241,7 +250,7 @@ export function speakLetter(text: string) {
     stopAudio()
     try { getSynth()?.cancel() } catch { /* 무시 */ }
     const s = ++requestSeq
-    playMp3(s, `audio/${file}`, () => {}, () => speakSynth(s, text, () => {}))
+    playMp3(s, `${BASE}audio/${file}`, () => {}, () => speakSynth(s, text, () => {}))
   }
   if (letterMap) go(); else void loadLetterMap().then(go)
 }
@@ -302,7 +311,8 @@ export function speakSequence(texts: string[], opts: Sequence = {}): void {
       if (failed) { endSequence(true); return }
       window.setTimeout(next, 250)
     }
-    const timer = window.setTimeout(() => go(false), Math.max(4000, piece.length * 260 / speechRate()))
+    // 서버에서 받아 오는 소리는 받는 시간만큼 더 기다림
+    const timer = window.setTimeout(() => go(false), Math.max(4000, piece.length * 260 / speechRate()) + (findMp3(piece) ? 0 : 6000))
     if (speakOne(piece, go) < 0) { window.clearTimeout(timer); endSequence(true) }
   }
   next()
