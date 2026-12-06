@@ -103,7 +103,7 @@ export default function MemoListTab({ admin, memos: allMemos, loading, loadMemos
         <div className="rounded-xl border border-neutral-200 dark:border-neutral-700 p-3 space-y-1.5">
           <p className="text-xs text-neutral-500">{formatDate(memo.createdAt)}{memo.updatedAt ? ' · 수정됨' : ''}</p>
           <p className="text-xs text-neutral-600 dark:text-neutral-400">위치: {memo.page}</p>
-          {memo.stepId && <p className="text-[10px] text-neutral-400 font-mono">{memo.stepId}</p>}
+          {admin && memo.stepId && <p className="text-[10px] text-neutral-400 font-mono">{memo.stepId}</p>}
         </div>
 
         {imgs.length > 0 && (
@@ -159,7 +159,7 @@ export default function MemoListTab({ admin, memos: allMemos, loading, loadMemos
               filterMode === mode ? `${activeColor} text-white` : 'bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300'
             }`}>{label}</button>
         ))}
-        <span className="text-xs text-neutral-400 ml-auto">{getCurrentPageId(location.pathname)}</span>
+        {admin && <span className="text-xs text-neutral-400 ml-auto">{getCurrentPageId(location.pathname)}</span>}
       </div>
 
       {loading && memos.length === 0 ? (

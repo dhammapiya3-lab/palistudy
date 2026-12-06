@@ -26,7 +26,7 @@ export default function OnboardingCards({ goalMin, easyMode, onDone }: Onboardin
     {
       icon: easyMode ? '🙏' : '✏️',
       title: easyMode ? '하루 조금씩' : '메모 · 하루 조금씩',
-      body: (easyMode ? '' : '오른쪽 아래 주황색 연필은 메모예요.\n궁금한 점을 적어 두세요.\n\n') +
+      body: (easyMode ? '' : '오른쪽 아래 주황색 연필은\n고칠 곳이나 의견을 제작자에게 보내는 메모예요.\n\n') +
         `하루 ${goalMin}분이면 충분해요.\n마디가 끝날 때마다 "오늘은 여기까지"를 눌러도 됩니다.`,
     },
   ]

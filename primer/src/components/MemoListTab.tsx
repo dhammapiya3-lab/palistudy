@@ -189,7 +189,7 @@ export default function MemoListTab({ admin, memos: allMemos, loading, loadMemos
           <p className="text-xs text-neutral-600 dark:text-neutral-400">
             위치: {memo.stepId ? getPageLabel(memo.stepId) : memo.page}
           </p>
-          {memo.stepId && (
+          {admin && memo.stepId && (
             <p className="text-[10px] text-neutral-400 font-mono">{memo.stepId}</p>
           )}
         </div>
@@ -296,7 +296,7 @@ export default function MemoListTab({ admin, memos: allMemos, loading, loadMemos
                 : 'bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300'
             }`}>{label}</button>
         ))}
-        <span className="text-xs text-neutral-400 ml-auto">{getCurrentPageId(location.pathname)}</span>
+        {admin && <span className="text-xs text-neutral-400 ml-auto">{getCurrentPageId(location.pathname)}</span>}
       </div>
 
       {/* 목록 */}

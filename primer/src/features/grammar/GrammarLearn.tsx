@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../../store/useStore'
 import { estimateMinutes } from '../../utils/lesson-time'
@@ -125,7 +125,17 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
   const glossary = useMemo(() => buildGlossary(STEPS, lid), [STEPS, lid])
 
   // 쉬운 화면: 메모 버튼 숨김 (학습 화면에 있는 동안만)
-  const hideMemo = easyMode ? <style>{'button[aria-label="메모"]{display:none!important}'}</style> : null
+  const hideMemo = easyMode ? <style>{'button[aria-label="피드백 메모 남기기"]{display:none!important}'}</style> : null
+
+  // 정답을 확인하면 풀이 칸이 보이게 아래로 내림 → 내려가는 동안 메모 버튼이 옆으로 비켜서 풀이를 가리지 않음
+  const scrollRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!showResult) return
+    const el = scrollRef.current
+    if (!el || el.scrollHeight <= el.clientHeight) return
+    const t = window.setTimeout(() => el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }), 150)
+    return () => window.clearTimeout(t)
+  }, [showResult])
 
   if (!STEPS.length) {
     return (
@@ -235,7 +245,7 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
           visibleSteps={visibleSteps}
         />
 
-        <div className={`flex-1 flex flex-col overflow-y-auto px-4 pt-3 pb-28 scroll-smooth ${phase === 'enter' ? 'step-enter' : phase === 'exit' ? 'step-exit' : ''}`}>
+        <div ref={scrollRef} className={`flex-1 flex flex-col overflow-y-auto px-4 pt-3 pb-36 scroll-smooth ${phase === 'enter' ? 'step-enter' : phase === 'exit' ? 'step-exit' : ''}`}>
           <StepRenderer
             key={step.id}
             step={step}

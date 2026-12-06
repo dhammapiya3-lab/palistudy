@@ -5,6 +5,7 @@ import { saveMemo, updateMemo, fileToDataUrl, lastMemoError } from '../utils/mem
 import { friendlyError } from '../utils/memo-fit'
 import type { MemoImage } from '../utils/memo'
 import { getPageName, getCurrentPageId, type ImageItem } from './memo-utils'
+import { isAdmin } from '../utils/admin'
 
 interface Props {
   text: string
@@ -134,9 +135,12 @@ export default function MemoWriteTab({
         {!editingId && (
           <p className="text-[11px] text-neutral-500 dark:text-neutral-400">🔒 보내 주신 메모는 관리자만 볼 수 있어요.</p>
         )}
-        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
-          단계 ID: {getCurrentPageId(location.pathname)}
-        </p>
+        {/* 위치 번호는 관리자 기기에서만 (일반 사용자에게는 필요 없는 글자) */}
+        {isAdmin() && (
+          <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
+            단계 ID: {getCurrentPageId(location.pathname)}
+          </p>
+        )}
 
         <textarea
           value={text}

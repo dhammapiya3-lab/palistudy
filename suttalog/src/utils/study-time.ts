@@ -32,15 +32,16 @@ export function readStudyDates(): Set<string> {
   } catch { return new Set() }
 }
 
-/** 이번 주(월~일) 날짜별 학습 여부 */
+/** 이번 주(일~토) 날짜별 학습 여부 */
 export function thisWeek(dates: Set<string>): { label: string; date: string; studied: boolean; isToday: boolean; future: boolean }[] {
   const today = new Date()
-  const mondayOffset = (today.getDay() + 6) % 7
-  const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - mondayOffset)
-  return ['월', '화', '수', '목', '금', '토', '일'].map((label, i) => {
-    const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i)
+  // 일요일부터 — 홈 달력과 같은 순서
+  const sundayOffset = today.getDay()
+  const sunday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - sundayOffset)
+  return ['일', '월', '화', '수', '목', '금', '토'].map((label, i) => {
+    const d = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + i)
     const date = localDateStr(d)
-    return { label, date, studied: dates.has(date), isToday: i === mondayOffset, future: i > mondayOffset }
+    return { label, date, studied: dates.has(date), isToday: i === sundayOffset, future: i > sundayOffset }
   })
 }
 

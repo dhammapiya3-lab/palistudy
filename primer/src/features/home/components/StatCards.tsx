@@ -34,7 +34,7 @@ interface StatCardsProps {
 export default function StatCards({ completed, streak, pct, monthDays, totalDays }: StatCardsProps) {
   return (
     <div className="grid grid-cols-3 gap-3 mb-5">
-      <StatCard icon="📚" label="완료 단원" value={`${completed}`} iconBg="rgba(192,107,10,0.1)" />
+      <StatCard icon="📚" label="완료한 과" value={`${completed}`} iconBg="rgba(192,107,10,0.1)" />
       {streak > 0
         ? <StatCard icon="🔥" label="연속 학습" value={`${streak}일`} iconBg="rgba(239,83,80,0.1)" sub={monthDays > streak ? `이번 달 ${monthDays}일` : undefined} />
         : monthDays > 0 || totalDays === 0

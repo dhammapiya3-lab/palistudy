@@ -9,7 +9,6 @@ import { canonicalLessonId, getLessonTitle } from '../../utils/lessons-meta'
 import { localDateStr } from '../../utils/local-date'
 import { library } from '../../utils/library'
 import WritingCanvas from '../../components/WritingCanvas'
-import LotusHeart from '../../components/LotusHeart'
 import ScrubBar from '../../components/ScrubBar'
 import MemoModal from '../../components/memo/MemoModal'
 import { MEMO_FAB_STYLE } from '../../components/memo/fab-style'
@@ -957,8 +956,9 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
           </button>
           {!easy && (
           <span className="shrink-0 flex items-center gap-0.5 pr-1" role="img" aria-label={`연꽃잎 ${hearts}개 남음 (최대 ${MAX_HEARTS}개)`}>
-            <LotusHeart active shake={heartShake} size={22} />
-            <span className="text-sm font-bold tabular-nums" style={{ color: 'var(--color-primary)' }}>×{hearts}</span>
+            {/* 빠알리 프라이머와 같은 🪷 연꽃 그림 + 숫자 */}
+            <span className={`text-lg ${hearts > 0 ? '' : 'opacity-30 grayscale'} ${heartShake ? 'heart-shake inline-block' : ''}`} aria-hidden="true">🪷</span>
+            <span className="text-sm font-bold tabular-nums" style={{ color: 'var(--color-primary)' }}>{hearts}</span>
           </span>
           )}
         </div>
@@ -1342,7 +1342,8 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       {/* 메모 버튼 — 빠알리 프라이머와 같은 자리·모양 (화면 오른쪽 아래, 쉬운 화면에서는 숨김) */}
       {!easy && <button
         onClick={() => { setEditMemo(null); setShowMemo(true) }}
-        style={MEMO_FAB_STYLE}
+        // 아래 막대(정답 풀이 칸 포함) 바로 위에 띄워 풀이 글을 가리지 않게
+        style={{ ...MEMO_FAB_STYLE, bottom: Math.max(Number(MEMO_FAB_STYLE.bottom), barH + 8) }}
         className={`group fixed z-40 rounded-full bg-amber-600 text-white shadow-lg flex items-center justify-center hover:bg-amber-700 active:scale-95 transition-all duration-300 ${fabHidden ? 'translate-x-24 opacity-0 pointer-events-none' : ''}`}
         aria-label="피드백 메모 남기기"
       >

@@ -61,6 +61,8 @@ jobs:
           test -f site/404.html
           cp -r primer/dist site/primer
           cp -r suttalog/dist site/suttalog
+          # 경전 앱 깊은 주소가 404 대신 정상(200)으로 열리게 (링크 미리보기용)
+          node scripts/spa-pages.mjs site
 
       - uses: actions/configure-pages@v5
 

@@ -33,15 +33,15 @@ function currentStreak(dates: Set<string>): number {
   return n
 }
 
-/** 이번 주 (월~일) */
+/** 이번 주 (일~토) — 홈 달력과 같은 순서 */
 function thisWeek(dates: Set<string>) {
   const today = new Date()
-  const mondayOffset = (today.getDay() + 6) % 7
-  return ['월', '화', '수', '목', '금', '토', '일'].map((label, i) => {
+  const sundayOffset = today.getDay()
+  return ['일', '월', '화', '수', '목', '금', '토'].map((label, i) => {
     const d = new Date(today)
-    d.setDate(today.getDate() - mondayOffset + i)
+    d.setDate(today.getDate() - sundayOffset + i)
     const key = localDateStr(d)
-    return { label, studied: dates.has(key), isToday: i === mondayOffset }
+    return { label, studied: dates.has(key), isToday: i === sundayOffset }
   })
 }
 
@@ -86,7 +86,7 @@ export default function MyStudy() {
       {/* 통계 4칸 */}
       <div className="grid grid-cols-2 gap-3">
         {[
-          { icon: '🔥', value: `${streak}일`, label: '이어 가는 학습' },
+          { icon: '🔥', value: `${streak}일`, label: '연속 학습' },
           { icon: '📅', value: `${dates.size}일`, label: '모두 공부한 날' },
           { icon: '📚', value: `${words}개`, label: '배운 낱말 · 낱말장 ›', to: '/review/words' },
           { icon: '🏅', value: `${gotCount}/${achievements.length}`, label: '업적' },
