@@ -27,6 +27,8 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'vocab', id: 'people', title: '사람 (bhagavā, bhikkhu, upāsaka …)', desc: '경에 나오는 사람 부르는 말' },
       { kind: 'vocab', id: 'practice', title: '수행 (sīla, samādhi, paññā …)', desc: 'DN 16 계·정·혜 게송' },
       { kind: 'vocab', id: 'animals', title: '동물 (sīha, hatthī, assa, go …)', desc: 'Sn 71 사자처럼, 무소의 뿔처럼' },
+      { kind: 'vocab', id: 'senses', title: '감각 기관 (cakkhu, sota, ghāna …)', desc: 'SN 35.23 눈과 형색, 귀와 소리 …' },
+      { kind: 'vocab', id: 'elements', title: '네 가지 요소 (pathavī, āpo, tejo, vāyo)', desc: 'DN 22 이 몸에는 땅·물·불·바람의 요소가' },
     ],
   },
   {
@@ -39,6 +41,8 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'relative', title: '관계대명사 (yo … so)', desc: '법을 보는 자는 나를 본다 · SN 22.87' },
       { kind: 'grammar', id: 'question', title: '의문문과 인용 (kiṃ, ‘…’ti)', desc: 'Taṃ kiṃ maññatha · SN 22.59' },
       { kind: 'grammar', id: 'loc-absolute', title: '처소격 절대구 (evaṃ vutte)', desc: '~하자, ~할 때 · MN 5' },
+      { kind: 'grammar', id: 'simile', title: '비유 (va · iva · viya)', desc: '떠나지 않는 그림자처럼 · Dhp 2' },
+      { kind: 'grammar', id: 'derivation', title: '파생 접미사 (-ika, -tā)', desc: 'sandiṭṭhiko akāliko · DN 16' },
     ],
   },
   {
@@ -70,6 +74,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'absolutive', title: '절대분사 (-tvā: ~하고서)', desc: 'upasaṅkamitvā … nisīdi' },
       { kind: 'grammar', id: 'causative', title: '사역형 (bhāveti: 닦다)', desc: 'maggaṃ bhāveti · SN 45.2' },
       { kind: 'grammar', id: 'prohibitive', title: '금지 (mā pamādattha)', desc: '방일하지 마라 · MN 19' },
+      { kind: 'grammar', id: 'prefixes', title: '동사 접두사 (upa-, abhi-, saṃ- …)', desc: 'upasamāya abhiññāya sambodhāya · SN 56.11' },
       { kind: 'grammar', id: 'passive', title: '수동태 (vuccati)', desc: 'ayaṃ vuccati … sammādiṭṭhi · DN 22' },
       { kind: 'grammar', id: 'tabba-tum', title: '미래수동분사(의무분사)·부정사', desc: '-tabba ~해야 할 · -tuṃ ~하려고' },
     ],
@@ -85,7 +90,9 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'reading', id: 'dhp21', title: 'Dhp 21 불방일은 불사의 길', desc: 'Appamādo amatapadaṃ' },
       { kind: 'reading', id: 'dhp183', title: 'Dhp 183 모든 부처님의 가르침', desc: 'Sabbapāpassa akaraṇaṃ' },
       { kind: 'reading', id: 'dhp277', title: 'Dhp 277 모든 형성된 것은 무상하다', desc: 'Sabbe saṅkhārā aniccā' },
+      { kind: 'reading', id: 'dhp278', title: 'Dhp 278–279 괴로움과 무아', desc: 'Sabbe saṅkhārā dukkhā · Sabbe dhammā anattā' },
       { kind: 'reading', id: 'dhp354', title: 'Dhp 354 법의 보시는 모든 보시를 이긴다', desc: 'Sabbadānaṃ dhammadānaṃ jināti' },
+      { kind: 'reading', id: 'sn12-21', title: 'SN 12.21 연기의 정형구', desc: 'Imasmiṃ sati idaṃ hoti' },
     ],
   },
 ]
