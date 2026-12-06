@@ -316,7 +316,12 @@ export default function Settings() {
               </div>
               <hr className="border-[var(--color-border)]" />
               <div className="space-y-1 text-xs">
-                <p className="flex justify-between"><span style={{ color: 'var(--color-text-secondary)' }}>교재</span><span>Pāli Primer (2008)</span></p>
+                {/* 교재 출처 안내 */}
+                <div className="flex justify-between gap-3">
+                  <span className="shrink-0" style={{ color: 'var(--color-text-secondary)' }}>교재</span>
+                  <span className="text-right">원저 Lily de Silva, 『Pali Primer』<br />위빳사나 연구소(VRI) 펴냄<br />2008년 무료 전자책판을 바탕으로 법보시 학습용으로 엮음</span>
+                </div>
+                <p className="flex justify-between gap-3"><span style={{ color: 'var(--color-text-secondary)' }}>원서 무료 PDF</span><a href="https://www.vridhamma.org/system/files/free-books/E36-%20Pali%20Primer%20Lily%20de%20Silva%20-English.pdf" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">VRI 사이트에서 받기 ↗</a></p>
                 <p className="flex justify-between"><span style={{ color: 'var(--color-text-secondary)' }}>제작</span><span>혜통, 담마삐야</span></p>
                 <p className="flex justify-between gap-3"><span style={{ color: 'var(--color-text-secondary)' }}>의견·오류 알리기</span><a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a></p>
               </div>

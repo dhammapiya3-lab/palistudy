@@ -104,7 +104,14 @@ export default function Home() {
       {/* ── 푸터 ── */}
       <div className="pt-6 pb-4 text-center">
         <p className="text-[11px]" style={{ color: 'var(--color-text-tertiary)' }}>
-          제작: 혜통, 담마삐야 · De Silva&apos;s Pali Primer 기반
+          제작: 혜통, 담마삐야
+        </p>
+        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
+          원저 Lily de Silva, 『Pali Primer』, 위빳사나 연구소(VRI) 펴냄<br />
+          2008년 무료 전자책판을 바탕으로 법보시 학습용으로 엮음
+        </p>
+        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
+          원서 무료 PDF: <a href="https://www.vridhamma.org/system/files/free-books/E36-%20Pali%20Primer%20Lily%20de%20Silva%20-English.pdf" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">VRI 사이트에서 받기 ↗</a>
         </p>
         <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
           의견·오류 알리기: <a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a>
