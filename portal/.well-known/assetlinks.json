@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.dhammadana.palistudy",
+      "sha256_cert_fingerprints": [
+        "38:44:3C:BE:35:25:6D:7C:9A:CC:04:7A:2B:60:38:A2:1B:8C:6C:87:24:D9:50:03:B6:15:56:28:4A:9A:27:3F"
+      ]
+    }
+  }
+]

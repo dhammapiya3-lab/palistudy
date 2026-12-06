@@ -1,0 +1,17 @@
+{
+  "name": "빠알리어 공부",
+  "short_name": "빠알리어 공부",
+  "description": "빠알리 프라이머 · 경전으로 배우기 — 빠알리어를 문자부터 경전까지",
+  "lang": "ko",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F0",
+  "theme_color": "#C06B0A",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

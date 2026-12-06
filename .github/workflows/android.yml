@@ -1,0 +1,41 @@
+# 안드로이드 앱(구글 플레이용) 파일 만들기
+#   앱은 palistudy.dhammadana.kr 사이트를 그대로 보여 주는 껍데기(TWA)라서,
+#   사이트를 고쳐 올리면 앱도 저절로 바뀜 — 이 작업은 앱 껍데기(이름·아이콘·판 번호)를 바꿀 때만 돌림.
+#   결과: 서명 전 앱 파일(app-release.aab)을 android-build 가지에 올림 → Claude 작업 공간에서 서명
+name: Build Android app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: 앱 파일 만들기 (서명 전)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease
+      - name: android-build 가지에 올리기
+        run: |
+          mkdir out
+          cp android/app/build/outputs/bundle/release/*.aab out/app-release-unsigned.aab
+          cd out
+          git init -q -b android-build
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "만든 때: $(date -u) / 원본 커밋: ${GITHUB_SHA}" > BUILD.txt
+          git add . && git commit -q -m "안드로이드 앱 파일 (서명 전) — ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-build

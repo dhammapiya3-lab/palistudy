@@ -1,0 +1,8 @@
+# 서명 열쇠·빌드 결과는 저장소에 올리지 않음
+*.jks
+*.keystore
+build/
+.gradle/
+local.properties
+*.aab
+*.apk
