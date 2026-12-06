@@ -1,0 +1,37 @@
+// 기초 단어 추가 과 — 서수, 오온 (vocab.ts의 VOCAB_DATA에 합쳐짐)
+// 예문은 경전 과(VRI 6차 결집본 대조 완료)에 들어 있는 문장에서 가져옴
+import type { VocabLessonData } from './vocab'
+
+export const VOCAB_DATA2: Record<string, VocabLessonData> = {
+  ordinals: {
+    title: '서수 (paṭhama, dutiya, tatiya …)',
+    source: 'Khuddakapāṭha 1 삼귀의 (Khp 1)',
+    sourceVerse: 'Dutiyampi Buddhaṃ saraṇaṃ gacchāmi.\nDutiyampi Dhammaṃ saraṇaṃ gacchāmi.\nDutiyampi Saṅghaṃ saraṇaṃ gacchāmi.',
+    sourceKo: '두 번째로 붓다께 귀의합니다.\n두 번째로 담마에 귀의합니다.\n두 번째로 상가에 귀의합니다.',
+    words: [
+      { pali: 'paṭhama', ko: '첫째의, 첫 번째', grammar: '서수(형용사) — paṭhamaṃ jhānaṃ 초선 (SN 45.8)', ipa: '/pɐ.ʈʰɐ.mɐ/' },
+      { pali: 'dutiya', ko: '둘째의, 두 번째', grammar: '서수(형용사) — dutiyaṃ jhānaṃ 제2선', ipa: '/du.ti.jɐ/' },
+      { pali: 'tatiya', ko: '셋째의, 세 번째', grammar: '서수(형용사)', ipa: '/tɐ.ti.jɐ/' },
+      { pali: 'catuttha', ko: '넷째의, 네 번째', grammar: '서수(형용사)', ipa: '/tɕɐ.tut.tʰɐ/' },
+      { pali: 'pañcama', ko: '다섯째의', grammar: '서수(형용사) — 다섯째부터는 -ma', ipa: '/pɐɲ.tɕɐ.mɐ/' },
+      { pali: 'aṭṭhama', ko: '여덟째의', grammar: '서수(형용사) — na te bhavaṃ aṭṭhamamādiyanti (= aṭṭhamaṃ ādiyanti) 여덟 번째 생을 받지 않는다 (Khp 6)', ipa: '/ɐʈ.ʈʰɐ.mɐ/' },
+      { pali: 'dasama', ko: '열째의', grammar: '서수(형용사)', ipa: '/dɐ.sɐ.mɐ/' },
+      { pali: 'dutiyampi', ko: '두 번째로도', grammar: '연성: dutiyaṃ(부사적 목적격) + pi(~도)', ipa: '/du.ti.jɐm.pi/' },
+    ],
+  },
+  khandha: {
+    title: '오온 (rūpa, vedanā, saññā, saṅkhāra, viññāṇa)',
+    source: 'Saṃyutta Nikāya 22.59 무아의 특징경 (SN 22.59)',
+    sourceVerse: 'Evaṃ passaṃ, bhikkhave, sutavā ariyasāvako rūpasmimpi nibbindati, vedanāyapi nibbindati, saññāyapi nibbindati, saṅkhāresupi nibbindati, viññāṇasmimpi nibbindati.',
+    sourceKo: '비구들이여, 이와 같이 보는 잘 배운 성스러운 제자는 물질에 대해서도 싫어하여 떠나고, 느낌에 대해서도, 인식에 대해서도, 형성들에 대해서도, 의식에 대해서도 싫어하여 떠난다.',
+    words: [
+      { pali: 'khandha', ko: '무더기, 온(蘊)', grammar: '남성명사 — pañcakkhandhā 다섯 무더기', ipa: '/kʰɐn.dʰɐ/' },
+      { pali: 'rūpa', ko: '물질, 색(色)', grammar: '중성명사 — rūpasmiṃ 물질에 대해 (처소격)', ipa: '/ruː.pɐ/', root: '√rup (변하다, 부서지다)' },
+      { pali: 'vedanā', ko: '느낌, 수(受)', grammar: '여성명사 — vedanāya 느낌에 대해 (처소격)', ipa: '/ʋeː.dɐ.naː/', root: '√vid (알다, 느끼다)' },
+      { pali: 'saññā', ko: '인식, 상(想)', grammar: '여성명사 — saññāya 인식에 대해 (처소격)', ipa: '/sɐɲ.ɲaː/', root: 'saṃ + √ñā (알다)' },
+      { pali: 'saṅkhāra', ko: '형성, 행(行)', grammar: '남성명사 — 오온에서는 보통 복수 saṅkhārā; saṅkhāresu 형성들에 대해', ipa: '/sɐŋ.kʰaː.rɐ/', root: 'saṃ + √kar (함께 만들다)' },
+      { pali: 'viññāṇa', ko: '의식, 식(識)', grammar: '중성명사 — viññāṇasmiṃ 의식에 대해 (처소격)', ipa: '/ʋiɲ.ɲaː.ɳɐ/', root: 'vi + √ñā (알다)' },
+      { pali: 'anattā', ko: '무아, 자아 아님', grammar: '남성명사 (an- 부정 + attā)', ipa: '/ɐ.nɐt.taː/' },
+    ],
+  },
+}

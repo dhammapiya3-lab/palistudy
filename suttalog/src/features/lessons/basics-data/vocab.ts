@@ -1,8 +1,12 @@
 // 기초 단어 학습 데이터 — VocabLesson.tsx에서 씀 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
-export const VOCAB_DATA: Record<string, {
+import { VOCAB_DATA2 } from './vocab2'
+
+export type VocabLessonData = {
   title: string; source: string; sourceVerse: string; sourceKo: string;
   words: { pali: string; ko: string; grammar: string; ipa: string; root?: string }[];
-}> = {
+}
+
+const VOCAB_BASE: Record<string, VocabLessonData> = {
   refuge: {
     title: '삼보 (Buddha, Dhamma, Saṅgha)',
     source: 'Khuddakapāṭha 1 삼귀의 (Saraṇattaya) — Dhp 190–192 귀의 게송 참조',
@@ -169,3 +173,6 @@ export const VOCAB_DATA: Record<string, {
     ],
   },
 }
+
+// 나눠 둔 추가 과를 한데 모음
+export const VOCAB_DATA: Record<string, VocabLessonData> = { ...VOCAB_BASE, ...VOCAB_DATA2 }
