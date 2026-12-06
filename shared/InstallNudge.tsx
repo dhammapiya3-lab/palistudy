@@ -15,29 +15,29 @@ export default function InstallNudge() {
   const device = detectDevice()
   const pc = device === 'desktop'
 
-  // 설치했다가 지운 기기: 브라우저가 다시 '설치할 수 있다'고 알려 오면 안내를 한 번 더
-  useEffect(() => onInstallChange(() => {
-    const ok = canInstallDirectly()
-    setDirect(ok)
-    if (ok && nudgeState() === 'installed' && !isRunningAsApp() && !onLearnScreen()) {
-      setShow(true)
-      setNudgeState('1')
-    }
-  }), [])
-
-  // 앱이 뜨고 잠시 뒤에 띄움 (학습 화면 한가운데서는 띄우지 않고 다음 기회로)
+  // 언제 띄울지:
+  //  - 바로 설치되는 브라우저(크롬·엣지·삼성 인터넷 등)는 '설치할 수 있음' 신호가 온 뒤에만 → 늘 '지금 추가' 단추
+  //    (신호가 안 오는 곳은 이미 설치했거나 설치가 안 되는 브라우저라 띄우지 않음 — 설정에서 순서를 볼 수 있음)
+  //  - 신호를 보내지 않는 아이폰·카카오톡 등 앱 안 브라우저는 따라 할 순서와 함께 띄움
+  //  - 처음 오신 분 한 번, 설치했다가 지운 뒤 다시 신호가 오면 한 번 더
+  const signalDevice = device === 'desktop' || device === 'android' || device === 'samsung'
   useEffect(() => {
     if (isRunningAsApp()) return
-    const t = window.setTimeout(() => {
+    let t = 0
+    const tryShow = () => {
       const st = nudgeState()
-      // 처음 오신 분, 또는 설치했다가 지운 뒤 다시 '설치할 수 있음' 신호가 온 기기
-      const again = st === 'installed' && canInstallDirectly()
+      const ok = canInstallDirectly()
+      setDirect(ok)
+      if (signalDevice && !ok) return // 신호가 올 때까지 기다림
+      const again = st === 'installed' && ok
       if ((st !== null && !again) || onLearnScreen()) return
-      setShow(true)
-      setNudgeState('1')
-    }, 2500)
-    return () => window.clearTimeout(t)
-  }, [])
+      window.clearTimeout(t)
+      t = window.setTimeout(() => { setShow(true); setNudgeState('1') }, 300) // 화면이 그려지자마자
+    }
+    tryShow()
+    const off = onInstallChange(tryShow)
+    return () => { off(); window.clearTimeout(t) }
+  }, [signalDevice])
 
   if (!show) return null
   const close = () => setShow(false)
