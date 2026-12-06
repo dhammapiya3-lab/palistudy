@@ -68,4 +68,83 @@ export const READING_DATA6: Record<string, ReadingLessonData> = {
       },
     ],
   },
+  'sacca-three': {
+    title: 'SN 56.11 일어남·사라짐·길의 성스러운 진리',
+    source: 'Saṃyutta Nikāya 56.11 초전법륜경 (Dhammacakkappavattanasutta)',
+    segments: [
+      {
+        pali: 'Idaṃ kho pana, bhikkhave, dukkhasamudayaṃ ariyasaccaṃ –',
+        wordByWord: [
+          { word: 'Idaṃ', meaning: '이것이 (지시대명사 중성 주격 단수)' },
+          { word: 'kho pana', meaning: '그런데, 참으로 (강조·이음 말)' },
+          { word: 'bhikkhave', meaning: '비구들이여 (호격 복수)' },
+          { word: 'dukkhasamudayaṃ', meaning: '괴로움의 일어남 (dukkha + samudaya, 중성 주격 — ariyasaccaṃ에 맞춤)' },
+          { word: 'ariyasaccaṃ', meaning: '성스러운 진리 (ariya + sacca, 중성 주격 단수)' },
+        ],
+        translation: '비구들이여, 이것이 괴로움의 일어남이라는 성스러운 진리이다.',
+      },
+      {
+        pali: 'yāyaṃ taṇhā ponobbhavikā nandirāgasahagatā tatratatrābhinandinī, seyyathidaṃ – kāmataṇhā, bhavataṇhā, vibhavataṇhā.',
+        wordByWord: [
+          { word: 'yāyaṃ', meaning: '~인 이것은 (yā + ayaṃ 연성, 여성 주격 — taṇhā를 가리킴)' },
+          { word: 'taṇhā', meaning: '갈애 (여성 -ā 어간 주격 단수)' },
+          { word: 'ponobbhavikā', meaning: '다시 존재로 이끄는 (puna + bhava + -ika, 여성 주격)' },
+          { word: 'nandirāgasahagatā', meaning: '즐김과 탐욕을 동반한 (nandi + rāga + sahagata, 여성 주격)' },
+          { word: 'tatratatrābhinandinī', meaning: '여기저기서 즐기는 (tatra 반복 + abhinandin, 여성 주격)' },
+          { word: 'seyyathidaṃ', meaning: '곧, 다음과 같다 (항목을 늘어놓는 말)' },
+          { word: 'kāmataṇhā', meaning: '감각적 욕망에 대한 갈애 (kāma + taṇhā)' },
+          { word: 'bhavataṇhā', meaning: '존재에 대한 갈애 (bhava + taṇhā)' },
+          { word: 'vibhavataṇhā', meaning: '존재하지 않음에 대한 갈애 (vibhava + taṇhā)' },
+        ],
+        translation: '그것은 다시 존재로 이끌고, 즐김과 탐욕을 동반하며, 여기저기서 즐기는 갈애이니, 곧 감각적 욕망에 대한 갈애, 존재에 대한 갈애, 존재하지 않음에 대한 갈애이다.',
+      },
+      {
+        pali: 'Idaṃ kho pana, bhikkhave, dukkhanirodhaṃ ariyasaccaṃ –',
+        wordByWord: [
+          { word: 'dukkhanirodhaṃ', meaning: '괴로움의 사라짐 (dukkha + nirodha, 중성 주격 — ariyasaccaṃ에 맞춤)' },
+        ],
+        translation: '비구들이여, 이것이 괴로움의 사라짐이라는 성스러운 진리이다.',
+      },
+      {
+        pali: 'yo tassāyeva taṇhāya asesavirāganirodho cāgo paṭinissaggo mutti anālayo.',
+        wordByWord: [
+          { word: 'yo', meaning: '~인 것 (관계대명사 남성 주격 — 뒤의 -o 낱말들과 맞춤)' },
+          { word: 'tassāyeva', meaning: '바로 그 (tassā + eva, y를 끼워 넣은 연성 — 여성 소유격)' },
+          { word: 'taṇhāya', meaning: '갈애의 (taṇhā, 여성 소유격 단수)' },
+          { word: 'asesavirāganirodho', meaning: '남김 없는 빛바램과 사라짐 (asesa + virāga + nirodha, 남성 주격)' },
+          { word: 'cāgo', meaning: '버림 (cāga, 남성 주격)' },
+          { word: 'paṭinissaggo', meaning: '놓아 버림 (paṭinissagga, 남성 주격)' },
+          { word: 'mutti', meaning: '벗어남 (여성 -i 어간 주격)' },
+          { word: 'anālayo', meaning: '집착 없음 (an + ālaya, 남성 주격)' },
+        ],
+        translation: '그것은 바로 그 갈애가 남김 없이 빛바래 사라짐, 버림, 놓아 버림, 벗어남, 집착 없음이다.',
+      },
+      {
+        pali: 'Idaṃ kho pana, bhikkhave, dukkhanirodhagāminī paṭipadā ariyasaccaṃ –',
+        wordByWord: [
+          { word: 'dukkhanirodhagāminī', meaning: '괴로움의 사라짐으로 이끄는 (dukkhanirodha + gāminī, 여성 주격 — paṭipadā에 맞춤)' },
+          { word: 'paṭipadā', meaning: '길, 실천 (여성 -ā 어간 주격 단수)' },
+        ],
+        translation: '비구들이여, 이것이 괴로움의 사라짐으로 이끄는 길이라는 성스러운 진리이다.',
+      },
+      {
+        pali: 'ayameva ariyo aṭṭhaṅgiko maggo, seyyathidaṃ – sammādiṭṭhi sammāsaṅkappo sammāvācā sammākammanto sammāājīvo sammāvāyāmo sammāsati sammāsamādhi.',
+        wordByWord: [
+          { word: 'ayameva', meaning: '바로 이 (ayaṃ + eva, ṃ이 m으로 바뀐 연성)' },
+          { word: 'ariyo', meaning: '성스러운 (형용사 남성 주격)' },
+          { word: 'aṭṭhaṅgiko', meaning: '여덟 가지 요소를 갖춘 (aṭṭha + aṅga + -ika, 남성 주격)' },
+          { word: 'maggo', meaning: '길 (magga, 남성 주격)' },
+          { word: 'sammādiṭṭhi', meaning: '바른 견해' },
+          { word: 'sammāsaṅkappo', meaning: '바른 사유' },
+          { word: 'sammāvācā', meaning: '바른 말' },
+          { word: 'sammākammanto', meaning: '바른 행위' },
+          { word: 'sammāājīvo', meaning: '바른 생계' },
+          { word: 'sammāvāyāmo', meaning: '바른 정진' },
+          { word: 'sammāsati', meaning: '바른 마음챙김' },
+          { word: 'sammāsamādhi', meaning: '바른 삼매' },
+        ],
+        translation: '바로 이 여덟 가지 요소를 갖춘 성스러운 길이니, 곧 바른 견해, 바른 사유, 바른 말, 바른 행위, 바른 생계, 바른 정진, 바른 마음챙김, 바른 삼매이다. (원문의 …pe…를 풀어 넣음)',
+      },
+    ],
+  },
 }
