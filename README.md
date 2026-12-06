@@ -28,3 +28,14 @@ cd suttalog && npm install && npm run dev   # http://localhost:3022/suttalog/
 2. `deploy.yml`에 빌드 단계와 `cp -r <폴더>/dist site/<폴더>` 추가
 3. `portal/index.html`에 버튼 추가
 4. 캐시·저장소 이름이 다른 앱과 겹치지 않게 고유한 접두어 사용 (`pali-`, `suttalog-` 등)
+
+## 이용 조건 (라이선스)
+
+- 두 앱(빠알리 프라이머·경전으로 배우기)과 이 저장소에서 새로 만든 내용(앱 코드, 한국어 설명·풀이, 새로 더한 단원 등)은
+  **CC BY-NC-SA 4.0 (저작자표시-비영리-동일조건변경허락)** 으로 공개합니다.
+  https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko
+  — 이 저장소로 두 앱을 똑같이 만들 수 있습니다.
+- 예외: `share/pali-tts/`(빠알리어 발음 규칙)는 그 폴더의 LICENSE 대로 MIT 입니다.
+- 바탕 자료의 저작권은 각 저작권자에게 있습니다.
+  - 빠알리 프라이머: 원저 Lily de Silva, 『Pali Primer』, 위빳사나 연구소(VRI) 펴냄 — 2008년 무료 전자책판을 바탕으로 법보시 학습용으로 엮음 (경전 읽기 문법은 새로 더한 내용)
+  - 경전으로 배우기: 빠알리 원문은 미얀마 제6차 결집본(VRI)

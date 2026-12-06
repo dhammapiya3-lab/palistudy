@@ -196,9 +196,11 @@ export default function Home() {
       </div>
 
       {/* 푸터 */}
-      <div className="pt-4 pb-2 text-center">
+      <div className="pt-4 pb-20 text-center">
         <p className="text-[11px]" style={{ color: 'var(--color-text-tertiary)' }}>제작: 혜통, 담마삐야</p>
         <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>의견·오류 알리기: <a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a></p>
+        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>앱과 새로 더한 내용: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0 (저작자표시-비영리-동일조건변경허락)</a></p>
+        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>앱 소스(GitHub): <a href="https://github.com/dhammapiya3-lab/palistudy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">github.com/dhammapiya3-lab/palistudy</a></p>
       </div>
     </div>
   )

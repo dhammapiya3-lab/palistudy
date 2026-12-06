@@ -627,6 +627,8 @@ export default function SettingsPage() {
         <p className="text-xs mt-1" style={sub}>빠알리 원문: 미얀마 제6차 결집본(VRI) 대조</p>
         <p className="text-xs mt-1" style={sub}>제작: 혜통, 담마삐야</p>
         <p className="text-xs mt-1" style={sub}>의견·오류 알리기: <a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a></p>
+        <p className="text-xs mt-1" style={sub}>앱과 새로 더한 내용: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0 (저작자표시-비영리-동일조건변경허락)</a></p>
+        <p className="text-xs mt-1" style={sub}>앱 소스(GitHub): <a href="https://github.com/dhammapiya3-lab/palistudy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">github.com/dhammapiya3-lab/palistudy</a></p>
       </div>
         </div>
       </section>
