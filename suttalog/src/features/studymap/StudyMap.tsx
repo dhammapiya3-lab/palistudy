@@ -18,10 +18,13 @@ export default function StudyMap() {
   const doneCount = progress.filter(p => p.done).length
   const goal = getDailyGoal()
 
-  // 진입 시 지금 배울 과로 자동 스크롤(첫 과면 맨 위 그대로)
+  // 진입 시 항상 맨 위부터 보여 줌 (예전엔 지금 배울 과로 자동 스크롤 → 사용자 요청으로 바꿈)
+  // (뒤로 가기 때 브라우저가 예전 위치로 되돌리는 것까지 막으려고 한 박자 뒤에도 한 번 더)
   useEffect(() => {
-    if (lessonNumber(currentId) > 1) currentRef.current?.scrollIntoView({ block: 'center' })
-  }, [currentId])
+    window.scrollTo(0, 0)
+    const t = requestAnimationFrame(() => window.scrollTo(0, 0))
+    return () => cancelAnimationFrame(t)
+  }, [])
 
   return (
     <div className="px-4 pt-6 max-w-lg mx-auto">
