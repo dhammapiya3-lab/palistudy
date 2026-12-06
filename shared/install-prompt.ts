@@ -17,8 +17,20 @@ if (typeof window !== 'undefined') {
     saved = e as InstallPromptEvent
     notify()
   })
-  window.addEventListener('appinstalled', () => { saved = null; notify() })
+  window.addEventListener('appinstalled', () => { saved = null; markInstalled(); notify() })
 }
+
+// 처음 방문 안내를 봤는지·설치했는지 기록 — 앱마다 따로 (예: ps-install-nudge-seen-primer)
+// '1' = 안내를 봄, 'installed' = 설치함 → 나중에 지우고 다시 오면(브라우저가 다시 설치할 수 있다고 알려 오면) 한 번 더 안내
+export const NUDGE_KEY = 'ps-install-nudge-seen-' + (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] || 'home' : 'home')
+
+export function nudgeState(): string | null {
+  try { return localStorage.getItem(NUDGE_KEY) } catch { return '1' }
+}
+export function setNudgeState(v: '1' | 'installed') {
+  try { localStorage.setItem(NUDGE_KEY, v) } catch { /* 저장이 막힌 브라우저는 그냥 넘어감 */ }
+}
+function markInstalled() { setNudgeState('installed') }
 
 /** 버튼 한 번으로 설치할 수 있는지 (안드로이드 크롬·컴퓨터 크롬/엣지) */
 export function canInstallDirectly(): boolean {
@@ -58,7 +70,9 @@ export function onInstallChange(fn: () => void): () => void {
 export function isRunningAsApp(): boolean {
   if (typeof window === 'undefined') return false
   const iosApp = (navigator as Navigator & { standalone?: boolean }).standalone === true
-  return iosApp || window.matchMedia('(display-mode: standalone)').matches
+  const app = iosApp || window.matchMedia('(display-mode: standalone)').matches
+  if (app) markInstalled() // 앱으로 열렸으면 설치한 것으로 적어 둠 (지운 뒤 브라우저로 오면 다시 안내)
+  return app
 }
 
 export type DeviceKind = 'ios' | 'android' | 'samsung' | 'inapp' | 'desktop'

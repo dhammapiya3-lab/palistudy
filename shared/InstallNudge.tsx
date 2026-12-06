@@ -2,18 +2,11 @@
 // 바로 설치할 수 있는 기기(안드로이드 크롬·삼성 인터넷·컴퓨터 크롬/엣지)는 '지금 추가'로 설치 창을 띄우고,
 // 아이폰처럼 안 되는 기기는 따라 할 순서를 보여 준다. 설정에서 언제든 다시 할 수 있다고 함께 알린다.
 import { useEffect, useState } from 'react'
-import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, onInstallChange, promptInstall } from './install-prompt'
+import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, nudgeState, onInstallChange, promptInstall, setNudgeState } from './install-prompt'
 import { STEPS } from './install-steps'
 
-// 두 앱은 따로 추가하므로 앱마다 한 번씩 띄움 (예: ps-install-nudge-seen-primer)
-const SEEN_KEY = 'ps-install-nudge-seen-' + (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] || 'home' : 'home')
-
-function alreadySeen(): boolean {
-  try { return localStorage.getItem(SEEN_KEY) === '1' } catch { return true }
-}
-function markSeen() {
-  try { localStorage.setItem(SEEN_KEY, '1') } catch { /* 저장이 막힌 브라우저는 그냥 넘어감 */ }
-}
+// 학습 화면 한가운데서는 띄우지 않음 (다음 기회로)
+const onLearnScreen = () => /\/(learn|lesson|recite)/.test(window.location.pathname + window.location.hash)
 
 export default function InstallNudge() {
   const [show, setShow] = useState(false)
@@ -22,15 +15,26 @@ export default function InstallNudge() {
   const device = detectDevice()
   const pc = device === 'desktop'
 
-  useEffect(() => onInstallChange(() => setDirect(canInstallDirectly())), [])
+  // 설치했다가 지운 기기: 브라우저가 다시 '설치할 수 있다'고 알려 오면 안내를 한 번 더
+  useEffect(() => onInstallChange(() => {
+    const ok = canInstallDirectly()
+    setDirect(ok)
+    if (ok && nudgeState() === 'installed' && !isRunningAsApp() && !onLearnScreen()) {
+      setShow(true)
+      setNudgeState('1')
+    }
+  }), [])
 
   // 앱이 뜨고 잠시 뒤에 띄움 (학습 화면 한가운데서는 띄우지 않고 다음 기회로)
   useEffect(() => {
-    if (alreadySeen() || isRunningAsApp()) return
+    if (isRunningAsApp()) return
     const t = window.setTimeout(() => {
-      if (/\/(learn|lesson|recite)/.test(window.location.pathname + window.location.hash)) return
+      const st = nudgeState()
+      // 처음 오신 분, 또는 설치했다가 지운 뒤 다시 '설치할 수 있음' 신호가 온 기기
+      const again = st === 'installed' && canInstallDirectly()
+      if ((st !== null && !again) || onLearnScreen()) return
       setShow(true)
-      markSeen()
+      setNudgeState('1')
     }, 2500)
     return () => window.clearTimeout(t)
   }, [])
