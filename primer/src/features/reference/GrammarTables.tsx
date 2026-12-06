@@ -1,5 +1,5 @@
 // 문법표 — 과 밖에서 언제든 여는 '문법 참고' (명사 격변화 · 동사 활용 · 대명사)
-// 아직 배우지 않은 표는 흐리게 'n과에서 배워요'. 표마다 '이 문법이 나오는 경전' 링크.
+// 모든 표를 같은 밝기로, 과 순서대로 보여 줌. 아직 배우지 않은 표에는 'n과에서 배워요' 꼬리표만. 표마다 '이 문법이 나오는 경전' 링크.
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useStore } from '../../store/useStore'
@@ -48,7 +48,7 @@ function TableCard({ t, learned, open, onToggle }: { t: TableView; learned: bool
   const links = suttaLinksFor(t.lessonId)
   return (
     <div className="rounded-2xl overflow-hidden" style={{
-      backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)', opacity: learned ? 1 : 0.6,
+      backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)',
     }}>
       <button onClick={onToggle} aria-expanded={open} className="w-full flex items-center gap-3 px-4 py-3 text-left" style={{ minHeight: 52 }}>
         <div className="flex-1 min-w-0">
@@ -124,8 +124,8 @@ export default function GrammarTables() {
   }, [progress, best, completed])
 
   const list = TABS.find(t => t.key === tab)!.list
-  // 배운 표 먼저, 같은 쪽은 원래 순서
-  const sorted = [...list].map((t, i) => ({ t, i })).sort((a, b) => (Number(learned[b.t.lessonId]) - Number(learned[a.t.lessonId])) || a.i - b.i).map(x => x.t)
+  // 배운 표를 앞으로 옮기지 않고 원래(과) 순서 그대로
+  const sorted = list
 
   const goBack = () => {
     const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0
