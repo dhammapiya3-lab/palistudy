@@ -30,19 +30,32 @@ export function isReciteLesson(id: string): boolean {
   return RECITE_LESSONS.includes(canonicalLessonId(id))
 }
 
-/** 이 과 전에 보면 좋은 기초 다지기 레슨 (학습맵 카드에 연결 표시) */
-export const LESSON_PREREQ: Record<string, { kind: 'grammar' | 'reading'; id: string; label: string }> = {
-  'namo':          { kind: 'grammar', id: 'declension-ant', label: '-ant 어간 (bhagavato)' },
-  'trisarana':     { kind: 'grammar', id: 'nom-acc', label: '주격과 목적격' },
-  'pancasila':     { kind: 'grammar', id: 'declension-a', label: '격변화' },
-  'tisarana-guna': { kind: 'grammar', id: 'declension-a', label: '격변화' },
-  'metta':         { kind: 'grammar', id: 'imperative', label: '명령형·원망형' },
-  'mangala':       { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
-  'ratana':        { kind: 'grammar', id: 'declension-a', label: '격변화' },
-  'sn45-8':        { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
-  'sn56-11':       { kind: 'reading', id: 'sn56-11', label: '초전법륜경 첫 부분 독해' },
-  'sn22-59':       { kind: 'grammar', id: 'question', label: '의문문과 인용' },
-  'mn10':          { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
+/** 이 과 전에 보면 좋은 기초 다지기 레슨 (학습맵 카드에 연결 표시)
+ *  기초 다지기 순서대로 적고, 카드에는 아직 안 본 것 중 첫째 하나만 보여 준다. */
+export type LessonPrereq = { kind: 'vocab' | 'grammar' | 'reading'; id: string; label: string }
+export const LESSON_PREREQ: Record<string, LessonPrereq[]> = {
+  'namo':          [{ kind: 'grammar', id: 'declension-ant', label: '-ant 어간 (bhagavato)' }],
+  'trisarana':     [{ kind: 'vocab', id: 'refuge', label: '삼보 낱말' },
+                    { kind: 'grammar', id: 'nom-acc', label: '주격과 목적격' }],
+  'pancasila':     [{ kind: 'grammar', id: 'declension-a', label: '격변화' }],
+  'tisarana-guna': [{ kind: 'grammar', id: 'derivation', label: '파생 접미사 (sandiṭṭhiko)' },
+                    { kind: 'grammar', id: 'declension-ant', label: '-ant 어간 (bhagavā)' }],
+  'metta':         [{ kind: 'grammar', id: 'declension-in', label: '-in 어간 (sukhino)' },
+                    { kind: 'grammar', id: 'imperative', label: '명령형·원망형' }],
+  'mangala':       [{ kind: 'grammar', id: 'derivation', label: '파생 접미사 (kataññutā)' },
+                    { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' }],
+  'ratana':        [{ kind: 'grammar', id: 'relative', label: '관계대명사 (yāni)' },
+                    { kind: 'grammar', id: 'declension-a', label: '격변화' }],
+  'sn45-8':        [{ kind: 'grammar', id: 'future', label: '미래형 (desessāmi)' },
+                    { kind: 'grammar', id: 'passive', label: '수동태 (vuccati)' },
+                    { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' }],
+  'sn56-11':       [{ kind: 'grammar', id: 'prefixes', label: '동사 접두사 (abhiññāya)' },
+                    { kind: 'reading', id: 'sn56-11', label: '초전법륜경 첫 부분 독해' }],
+  'sn22-59':       [{ kind: 'grammar', id: 'question', label: '의문문과 인용' }],
+  'mn10':          [{ kind: 'vocab', id: 'elements', label: '네 가지 요소' },
+                    { kind: 'grammar', id: 'simile', label: '비유 (seyyathāpi)' },
+                    { kind: 'grammar', id: 'present-participle', label: '현재분사 (gacchanto)' },
+                    { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' }],
 }
 
 export const LESSON_META: Record<string, LessonMeta> = {

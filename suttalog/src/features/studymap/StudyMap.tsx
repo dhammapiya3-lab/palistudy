@@ -98,8 +98,9 @@ function LessonCard({ id, p, isCurrent, cardRef, goal }: {
   const sections = p.started && !p.done ? getSections(id) : []
   const sectionsDone = sections.filter(s => s.done).length
   const curSection = sections.find(s => s.current)
-  const prereq = LESSON_PREREQ[id]
-  const showPrereq = prereq && !p.done && !isBasicDone(prereq.kind, prereq.id)
+  // 보면 좋은 기초 중 아직 안 본 첫째 것 하나만
+  const prereq = p.done ? undefined : (LESSON_PREREQ[id] ?? []).find(r => !isBasicDone(r.kind, r.id))
+  const showPrereq = !!prereq
 
   return (
     <div ref={cardRef} className="relative flex items-start gap-3 mb-2">
@@ -158,7 +159,7 @@ function LessonCard({ id, p, isCurrent, cardRef, goal }: {
 
         {(showPrereq || (p.done && isReciteLesson(id))) && (
           <div className="flex flex-wrap gap-x-3 px-3 pb-2.5 -mt-1">
-            {showPrereq && (
+            {prereq && (
               <button onClick={() => nav(`/learn/${prereq.kind}/${prereq.id}`)} className="text-[11px] py-1 text-left"
                 style={{ color: 'var(--color-text-secondary)' }}>
                 <span aria-hidden="true">🌱 </span>이 과 전에 보면 좋은 기초: <span className="font-semibold" style={{ color: 'var(--color-accent)' }}>{prereq.label} ›</span>
