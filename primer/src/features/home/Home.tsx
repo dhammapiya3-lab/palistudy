@@ -107,9 +107,10 @@ export default function Home() {
           제작: 혜통, 담마삐야
         </p>
         <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
-          원저 Lily de Silva, 『Pali Primer』(위빳사나 연구소 VRI 펴냄, 2008년 무료 전자책판)을 바탕으로<br />
-          백도수 편역 『빠알리 프라이머』(2024, 고요한소리)를 참고하여 법보시 학습용으로 엮음<br />
-          경전 읽기 문법은 새로 더한 내용
+          Lily de Silva, 『Pali Primer』(위빳사나 연구소 VRI 펴냄, 2008년 무료 전자책판)<br />
+          백도수 편역 『빠알리 프라이머』(2024, 고요한소리)<br />
+          위 법보시 교재를 바탕으로 법보시 학습용으로 엮음<br />
+          용어·번역은 이 앱에서 새로 다듬었고, 경전 읽기 문법은 새로 더한 내용
         </p>
         <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
           원서: <a href="https://www.vridhamma.org/node/361" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">VRI 사이트에서 무료로 읽기 ↗</a>
