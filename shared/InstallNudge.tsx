@@ -2,11 +2,11 @@
 // 바로 설치할 수 있는 기기(안드로이드 크롬·삼성 인터넷·컴퓨터 크롬/엣지)는 '지금 추가'로 설치 창을 띄우고,
 // 아이폰처럼 안 되는 기기는 따라 할 순서를 보여 준다. 설정에서 언제든 다시 할 수 있다고 함께 알린다.
 import { useEffect, useState } from 'react'
-import { canInstallDirectly, detectDevice, isRunningAsApp, onInstallChange, promptInstall } from './install-prompt'
+import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, onInstallChange, promptInstall } from './install-prompt'
 import { STEPS } from './install-steps'
 
-// 두 앱이 같은 사이트라 한 곳에서 보면 다른 앱에서는 다시 안 띄움
-const SEEN_KEY = 'ps-install-nudge-seen'
+// 두 앱은 따로 추가하므로 앱마다 한 번씩 띄움 (예: ps-install-nudge-seen-primer)
+const SEEN_KEY = 'ps-install-nudge-seen-' + (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] || 'home' : 'home')
 
 function alreadySeen(): boolean {
   try { return localStorage.getItem(SEEN_KEY) === '1' } catch { return true }
@@ -40,8 +40,8 @@ export default function InstallNudge() {
 
   const add = async () => {
     if (direct) {
-      await promptInstall()
-      close()
+      if (await promptInstall()) { close(); return }
+      setSteps(true) // 창이 안 떴거나 취소 → 직접 하는 순서를 보여 줌
       return
     }
     setSteps(true)
@@ -55,9 +55,9 @@ export default function InstallNudge() {
         className="w-full max-w-md rounded-3xl p-5 shadow-xl"
         style={{ backgroundColor: 'var(--color-surface)', color: 'var(--color-text)' }}
         onClick={e => e.stopPropagation()}>
-        <p id="install-nudge-title" className="text-lg font-bold">{pc ? '💻 앱으로 설치할까요?' : '📲 홈 화면에 추가할까요?'}</p>
+        <p id="install-nudge-title" className="text-lg font-bold">{pc ? '💻' : '📲'} ‘{currentAppName()}’를 {pc ? '앱으로 설치할까요?' : '홈 화면에 추가할까요?'}</p>
         <p className="text-sm mt-2 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-          {where}에 아이콘을 만들어 두면 앱처럼 한 번에 열 수 있어요.
+          {where}에 아이콘을 만들어 두면 앱처럼 한 번에 열 수 있어요. 빠알리 프라이머와 경전으로 배우기는 따로따로 추가해요.
         </p>
         {steps && (
           <ol className="mt-3 space-y-1.5 text-sm list-decimal list-inside">

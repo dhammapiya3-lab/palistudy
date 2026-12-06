@@ -30,10 +30,22 @@ export async function promptInstall(): Promise<boolean> {
   if (!saved) return false
   const ev = saved
   saved = null // 한 번 쓴 신호는 다시 못 씀
-  await ev.prompt()
-  const { outcome } = await ev.userChoice
   notify()
-  return outcome === 'accepted'
+  try {
+    await ev.prompt()
+    const { outcome } = await ev.userChoice
+    return outcome === 'accepted'
+  } catch {
+    return false // 창이 안 뜨면 따라 할 순서를 보여 주도록 false
+  }
+}
+
+/** 지금 앱 이름 — 두 앱이 한 사이트에 있어 각각 따로 추가하므로 안내에 이름을 넣음 */
+export function currentAppName(): string {
+  if (typeof window === 'undefined') return '이 앱'
+  if (window.location.pathname.startsWith('/primer')) return '빠알리 프라이머'
+  if (window.location.pathname.startsWith('/suttalog')) return '경전으로 배우기'
+  return '빠알리어 공부'
 }
 
 /** 신호가 바뀔 때 알림 받기 — 되돌려 주는 함수로 해제 */
