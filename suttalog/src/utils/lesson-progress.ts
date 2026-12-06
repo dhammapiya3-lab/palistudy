@@ -10,23 +10,23 @@
 import { LESSON_ORDER, LESSON_META } from './lessons-meta'
 
 export const RAW_TOTALS: Record<string, number> = {
-  'namo': 13,
-  'trisarana': 32,
-  'pancasila': 43,
-  'tisarana-guna': 55,
-  'sn45-8': 193,
-  'mangala': 162,
-  'sn56-11': 314,
-  'metta': 116,
-  'sn22-59': 200,
-  'ratana': 229,
-  'mn10': 1008,
+  'namo': 15,
+  'trisarana': 36,
+  'pancasila': 60,
+  'tisarana-guna': 101,
+  'sn45-8': 300,
+  'mangala': 258,
+  'sn56-11': 525,
+  'metta': 223,
+  'sn22-59': 326,
+  'ratana': 357,
+  'mn10': 1653,
 }
 
 /** 과마다 낱말 카드(teach) 수 — '배운 낱말 n / 약 m' 표시용 */
 export const TEACH_TOTALS: Record<string, number> = {
-  'namo': 5, 'trisarana': 15, 'pancasila': 25, 'tisarana-guna': 39, 'sn45-8': 155, 'mangala': 137,
-  'sn56-11': 223, 'metta': 93, 'sn22-59': 157, 'ratana': 194, 'mn10': 808,
+  'namo': 7, 'trisarana': 19, 'pancasila': 42, 'tisarana-guna': 85, 'sn45-8': 262, 'mangala': 233,
+  'sn56-11': 434, 'metta': 200, 'sn22-59': 283, 'ratana': 322, 'mn10': 1453,
 }
 
 /** 한 단계에 드는 평균 시간(초) — 분량 표시용 어림값 */
