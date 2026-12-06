@@ -38,4 +38,5 @@ cd suttalog && npm install && npm run dev   # http://localhost:3022/suttalog/
 - 예외: `share/pali-tts/`(빠알리어 발음 규칙)는 그 폴더의 LICENSE 대로 MIT 입니다.
 - 바탕 자료의 저작권은 각 저작권자에게 있습니다.
   - 빠알리 프라이머: 원저 Lily de Silva, 『Pali Primer』, 위빳사나 연구소(VRI) 펴냄 — 2008년 무료 전자책판을 바탕으로 법보시 학습용으로 엮음 (경전 읽기 문법은 새로 더한 내용)
+    — 바탕으로 삼은 2008년 판 PDF: [`primer/source/`](primer/source/)
   - 경전으로 배우기: 빠알리 원문은 미얀마 제6차 결집본(VRI)
