@@ -28,6 +28,7 @@ VOICES = {
     'te0': ('te-IN-MohanNeural', 'telugu_raw', '텔루구어 (보정 전)'),
     'te_f': ('te-IN-ShrutiNeural', 'telugu_ph', '텔루구어 여 (Shruti) · 내 서재의 여성 목소리'),
     'si': ('si-LK-SameeraNeural', 'sinhala', '싱할라어 (스리랑카)'),
+    'kn_f': ('kn-IN-SapnaNeural', 'kannada', '칸나다어 여 (Sapna) · 경전으로 배우기 낱글자 카드(a-)의 여성 녹음'),
 }
 
 # 메모에 적힌 문제 단어 + 자주 듣는 문장
