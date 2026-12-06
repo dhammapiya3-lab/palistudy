@@ -136,4 +136,43 @@ export const READING_DATA: Record<string, {
       },
     ],
   },
+  'dukkha-sacca': {
+    title: 'SN 56.11 괴로움의 성스러운 진리',
+    source: 'Saṃyutta Nikāya 56.11 초전법륜경',
+    segments: [
+      {
+        pali: 'Idaṃ kho pana, bhikkhave, dukkhaṃ ariyasaccaṃ –',
+        wordByWord: [
+          { word: 'Idaṃ', meaning: '이것이 (지시대명사 중성 주격)' },
+          { word: 'kho pana', meaning: '참으로, 그런데 (불변화사)' },
+          { word: 'bhikkhave', meaning: '비구들이여 (호격 복수)' },
+          { word: 'dukkhaṃ', meaning: '괴로움 (중성 주격)' },
+          { word: 'ariyasaccaṃ', meaning: '성스러운 진리 (복합어 ariya + sacca, 중성 주격)' },
+        ],
+        translation: '비구들이여, 이것이 괴로움의 성스러운 진리이다 —',
+      },
+      {
+        pali: 'jātipi dukkhā, jarāpi dukkhā, byādhipi dukkho, maraṇampi dukkhaṃ,',
+        wordByWord: [
+          { word: 'jātipi', meaning: '태어남도 (jāti 여성 주격 + pi)' },
+          { word: 'dukkhā', meaning: '괴로운 (형용사, jāti·jarā에 맞춘 여성 주격)' },
+          { word: 'jarāpi', meaning: '늙음도 (jarā 여성 주격 + pi)' },
+          { word: 'byādhipi', meaning: '병도 (byādhi 남성 주격 + pi)' },
+          { word: 'dukkho', meaning: '괴로운 (byādhi에 맞춘 남성 주격)' },
+          { word: 'maraṇampi', meaning: '죽음도 (maraṇaṃ 중성 주격 + pi, ṃ → m)' },
+          { word: 'dukkhaṃ', meaning: '괴로운 (maraṇa에 맞춘 중성 주격)' },
+        ],
+        translation: '태어남도 괴로움이고, 늙음도 괴로움이고, 병도 괴로움이고, 죽음도 괴로움이다.',
+      },
+      {
+        pali: 'saṃkhittena pañcupādānakkhandhā dukkhā.',
+        wordByWord: [
+          { word: 'saṃkhittena', meaning: '간추려 말하면 (과거분사 도구격, 부사처럼 쓰임)' },
+          { word: 'pañcupādānakkhandhā', meaning: '다섯 가지 취착의 무더기 (pañca + upādāna + khandhā, 주격 복수)' },
+          { word: 'dukkhā', meaning: '괴로운 (남성 주격 복수)' },
+        ],
+        translation: '간추려 말하면 다섯 가지 취착의 무더기가 괴로움이다.',
+      },
+    ],
+  },
 }

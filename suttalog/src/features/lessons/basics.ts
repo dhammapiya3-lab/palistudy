@@ -43,16 +43,22 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'declension-a', title: '남성 -a 어간 8격', desc: 'buddha의 격변화표' },
       { kind: 'grammar', id: 'declension-neuter-a', title: '중성 -a 어간 (citta)', desc: '주격 = 목적격 · Dhp 35' },
       { kind: 'grammar', id: 'declension-fem-aa', title: '여성 -ā 어간 (vedanā)', desc: '-āya 하나가 다섯 격 · DN 22' },
+      { kind: 'grammar', id: 'declension-i-u', title: '남성 -i · -u 어간 (aggi, bhikkhu)', desc: 'bhikkhave는 어디서 왔을까 · Dhp 202' },
+      { kind: 'grammar', id: 'declension-fem-i', title: '여성 -i · -ī 어간 (jāti)', desc: 'jātipi dukkhā · SN 56.11' },
       { kind: 'grammar', id: 'pronouns', title: '인칭대명사 (ahaṃ, tvaṃ, so)', desc: 'Evaṃ me sutaṃ의 me' },
     ],
   },
   {
-    id: '5', title: '동사 활용', icon: '🏃', desc: '현재·명령·과거·절대분사', source: '빠알리 문법',
+    id: '5', title: '동사 활용', icon: '🏃', desc: '시제·분사·명령', source: '빠알리 문법',
     lessons: [
       { kind: 'grammar', id: 'present', title: '현재시제 활용', desc: 'gacchati, passati, karoti' },
       { kind: 'grammar', id: 'imperative', title: '명령형·원망형 (bhavantu, hontu)', desc: '자애경 Khp 9' },
       { kind: 'grammar', id: 'aorist', title: '과거형 (avoca, āmantesi)', desc: 'Bhagavā etadavoca' },
+      { kind: 'grammar', id: 'future', title: '미래형 (desessāmi)', desc: '-issati: ~할 것이다 · MN 1' },
+      { kind: 'grammar', id: 'past-participle', title: '과거분사 (suta, kata)', desc: 'Svākkhāto bhagavatā dhammo' },
+      { kind: 'grammar', id: 'present-participle', title: '현재분사 (gacchanto)', desc: '~하면서 · 대념처경' },
       { kind: 'grammar', id: 'absolutive', title: '절대분사 (-tvā: ~하고서)', desc: 'upasaṅkamitvā … nisīdi' },
+      { kind: 'grammar', id: 'tabba-tum', title: '미래수동분사(의무분사)·부정사', desc: '-tabba ~해야 할 · -tuṃ ~하려고' },
     ],
   },
   {
@@ -60,6 +66,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
     lessons: [
       { kind: 'reading', id: 'evam', title: '"Evaṃ me sutaṃ" 공식', desc: '경전 서두 정형구 분석' },
       { kind: 'reading', id: 'sn56-11', title: 'SN 56.11 초전법륜경 첫 부분', desc: '사성제 첫 설법 독해' },
+      { kind: 'reading', id: 'dukkha-sacca', title: 'SN 56.11 괴로움의 성스러운 진리', desc: 'jātipi dukkhā …' },
       { kind: 'reading', id: 'bhikkhavo', title: '"Bhikkhavo" 비구들을 부르는 정형구', desc: 'MN 1 등 많은 경의 첫머리' },
       { kind: 'reading', id: 'dhp183', title: 'Dhp 183 모든 부처님의 가르침', desc: 'Sabbapāpassa akaraṇaṃ' },
     ],

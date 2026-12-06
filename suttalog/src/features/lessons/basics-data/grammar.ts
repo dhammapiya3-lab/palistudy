@@ -1,7 +1,9 @@
-// 문법 학습 데이터 — GrammarLesson.tsx에서 씀. 추가 과는 grammar-decl·verb·sentence.ts에 나눠 둠 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
+// 문법 학습 데이터 — GrammarLesson.tsx에서 씀. 추가 과는 grammar-decl·decl2·verb·verb2·sentence.ts에 나눠 둠 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
 import { GRAMMAR_DECL } from './grammar-decl'
 import { GRAMMAR_VERB } from './grammar-verb'
 import { GRAMMAR_SENTENCE } from './grammar-sentence'
+import { GRAMMAR_VERB2 } from './grammar-verb2'
+import { GRAMMAR_DECL2 } from './grammar-decl2'
 export type CheckQ = { q: string; options: string[]; answer: number; explain: string }
 
 export type GrammarLessonData = {
@@ -121,5 +123,5 @@ const GRAMMAR_BASE: Record<string, GrammarLessonData> = {
 
 // 나눠 둔 추가 과를 한데 모음
 export const GRAMMAR_DATA: Record<string, GrammarLessonData> = {
-  ...GRAMMAR_BASE, ...GRAMMAR_DECL, ...GRAMMAR_VERB, ...GRAMMAR_SENTENCE,
+  ...GRAMMAR_BASE, ...GRAMMAR_DECL, ...GRAMMAR_VERB, ...GRAMMAR_SENTENCE, ...GRAMMAR_VERB2, ...GRAMMAR_DECL2,
 }
