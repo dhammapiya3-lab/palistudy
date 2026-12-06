@@ -111,7 +111,7 @@ export default function Home() {
           2008년 무료 전자책판을 바탕으로 법보시 학습용으로 엮음 · 경전 읽기 문법은 새로 더한 내용
         </p>
         <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
-          원서 무료 PDF: <a href="https://www.vridhamma.org/system/files/free-books/E36-%20Pali%20Primer%20Lily%20de%20Silva%20-English.pdf" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">VRI 사이트에서 받기 ↗</a>
+          원서: <a href="https://www.vridhamma.org/node/361" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">VRI 사이트에서 무료로 읽기 ↗</a>
         </p>
         <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
           의견·오류 알리기: <a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a>
