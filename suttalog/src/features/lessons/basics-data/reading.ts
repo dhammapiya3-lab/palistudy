@@ -1,8 +1,12 @@
-// 경전 독해 학습 데이터 — ReadingLesson.tsx에서 씀 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
-export const READING_DATA: Record<string, {
+// 경전 독해 학습 데이터 — ReadingLesson.tsx에서 씀. 추가 과는 reading2.ts에 나눠 둠 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
+import { READING_DATA2 } from './reading2'
+
+export type ReadingLessonData = {
   title: string; source: string;
   segments: { pali: string; wordByWord: { word: string; meaning: string }[]; translation: string }[];
-}> = {
+}
+
+const READING_BASE: Record<string, ReadingLessonData> = {
   evam: {
     title: '"Evaṃ me sutaṃ" 경전 서두 정형구',
     source: '모든 경전의 첫 구절',
@@ -176,3 +180,6 @@ export const READING_DATA: Record<string, {
     ],
   },
 }
+
+// 나눠 둔 추가 과를 한데 모음
+export const READING_DATA: Record<string, ReadingLessonData> = { ...READING_BASE, ...READING_DATA2 }

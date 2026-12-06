@@ -32,7 +32,7 @@ export function isReciteLesson(id: string): boolean {
 
 /** 이 과 전에 보면 좋은 기초 다지기 레슨 (학습맵 카드에 연결 표시) */
 export const LESSON_PREREQ: Record<string, { kind: 'grammar' | 'reading'; id: string; label: string }> = {
-  'namo':          { kind: 'grammar', id: 'declension-a', label: '격변화' },
+  'namo':          { kind: 'grammar', id: 'declension-ant', label: '-ant 어간 (bhagavato)' },
   'trisarana':     { kind: 'grammar', id: 'nom-acc', label: '주격과 목적격' },
   'pancasila':     { kind: 'grammar', id: 'declension-a', label: '격변화' },
   'tisarana-guna': { kind: 'grammar', id: 'declension-a', label: '격변화' },
@@ -41,7 +41,7 @@ export const LESSON_PREREQ: Record<string, { kind: 'grammar' | 'reading'; id: st
   'ratana':        { kind: 'grammar', id: 'declension-a', label: '격변화' },
   'sn45-8':        { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
   'sn56-11':       { kind: 'reading', id: 'sn56-11', label: '초전법륜경 첫 부분 독해' },
-  'sn22-59':       { kind: 'grammar', id: 'present', label: '동사 활용' },
+  'sn22-59':       { kind: 'grammar', id: 'question', label: '의문문과 인용' },
   'mn10':          { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
 }
 
