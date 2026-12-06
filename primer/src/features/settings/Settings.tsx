@@ -319,7 +319,7 @@ export default function Settings() {
                 {/* 교재 출처 안내 */}
                 <div className="flex justify-between gap-3">
                   <span className="shrink-0" style={{ color: 'var(--color-text-secondary)' }}>교재</span>
-                  <span className="text-right">원저 Lily de Silva, 『Pali Primer』<br />위빳사나 연구소(VRI) 펴냄<br />백도수 편역 『빠알리 프라이머』(2024, 고요한소리)(편역자 허락)와<br />2008년 무료 전자책판을 바탕으로 법보시 학습용으로 엮음<br />용어·번역은 이 앱에서 새로 다듬었고,<br />경전 읽기 문법은 새로 더한 내용</span>
+                  <span className="text-right">원저 Lily de Silva, 『Pali Primer』(위빳사나 연구소 VRI 펴냄, 2008년 무료 전자책판)을 바탕으로<br />백도수 편역 『빠알리 프라이머』(2024, 고요한소리)를 참고하여 법보시 학습용으로 엮음<br />경전 읽기 문법은 새로 더한 내용</span>
                 </div>
                 <p className="flex justify-between gap-3"><span style={{ color: 'var(--color-text-secondary)' }}>원서</span><a href="https://www.vridhamma.org/node/361" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">VRI 사이트에서 무료로 읽기 ↗</a></p>
                 <p className="flex justify-between"><span style={{ color: 'var(--color-text-secondary)' }}>제작</span><span>혜통, 담마삐야</span></p>
