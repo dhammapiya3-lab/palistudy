@@ -1,4 +1,4 @@
-// 기초 단어 추가 과 — 서수, 오온 (vocab.ts의 VOCAB_DATA에 합쳐짐)
+// 기초 단어 추가 과 — 서수, 오온, 때·곳을 나타내는 낱말 (vocab.ts의 VOCAB_DATA에 합쳐짐)
 // 예문은 경전 과(VRI 6차 결집본 대조 완료)에 들어 있는 문장에서 가져옴
 import type { VocabLessonData } from './vocab'
 
@@ -32,6 +32,24 @@ export const VOCAB_DATA2: Record<string, VocabLessonData> = {
       { pali: 'saṅkhāra', ko: '형성, 행(行)', grammar: '남성명사 — 오온에서는 보통 복수 saṅkhārā; saṅkhāresu 형성들에 대해', ipa: '/sɐŋ.kʰaː.rɐ/', root: 'saṃ + √kar (함께 만들다)' },
       { pali: 'viññāṇa', ko: '의식, 식(識)', grammar: '중성명사 — viññāṇasmiṃ 의식에 대해 (처소격)', ipa: '/ʋiɲ.ɲaː.ɳɐ/', root: 'vi + √ñā (알다)' },
       { pali: 'anattā', ko: '무아, 자아 아님', grammar: '남성명사 (an- 부정 + attā)', ipa: '/ɐ.nɐt.taː/' },
+    ],
+  },
+  'time-place': {
+    title: '때·곳을 나타내는 낱말 (idha, tatra, yadā, atha …)',
+    source: 'Dhammapada 277 (Dhp 277)',
+    sourceVerse: '‘‘Sabbe saṅkhārā aniccā’’ti, yadā paññāya passati;\nAtha nibbindati dukkhe, esa maggo visuddhiyā.',
+    sourceKo: '‘모든 형성된 것은 무상하다’고 지혜로 볼 때,\n그때 괴로움에 대해 싫어하여 떠난다. 이것이 청정에 이르는 길이다.',
+    words: [
+      { pali: 'yadā', ko: '~할 때', grammar: '불변화사 (때) — 뒤의 atha·tadā(그때)와 짝을 이룸 (Dhp 277)', ipa: '/jɐ.daː/' },
+      { pali: 'atha', ko: '그때, 그러면, 그리고', grammar: '불변화사 — atha kho: 그런데 그때 (경의 이야기 이어 가기)', ipa: '/ɐ.tʰɐ/' },
+      { pali: 'idha', ko: '여기에서, 이 세상에서, 이 가르침에서', grammar: '불변화사 (곳) — Idha, bhikkhave, bhikkhu … 비구들이여, 여기 비구가 … (DN 16)', ipa: '/i.dʰɐ/' },
+      { pali: 'tatra', ko: '거기에서', grammar: '불변화사 (곳) — Tatra kho bhagavā bhikkhū āmantesi 거기서 세존께서 비구들을 부르셨다 (MN 1)', ipa: '/tɐ.trɐ/' },
+      { pali: 'tattha', ko: '거기에서', grammar: '불변화사 (곳) — tatra와 같은 뜻 · Na hi tattha kasi atthi 거기에는 농사가 없다 (Khp 7)', ipa: '/tɐt.tʰɐ/' },
+      { pali: 'ettha', ko: '여기에서, 이것에서', grammar: '불변화사 (곳) — Catūsu ariyasaccesu – ettha paññindriyaṃ daṭṭhabbaṃ 네 가지 성스러운 진리, 여기서 지혜의 기능을 보아야 한다 (SN 48.8)', ipa: '/et.tʰɐ/' },
+      { pali: 'sabbattha', ko: '어디서나, 모든 곳에서', grammar: '불변화사 (곳) — sabba + -ttha · Sabbattha sotthiṃ gacchanti (Khp 5)', ipa: '/sɐb.bɐt.tʰɐ/' },
+      { pali: 'kudācanaṃ', ko: '언제라도 (na와 함께: 결코 ~않다)', grammar: '불변화사 (때) — sammantīdha kudācanaṃ 이 세상에서 결코 그치지 않는다 (Dhp 5)', ipa: '/ku.daː.tɕɐ.nɐŋ/' },
+      { pali: 'dūre', ko: '멀리에', grammar: '처소격이 부사로 굳은 말 — yaṃ dūre santike vā 멀리 있든 가까이 있든 (SN 22.59)', ipa: '/duː.reː/' },
+      { pali: 'santike', ko: '가까이에', grammar: '처소격이 부사로 굳은 말 — dūre와 짝 (SN 22.59)', ipa: '/sɐn.ti.keː/' },
     ],
   },
 }
