@@ -19,6 +19,8 @@ import { GRAMMAR_DECL5 } from './grammar-decl5'
 import { GRAMMAR_SENTENCE6 } from './grammar-sentence6'
 import { GRAMMAR_DECL6 } from './grammar-decl6'
 import { GRAMMAR_SENTENCE7 } from './grammar-sentence7'
+import { GRAMMAR_DECL7 } from './grammar-decl7'
+import { GRAMMAR_VERB7 } from './grammar-verb7'
 export type CheckQ = { q: string; options: string[]; answer: number; explain: string }
 
 export type GrammarLessonData = {
@@ -144,4 +146,5 @@ export const GRAMMAR_DATA: Record<string, GrammarLessonData> = {
   ...GRAMMAR_SENTENCE4, ...GRAMMAR_VERB5,
   ...GRAMMAR_CASE, ...GRAMMAR_SENTENCE5, ...GRAMMAR_VERB6,
   ...GRAMMAR_DECL5, ...GRAMMAR_SENTENCE6, ...GRAMMAR_DECL6, ...GRAMMAR_SENTENCE7,
+  ...GRAMMAR_DECL7, ...GRAMMAR_VERB7,
 }
