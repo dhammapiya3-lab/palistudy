@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
+import './shared/install-prompt' // 홈 화면에 추가 신호를 앱 시작 때 붙잡아 둠
 import { startVersionCheck } from './utils/version-check'
 import { applyFontSize } from './utils/font-size'
 import { applyTheme } from './utils/theme'

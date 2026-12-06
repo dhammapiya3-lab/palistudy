@@ -8,6 +8,7 @@ import { setVoiceGender, stopPali } from '../../utils/pali-tts'
 import { readVoiceGender } from '../../shared/voice-setting'
 import type { VoiceGender } from '../../shared/pali-voice'
 import LibraryLogin from '../../shared/LibraryLogin'
+import InstallApp from '../../shared/InstallApp'
 import { useSyncStatusText } from '../../shared/useSyncStatus'
 import { syncStatus } from '../../utils/sync'
 
@@ -217,6 +218,7 @@ export default function Settings() {
         <section>
           <h2 className={sectionTitle} style={sectionTitleStyle}>도움말 · 오프라인</h2>
           <div className="space-y-3">
+            <InstallApp />
             <SettingRow
               icon={<span>🪷</span>}
               title="처음 안내 다시 보기"

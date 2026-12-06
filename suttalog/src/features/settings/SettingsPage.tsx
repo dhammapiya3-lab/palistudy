@@ -12,6 +12,7 @@ import { getSavedTheme, isDarkTheme, setTheme, type ThemeSetting } from '../../u
 import { isEasyMode, setEasyMode } from '../../utils/easy-mode'
 import { isPrefetchEnabled, setPrefetchEnabled } from './offline-prefetch'
 import LibraryLogin from '../../shared/LibraryLogin'
+import InstallApp from '../../shared/InstallApp'
 import { useNavigate } from 'react-router-dom'
 import { HELP, exportData, importData } from './study-data'
 
@@ -324,6 +325,7 @@ export default function SettingsPage() {
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>도움말 · 오프라인</h2>
         <div className="space-y-3">
+          <InstallApp />
           <SettingRow icon="🪷" title="처음 안내 다시 보기" desc="앱 소개·공부 방법·하루 목표 안내를 다시 봐요 (진도는 그대로)"
             onClick={replayOnboarding} right={chevron} />
           <SettingRow icon="📥" title="모든 과 미리 받아 두기"

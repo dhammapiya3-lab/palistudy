@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import './shared/install-prompt' // 홈 화면에 추가 신호를 앱 시작 때 붙잡아 둠
 import { runMigrations } from './utils/migrate'
 import { applySavedDisplayPrefs } from './utils/display-prefs'
 import { applyTheme } from './utils/theme'
