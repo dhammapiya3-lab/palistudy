@@ -37,6 +37,15 @@ export function canInstallDirectly(): boolean {
   return saved !== null
 }
 
+/** 누른 때 신호가 아직 없으면 ms 동안 기다려 봄 (신호가 늦게 오는 브라우저) — 오면 true */
+export function waitForInstall(ms = 2000): Promise<boolean> {
+  if (saved) return Promise.resolve(true)
+  return new Promise(resolve => {
+    const t = window.setTimeout(() => { off(); resolve(saved !== null) }, ms)
+    const off = onInstallChange(() => { if (saved) { window.clearTimeout(t); off(); resolve(true) } })
+  })
+}
+
 /** 설치 창 띄우기 — 설치했으면 true */
 export async function promptInstall(): Promise<boolean> {
   if (!saved) return false

@@ -2,7 +2,7 @@
 // 바로 설치할 수 있는 기기(안드로이드 크롬·삼성 인터넷·컴퓨터 크롬/엣지)는 '지금 추가'로 설치 창을 띄우고,
 // 아이폰처럼 안 되는 기기는 따라 할 순서를 보여 준다. 설정에서 언제든 다시 할 수 있다고 함께 알린다.
 import { useEffect, useState } from 'react'
-import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, nudgeState, onInstallChange, promptInstall, setNudgeState } from './install-prompt'
+import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, nudgeState, onInstallChange, promptInstall, setNudgeState, waitForInstall } from './install-prompt'
 import { STEPS } from './install-steps'
 
 // 학습 화면 한가운데서는 띄우지 않음 (다음 기회로)
@@ -10,13 +10,12 @@ const onLearnScreen = () => /\/(learn|lesson|recite)/.test(window.location.pathn
 
 export default function InstallNudge() {
   const [show, setShow] = useState(false)
-  const [direct, setDirect] = useState(canInstallDirectly)
   const [steps, setSteps] = useState(false)
   const device = detectDevice()
   const pc = device === 'desktop'
 
   // 언제 띄울지:
-  //  - 바로 설치되는 브라우저(크롬·엣지·삼성 인터넷 등)는 '설치할 수 있음' 신호가 온 뒤에만 → 늘 '지금 추가' 단추
+  //  - 바로 설치되는 브라우저(크롬·엣지·삼성 인터넷 등)는 '설치할 수 있음' 신호가 온 뒤에만 (단추는 어느 기기든 '지금 추가')
   //    (신호가 안 오는 곳은 이미 설치했거나 설치가 안 되는 브라우저라 띄우지 않음 — 설정에서 순서를 볼 수 있음)
   //  - 신호를 보내지 않는 아이폰·카카오톡 등 앱 안 브라우저는 따라 할 순서와 함께 띄움
   //  - 처음 오신 분 한 번, 설치했다가 지운 뒤 다시 신호가 오면 한 번 더
@@ -27,7 +26,6 @@ export default function InstallNudge() {
     const tryShow = () => {
       const st = nudgeState()
       const ok = canInstallDirectly()
-      setDirect(ok)
       if (signalDevice && !ok) return // 신호가 올 때까지 기다림
       const again = st === 'installed' && ok
       if ((st !== null && !again) || onLearnScreen()) return
@@ -42,13 +40,11 @@ export default function InstallNudge() {
   if (!show) return null
   const close = () => setShow(false)
 
+  // 단추는 어느 기기든 늘 '지금 추가' (운영자 결정 2026-12-06 — 법보시 도서관과 같게)
+  // 누르면 신호가 있으면(없으면 2초까지 기다려) 바로 설치 창, 끝내 없으면(아이폰·이미 설치함) 따라 할 순서
   const add = async () => {
-    if (direct) {
-      if (await promptInstall()) { close(); return }
-      setSteps(true) // 창이 안 떴거나 취소 → 직접 하는 순서를 보여 줌
-      return
-    }
-    setSteps(true)
+    if (await waitForInstall(2000) && await promptInstall()) { close(); return }
+    setSteps(true) // 창이 안 떴거나 취소 → 직접 하는 순서를 보여 줌
   }
 
   const where = pc ? '바탕화면·작업 표시줄' : '휴대폰 첫 화면'
@@ -72,14 +68,15 @@ export default function InstallNudge() {
           나중에 하셔도 돼요. <b>설정 → 도움말 · 오프라인 → ‘홈 화면에 추가’</b>에서 언제든 할 수 있어요.
         </p>
         <div className="flex gap-2 mt-4">
-          <button onClick={close} className="flex-1 py-3 rounded-2xl text-sm font-semibold"
-            style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text-secondary)' }}>
+          {/* '나중에'도 '지금 추가'와 같은 크기·같은 굵기 (운영자 결정 2026-12-06) */}
+          <button onClick={close} className="flex-1 py-3 rounded-2xl text-base font-bold"
+            style={{ backgroundColor: 'var(--color-surface)', color: 'var(--color-text)', border: '1px solid var(--color-border)' }}>
             {steps ? '닫기' : '나중에'}
           </button>
           {!steps && (
-            <button onClick={add} className="flex-1 py-3 rounded-2xl text-sm font-bold text-white"
-              style={{ backgroundColor: 'var(--color-primary-dark)' }}>
-              {direct ? '지금 추가' : '방법 보기'}
+            <button onClick={add} className="flex-1 py-3 rounded-2xl text-base font-bold text-white"
+              style={{ backgroundColor: 'var(--color-primary-dark)', border: '1px solid var(--color-primary-dark)' }}>
+              지금 추가
             </button>
           )}
         </div>
