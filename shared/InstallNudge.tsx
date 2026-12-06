@@ -1,0 +1,85 @@
+// 처음 오신 분께 한 번만 띄우는 '홈 화면에 추가' 안내 — 두 앱 공용
+// 바로 설치할 수 있는 기기(안드로이드 크롬·삼성 인터넷·컴퓨터 크롬/엣지)는 '지금 추가'로 설치 창을 띄우고,
+// 아이폰처럼 안 되는 기기는 따라 할 순서를 보여 준다. 설정에서 언제든 다시 할 수 있다고 함께 알린다.
+import { useEffect, useState } from 'react'
+import { canInstallDirectly, detectDevice, isRunningAsApp, onInstallChange, promptInstall } from './install-prompt'
+import { STEPS } from './install-steps'
+
+// 두 앱이 같은 사이트라 한 곳에서 보면 다른 앱에서는 다시 안 띄움
+const SEEN_KEY = 'ps-install-nudge-seen'
+
+function alreadySeen(): boolean {
+  try { return localStorage.getItem(SEEN_KEY) === '1' } catch { return true }
+}
+function markSeen() {
+  try { localStorage.setItem(SEEN_KEY, '1') } catch { /* 저장이 막힌 브라우저는 그냥 넘어감 */ }
+}
+
+export default function InstallNudge() {
+  const [show, setShow] = useState(false)
+  const [direct, setDirect] = useState(canInstallDirectly)
+  const [steps, setSteps] = useState(false)
+  const device = detectDevice()
+  const pc = device === 'desktop'
+
+  useEffect(() => onInstallChange(() => setDirect(canInstallDirectly())), [])
+
+  // 앱이 뜨고 잠시 뒤에 띄움 (학습 화면 한가운데서는 띄우지 않고 다음 기회로)
+  useEffect(() => {
+    if (alreadySeen() || isRunningAsApp()) return
+    const t = window.setTimeout(() => {
+      if (/\/(learn|lesson|recite)/.test(window.location.pathname + window.location.hash)) return
+      setShow(true)
+      markSeen()
+    }, 2500)
+    return () => window.clearTimeout(t)
+  }, [])
+
+  if (!show) return null
+  const close = () => setShow(false)
+
+  const add = async () => {
+    if (direct) {
+      await promptInstall()
+      close()
+      return
+    }
+    setSteps(true)
+  }
+
+  const where = pc ? '바탕화면·작업 표시줄' : '휴대폰 첫 화면'
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-3"
+      style={{ backgroundColor: 'rgba(0,0,0,0.35)' }} onClick={close}>
+      <div role="dialog" aria-modal="true" aria-labelledby="install-nudge-title"
+        className="w-full max-w-md rounded-3xl p-5 shadow-xl"
+        style={{ backgroundColor: 'var(--color-surface)', color: 'var(--color-text)' }}
+        onClick={e => e.stopPropagation()}>
+        <p id="install-nudge-title" className="text-lg font-bold">{pc ? '💻 앱으로 설치할까요?' : '📲 홈 화면에 추가할까요?'}</p>
+        <p className="text-sm mt-2 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
+          {where}에 아이콘을 만들어 두면 앱처럼 한 번에 열 수 있어요.
+        </p>
+        {steps && (
+          <ol className="mt-3 space-y-1.5 text-sm list-decimal list-inside">
+            {STEPS[device].map((s, i) => <li key={i}>{s}</li>)}
+          </ol>
+        )}
+        <p className="text-xs mt-3 p-3 rounded-xl leading-relaxed" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text-secondary)' }}>
+          나중에 하셔도 돼요. <b>설정 → 도움말 · 오프라인 → ‘홈 화면에 추가’</b>에서 언제든 할 수 있어요.
+        </p>
+        <div className="flex gap-2 mt-4">
+          <button onClick={close} className="flex-1 py-3 rounded-2xl text-sm font-semibold"
+            style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text-secondary)' }}>
+            {steps ? '닫기' : '나중에'}
+          </button>
+          {!steps && (
+            <button onClick={add} className="flex-1 py-3 rounded-2xl text-sm font-bold text-white"
+              style={{ backgroundColor: 'var(--color-primary-dark)' }}>
+              {direct ? '지금 추가' : '방법 보기'}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

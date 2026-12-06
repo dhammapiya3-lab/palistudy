@@ -8,6 +8,7 @@ import MemoFab from './components/memo/MemoFab'
 import { migrateLocalMemos } from './utils/memo-cloud'
 import { getLessonTitle } from './utils/lessons-meta'
 import { initSyncOnStart } from './utils/sync'
+import InstallNudge from './shared/InstallNudge'
 
 // 홈 외의 화면은 필요할 때 불러옴(첫 로딩을 가볍게). 경전 데이터(약 2MB)는 경전 학습 화면을 열 때만 받음.
 const StudyMap = lazy(() => import('./features/studymap/StudyMap'))
@@ -105,6 +106,8 @@ export default function App() {
         </Routes>
       </Suspense>
       <MemoFab />
+      {/* 처음 오신 분께 한 번 '홈 화면에 추가' 안내 (첫 안내를 마친 뒤) */}
+      <InstallNudge />
     </BrowserRouter>
   )
 }

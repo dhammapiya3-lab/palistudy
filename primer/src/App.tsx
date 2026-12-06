@@ -9,6 +9,7 @@ import Settings from './features/settings/Settings'
 import BottomNav from './components/BottomNav'
 import MemoFab from './components/MemoFab'
 import UpdateBanner from './components/UpdateBanner'
+import InstallNudge from './shared/InstallNudge'
 import { initSyncIfSignedIn } from './utils/sync'
 import { schedulePrefetch } from './features/settings/offline-prefetch'
 
@@ -56,6 +57,8 @@ export default function App() {
       </Suspense>
       <BottomNav />
       <MemoFab />
+      {/* 처음 오신 분께 한 번 '홈 화면에 추가' 안내 */}
+      <InstallNudge />
     </div>
   )
 }
