@@ -56,4 +56,84 @@ export const READING_DATA: Record<string, {
       },
     ],
   },
+  bhikkhavo: {
+    title: '"Bhikkhavo" 비구들을 부르는 정형구',
+    source: 'Majjhima Nikāya 1 (MN 1) 등 많은 경',
+    segments: [
+      {
+        pali: 'Tatra kho bhagavā bhikkhū āmantesi – ‘‘bhikkhavo’’ti.',
+        wordByWord: [
+          { word: 'Tatra', meaning: '그곳에서, 그때 (부사)' },
+          { word: 'kho', meaning: '참으로 (강조, 흔히 옮기지 않음)' },
+          { word: 'bhagavā', meaning: '세존께서 (주격)' },
+          { word: 'bhikkhū', meaning: '비구들을 (목적격 복수)' },
+          { word: 'āmantesi', meaning: '부르셨다 (과거형 3인칭 단수)' },
+          { word: 'bhikkhavo', meaning: '비구들이여 (호격 복수)' },
+          { word: '’ti (iti)', meaning: '~라고 (인용 끝맺음)' },
+        ],
+        translation: '그때 세존께서 비구들을 부르셨다. "비구들이여!"라고.',
+      },
+      {
+        pali: '‘‘Bhadante’’ti te bhikkhū bhagavato paccassosuṃ.',
+        wordByWord: [
+          { word: 'Bhadante', meaning: '존자시여 (호격)' },
+          { word: '’ti (iti)', meaning: '~라고' },
+          { word: 'te', meaning: '그 (지시대명사, 남성 주격 복수)' },
+          { word: 'bhikkhū', meaning: '비구들은 (주격 복수)' },
+          { word: 'bhagavato', meaning: '세존께 (여격 단수)' },
+          { word: 'paccassosuṃ', meaning: '대답하였다 (과거형 3인칭 복수)' },
+        ],
+        translation: '"존자시여!"라고 그 비구들은 세존께 대답하였다.',
+      },
+      {
+        pali: 'Bhagavā etadavoca –',
+        wordByWord: [
+          { word: 'Bhagavā', meaning: '세존께서 (주격)' },
+          { word: 'etad (etaṃ)', meaning: '이것을 (목적격)' },
+          { word: 'avoca', meaning: '말씀하셨다 (과거형 3인칭 단수)' },
+        ],
+        translation: '세존께서 이렇게 말씀하셨다.',
+      },
+    ],
+  },
+  dhp183: {
+    title: 'Dhp 183 칠불통계게 (모든 부처님의 가르침)',
+    source: 'Dhammapada 183',
+    segments: [
+      {
+        pali: 'Sabbapāpassa akaraṇaṃ,',
+        wordByWord: [
+          { word: 'Sabbapāpassa', meaning: '모든 악의 (복합어, 소유격) = sabba(모든) + pāpa(악)' },
+          { word: 'akaraṇaṃ', meaning: '행하지 않음 (a- 부정 + karaṇa 행함, 주격)' },
+        ],
+        translation: '모든 악을 행하지 않고,',
+      },
+      {
+        pali: 'kusalassa upasampadā;',
+        wordByWord: [
+          { word: 'kusalassa', meaning: '유익함(선)의 (소유격)' },
+          { word: 'upasampadā', meaning: '갖춤, 이룸 (여성명사 주격)' },
+        ],
+        translation: '선(善)을 갖추며,',
+      },
+      {
+        pali: 'Sacittapariyodapanaṃ,',
+        wordByWord: [
+          { word: 'sa', meaning: '자기의 (복합어 앞 낱말)' },
+          { word: 'citta', meaning: '마음' },
+          { word: 'pariyodapanaṃ', meaning: '깨끗이 함 (중성명사 주격)' },
+        ],
+        translation: '자기 마음을 깨끗이 하는 것,',
+      },
+      {
+        pali: 'etaṃ buddhāna sāsanaṃ.',
+        wordByWord: [
+          { word: 'etaṃ', meaning: '이것이 (지시대명사 중성 주격)' },
+          { word: 'buddhāna', meaning: '부처님들의 (소유격 복수 — 운율 때문에 buddhānaṃ의 ṃ이 빠짐)' },
+          { word: 'sāsanaṃ', meaning: '가르침 (중성명사 주격)' },
+        ],
+        translation: '이것이 모든 부처님의 가르침이다.',
+      },
+    ],
+  },
 }

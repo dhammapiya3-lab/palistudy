@@ -1,13 +1,18 @@
-// 문법 학습 데이터 — GrammarLesson.tsx에서 씀 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
+// 문법 학습 데이터 — GrammarLesson.tsx에서 씀. 추가 과는 grammar-decl·verb·sentence.ts에 나눠 둠 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
+import { GRAMMAR_DECL } from './grammar-decl'
+import { GRAMMAR_VERB } from './grammar-verb'
+import { GRAMMAR_SENTENCE } from './grammar-sentence'
 export type CheckQ = { q: string; options: string[]; answer: number; explain: string }
 
-export const GRAMMAR_DATA: Record<string, {
+export type GrammarLessonData = {
   title: string; source: string; verse: string; verseKo: string;
   explanation: { title: string; content: string }[];
   table?: { headers: string[]; rows: string[][]; paliCols: number[] };  // paliCols: 빠알리 낱말이 든 열(강조 표시)
   /** 레슨 끝 확인 문제 */
   check?: CheckQ[];
-}> = {
+}
+
+const GRAMMAR_BASE: Record<string, GrammarLessonData> = {
   sov: {
     title: 'SOV 어순 (주어-목적어-동사)',
     source: '예문',
@@ -112,4 +117,9 @@ export const GRAMMAR_DATA: Record<string, {
         explain: '-atha는 2인칭 복수 현재 어미 — ‘(너희가) 간다’.' },
     ],
   },
+}
+
+// 나눠 둔 추가 과를 한데 모음
+export const GRAMMAR_DATA: Record<string, GrammarLessonData> = {
+  ...GRAMMAR_BASE, ...GRAMMAR_DECL, ...GRAMMAR_VERB, ...GRAMMAR_SENTENCE,
 }

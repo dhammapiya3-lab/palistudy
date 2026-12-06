@@ -23,32 +23,45 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'vocab', id: 'refuge', title: '삼보 (Buddha, Dhamma, Saṅgha)', desc: 'Khp 1 삼귀의문' },
       { kind: 'vocab', id: 'mind', title: '마음 (citta, mano, vedanā)', desc: 'Dhp 1~2게 마음 관련 단어' },
       { kind: 'vocab', id: 'numbers', title: '수사 (eka~dasa)', desc: '경전 속 숫자 표현' },
+      { kind: 'vocab', id: 'particles', title: '작은 낱말 (ce, vā, ca, na, iti …)', desc: 'Dhp 1게로 배우는 불변화사' },
+      { kind: 'vocab', id: 'people', title: '사람 (bhagavā, bhikkhu, upāsaka …)', desc: '경에 나오는 사람 부르는 말' },
+      { kind: 'vocab', id: 'practice', title: '수행 (sīla, samādhi, paññā …)', desc: 'DN 16 계·정·혜 게송' },
     ],
   },
   {
-    id: '3', title: '문장 구조', icon: '📝', desc: '어순과 주격·목적격', source: 'Dhammapada',
+    id: '3', title: '문장 구조', icon: '📝', desc: '어순·격·연성·복합어', source: 'Dhammapada',
     lessons: [
       { kind: 'grammar', id: 'sov', title: '주어-목적어-동사 (SOV)', desc: '예문으로 배우는 SOV 어순' },
       { kind: 'grammar', id: 'nom-acc', title: '주격과 목적격 (-o, -aṃ)', desc: '누가(주격) 무엇을(목적격)' },
+      { kind: 'grammar', id: 'sandhi', title: '연성 (dukkhamanveti = dukkhaṃ + anveti)', desc: '붙은 낱말 나누어 읽기' },
+      { kind: 'grammar', id: 'compound', title: '복합어 (buddhasāsana …)', desc: '여섯 가지 복합어' },
     ],
   },
   {
-    id: '4', title: '격변화', icon: '🔀', desc: '8격 체계', source: '빠알리 문법',
+    id: '4', title: '격변화', icon: '🔀', desc: '명사·대명사 8격', source: '빠알리 문법',
     lessons: [
       { kind: 'grammar', id: 'declension-a', title: '남성 -a 어간 8격', desc: 'buddha의 격변화표' },
+      { kind: 'grammar', id: 'declension-neuter-a', title: '중성 -a 어간 (citta)', desc: '주격 = 목적격 · Dhp 35' },
+      { kind: 'grammar', id: 'declension-fem-aa', title: '여성 -ā 어간 (vedanā)', desc: '-āya 하나가 다섯 격 · DN 22' },
+      { kind: 'grammar', id: 'pronouns', title: '인칭대명사 (ahaṃ, tvaṃ, so)', desc: 'Evaṃ me sutaṃ의 me' },
     ],
   },
   {
-    id: '5', title: '동사 활용', icon: '🏃', desc: '현재시제', source: '빠알리 문법',
+    id: '5', title: '동사 활용', icon: '🏃', desc: '현재·명령·과거·절대분사', source: '빠알리 문법',
     lessons: [
       { kind: 'grammar', id: 'present', title: '현재시제 활용', desc: 'gacchati, passati, karoti' },
+      { kind: 'grammar', id: 'imperative', title: '명령형·원망형 (bhavantu, hontu)', desc: '자애경 Khp 9' },
+      { kind: 'grammar', id: 'aorist', title: '과거형 (avoca, āmantesi)', desc: 'Bhagavā etadavoca' },
+      { kind: 'grammar', id: 'absolutive', title: '절대분사 (-tvā: ~하고서)', desc: 'upasaṅkamitvā … nisīdi' },
     ],
   },
   {
-    id: '6', title: '경전 독해', icon: '📖', desc: '정형구 읽기', source: 'SN',
+    id: '6', title: '경전 독해', icon: '📖', desc: '정형구·게송 읽기', source: 'SN · MN · Dhp',
     lessons: [
       { kind: 'reading', id: 'evam', title: '"Evaṃ me sutaṃ" 공식', desc: '경전 서두 정형구 분석' },
       { kind: 'reading', id: 'sn56-11', title: 'SN 56.11 초전법륜경 첫 부분', desc: '사성제 첫 설법 독해' },
+      { kind: 'reading', id: 'bhikkhavo', title: '"Bhikkhavo" 비구들을 부르는 정형구', desc: 'MN 1 등 많은 경의 첫머리' },
+      { kind: 'reading', id: 'dhp183', title: 'Dhp 183 모든 부처님의 가르침', desc: 'Sabbapāpassa akaraṇaṃ' },
     ],
   },
 ]

@@ -36,7 +36,7 @@ export const LESSON_PREREQ: Record<string, { kind: 'grammar' | 'reading'; id: st
   'trisarana':     { kind: 'grammar', id: 'nom-acc', label: '주격과 목적격' },
   'pancasila':     { kind: 'grammar', id: 'declension-a', label: '격변화' },
   'tisarana-guna': { kind: 'grammar', id: 'declension-a', label: '격변화' },
-  'metta':         { kind: 'grammar', id: 'declension-a', label: '격변화' },
+  'metta':         { kind: 'grammar', id: 'imperative', label: '명령형·원망형' },
   'mangala':       { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
   'ratana':        { kind: 'grammar', id: 'declension-a', label: '격변화' },
   'sn45-8':        { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
