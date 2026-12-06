@@ -26,6 +26,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'vocab', id: 'particles', title: '작은 낱말 (ce, vā, ca, na, iti …)', desc: 'Dhp 1게로 배우는 불변화사' },
       { kind: 'vocab', id: 'people', title: '사람 (bhagavā, bhikkhu, upāsaka …)', desc: '경에 나오는 사람 부르는 말' },
       { kind: 'vocab', id: 'practice', title: '수행 (sīla, samādhi, paññā …)', desc: 'DN 16 계·정·혜 게송' },
+      { kind: 'vocab', id: 'animals', title: '동물 (sīha, hatthī, assa, go …)', desc: 'Sn 71 사자처럼, 무소의 뿔처럼' },
     ],
   },
   {
@@ -37,6 +38,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'compound', title: '복합어 (buddhasāsana …)', desc: '여섯 가지 복합어' },
       { kind: 'grammar', id: 'relative', title: '관계대명사 (yo … so)', desc: '법을 보는 자는 나를 본다 · SN 22.87' },
       { kind: 'grammar', id: 'question', title: '의문문과 인용 (kiṃ, ‘…’ti)', desc: 'Taṃ kiṃ maññatha · SN 22.59' },
+      { kind: 'grammar', id: 'loc-absolute', title: '처소격 절대구 (evaṃ vutte)', desc: '~하자, ~할 때 · MN 5' },
     ],
   },
   {
@@ -49,7 +51,10 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'declension-fem-i', title: '여성 -i · -ī 어간 (jāti)', desc: 'jātipi dukkhā · SN 56.11' },
       { kind: 'grammar', id: 'declension-ant', title: '-ant 어간 (bhagavant, arahant)', desc: 'Namo tassa bhagavato의 -ato' },
       { kind: 'grammar', id: 'declension-ar', title: '-ar 어간 (satthar, pitar)', desc: 'satthā devamanussānaṃ · AN 3.64' },
+      { kind: 'grammar', id: 'declension-as', title: '-as 어간 (mano, manasā)', desc: 'Manasā ce paduṭṭhena · Dhp 1' },
+      { kind: 'grammar', id: 'declension-in', title: '-in 어간 (sukhī, sukhino)', desc: 'Sukhinova khemino hontu · Khp 9' },
       { kind: 'grammar', id: 'pronouns', title: '인칭대명사 (ahaṃ, tvaṃ, so)', desc: 'Evaṃ me sutaṃ의 me' },
+      { kind: 'grammar', id: 'demonstrative', title: '지시대명사 (ayaṃ, idaṃ, eso)', desc: 'Idaṃ … dukkhaṃ ariyasaccaṃ · SN 56.11' },
     ],
   },
   {
@@ -63,6 +68,8 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'past-participle', title: '과거분사 (suta, kata)', desc: 'Svākkhāto bhagavatā dhammo' },
       { kind: 'grammar', id: 'present-participle', title: '현재분사 (gacchanto)', desc: '~하면서 · 대념처경' },
       { kind: 'grammar', id: 'absolutive', title: '절대분사 (-tvā: ~하고서)', desc: 'upasaṅkamitvā … nisīdi' },
+      { kind: 'grammar', id: 'causative', title: '사역형 (bhāveti: 닦다)', desc: 'maggaṃ bhāveti · SN 45.2' },
+      { kind: 'grammar', id: 'prohibitive', title: '금지 (mā pamādattha)', desc: '방일하지 마라 · MN 19' },
       { kind: 'grammar', id: 'passive', title: '수동태 (vuccati)', desc: 'ayaṃ vuccati … sammādiṭṭhi · DN 22' },
       { kind: 'grammar', id: 'tabba-tum', title: '미래수동분사(의무분사)·부정사', desc: '-tabba ~해야 할 · -tuṃ ~하려고' },
     ],
@@ -75,8 +82,10 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'reading', id: 'dukkha-sacca', title: 'SN 56.11 괴로움의 성스러운 진리', desc: 'jātipi dukkhā …' },
       { kind: 'reading', id: 'bhikkhavo', title: '"Bhikkhavo" 비구들을 부르는 정형구', desc: 'MN 1 등 많은 경의 첫머리' },
       { kind: 'reading', id: 'dhp5', title: 'Dhp 5 원한은 원한으로 그치지 않는다', desc: 'Na hi verena verāni' },
+      { kind: 'reading', id: 'dhp21', title: 'Dhp 21 불방일은 불사의 길', desc: 'Appamādo amatapadaṃ' },
       { kind: 'reading', id: 'dhp183', title: 'Dhp 183 모든 부처님의 가르침', desc: 'Sabbapāpassa akaraṇaṃ' },
       { kind: 'reading', id: 'dhp277', title: 'Dhp 277 모든 형성된 것은 무상하다', desc: 'Sabbe saṅkhārā aniccā' },
+      { kind: 'reading', id: 'dhp354', title: 'Dhp 354 법의 보시는 모든 보시를 이긴다', desc: 'Sabbadānaṃ dhammadānaṃ jināti' },
     ],
   },
 ]
