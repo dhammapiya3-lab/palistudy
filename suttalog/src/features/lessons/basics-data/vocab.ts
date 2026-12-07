@@ -2,6 +2,7 @@
 import { VOCAB_DATA2 } from './vocab2'
 import { VOCAB_DATA3 } from './vocab3'
 import { VOCAB_DATA4 } from './vocab4'
+import { VOCAB_DATA5 } from './vocab5'
 
 export type VocabLessonData = {
   title: string; source: string; sourceVerse: string; sourceKo: string;
@@ -177,4 +178,4 @@ const VOCAB_BASE: Record<string, VocabLessonData> = {
 }
 
 // 나눠 둔 추가 과를 한데 모음
-export const VOCAB_DATA: Record<string, VocabLessonData> = { ...VOCAB_BASE, ...VOCAB_DATA2, ...VOCAB_DATA3, ...VOCAB_DATA4 }
+export const VOCAB_DATA: Record<string, VocabLessonData> = { ...VOCAB_BASE, ...VOCAB_DATA2, ...VOCAB_DATA3, ...VOCAB_DATA4, ...VOCAB_DATA5 }
