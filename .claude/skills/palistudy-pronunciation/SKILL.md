@@ -1,0 +1,48 @@
+---
+name: "palistudy-pronunciation"
+description: "palistudy 앱의 빠알리어 발음 목소리 규칙(텔루구어 TTS)을 고치거나, 빠알리 글을 바꾼 뒤 발음 mp3 녹음을 새로 만들어 사이트에 올릴 때 사용."
+---
+
+# palistudy 발음 목소리와 녹음
+
+## 1. 목소리 규칙 (정해진 것)
+
+- 빠알리 전용 목소리가 없어서 **텔루구어 목소리**를 쓴다. 힌디어는 낱말 끝 a를 빼고 읽어서 쓰지 않는다.
+- 순서: 로마자 → 데바나가리 → 텔루구 문자 → 고쳐 적기 → edge-tts로 30% 느리게 읽힘
+- 목소리
+  - 남성 `te-IN-MohanNeural`: 기본
+  - 여성 `te-IN-ShrutiNeural`: 설정에서 고름. 내 서재의 목소리 버튼은 내 서재 안에서만 적용된다.
+- 고쳐 적는 것
+  - ñ → ny (ñāṇa → ny-āṇa, puñña → pun-nya). ñc·ñj는 n으로 충분하다.
+  - **ñh는 n+h** (pañha '빤하')
+  - ph는 f가 아니라 p+h(ㅍ에 숨소리)
+- '자모와 발음 2'의 글자 소리는 글자마다 다른 언어 목소리를 골라 쓴다(이 과 글자 단계에만). 경전으로 배우기의 '알파벳·발음'은 그 글자별 목소리를 그대로 쓴다.
+- 규칙이 있는 곳
+  - 앱: `shared/pali-voice.ts`
+  - 녹음 만들기: `primer/scripts/tts/generate.py`, `sutta.py`, `female.py`
+  - **공개본**: `share/pali-tts/`(pali_tts.py, pali-voice.js, README, MIT 라이선스). 앱 규칙을 고치면 공개본도 같이 고친다. main에 올리면 `Share sync (pali-tts)` 작업이 두 규칙이 같은지 확인한다. 다르면 실패한다.
+
+## 2. 빠알리 글을 고친 뒤 녹음 맞추기
+
+녹음 목록(`public/audio/manifest.json`, 여성은 `audio-f/`)에 없는 글은 기기 목소리로 읽혀 소리가 달라진다. 글을 고치면 반드시 녹음도 새로 만든다.
+
+### 경전으로 배우기
+
+1. `cd suttalog && npx tsx scripts/tts-texts.mts` → `scripts/tts-texts.json` 갱신
+2. 낱말 쪽지 색인 `src/features/lessons/gloss-index.generated.ts`에도 바뀐 낱말이 맞게 들어갔는지 본다(만드는 법은 `scripts/gen-gloss.py` 머리말).
+3. 커밋 → `git push origin main`
+4. `git push origin main:tts/sutta` (**fast-forward로만, -f 금지**). 막히면 `git fetch origin tts/sutta` 후 `git merge-base --is-ancestor FETCH_HEAD HEAD`로 확인한다.
+5. `Generate Pali TTS` 작업이 남성(sutta.py)·여성(female.py) 녹음을 만들어 tts/sutta 가지에 올린다(보통 1분 안쪽).
+6. `git fetch origin tts/sutta && git merge --ff-only FETCH_HEAD` → 새 mp3와 manifest에 바뀐 글이 들어갔는지 grep으로 확인
+7. `git push origin main` → 배포 확인(`palistudy-work-routine` 스킬)
+
+### 빠알리 프라이머
+
+1. 새로 녹음할 글을 `primer/scripts/tts/extra-texts.json`에 넣는다.
+2. main에 올린 뒤 `git push origin main:tts/add-te` → `generate.py add te`가 녹음이 없는 것만 만들고 여성 녹음도 맞춘다.
+3. 위 6~7번과 같이 가져와서 배포한다.
+
+## 3. 사용자에게 알릴 것
+
+- 남성·여성 녹음을 모두 새로 만들었는지 말한다.
+- 소리 규칙을 바꿨다면 공개본(share/pali-tts)에도 반영했는지 말한다.

@@ -1,0 +1,49 @@
+---
+name: "palistudy-work-routine"
+description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장소에서 기능을 고치거나 화면을 바꾸고 사이트에 올릴 때 사용. 받기·공용 코드·빌드·화면 확인·배포·사용자 안내 순서."
+---
+
+# palistudy 작업 순서
+
+- 저장소: `dhammapiya3-lab/palistudy`, 사이트 palistudy.dhammadana.kr (GitHub Pages)
+- 폴더: `primer/`(빠알리 프라이머), `suttalog/`(경전으로 배우기), `shared/`(두 앱 공용 코드), `portal/`(대문), `share/pali-tts/`(공개 발음 규칙)
+- 법보시 도서관 저장소 `dhammapiya3-lab/dhammadana`의 `functions/api/account.js`가 도서관 아이디 로그인·동기화 서버
+- 사용자는 컴퓨터 작업을 잘 모른다. 설명은 쉬운 우리말로, 전문 용어 없이 한다.
+
+## 1. 시작
+
+1. 받기: 세션에 저장소를 붙이고(add_repo, push 권한) 받은 뒤 `git pull --ff-only`. 다른 대화에서 바뀐 것이 있을 수 있으니 매번 최신으로 시작한다.
+2. 저장소 `CLAUDE.md` 규칙을 지킨다: 코드 주석은 한국어, 파일 200줄 안쪽, 진도 잠금 없음, 포트 3023 고정.
+3. 프로젝트 문서 "palistudy 로그인·동기화 구조"에 동기화 관련 구조가 있다.
+
+## 2. 고칠 때 원칙
+
+- **공용 부분은 두 앱에 함께 적용한다.** 내 서재, 책갈피, 로그인·동기화, 설정의 같은 항목이 해당된다. 공용 화면은 `shared/`에 두고 각 앱은 소리·과 이름만 넘긴다.
+- `shared/`를 고치면 각 앱 `src/shared/`로 복사된다(`scripts/sync-shared.mjs`, `npm run build`·`dev` 때 자동).
+- 기록 이름(localStorage 키)과 과 id는 바꾸지 않는다. 이미 공부한 사람들의 진도·책갈피가 끊긴다. 예: 대념처경 id `mn10`.
+- 경전 글·낱말 카드·한글 발음을 고칠 때는 `palistudy-sutta-content` 스킬을 따른다.
+
+## 3. 검사
+
+1. 두 앱 모두 `npm ci`(처음 한 번) → `npm run build`. 타입 오류가 하나라도 있으면 배포가 멈춘다.
+2. 고친 파일만 `npx eslint <파일>`. 예전부터 있던 경고는 내 변경과 구분해서 본다(`git stash`로 비교).
+3. **화면 확인**: `npx vite preview`로 띄우고 Playwright로 캡처해 직접 본다.
+   - 주소는 `/primer/`, `/suttalog/`
+   - 경전 앱은 `localStorage.setItem('suttalog-onboarded','true')`를 먼저 넣는다.
+   - 책갈피 등 기록이 필요한 화면은 예시 데이터를 localStorage에 넣고 본다.
+   - 끝나면 미리보기를 끈다(`pkill -f "vite preview"`).
+
+## 4. 올리기
+
+0. **스킬도 같이 고친다.** 작업 방법·규칙·파일 위치·운영자 결정이 바뀌었으면 같은 커밋에서 `.claude/skills/`의 해당 스킬(SKILL.md·scripts)도 고친다. 저장소의 스킬이 원본이다. 목록 `.claude/skills/README.md`는 올리면 자동으로 다시 만들어진다(`scripts/build-skills-index.mjs`). 목록에 '⚠️ 점검 필요'가 붙은 스킬이 있으면 그 스킬을 읽고 바뀐 코드와 맞춘다.
+1. 커밋 메시지는 한국어로 무엇을 왜 바꿨는지 쓰고, 끝에 Claude 표기 줄을 붙인다.
+2. `git push origin main` → `Deploy to GitHub Pages`가 자동 실행된다(1~2분). `gh run list -R dhammapiya3-lab/palistudy -L 1`로 결과를 확인한다.
+3. "Deployment failed, try again later"는 GitHub 쪽 일시 오류다. `gh run rerun <번호>`로 다시 돌린다. 연달아 올려 앞 배포가 cancelled 된 것은 괜찮다.
+4. **강제 push(-f)는 쓰지 않는다.** 다른 가지에 올릴 때도 fast-forward만 한다.
+
+## 5. 사용자에게 알릴 것
+
+- 무엇이 바뀌었는지 화면 기준으로 짧게 알린다(메뉴 이름, 버튼 이름).
+- 내가 직접 확인한 것과 확인하지 못한 것을 구분해서 말한다.
+- 항상 덧붙인다: "예전 화면이 보이면 '새 버전이 있어요' 띠를 누르거나, 앱을 완전히 닫았다 다시 여세요." 앱이 예전 판을 기기에 저장해 두기 때문이다.
+- 대화가 길어지면 새 대화로 옮기자고 하고, 붙여 넣을 짧은 이어가기 요약(한 일, 남은 일)을 준다.

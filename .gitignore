@@ -2,7 +2,8 @@ node_modules
 dist
 site
 .DS_Store
-.claude/
+.claude/*
+!.claude/skills/
 .devbrowser/
 *.pdf
 __pycache__/

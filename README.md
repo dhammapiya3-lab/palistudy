@@ -40,3 +40,7 @@ cd suttalog && npm install && npm run dev   # http://localhost:3022/suttalog/
   - 빠알리 프라이머: 원저 Lily de Silva, 『Pali Primer』(위빳사나 연구소 VRI 펴냄, 2008년 무료 전자책판)을 바탕으로 백도수 편역 『빠알리 프라이머』(2024, 고요한소리)를 참고하여 법보시 학습용으로 엮음 (경전 읽기 문법은 새로 더한 내용)
     — 바탕으로 삼은 두 교재 PDF(2024년 백도수 편역판·2008년 판): [`primer/source/`](primer/source/)
   - 경전으로 배우기: 빠알리 원문은 미얀마 제6차 결집본(VRI)
+
+## 작업 스킬
+
+Claude가 이 앱을 만들고 고칠 때 따르는 작업 방법은 [.claude/skills](.claude/skills/README.md)에 있습니다. 기능을 바꿀 때 함께 고치며, 목록은 자동으로 갱신됩니다.
