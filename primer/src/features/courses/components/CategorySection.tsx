@@ -63,12 +63,12 @@ export default function CategorySection({
         style={{ minHeight: '48px' }}>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="font-bold text-sm">{category.label}</span>
-            <span className="badge text-[10px] shrink-0">{done}/{total}</span>
+            <span className="font-bold text-lg">{category.label}</span>
+            <span className="badge text-xs shrink-0">{done}/{total}</span>
           </div>
           {/* 설명 + 미니 진행률 (둘째 줄 — 묶음 이름이 잘리지 않게) */}
           <div className="flex items-center gap-2 mt-1">
-            <p className="text-[11px] truncate"
+            <p className="text-sm truncate"
               style={{ color: 'var(--color-text-secondary)' }}>
               {category.desc}
             </p>

@@ -40,7 +40,7 @@ export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClic
       {/* 원형 진도 or 완료 체크 */}
       <div className="shrink-0 relative">
         {isCompleted ? (
-          <div className="w-9 h-9 rounded-full flex items-center justify-center"
+          <div className="w-11 h-11 rounded-full flex items-center justify-center"
             style={{ backgroundColor: 'color-mix(in srgb, var(--color-accent) 12%, transparent)' }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
               stroke="var(--color-accent)" strokeWidth="2.5"
@@ -54,7 +54,7 @@ export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClic
               <span className="absolute inset-[-2px] rounded-full animate-ping opacity-15"
                 style={{ backgroundColor: 'var(--color-primary)' }} />
             )}
-            <CircleProgress pct={pct} size={36} stroke={3} />
+            <CircleProgress pct={pct} size={44} stroke={3} />
             <span className="absolute inset-0 flex items-center justify-center
               text-[9px] font-bold"
               style={{ color: 'var(--color-primary)' }}>
@@ -66,10 +66,10 @@ export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClic
 
       {/* 과 정보 */}
       <div className="flex-1 min-w-0">
-        <p className="font-bold text-[13px] leading-snug truncate">
+        <p className="font-bold text-base leading-snug truncate">
           {lesson.title}
         </p>
-        <p className="text-[11px] mt-0.5 leading-snug line-clamp-2"
+        <p className="text-sm mt-0.5 leading-snug line-clamp-2"
           style={{ color: 'var(--color-text-secondary)' }}>
           {friendlySubtitle(lesson.id, lesson.subtitle)}
         </p>
@@ -77,7 +77,7 @@ export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClic
 
       {/* 예상 시간 · 마디 수 */}
       {min > 0 && (
-        <span className="text-[10px] font-semibold shrink-0 text-right leading-tight"
+        <span className="text-xs font-semibold shrink-0 text-right leading-tight"
           style={{ color: 'var(--color-text-tertiary)' }}>
           약 {min}분<br />{chunks}마디
         </span>
@@ -85,7 +85,7 @@ export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClic
     </button>
     {sutta && (
       <a href={suttaLessonUrl(sutta.sutta)}
-        className="flex items-center gap-1.5 mt-1 ml-12 mr-1 px-2.5 py-1.5 rounded-lg text-[11px]"
+        className="flex items-center gap-1.5 mt-1 ml-12 mr-1 px-2.5 py-1.5 rounded-lg text-sm"
         style={{ color: 'var(--color-primary)', backgroundColor: 'color-mix(in srgb, var(--color-primary) 6%, transparent)' }}>
         <span aria-hidden="true">🪷</span>
         <span className="truncate">이 문법이 나오는 경전 · {sutta.title} — {sutta.note}</span>

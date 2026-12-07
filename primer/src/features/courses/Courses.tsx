@@ -39,8 +39,8 @@ export default function Courses() {
           style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)', minHeight: 48 }}>
           <span className="text-xl" aria-hidden="true">📊</span>
           <span className="flex-1 min-w-0">
-            <span className="block font-bold text-sm">문법표</span>
-            <span className="block text-[11px]" style={{ color: 'var(--color-text-secondary)' }}>명사 격변화 · 동사 활용 · 대명사를 한눈에 · 경전 연결</span>
+            <span className="block font-bold text-lg">문법표</span>
+            <span className="block text-sm" style={{ color: 'var(--color-text-secondary)' }}>명사 격변화 · 동사 활용 · 대명사를 한눈에 · 경전 연결</span>
           </span>
           <span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </button>
@@ -50,17 +50,17 @@ export default function Courses() {
       {wordHits.length > 0 && (
         <section aria-label="낱말 검색 결과" className="mb-3 rounded-2xl overflow-hidden"
           style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
-          <p className="text-[11px] font-semibold px-4 pt-3 pb-1" style={{ color: 'var(--color-text-secondary)' }}>낱말</p>
+          <p className="text-sm font-semibold px-4 pt-3 pb-1" style={{ color: 'var(--color-text-secondary)' }}>낱말</p>
           <ul>
             {wordHits.map(w => (
               <li key={w.stepId}>
                 <button onClick={() => nav(`/learn/${w.lessonId}?step=${w.index}`, { state: { from: '/courses' } })}
                   className="w-full flex items-center gap-3 px-4 py-2.5 text-left" style={{ borderTop: '1px solid var(--color-border)', minHeight: 48 }}>
                   <span className="flex-1 min-w-0">
-                    <span className="block text-sm"><b lang="pi" style={{ color: 'var(--color-primary)' }}>{w.word}</b> <span className="text-xs" style={{ color: 'var(--color-text-tertiary)' }}>{w.pronKo}</span></span>
-                    <span className="block text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>{w.meaning}</span>
+                    <span className="block text-base"><b lang="pi" style={{ color: 'var(--color-primary)' }}>{w.word}</b> <span className="text-xs" style={{ color: 'var(--color-text-tertiary)' }}>{w.pronKo}</span></span>
+                    <span className="block text-sm truncate" style={{ color: 'var(--color-text-secondary)' }}>{w.meaning}</span>
                   </span>
-                  <span className="shrink-0 text-[11px] font-semibold" style={{ color: 'var(--color-primary)' }}>
+                  <span className="shrink-0 text-sm font-semibold" style={{ color: 'var(--color-primary)' }}>
                     {w.lessonTitle.split(':')[0]} {w.index + 1}단계로 ›
                   </span>
                 </button>

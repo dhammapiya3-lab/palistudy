@@ -552,11 +552,20 @@ body {
    text-xs(0.75rem)보다는 작게 두어 큰 글씨와의 차례는 그대로.
    레이어 밖에 두어 Tailwind 크기 클래스를 이김.
    ═══════════════════════════════════════════ */
-.text-\[9px\] { font-size: 0.6rem; }
-.text-\[10px\] { font-size: 0.64rem; }
-.text-\[11px\] { font-size: 0.68rem; }
-.text-\[13px\] { font-size: 0.76rem; }
-.text-\[15px\] { font-size: 0.85rem; }
+/* 2026-12-07 한 번 더 키움(운영자 요청: 작은 글씨가 아직 작음).
+   Tailwind의 text-xs·text-sm도 함께 키워 설명·꼬리표·안내 글이 고루 커지게 함.
+   (기본 '크게' 21px 화면에서: xs 12.6→17, sm 14.7→19.7, 10·11px 꼬리표 → 15.8px) */
+:root {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+}
+.text-\[9px\] { font-size: 0.68rem; }
+.text-\[10px\] { font-size: 0.75rem; }
+.text-\[11px\] { font-size: 0.75rem; }
+.text-\[13px\] { font-size: 0.875rem; }
+.text-\[15px\] { font-size: 0.9375rem; }
 
 /* ═══════════════════════════════════════════
    앱 화면 폭 (두 앱 같음)
