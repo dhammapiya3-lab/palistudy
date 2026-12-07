@@ -7,6 +7,7 @@ import { runMigrations } from './utils/migrate'
 import { applySavedDisplayPrefs } from './utils/display-prefs'
 import { applyTheme } from './utils/theme'
 import { adminFromUrl } from './utils/admin'
+import { applySavedFonts } from './utils/ui-font'
 
 adminFromUrl()
 
@@ -23,11 +24,10 @@ try {
 // 예전 형식으로 저장된 진도·메모를 새 형식으로 옮김(한 번만 실제로 바뀜)
 runMigrations()
 
-// 앱 시작 시 빠알리 글자 크기 적용(설정 화면과 같은 변수)
-const savedFontSize = localStorage.getItem('suttalog-fontsize')
-if (savedFontSize) {
-  document.documentElement.style.setProperty('--pali-fontsize', `${savedFontSize}px`)
-}
+// 앱 시작 시 화면 글씨 크기·빠알리 글자 크기 적용(설정 화면과 같은 값)
+applySavedFonts()
+// 다른 기기에서 바꾼 글씨 크기를 가져오면 바로 적용
+window.addEventListener('suttalog-synced', applySavedFonts)
 
 // 큰 글씨 모드
 applySavedDisplayPrefs()

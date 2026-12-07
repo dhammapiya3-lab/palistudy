@@ -8,6 +8,9 @@ import { useSyncStatusText } from '../../shared/useSyncStatus'
 import { clearGithubConfig, getGithubUser, githubIsConfigured, setGithubConfig } from '../../utils/memo-github'
 import { GOAL_OPTIONS, getDailyGoal, setDailyGoal, type DailyGoal } from '../../utils/study-time'
 import { applyLargeText } from '../../utils/display-prefs'
+import { getUiFont, setUiFont } from '../../utils/ui-font'
+import { paliSizeCss, type FontSizeKey } from '../../shared/font-scale'
+import FontSizeButtons from '../../shared/FontSizeButtons'
 import { getSavedTheme, isDarkTheme, setTheme, type ThemeSetting } from '../../utils/theme'
 import { isEasyMode, setEasyMode } from '../../utils/easy-mode'
 import { isPrefetchEnabled, setPrefetchEnabled } from './offline-prefetch'
@@ -181,6 +184,9 @@ export default function SettingsPage() {
     setGhConfigured(false)
   }
   const [fontSize, setFontSize] = useState(Number(localStorage.getItem('suttalog-fontsize')) || 18)
+  // 화면 전체 글씨 크기(프라이머와 같은 4단계)
+  const [uiFont, setUiFontState] = useState<FontSizeKey>(getUiFont())
+  const changeUiFont = (key: FontSizeKey) => { setUiFontState(key); setUiFont(key) }
 
   // SSOT: 연꽃(목숨) 개수 — 기본값 5, 범위 1~10
   const [heartsCount, setHeartsCount] = useState(Number(localStorage.getItem('suttalog-hearts-count') || '5'))
@@ -232,7 +238,7 @@ export default function SettingsPage() {
     const clamped = Math.max(12, Math.min(24, size))
     setFontSize(clamped)
     localStorage.setItem('suttalog-fontsize', String(clamped))
-    document.documentElement.style.setProperty('--pali-fontsize', `${clamped}px`)
+    document.documentElement.style.setProperty('--pali-fontsize', paliSizeCss(clamped))
   }
 
   const toggleSound = () => {
@@ -338,7 +344,11 @@ export default function SettingsPage() {
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
         <div className="rounded-2xl p-4 space-y-4" style={card}>
-          <div className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
+            <FontSizeButtons value={uiFont} onChange={changeUiFont} />
+          </div>
+          <div className="flex items-center justify-between pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
             <div>
               <p className="text-sm font-semibold"><span aria-hidden="true">🔎 </span>큰 글씨</p>
               <p className="text-xs mt-0.5" style={sub}>한국어 뜻·해설까지 글자를 크게 보여 줘요</p>
@@ -354,10 +364,10 @@ export default function SettingsPage() {
               <button onClick={() => changeFontSize(fontSize + 1)} aria-label="글자 크게"
                 className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>+</button>
             </div>
-            <p lang="pi" className="pali-text mt-3 text-center" style={{ fontSize: `${fontSize}px`, color: 'var(--color-primary)' }}>
+            <p lang="pi" className="pali-text mt-3 text-center" style={{ fontSize: paliSizeCss(fontSize), color: 'var(--color-primary)' }}>
               Evaṃ me sutaṃ
             </p>
-            <p className="text-center mt-1" style={{ fontSize: `${fontSize - 2}px` }}>
+            <p className="text-center mt-1" style={{ fontSize: paliSizeCss(fontSize - 2) }}>
               이와 같이 나는 들었다
             </p>
           </div>

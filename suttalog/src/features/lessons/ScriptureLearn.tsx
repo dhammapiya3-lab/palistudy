@@ -27,6 +27,8 @@ import {
 } from './learn-extras'
 import { isEasyMode, twoChoices } from '../../utils/easy-mode'
 import { FoldToggle, GrammarChip, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
+import { fontPx, paliSizeCss } from '../../shared/font-scale'
+import { getUiFont } from '../../utils/ui-font'
 
 type Step = StepType
 type Entry = { step: Step; raw: number } // raw = 원본 데이터(필터 전) 기준 번호
@@ -475,8 +477,9 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     const beforeFs = el.style.fontSize
     const beforePali = el.style.getPropertyValue('--pali-fontsize')
     const pali = Number(localStorage.getItem('suttalog-fontsize')) || 18
-    el.style.fontSize = '18px'
-    el.style.setProperty('--pali-fontsize', `${Math.max(pali, 22)}px`)
+    // 화면 글씨는 '매우 크게' 이상, 빠알리 글자는 22 이상(화면 크기를 따라 함께 커짐)
+    el.style.fontSize = `${Math.max(fontPx(getUiFont()), fontPx('xlarge'))}px`
+    el.style.setProperty('--pali-fontsize', paliSizeCss(Math.max(pali, 22)))
     return () => {
       el.style.fontSize = beforeFs
       if (beforePali) el.style.setProperty('--pali-fontsize', beforePali)

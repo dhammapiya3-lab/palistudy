@@ -16,6 +16,7 @@ import CompletionScreen from './components/CompletionScreen'
 import GameOverScreen from './components/GameOverScreen'
 import TOCSheet from './components/TOCSheet'
 import ReferenceSheet from './components/ReferenceSheet'
+import { fontPx } from '../../shared/font-scale'
 
 /** 과 화면 — 과 내용을 받은 뒤 학습 화면을 띄움 (받는 동안 잠깐 '불러오는 중') */
 export default function GrammarLearn() {
@@ -82,13 +83,13 @@ function LessonLoadState({ error, isReview }: { error: boolean; isReview: boolea
   )
 }
 
-/** 쉬운 화면: 학습 화면에 있는 동안 글씨를 '매우 크게'(21px)로 — 나가면 원래대로 */
+/** 쉬운 화면: 학습 화면에 있는 동안 글씨를 '매우 크게'로 — 나가면 원래대로 */
 function useEasyFont(on: boolean) {
   useEffect(() => {
     if (!on) return
     const el = document.documentElement
     const before = el.style.fontSize
-    el.style.fontSize = '21px'
+    el.style.fontSize = `${fontPx('xlarge')}px`
     return () => { el.style.fontSize = before }
   }, [on])
 }

@@ -1,7 +1,7 @@
 // 설정 화면 — 그룹 섹션, 애니메이션 토글, 아이콘, About, 위험 구역, 동기화
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import { FONT_SIZES } from '../../utils/font-size'
+import FontSizeButtons from '../../shared/FontSizeButtons'
 import { APP_NAME, APP_VERSION } from '../../config/constants'
 import { useSettings } from './hooks/useSettings'
 import { setVoiceGender, stopPali } from '../../utils/pali-tts'
@@ -243,22 +243,7 @@ export default function Settings() {
               <p lang="pi" className="pali-text font-bold" style={{ color: 'var(--color-primary)' }}>Dhammaṃ care sucaritaṃ</p>
               <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>법을 잘 실천하라</p>
             </div>
-            <div className="flex gap-2">
-              {FONT_SIZES.map(s => (
-                <button key={s.key} onClick={() => actions.changeFontSize(s.key)}
-                  aria-pressed={settings.fontSize === s.key}
-                  className={`flex-1 py-2.5 rounded-xl text-center font-semibold transition-all active:scale-95`}
-                  style={{
-                    fontSize: `${s.px - 4}px`,
-                    backgroundColor: settings.fontSize === s.key ? 'var(--color-primary-dark)' : 'var(--color-surface-elevated)',
-                    color: settings.fontSize === s.key ? 'white' : 'var(--color-text)',
-                    border: settings.fontSize === s.key ? '1.5px solid var(--color-primary-dark)' : '1.5px solid var(--color-border)',
-                  }}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
+            <FontSizeButtons value={settings.fontSize} onChange={actions.changeFontSize} />
           </div>
         </section>
 
