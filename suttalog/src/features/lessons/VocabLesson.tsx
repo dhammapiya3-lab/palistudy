@@ -90,7 +90,7 @@ export default function VocabLesson() {
               {word.pali} <span className="text-base align-middle opacity-60" aria-hidden="true">🔊</span>
             </button>
 
-            <p className="text-xs font-mono mt-2" style={{ color: 'var(--color-text-secondary)' }}>{word.ipa}</p>
+            <p className="text-sm mt-2 font-medium" style={{ color: 'var(--color-text-secondary)' }}>{word.pronKo}</p>
 
             {flipped ? (
               <>
