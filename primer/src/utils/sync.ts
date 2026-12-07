@@ -11,6 +11,8 @@ import { normalizeProgress } from './lesson-progress'
 import { useWordSrs, mergeWordCards, WORD_SRS_KEY, type WordCard } from '../store/useWordSrs'
 import { library } from './library'
 import { studyMemos } from './study-memo'
+import { MEMO_KEYS_FIELD, memoKeysForCloud, mergeMemoKeys, forgetMemoKeys } from '../shared/memo-keyring'
+import { deviceKey } from './memo-store'
 import { libraryUser, libraryLogin, libraryLogout, libraryRead, libraryWrite } from '../shared/library-account'
 
 // palistudy 전용 Firebase 프로젝트 (경전 앱과 공유 — 컬렉션만 분리)
@@ -237,6 +239,7 @@ export async function syncLogin(): Promise<boolean> {
 
 // 로그아웃
 export async function syncLogout() {
+  forgetMemoKeys() // 다른 기기 피드백 메모는 이 기기에서 더 보이지 않게
   if (usingLibrary()) {
     await libraryLogout()
     stopAutoSave()
@@ -424,6 +427,8 @@ function mergeCloudData(data: Record<string, unknown>, adoptSettings: boolean) {
   if (data[LIB_KEY] !== undefined || data[LIB_REMOVED_KEY] !== undefined) library.mergeFrom(data[LIB_KEY], data[LIB_REMOVED_KEY])
   // 학습 메모도 같은 방식
   if (data[MEMO_KEY] !== undefined || data[MEMO_REMOVED_KEY] !== undefined) studyMemos.mergeFrom(data[MEMO_KEY], data[MEMO_REMOVED_KEY])
+  // 피드백 메모 열쇠: 내 다른 기기 열쇠를 더함 (그 기기에서 쓴 피드백 메모도 '내 메모'로)
+  mergeMemoKeys(data[MEMO_KEYS_FIELD], deviceKey())
 
   // 4) 기타 설정
   if (adoptSettings) {
@@ -471,6 +476,7 @@ async function writeLocalToCloud() {
   }
   data['lastSyncAt'] = new Date().toISOString()
   data['deviceInfo'] = navigator.userAgent.slice(0, 100)
+  data[MEMO_KEYS_FIELD] = memoKeysForCloud(deviceKey()) // 피드백 메모 열쇠 (내 기기들끼리 나눔)
   await writeDoc(data, true)
 }
 

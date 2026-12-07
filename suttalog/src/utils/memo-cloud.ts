@@ -1,8 +1,8 @@
 // 피드백 메모 — 빠알리 프라이머와 같은 온라인 저장소(Supabase 'memos')에 저장
 // 이 앱의 메모는 app: 'suttalog'로 구분 (프라이머 목록에는 보이지 않음)
-// 보통 기기는 자기 메모만, 관리자 암호가 맞을 때만 모든 메모를 받음 (저장소가 직접 확인)
+// 보통 기기는 자기 메모만(로그인하면 내 다른 기기 메모까지), 관리자 암호가 맞을 때만 모든 메모를 받음 (저장소가 직접 확인)
 import { fitImages, withTimeout, friendlyError } from './memo-fit'
-import { rpc, deviceKey, getAdminCode, type MemoRow } from './memo-store'
+import { rpc, deviceKey, getAdminCode, listMemoRows, tryEachKey, type MemoRow } from './memo-store'
 
 const APP = 'suttalog'
 const DEVICE_ID_KEY = 'pali-memo-device-id' // 프라이머와 같은 키 (같은 주소라 기기 ID도 같음)
@@ -40,7 +40,7 @@ function fromRow(r: MemoRow): Memo {
     id: r.id, page: r.page, stepId: r.step_id || undefined, status: (r.status || undefined) as MemoStatus | undefined,
     text: r.text, images: Array.isArray(r.images) ? (r.images as MemoImage[]) : [],
     createdAt: r.created_at, updatedAt: r.updated_at || undefined,
-    // 이 기기에서 쓴 메모는 이 기기 ID로 (목록에서 '내 메모'로 보이고 고칠 수 있게)
+    // 내 메모(이 기기나 로그인한 내 다른 기기에서 쓴 것)는 이 기기 ID로 (목록에서 '내 메모'로 보이고 고칠 수 있게)
     deviceId: r.mine ? getDeviceId() : (r.device_id || ''),
     userAgent: r.user_agent || '', snapshot: r.snapshot || undefined,
   }
@@ -73,7 +73,7 @@ export function cachedMemos(): Memo[] | null { return cache }
 
 export async function getMemos(): Promise<Memo[]> {
   try {
-    const rows = await rpc<MemoRow[]>('memo_list', { p_app: APP, p_device_key: deviceKey(), p_admin_code: adminCode() })
+    const rows = await listMemoRows(APP, adminCode())
     cache = (rows || []).map(fromRow)
   } catch (e) {
     console.error('메모 조회 실패:', e)
@@ -114,7 +114,7 @@ export async function updateMemo(memoId: string, text: string, images: MemoImage
   try {
     const fitted = await fitImages(text, images)
     if (!fitted) throw new Error('too-big')
-    const ok = await withTimeout(rpc<boolean>('memo_update', { p_id: memoId, p_text: text, p_images: fitted, p_step_id: null, p_device_key: deviceKey(), p_admin_code: adminCode() }), SAVE_TIMEOUT)
+    const ok = await withTimeout(tryEachKey(k => rpc<boolean>('memo_update', { p_id: memoId, p_text: text, p_images: fitted, p_step_id: null, p_device_key: k, p_admin_code: adminCode() })), SAVE_TIMEOUT)
     if (!ok) throw Object.assign(new Error('denied'), { code: 'permission-denied' })
     getMemos()
     return true
@@ -140,7 +140,7 @@ export async function updateMemoStatus(memoId: string, status: MemoStatus | null
 
 export async function deleteMemo(memoId: string): Promise<boolean> {
   try {
-    const ok = await rpc<boolean>('memo_delete', { p_id: memoId, p_device_key: deviceKey(), p_admin_code: adminCode() })
+    const ok = await tryEachKey(k => rpc<boolean>('memo_delete', { p_id: memoId, p_device_key: k, p_admin_code: adminCode() }))
     if (!ok) return false
     if (cache) { cache = cache.filter(m => m.id !== memoId); emit() }
     return true

@@ -12,6 +12,7 @@
 | `pali-voice.ts` | 기기 목소리로 읽을 때의 목소리 고르기·글자 변환 (녹음 mp3와 같은 규칙) |
 | `cloud-voice.ts` | 녹음이 없는 글(내 서재 등)을 녹음과 같은 목소리로 받아 옴 — 서버는 `supabase/functions/pali-tts` (Azure 무료 F0, 열쇠는 Supabase 비밀 값 AZURE_SPEECH_KEY) |
 | `library-store.ts` | 내 서재 저장소 (책갈피·붙여넣은 글) |
+| `memo-keyring.ts` | 피드백 메모 열쇠 모음 (로그인하면 내 다른 기기에서 쓴 피드백 메모도 '내 메모') |
 | `Library.tsx` | 내 서재 화면 |
 | `library-account.ts` | 법보시 도서관(dhammadana.kr) 회원 로그인·학습 기록 저장 (프라이머 ps-primer, 경전 ps-sutta 칸) |
 | `LibraryLogin.tsx` | 설정 화면의 '법보시 도서관 아이디로 로그인' 칸 (회원 가입은 도서관으로 보냄) |

@@ -1,7 +1,7 @@
 import { fitImages, withTimeout, friendlyError } from './memo-fit'
-import { rpc, deviceKey, getAdminCode, type MemoRow } from './memo-store'
+import { rpc, deviceKey, getAdminCode, listMemoRows, tryEachKey, type MemoRow } from './memo-store'
 // 메모 시스템 — 온라인 저장소(Supabase 'memos', app: 'primer')에 사진(base64)과 함께 저장
-// 보통 기기는 이 기기에서 쓴 메모만, 관리자 암호가 맞을 때만 모든 메모를 받음 (저장소가 직접 확인)
+// 보통 기기는 이 기기에서 쓴 메모만(로그인하면 내 다른 기기 메모까지), 관리자 암호가 맞을 때만 모든 메모를 받음 (저장소가 직접 확인)
 
 const APP = 'primer'
 const DEVICE_ID_KEY = 'pali-memo-device-id'
@@ -117,9 +117,9 @@ export async function updateMemo(
   try {
     const fitted = await fitImages(text, images)
     if (!fitted) throw new Error('too-big')
-    const ok = await withTimeout(rpc<boolean>('memo_update', {
-      p_id: memoId, p_text: text, p_images: fitted, p_step_id: stepId ?? null, p_device_key: deviceKey(), p_admin_code: adminCode(),
-    }), SAVE_TIMEOUT)
+    const ok = await withTimeout(tryEachKey(k => rpc<boolean>('memo_update', {
+      p_id: memoId, p_text: text, p_images: fitted, p_step_id: stepId ?? null, p_device_key: k, p_admin_code: adminCode(),
+    })), SAVE_TIMEOUT)
     if (!ok) throw Object.assign(new Error('denied'), { code: 'permission-denied' })
     return true
   } catch (e) {
@@ -132,7 +132,7 @@ export async function updateMemo(
 // 메모 삭제
 export async function deleteMemo(memoId: string): Promise<boolean> {
   try {
-    return await rpc<boolean>('memo_delete', { p_id: memoId, p_device_key: deviceKey(), p_admin_code: adminCode() })
+    return await tryEachKey(k => rpc<boolean>('memo_delete', { p_id: memoId, p_device_key: k, p_admin_code: adminCode() }))
   } catch (e) {
     console.error('메모 삭제 실패:', e)
     return false
@@ -145,10 +145,10 @@ export async function getMyMemos(): Promise<Memo[]> {
   return all.filter(m => m.deviceId === getDeviceId())
 }
 
-// 메모 조회 — 관리자는 전체, 보통 기기는 이 기기에서 쓴 것만
+// 메모 조회 — 관리자는 전체, 보통 기기는 이 기기에서 쓴 것만 (로그인하면 내 다른 기기에서 쓴 것까지)
 export async function getMemos(): Promise<Memo[]> {
   try {
-    const rows = await rpc<MemoRow[]>('memo_list', { p_app: APP, p_device_key: deviceKey(), p_admin_code: adminCode() })
+    const rows: MemoRow[] = await listMemoRows(APP, adminCode())
     return (rows || []).map(fromRow)
   } catch (e) {
     console.error('메모 조회 실패:', e)
@@ -175,7 +175,7 @@ export async function updateMemoStepId(
   stepId: string,
 ): Promise<boolean> {
   try {
-    return await rpc<boolean>('memo_update', { p_id: memoId, p_text: null, p_images: null, p_step_id: stepId, p_device_key: deviceKey(), p_admin_code: adminCode() })
+    return await tryEachKey(k => rpc<boolean>('memo_update', { p_id: memoId, p_text: null, p_images: null, p_step_id: stepId, p_device_key: k, p_admin_code: adminCode() }))
   } catch (e) {
     console.error('stepId 업데이트 실패:', e)
     return false
