@@ -142,7 +142,7 @@ export default function Settings() {
         <section>
           <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
           <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-            <p className="text-sm font-semibold"><span aria-hidden="true">🔠 </span>단어 카드·메뉴 글씨 크기</p>
+            <p className="text-sm font-semibold"><span aria-hidden="true">🔠 </span>앱 전체 글씨 크기</p>
             <FontSizeButtons value={settings.fontSize} onChange={actions.changeFontSize} />
             <TextSizeExtra />
           </div>

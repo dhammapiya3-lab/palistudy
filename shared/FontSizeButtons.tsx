@@ -6,7 +6,7 @@ export default function FontSizeButtons({ value, onChange }: {
   onChange: (key: FontSizeKey) => void
 }) {
   return (
-    <div className="grid grid-cols-3 gap-2" role="group" aria-label="단어 카드·메뉴 글씨 크기">
+    <div className="grid grid-cols-3 gap-2" role="group" aria-label="앱 전체 글씨 크기">
       {FONT_SIZES.map(s => {
         const on = value === s.key
         return (

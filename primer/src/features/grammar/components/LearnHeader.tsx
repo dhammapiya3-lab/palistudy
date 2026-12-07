@@ -1,7 +1,7 @@
 import { openMemo } from '../../../utils/open-memo'
 import FontSizeQuick from '../../../shared/FontSizeQuick'
 import { HEADER_ZOOM_STYLE } from '../../../shared/font-scale'
-import { getSavedFontSize, setFontSize, getNoteSize, setNoteSize } from '../../../utils/font-size'
+import { getSavedFontSize, setFontSize, getNoteSize, setNoteSize, getPaliSize, setPaliSize, PALI_MIN, PALI_MAX } from '../../../utils/font-size'
 import QuickTextSizes from '../../../shared/QuickTextSizes'
 import { useStore } from '../../../store/useStore'
 import type { StepType } from '../types'
@@ -143,10 +143,12 @@ export default function LearnHeader({
           </svg>
         </button>
 
-        {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '단어 카드·메뉴 글씨 크기'와 같은 값) */}
+        {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '앱 전체 글씨 크기'와 같은 값) */}
         <FontSizeQuick initial={getSavedFontSize()} className={iconBtn}
           onChange={key => { useStore.getState().setFontSize(key); setFontSize(key) }}>
-          <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }} />
+          <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }}
+            pali={{ get: getPaliSize, set: setPaliSize, min: PALI_MIN, max: PALI_MAX,
+              title: '빠알리 글자 크기', desc: '학습 카드의 빠알리 낱말·문장 글자' }} />
         </FontSizeQuick>
 
         {/* 연꽃잎 (남은 기회) — 아이콘 하나 + 숫자 */}

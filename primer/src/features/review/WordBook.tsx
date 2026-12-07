@@ -86,7 +86,7 @@ export default function WordBook() {
                 className="w-full rounded-3xl p-6 mt-4 flex flex-col items-center justify-center text-center card-shadow active:scale-[0.99] transition-transform animate-fadeIn"
                 style={{ minHeight: 260, backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
                 <p className="text-[11px] mb-4" style={{ color: 'var(--color-text-tertiary)' }}>{shortTitle(w.lessonTitle)}</p>
-                <p lang="pi" className="pali-text font-bold" style={{ color: 'var(--color-primary)', fontSize: '2rem', lineHeight: 1.3 }}>{w.word}</p>
+                <p lang="pi" className="pali-text font-bold" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize) * 2)', lineHeight: 1.3 }}>{w.word}</p>
                 {flipped ? (
                   <div className="mt-4 animate-fadeIn">
                     <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{w.pronKo}</p>

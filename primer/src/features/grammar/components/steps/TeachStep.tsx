@@ -97,8 +97,8 @@ export default function TeachStep({ step, onSpeak }: TeachStepProps) {
           style={{
             fontFamily: 'var(--font-pali)',
             color: 'var(--color-primary)',
-            // 긴 낱말은 한 줄에 들어가게 줄임(뒤의 🔊 자리 2글자 몫 포함)
-            fontSize: fitWordSize(`${step.word}xx`, 'var(--text-3xl)'),
+            // 빠알리 글자 크기 설정을 따름(기본 16px이면 예전 text-3xl과 같은 크기). 긴 낱말은 한 줄에 들어가게 줄임(뒤의 🔊 자리 2글자 몫 포함)
+            fontSize: fitWordSize(`${step.word}xx`, 'calc(var(--pali-fontsize) * 1.875)'),
           }}
           onClick={() => onSpeak(step.word)}
           aria-label={`${step.word} 발음 듣기`}
