@@ -2,7 +2,7 @@
 // 바로 설치할 수 있는 기기(안드로이드 크롬·삼성 인터넷·컴퓨터 크롬/엣지)는 '지금 추가'로 설치 창을 띄우고,
 // 아이폰처럼 안 되는 기기는 따라 할 순서를 보여 준다. 설정에서 언제든 다시 할 수 있다고 함께 알린다.
 import { useEffect, useState } from 'react'
-import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, knownInstalled, NUDGE_KEY, nudgeState, onInstallChange, promptInstall, setNudgeState, waitForInstall } from './install-prompt'
+import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, knownInstalled, NUDGE_KEY, nudgeState, probeInstalled, onInstallChange, promptInstall, setNudgeState, waitForInstall } from './install-prompt'
 import { STEPS } from './install-steps'
 
 // 학습 화면 한가운데서는 띄우지 않음 (다음 기회로)
@@ -11,7 +11,7 @@ const onLearnScreen = () => /\/(learn|lesson|recite)/.test(window.location.pathn
 export default function InstallNudge() {
   const [show, setShow] = useState(false)
   const [steps, setSteps] = useState(false)
-  const [already, setAlready] = useState(false) // 시험 주소로 열었는데 이미 설치된 기기
+  const [already, setAlready] = useState<true | 'maybe' | false>(false) // 시험 주소로 열었는데 이미 설치된 기기
   const device = detectDevice()
   const pc = device === 'desktop'
 
@@ -34,7 +34,8 @@ export default function InstallNudge() {
       const was = nudgeState()
       try { localStorage.removeItem(NUDGE_KEY) } catch { /* 넘어감 */ }
       const tt = window.setTimeout(async () => {
-        setAlready(was === 'installed' || await knownInstalled())
+        // 설정 칸과 같은 판단: 기록·브라우저 알림 = 확실, 크롬·엣지·삼성 인터넷인데 설치 신호 없음 = '것 같아요'
+        setAlready(was === 'installed' ? true : await probeInstalled())
         setShow(true); setNudgeState('1')
       }, 1500)
       return () => window.clearTimeout(tt)
@@ -75,12 +76,12 @@ export default function InstallNudge() {
         className="w-full max-w-md rounded-3xl p-5 shadow-xl"
         style={{ backgroundColor: 'var(--color-surface)', color: 'var(--color-text)' }}
         onClick={e => e.stopPropagation()}>
-        <p id="install-nudge-title" className="text-lg font-bold">{pc ? '💻' : '📲'} ‘{currentAppName()}’를 {pc ? '앱으로 설치할까요?' : '홈 화면에 추가할까요?'}</p>
-        <p className="text-sm mt-2 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
+        <p id="install-nudge-title" className="text-lg font-bold">{pc ? '💻' : '📲'} ‘{currentAppName()}’{already ? ' 설치 확인' : pc ? '를 앱으로 설치할까요?' : '를 홈 화면에 추가할까요?'}</p>
+        {!already && <p className="text-sm mt-2 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
           {where}에 아이콘을 만들어 두면 앱처럼 한 번에 열 수 있어요. 빠알리 프라이머와 경전으로 배우기는 따로따로 추가해요.
-        </p>
+        </p>}
         {already && (
-          <p className="text-sm mt-2 leading-relaxed font-bold">✅ 이 기기에는 이미 설치되어 있어요. {pc ? '바탕화면·시작 메뉴' : '휴대폰 첫 화면(또는 앱 목록)'}의 아이콘으로 여세요.</p>
+          <p className="text-sm mt-2 leading-relaxed font-bold">{already === true ? '✅ 이 기기에는 이미 설치되어 있어요.' : '✅ 이 기기에는 이미 설치되어 있는 것 같아요.'} {pc ? '바탕화면·시작 메뉴' : '휴대폰 첫 화면(또는 앱 목록)'}의 아이콘으로 여세요.</p>
         )}
         {!pc && !steps && !already && (
           <p className="text-sm mt-2 leading-relaxed font-bold">
@@ -92,9 +93,9 @@ export default function InstallNudge() {
             {STEPS[device].map((s, i) => <li key={i}>{s}</li>)}
           </ol>
         )}
-        <p className="text-xs mt-3 p-3 rounded-xl leading-relaxed" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text-secondary)' }}>
+        {!already && <p className="text-xs mt-3 p-3 rounded-xl leading-relaxed" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text-secondary)' }}>
           나중에 하셔도 돼요. <b>설정 → 도움말 · 오프라인 → ‘홈 화면에 추가’</b>에서 언제든 할 수 있어요.
-        </p>
+        </p>}
         <div className="flex gap-2 mt-4">
           {/* '나중에'도 '지금 추가'와 같은 크기·같은 굵기 (운영자 결정 2026-12-06) */}
           <button onClick={close} className="flex-1 py-3 rounded-2xl text-base font-bold"
