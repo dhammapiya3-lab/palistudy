@@ -150,7 +150,7 @@ function eulReul(word: string): string {
 function typeIcon(s: Step): string {
   return s.type === 'intro' ? '📖'
     : s.type === 'teach' ? '📝'
-    : s.type === 'teach-grammar' ? '📐'
+    : s.type === 'teach-grammar' ? (s.icon ?? '📐')
     : s.type === 'quiz' ? '❓'
     : s.type === 'match-listen' ? '🔊'
     : s.type === 'match-reverse' ? '🎯'
@@ -1270,7 +1270,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
 
         {step.type === 'teach-grammar' && (
           <div className="flex-1 flex flex-col items-center px-2 pt-4">
-            <span className="text-4xl mb-3" aria-hidden="true">📐</span>
+            <span className="text-4xl mb-3" aria-hidden="true">{step.icon ?? '📐'}</span>
             <h2 className="text-lg font-bold">{step.title}</h2>
             <div className="mt-4 rounded-2xl p-4 w-full" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
               <p className="pali-font font-bold text-center whitespace-pre-line" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.example, 'calc(var(--pali-fontsize, 18px) * 1.0)') }}>{step.example}</p>
