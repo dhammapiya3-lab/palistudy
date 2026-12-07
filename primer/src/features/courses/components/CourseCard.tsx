@@ -69,7 +69,7 @@ export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClic
         <p className="font-bold text-[13px] leading-snug truncate">
           {lesson.title}
         </p>
-        <p className="text-[11px] mt-0.5 truncate"
+        <p className="text-[11px] mt-0.5 leading-snug line-clamp-2"
           style={{ color: 'var(--color-text-secondary)' }}>
           {friendlySubtitle(lesson.id, lesson.subtitle)}
         </p>

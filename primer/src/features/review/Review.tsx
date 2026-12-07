@@ -115,7 +115,7 @@ export default function Review() {
 
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-[13px] truncate">{lesson.title}</p>
-                    <p className="text-[11px] mt-0.5 truncate"
+                    <p className="text-[11px] mt-0.5 leading-snug line-clamp-2"
                       style={{ color: 'var(--color-text-secondary)' }}>
                       {lesson.subtitle}
                     </p>

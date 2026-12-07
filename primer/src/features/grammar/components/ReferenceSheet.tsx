@@ -62,7 +62,7 @@ export default function ReferenceSheet({
               </div>
               <div className="rounded-xl overflow-x-auto"
                 style={{ border: '1px solid var(--color-border)' }}>
-                <table className="w-full text-xs">
+                <table className="w-full text-[13px]">
                   <thead>
                     <tr style={{ backgroundColor: 'var(--color-surface-hover)' }}>
                       <th className="text-left px-3 py-2 font-bold"
@@ -81,8 +81,8 @@ export default function ReferenceSheet({
                       }}>
                         <td className="px-3 py-2 font-medium"
                           style={{ color: 'var(--color-text-secondary)' }}>{row.case}</td>
-                        <td lang="pi" className="px-3 py-2 pali-text" style={{ fontSize: '0.75rem' }}>{row.sg}</td>
-                        <td lang="pi" className="px-3 py-2 pali-text" style={{ fontSize: '0.75rem' }}>{row.pl}</td>
+                        <td lang="pi" className="px-3 py-2 pali-text" style={{ fontSize: '0.8125rem' }}>{row.sg}</td>
+                        <td lang="pi" className="px-3 py-2 pali-text" style={{ fontSize: '0.8125rem' }}>{row.pl}</td>
                       </tr>
                     ))}
                   </tbody>
