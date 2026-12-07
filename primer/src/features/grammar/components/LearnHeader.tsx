@@ -143,7 +143,7 @@ export default function LearnHeader({
           </svg>
         </button>
 
-        {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '화면 글씨 크기'와 같은 값) */}
+        {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '단어 카드·메뉴 글씨 크기'와 같은 값) */}
         <FontSizeQuick initial={getSavedFontSize()} className={iconBtn}
           onChange={key => { useStore.getState().setFontSize(key); setFontSize(key) }}>
           <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }} />

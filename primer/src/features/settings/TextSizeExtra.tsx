@@ -17,7 +17,7 @@ export default function TextSizeExtra() {
         <p className="text-sm text-center mt-3">주격은 문장의 주어를 나타내요</p>
       </SizeStepper>
       <SizeStepper icon="🔤" title="빠알리 제목·경구 글자 크기"
-        desc="과 첫 화면의 빠알리 제목(예: Tatiyā vibhatti)과 첫 화면 경구 글자예요. 학습 카드의 빠알리 낱말·문장은 '화면 글씨 크기'를 따라요"
+        desc="과 첫 화면의 빠알리 제목(예: Tatiyā vibhatti)과 첫 화면 경구 글자예요. 학습 카드의 빠알리 낱말·문장은 '단어 카드·메뉴 글씨 크기'를 따라요"
         value={pali} min={PALI_MIN} max={PALI_MAX} onChange={n => setPali(setPaliSize(n))}>
         <p lang="pi" className="pali-text mt-3 text-center" style={{ fontSize: paliSizeCss(pali), color: 'var(--color-primary)' }}>
           Appamādo amatapadaṃ

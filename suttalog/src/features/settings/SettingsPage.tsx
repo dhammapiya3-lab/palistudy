@@ -272,7 +272,7 @@ export default function SettingsPage() {
         <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
         <div className="rounded-2xl p-4 space-y-4" style={card}>
           <div>
-            <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
+            <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔠 </span>단어 카드·메뉴 글씨 크기</p>
             <FontSizeButtons value={uiFont} onChange={changeUiFont} />
           </div>
           <SizeStepper icon="📝" title="해설 글자 크기" desc="한국어 뜻·설명·문법 해설 글자의 크기예요"
