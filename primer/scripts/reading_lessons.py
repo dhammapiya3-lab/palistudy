@@ -244,7 +244,7 @@ L['case-uses'] = ('격의 특수 용법', '때의 목적격 · 목적의 여격 
 L['irregular'] = ('자주 나오는 불규칙 동사', 'atthi·hoti · āha · karoti · deti · passati', '🌀', 'LESSON_IRREGULAR', [
     intro('자주 나오는 불규칙 동사', 'atthi·hoti · avoca·āha · akāsi · addasa', '경전에 가장 많이 나오는 동사들은\n모양이 불규칙합니다.\n\n과거·미래·절대분사 꼴을 함께 익혀 두면\n경전 문장이 훨씬 잘 보입니다.', '🌀'),
     tg('atthi (있다) · hoti (있다, 되다)', 'atthi / santi\nasmi(amhi) / asma(amha)\nsiyā\nahosi / ahesuṃ\nbhavissati\nhotu, bhavatu', '있다 (그는 / 그들은)\n나는 있다 / 우리는 있다\n있을 것이다, ~이리라 (원망형)\n있었다, 되었다 (과거)\n있을 것이다 (미래)\n있어라, ~이 되기를 (명령)', 'atthi는 과거·미래를 대개 hoti(bhavati)의 꼴로 씁니다.\n  ahosi (과거), bhavissati (미래)\n  sumanā bhavantu = 기쁜 마음이 되기를'),
-    tg('말하다 · 하다 · 주다 · 보다 · 가다', 'avoca, āha / avocuṃ, āhu\nakāsi · karissati · katvā · kata\nadāsi · dassati · datvā · dinna\naddasa · dakkhati · disvā · diṭṭha\nagamāsi · gamissati · gantvā · gata', '말했다 / 그들은 말했다\n했다 · 할 것이다 · 하고서 · 행해진\n주었다 · 줄 것이다 · 주고서 · 주어진\n보았다 · 볼 것이다 · 보고서 · 보인\n갔다 · 갈 것이다 · 가고서 · 간', '왼쪽부터: 과거 · 미래 · 절대분사 · 과거분사\n\nIdamavoca bhagavā = idaṃ + avoca (세존께서 이것을 말씀하셨다)'),
+    tg('말하다 · 하다 · 주다 · 보다 · 가다', 'avoca, āha / avocuṃ, āhu\nakāsi · karissati · katvā · kata\nadāsi · dassati · datvā · dinna\naddasa · dakkhati · disvā · diṭṭha\nagamāsi · gamissati · gantvā · gata', '말했다 / 그들은 말했다\n했다 · 할 것이다 · 하고서 · 행해진\n주었다 · 줄 것이다 · 주고서 · 주어진\n보았다 · 볼 것이다 · 보고서 · 보여진\n갔다 · 갈 것이다 · 가고서 · 간', '왼쪽부터: 과거 · 미래 · 절대분사 · 과거분사\n\nIdamavoca bhagavā = idaṃ + avoca (세존께서 이것을 말씀하셨다)'),
     teach('avoca', '말했다', '🗣️', '동사 과거형(aorist), 3인칭 단수', 'vatti (말하다)', 'Idamavoca = idaṃ + avoca'),
     teach('siyā', '~이리라, ~일 것이다', '🤔', '동사 원망형, 3인칭 단수', 'atthi (있다)'),
     teach('bhavantu', '~이 되기를, ~이어라', '🙏', '동사 명령형, 3인칭 복수', 'bhavati (있다, 되다)'),
@@ -253,7 +253,7 @@ L['irregular'] = ('자주 나오는 불규칙 동사', 'atthi·hoti · āha · k
     verse('Sabbeva bhūtā sumanā bhavantu.', '모든 존재가 기쁜 마음이 되기를.', ['bhavantu'], '보배경\nbhavantu = bhavati의 명령형 3인칭 복수'),
     verse('Attā hi attano nātho, ko hi nātho paro siyā.', '자기야말로 자기의 의지처이니, 다른 누가 의지처가 되겠는가.', ['siyā'], '법구경 160게\nsiyā = atthi의 원망형'),
     quiz('"Idamavoca bhagavā"의 avoca는?', ['vatti(말하다)의 과거형', 'vatti의 미래형', '명령형', '명사'], 0, 'aorist', 'avoca는 "말했다"라는 과거형입니다.'),
-    quiz('"disvā"의 뜻은?', ['보고서', '보았다', '볼 것이다', '보인'], 0, '절대분사 -tvā와 같은 역할', 'disvā는 passati의 절대분사(보고서)입니다.'),
+    quiz('"disvā"의 뜻은?', ['보고서', '보았다', '볼 것이다', '보여진'], 0, '절대분사 -tvā와 같은 역할', 'disvā는 passati의 절대분사(보고서)입니다.'),
     quiz('"bhavantu"는 어떤 꼴?', ['명령형 (~이 되기를)', '과거형', '미래형', '현재분사'], 0, '-ntu', '3인칭 복수 명령형 어미 -ntu입니다.'),
     speak('Sabbeva bhūtā sumanā bhavantu.'),
 ])

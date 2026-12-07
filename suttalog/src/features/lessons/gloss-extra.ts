@@ -99,7 +99,7 @@ export const GLOSS_EXTRA: Record<string, { meaning: string; grammar: string }> =
   jivhāsamphassajā: { meaning: '혀의 접촉에서 생긴', grammar: '복합어(형용사), 여성 주격 단수' },
   manosamphassajā: { meaning: '마음의 접촉에서 생긴', grammar: '복합어(형용사), 여성 주격 단수' },
   koci: { meaning: '누구든', grammar: '부정대명사, 남성 주격 단수' },
-  diṭṭheva: { meaning: '바로 지금 여기(의 삶)에서', grammar: 'diṭṭhe(보인, 처소격) + eva — diṭṭheva dhamme' },
+  diṭṭheva: { meaning: '바로 지금 여기(의 삶)에서', grammar: 'diṭṭhe(보여진, 처소격) + eva — diṭṭheva dhamme' },
   cha: { meaning: '여섯', grammar: '수사' },
   satta: { meaning: '일곱', grammar: '수사' },
   māsāni: { meaning: '달 (동안)', grammar: '남성명사, 목적격 복수 (기간)' },
