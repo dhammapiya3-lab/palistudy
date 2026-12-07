@@ -29,6 +29,7 @@ import { isEasyMode, twoChoices } from '../../utils/easy-mode'
 import { FoldToggle, GrammarChip, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
 import { fontPx, paliSizeCss } from '../../shared/font-scale'
 import { getUiFont } from '../../utils/ui-font'
+import { fitWordSize } from '../../shared/fit-word'
 
 type Step = StepType
 type Entry = { step: Step; raw: number } // raw = 원본 데이터(필터 전) 기준 번호
@@ -1045,7 +1046,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             <div className="flex-1 flex flex-col pt-1">
               <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: 'var(--color-surface)', border: '2px solid var(--color-primary)' }}>
                 <span className="text-3xl" aria-hidden="true">{step.icon}</span>
-                <p className="pali-font font-bold mt-2 break-words" lang="pi" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize, 18px) * 1.65)' }}>{step.word}</p>
+                <p className="pali-font font-bold mt-2 break-words" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.word, 'calc(var(--pali-fontsize, 18px) * 1.65)') }}>{step.word}</p>
                 {step.label && <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-tertiary)' }}>{step.label}</p>}
                 <p className="text-sm mt-1 font-medium">{step.pronKo}</p>
                 {step.audio && canSpeak && (
@@ -1088,18 +1089,18 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
                   label={hasGrammarNote && step.buddhism ? '📐 문법·해설 더 보기' : hasGrammarNote ? '📐 문법 더 보기' : '☸️ 해설 더 보기'} />
               )}
               {showExtra && hasGrammarNote && (
-                <div className="mt-2 rounded-xl p-3 text-xs" style={{ backgroundColor: C.infoBg, border: `1px solid ${C.infoBorder}` }}>
+                <div className="note-large mt-2 rounded-xl p-3 text-xs" style={{ backgroundColor: C.infoBg, border: `1px solid ${C.infoBorder}` }}>
                   {step.baseForm && <p className="font-bold">📐 원형: {step.baseForm}</p>}
                   {step.formNote && <p className="mt-1 whitespace-pre-line" style={{ color: 'var(--color-text-secondary)' }}>{step.formNote}</p>}
                 </div>
               )}
-              {showExtra && step.buddhism && <div className="mt-2 rounded-xl p-3 text-xs" style={{ backgroundColor: C.okBg, border: `1px solid ${C.okBorder}` }}>☸️ {step.buddhism}</div>}
+              {showExtra && step.buddhism && <div className="note-large mt-2 rounded-xl p-3 text-xs" style={{ backgroundColor: C.okBg, border: `1px solid ${C.okBorder}` }}>☸️ {step.buddhism}</div>}
               {/* 뜻 깊이 이해하기 — VRI 주석서·복주석서에 근거한 해설 (해설이 있는 낱말에만) */}
               {step.cmt && step.cmt.length > 0 && (
                 <FoldToggle open={cmtOpen} onToggle={() => setCmtOpen(o => !o)} label="📖 뜻 깊이 이해하기" />
               )}
               {cmtOpen && step.cmt && step.cmt.length > 0 && (
-                <div className="mt-2 rounded-xl p-3 text-xs space-y-2" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
+                <div className="note-large mt-2 rounded-xl p-3 text-xs space-y-2" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
                   {step.cmt.map((c, i) => (
                     <div key={i}>
                       <p className="whitespace-pre-line leading-relaxed">{c.text}</p>
@@ -1121,7 +1122,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
                 className="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-3xl active:scale-95 mb-4"
                 style={{ backgroundColor: 'var(--color-primary)', color: 'white' }}>🔊</button>
             ) : (
-              <p className="text-center text-2xl font-bold mb-4" lang="pi" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize, 18px) * 1.35)' }}>{step.word}</p>
+              <p className="text-center text-2xl font-bold mb-4" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.word, 'calc(var(--pali-fontsize, 18px) * 1.35)') }}>{step.word}</p>
             )}
             {renderOptions()}
           </div>
@@ -1247,7 +1248,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             {writingChecked ? (
               <div className="mt-3 rounded-xl p-3 text-center" style={{ backgroundColor: C.okBg, border: `1px solid ${C.okBorder}` }}>
                 <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>정답 — 내 글씨와 비교해 보세요</p>
-                <p className="pali-font font-bold mt-1" lang="pi" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize, 18px) * 1.35)' }}>{step.answer}</p>
+                <p className="pali-font font-bold mt-1" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.answer, 'calc(var(--pali-fontsize, 18px) * 1.35)') }}>{step.answer}</p>
               </div>
             ) : (
               <p className="mt-2 text-xs text-center" style={{ color: 'var(--color-text-tertiary)' }}>다 쓰면 아래 ‘정답 확인’을 눌러 비교해 보세요.</p>
@@ -1313,7 +1314,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       </main>
 
       {/* === 아래 막대 (레슨 화면에서는 하단 메뉴가 숨겨지므로 바닥에 붙임) === */}
-      <div ref={barRef} className="fixed bottom-0 left-0 right-0 z-30 px-4 pt-2 max-w-[430px] mx-auto"
+      <div ref={barRef} className="fixed bottom-0 left-0 right-0 z-30 px-4 pt-2 max-w-lg mx-auto"
         style={{ backgroundColor: 'var(--color-bg)', paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)', borderTop: '1px solid var(--color-border-light)' }}>
         {showResult && isQuizType && (
           <div className="rounded-xl p-2.5 mb-2 overflow-y-auto" role="status" style={{ backgroundColor: isCorrectAnswer ? C.okBg : C.errBg, maxHeight: '32vh' }}>

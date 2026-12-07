@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { TeachStep as TeachStepType } from '../../types'
+import { fitWordSize } from '../../../../shared/fit-word'
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 // 유기음 짝이 있는 자음 (뒤에 h가 오면 다른 글자: kh, gh, ch, jh, ṭh, ḍh, th, dh, ph, bh, ḷh)
@@ -96,6 +97,8 @@ export default function TeachStep({ step, onSpeak }: TeachStepProps) {
           style={{
             fontFamily: 'var(--font-pali)',
             color: 'var(--color-primary)',
+            // 긴 낱말은 한 줄에 들어가게 줄임(뒤의 🔊 자리 2글자 몫 포함)
+            fontSize: fitWordSize(`${step.word}xx`, 'var(--text-3xl)'),
           }}
           onClick={() => onSpeak(step.word)}
           aria-label={`${step.word} 발음 듣기`}

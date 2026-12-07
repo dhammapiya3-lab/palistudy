@@ -540,7 +540,7 @@ body {
 
 /* 앱 컨테이너 */
 #root {
-  max-width: 430px;
+  max-width: var(--app-max);
   margin: 0 auto;
   min-height: 100dvh;
   position: relative;
@@ -576,3 +576,30 @@ html.large-text .text-\[11px\] { font-size: 0.8125rem; } /* 13px — 작은 꼬�
 .text-\[11px\] { font-size: 0.68rem; }
 .text-\[13px\] { font-size: 0.76rem; }
 .text-\[15px\] { font-size: 0.85rem; }
+
+/* ═══════════════════════════════════════════
+   앱 화면 폭 (두 앱 같음)
+   휴대폰은 화면 폭 그대로. 넓은 화면(컴퓨터)에서는 휴대폰처럼 좁지 않게 넓힘.
+   max-w-lg(--container-lg)를 쓰는 화면·아래 메뉴·학습 단추가 함께 넓어짐.
+   --app-max 는 긴 낱말 크기 맞추기(shared/fit-word.ts)도 씀.
+   ═══════════════════════════════════════════ */
+:root { --app-max: 32rem; }
+@media (min-width: 900px) {
+  :root { --container-lg: 40rem; --app-max: 40rem; }
+}
+
+/* ═══════════════════════════════════════════
+   '문법 더 보기'·'뜻 깊이 이해하기' 해설 칸은 늘 큰 글씨 (운영자 결정 2026-12)
+   설정의 '큰 글씨'(html.large-text)와 같은 크기를 이 칸에만 기본으로 씀.
+   ═══════════════════════════════════════════ */
+.note-large {
+  --fs-body: 1.0625rem;
+  --fs-note: 0.9375rem;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+}
+.note-large .text-\[10px\],
+.note-large .text-\[11px\] { font-size: 0.8125rem; }

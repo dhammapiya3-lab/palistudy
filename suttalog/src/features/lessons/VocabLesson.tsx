@@ -5,6 +5,7 @@ import { speakPali } from '../../utils/pali-tts'
 import { closeBasicLesson, finishBasicLesson } from './basics'
 import BasicLessonMissing from './BasicLessonMissing'
 import { VOCAB_DATA } from './basics-data/vocab'
+import { fitWordSize } from '../../shared/fit-word'
 
 export default function VocabLesson() {
   const nav = useNavigate()
@@ -82,7 +83,7 @@ export default function VocabLesson() {
           <div className="w-full rounded-2xl p-6 min-h-[300px] flex flex-col justify-center items-center text-center"
             style={{ backgroundColor: 'var(--color-surface)', border: '2px solid var(--color-border)' }}>
 
-            <p lang="pi" className="pali-text text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>{word.pali}</p>
+            <p lang="pi" className="pali-text text-3xl font-bold" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(word.pali, 'var(--text-3xl)') }}>{word.pali}</p>
 
             <button onClick={() => speak(word.pali)}
               className="mt-3 text-sm flex items-center gap-1 px-3 py-2 rounded-full" style={{ color: 'var(--color-accent)' }}>

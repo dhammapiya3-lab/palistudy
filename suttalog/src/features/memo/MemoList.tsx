@@ -17,7 +17,7 @@ export default function MemoList() {
   const load = useCallback(async () => { setLoading(true); await getMemos(); setLoading(false) }, [])
 
   return (
-    <div className="max-w-[430px] mx-auto min-h-screen flex flex-col" style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))' }}>
+    <div className="max-w-lg mx-auto min-h-screen flex flex-col" style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))' }}>
       <header className="flex items-center gap-2 px-4 pt-4 pb-2">
         <button onClick={() => nav(-1)} aria-label="뒤로" className="w-10 h-10 -ml-2 flex items-center justify-center rounded-full">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-5 h-5" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>

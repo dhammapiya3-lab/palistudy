@@ -139,7 +139,7 @@ export function MadiDoneScreen({ madiNo, madiCount, words, correct, wrong, secti
 }) {
   const answered = correct + wrong
   return (
-    <div className="min-h-dvh flex flex-col items-center justify-center px-6 text-center max-w-[430px] mx-auto"
+    <div className="min-h-dvh flex flex-col items-center justify-center px-6 text-center max-w-lg mx-auto"
       style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)', paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)' }}>
       <span className="text-6xl" aria-hidden="true">🪷</span>
       <h2 className="text-xl font-bold mt-3" style={{ color: 'var(--color-primary)' }}>
