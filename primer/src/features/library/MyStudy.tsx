@@ -107,11 +107,11 @@ export default function MyStudy() {
       {/* 이번 주 학습 */}
       <div className="rounded-2xl p-4" style={card}>
         <p className="text-sm font-semibold mb-3">📊 이번 주 학습 <span className="text-xs font-normal" style={sub}>({week.filter(d => d.studied).length}/7일)</span></p>
-        <div className="flex justify-between gap-2">
+        <div className="flex justify-between gap-1">
           {week.map(d => (
-            <div key={d.label} className="flex-1 flex flex-col items-center gap-1"
+            <div key={d.label} className="flex-1 min-w-0 flex flex-col items-center gap-1"
               aria-label={`${d.label}요일 ${d.studied ? '공부함' : '공부 안 함'}`}>
-              <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold"
+              <div className="w-full max-w-8 aspect-square rounded-full flex items-center justify-center text-xs font-bold"
                 style={{
                   backgroundColor: d.studied ? 'var(--color-primary)' : 'var(--color-border)',
                   color: d.studied ? '#fff' : 'var(--color-text-tertiary)',

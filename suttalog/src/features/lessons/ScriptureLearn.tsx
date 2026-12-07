@@ -30,6 +30,7 @@ import { FoldToggle, GrammarChip, MadiDoneScreen, WordNote, WrongExplain } from 
 import { fontPx, paliSizeCss } from '../../shared/font-scale'
 import { getUiFont } from '../../utils/ui-font'
 import { fitWordSize } from '../../shared/fit-word'
+import { DEFAULT_PALI_SIZE } from '../../utils/display-prefs'
 
 type Step = StepType
 type Entry = { step: Step; raw: number } // raw = 원본 데이터(필터 전) 기준 번호
@@ -477,7 +478,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     const el = document.documentElement
     const beforeFs = el.style.fontSize
     const beforePali = el.style.getPropertyValue('--pali-fontsize')
-    const pali = Number(localStorage.getItem('suttalog-fontsize')) || 18
+    const pali = Number(localStorage.getItem('suttalog-fontsize')) || DEFAULT_PALI_SIZE
     // 화면 글씨는 '매우 크게' 이상, 빠알리 글자는 22 이상(화면 크기를 따라 함께 커짐)
     el.style.fontSize = `${Math.max(fontPx(getUiFont()), fontPx('xlarge'))}px`
     el.style.setProperty('--pali-fontsize', paliSizeCss(Math.max(pali, 22)))
@@ -1030,9 +1031,9 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
         {step.type === 'intro' && (
           <div className="flex-1 flex flex-col items-center justify-center text-center px-2">
             <span className="text-6xl mb-4" aria-hidden="true">{step.icon}</span>
-            <h1 className="text-2xl font-bold" style={{ color: 'var(--color-primary)' }}>{step.title}</h1>
-            <p className="pali-font mt-1" lang="pi" style={{ color: 'var(--color-text-secondary)', fontSize: 'calc(var(--pali-fontsize, 18px) * 0.8)' }}>{step.subtitle}</p>
-            <p className="text-sm mt-6 whitespace-pre-line leading-relaxed">{step.description}</p>
+            <h1 className="text-2xl font-bold max-w-full" style={{ color: 'var(--color-primary)' }}>{step.title}</h1>
+            <p className="pali-font mt-1 max-w-full" lang="pi" style={{ color: 'var(--color-text-secondary)', fontSize: 'calc(var(--pali-fontsize, 18px) * 0.8)' }}>{step.subtitle}</p>
+            <p className="text-sm mt-6 whitespace-pre-line leading-relaxed max-w-full">{step.description}</p>
           </div>
         )}
 
@@ -1077,7 +1078,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
               {step.verseLine && (
                 <div className="rounded-xl p-3 mt-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
                   <p className="text-[10px] font-semibold mb-1" style={{ color: 'var(--color-text-tertiary)' }}>경전 속 문장</p>
-                  <p className="pali-font leading-relaxed whitespace-pre-line" lang="pi" style={{ fontSize: 'calc(var(--pali-fontsize, 18px) * 0.85)' }}>
+                  <p className="pali-font leading-relaxed whitespace-pre-line" lang="pi" style={{ fontSize: fitWordSize(step.verseLine, 'calc(var(--pali-fontsize, 18px) * 0.85)') }}>
                     {renderContextLine(step.verseLine, ranges)}
                   </p>
                   {step.verseLineKo && <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>{step.verseLineKo}</p>}
@@ -1146,7 +1147,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
         {step.type === 'verse' && (
           <div className="flex-1 flex flex-col">
             <div className="rounded-2xl p-4" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-              <p className="pali-font leading-relaxed whitespace-pre-line" lang="pi" style={{ fontSize: 'calc(var(--pali-fontsize, 18px) * 1.0)' }}>
+              <p className="pali-font leading-relaxed whitespace-pre-line" lang="pi" style={{ fontSize: fitWordSize(step.pali, 'calc(var(--pali-fontsize, 18px) * 1.0)') }}>
                 {renderSegments(step.pali, verseRanges(step.pali, step.highlight), 'verse')}
               </p>
               {canSpeak && (
@@ -1189,7 +1190,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
           <div className="flex-1 flex flex-col items-center text-center pt-6">
             <p className="text-sm mb-4">🗣️ 소리 내어 따라 읽어 보세요</p>
             <div className="rounded-2xl p-5 w-full" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-              <p className="pali-font font-semibold whitespace-pre-line" lang="pi" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize, 18px) * 0.95)' }}>{step.pali}</p>
+              <p className="pali-font font-semibold whitespace-pre-line" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.pali, 'calc(var(--pali-fontsize, 18px) * 0.95)') }}>{step.pali}</p>
               <p className="text-sm mt-2 font-medium">{step.pronKo}</p>
               {step.translation && <p className="text-sm mt-1.5" style={{ color: 'var(--color-text-secondary)' }}>{step.translation}</p>}
               <div className="flex justify-center mt-3">{markBtn}</div>
@@ -1218,7 +1219,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             <span className="text-4xl mb-3" aria-hidden="true">📐</span>
             <h2 className="text-lg font-bold">{step.title}</h2>
             <div className="mt-4 rounded-2xl p-4 w-full" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-              <p className="pali-font font-bold text-center whitespace-pre-line" lang="pi" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize, 18px) * 1.0)' }}>{step.example}</p>
+              <p className="pali-font font-bold text-center whitespace-pre-line" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.example, 'calc(var(--pali-fontsize, 18px) * 1.0)') }}>{step.example}</p>
               <p className="text-center mt-1 font-semibold whitespace-pre-line">{step.exampleKo}</p>
             </div>
             <div className="mt-3 rounded-xl p-3 w-full text-sm whitespace-pre-line" style={{ backgroundColor: C.infoBg, border: `1px solid ${C.infoBorder}` }}>{step.explanation}</div>

@@ -2,6 +2,7 @@
 import { useId, useState } from 'react'
 import type { StepType } from './lesson-data-sn56-11'
 import { grammarTermsIn } from '../../utils/primer-links'
+import { fitWordSize } from '../../shared/fit-word'
 
 type Teach = Extract<StepType, { type: 'teach' }>
 
@@ -85,7 +86,7 @@ export function WordNote({ text, teach, canSpeak, onSpeak, onClose }: {
         className="absolute top-1 right-1 w-9 h-9 flex items-center justify-center rounded-full"
         style={{ color: 'var(--color-text-tertiary)' }}>✕</button>
       <div className="flex items-center gap-2 pr-8">
-        <span className="pali-font font-bold" lang="pi" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize, 18px) * 1.05)' }}>{text}</span>
+        <span className="pali-font font-bold" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(text, 'calc(var(--pali-fontsize, 18px) * 1.05)') }}>{text}</span>
         {canSpeak && (
           <button type="button" onClick={onSpeak} aria-label={`${text} 발음 듣기`}
             className="text-sm px-2 py-1 rounded-full" style={{ color: 'var(--color-accent)' }}>🔊</button>

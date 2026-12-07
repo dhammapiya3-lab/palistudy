@@ -124,7 +124,7 @@ export default function BottomNav() {
                 <span className="block mt-1" aria-hidden="true">{tab.icon(isActive)}</span>
               </div>
               <span
-                className="text-[11px] font-semibold tracking-wide"
+                className="text-[11px] font-semibold whitespace-nowrap"
               >
                 {tab.label}
               </span>

@@ -176,7 +176,7 @@ export default function TeachStep({ step, onSpeak }: TeachStepProps) {
           }}
         >
           <span className="text-base">☸️</span>
-          <span>{step.buddhism}</span>
+          <span className="min-w-0">{step.buddhism}</span>
         </div>
       )}
     </div>

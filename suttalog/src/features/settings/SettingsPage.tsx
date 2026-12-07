@@ -7,7 +7,7 @@ import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syn
 import { useSyncStatusText } from '../../shared/useSyncStatus'
 import { clearGithubConfig, getGithubUser, githubIsConfigured, setGithubConfig } from '../../utils/memo-github'
 import { GOAL_OPTIONS, getDailyGoal, setDailyGoal, type DailyGoal } from '../../utils/study-time'
-import { applyLargeText } from '../../utils/display-prefs'
+import { applyLargeText, isLargeTextOn, DEFAULT_PALI_SIZE } from '../../utils/display-prefs'
 import { getUiFont, setUiFont } from '../../utils/ui-font'
 import { paliSizeCss, type FontSizeKey } from '../../shared/font-scale'
 import FontSizeButtons from '../../shared/FontSizeButtons'
@@ -106,7 +106,7 @@ export default function SettingsPage() {
   }
   const [soundOn, setSoundOn] = useState(localStorage.getItem('suttalog-sound') !== 'off')
   const [audioRate, setAudioRate] = useState<'0.75' | '1'>(localStorage.getItem('suttalog-audio-rate') === '0.75' ? '0.75' : '1')
-  const [largeText, setLargeText] = useState(localStorage.getItem('suttalog-large-text') === 'true')
+  const [largeText, setLargeText] = useState(isLargeTextOn())
   const [depth, setDepth] = useState<'easy' | 'detail'>(localStorage.getItem('suttalog-explain-depth') === 'detail' ? 'detail' : 'easy')
   const [goal, setGoal] = useState<DailyGoal>(getDailyGoal())
   const [showMore, setShowMore] = useState(false)
@@ -138,7 +138,7 @@ export default function SettingsPage() {
     const next = !easy
     setEasyMode(next)
     setEasy(next)
-    setLargeText(localStorage.getItem('suttalog-large-text') === 'true')
+    setLargeText(isLargeTextOn())
   }
   const toggleLargeText = () => {
     const next = !largeText
@@ -183,7 +183,7 @@ export default function SettingsPage() {
     setGhUser('')
     setGhConfigured(false)
   }
-  const [fontSize, setFontSize] = useState(Number(localStorage.getItem('suttalog-fontsize')) || 18)
+  const [fontSize, setFontSize] = useState(Number(localStorage.getItem('suttalog-fontsize')) || DEFAULT_PALI_SIZE)
   // 화면 전체 글씨 크기(프라이머와 같은 4단계)
   const [uiFont, setUiFontState] = useState<FontSizeKey>(getUiFont())
   const changeUiFont = (key: FontSizeKey) => { setUiFontState(key); setUiFont(key) }

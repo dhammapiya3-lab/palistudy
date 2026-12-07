@@ -1,7 +1,7 @@
 // 쉬운 화면 — 빠알리 프라이머의 '쉬운 화면'과 같은 동작
 // 저장 키: 'suttalog-easy-mode' = 'on' | 'off'(기본)
 // 켜면: 큰 글씨 · 메모 버튼·쓰기 문제 숨김 · 보기 2개 · 연꽃잎 없이 공부 · 구절이 나오면 소리 자동 재생
-import { applyLargeText } from './display-prefs'
+import { applyLargeText, isLargeTextOn } from './display-prefs'
 
 const KEY = 'suttalog-easy-mode'
 const BEFORE = 'suttalog-large-before-easy' // 쉬운 화면을 켜기 전의 큰 글씨 설정
@@ -15,7 +15,7 @@ export function setEasyMode(on: boolean) {
   try {
     localStorage.setItem(KEY, on ? 'on' : 'off')
     if (on) {
-      localStorage.setItem(BEFORE, localStorage.getItem('suttalog-large-text') === 'true' ? 'true' : 'false')
+      localStorage.setItem(BEFORE, isLargeTextOn() ? 'true' : 'false')
       localStorage.setItem('suttalog-large-text', 'true')
       applyLargeText(true)
     } else {

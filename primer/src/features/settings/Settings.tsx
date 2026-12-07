@@ -2,6 +2,8 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import FontSizeButtons from '../../shared/FontSizeButtons'
+import Toggle from './SettingsToggle'
+import TextSizeExtra from './TextSizeExtra'
 import { APP_NAME, APP_VERSION } from '../../config/constants'
 import { useSettings } from './hooks/useSettings'
 import { setVoiceGender, stopPali } from '../../utils/pali-tts'
@@ -12,33 +14,6 @@ import InstallApp from '../../shared/InstallApp'
 import { useSyncStatusText } from '../../shared/useSyncStatus'
 import { syncStatus } from '../../utils/sync'
 
-/** 애니메이션 토글 스위치 */
-function Toggle({ value, onChange, label }: { value: boolean; onChange: () => void; label: string }) {
-  return (
-    <button
-      onClick={onChange}
-      aria-label={label}
-      className="relative w-[50px] h-[28px] rounded-full transition-colors duration-300 flex-shrink-0"
-      style={{ backgroundColor: value ? 'var(--color-accent)' : 'var(--color-border)' }}
-      role="switch"
-      aria-checked={value}
-    >
-      <span
-        className="absolute inset-0.5 rounded-full transition-opacity duration-300"
-        style={{
-          background: value ? 'linear-gradient(135deg, rgba(255,255,255,0.15), transparent)' : 'none',
-        }}
-      />
-      <span
-        className="absolute top-[3px] w-[22px] h-[22px] bg-white rounded-full transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-        style={{
-          left: value ? '25px' : '3px',
-          boxShadow: '0 1px 4px rgba(0,0,0,0.18)',
-        }}
-      />
-    </button>
-  )
-}
 
 /** 설정 항목 카드 */
 function SettingRow({
@@ -239,11 +214,9 @@ export default function Settings() {
         <section>
           <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
           <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-            <div className="text-center py-2 rounded-xl" style={{ backgroundColor: 'var(--color-surface-elevated)' }}>
-              <p lang="pi" className="pali-text font-bold" style={{ color: 'var(--color-primary)' }}>Dhammaṃ care sucaritaṃ</p>
-              <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>법을 잘 실천하라</p>
-            </div>
+            <p className="text-sm font-semibold"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
             <FontSizeButtons value={settings.fontSize} onChange={actions.changeFontSize} />
+            <TextSizeExtra />
           </div>
         </section>
 
