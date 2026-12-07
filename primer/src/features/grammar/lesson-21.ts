@@ -3,13 +3,13 @@ import type { StepWithoutId } from './types'
 
 export const LESSON_21: StepWithoutId[] = [
   // === 도입 ===
-  { type: 'intro', title: '22과: 미래수동분사(의무분사)', subtitle: 'Kicca (Future Passive Participle)', description: '~해야 할, ~될 수 있는\n\n-tabba/-itabba/-etabba 형태\n-anīya 형태\n\n의무·가능·적합의 의미', icon: '📋' },
+  { type: 'intro', title: '22과: 미래수동분사(의무분사)', subtitle: 'Kicca (Future Passive Participle)', description: '~되어야 할, ~될 수 있는 (자동사는 ~해야 할)\n\n-tabba/-itabba/-etabba 형태\n-anīya 형태\n\n의무·가능·적합의 의미', icon: '📋' },
 
   // === -tabba 형태 ===
-  { type: 'teach-grammar', title: '미래수동분사(의무분사) -(i/e)tabba', example: 'pac → pacitabba (요리되어야 할)\nbhuj → bhuñjitabba (먹어져야 할)\nkar → kātabba (행해져야 할)\ndā → dātabba (주어져야 할)\ngam → gantabba (가야 할 / 도달되어야 할)', exampleKo: '어근 + (i)tabba = ~해야 할', explanation: '-tabba 미래수동분사(의무분사):\n• pacitabba = 요리되어야 할 (pac + itabba)\n• bhuñjitabba = 먹어져야 할 (bhuj + itabba)\n• kātabba = 행해져야 할 (kar → kā + tabba)\n• dātabba = 주어져야 할 (dā + tabba)\n• gantabba = 가야 할 / 도달되어야 할 (gam + tabba)\n\n의미: 의무(~해야 할), 가능(~될 수 있는), 적합(~할 만한)' },
+  { type: 'teach-grammar', title: '미래수동분사(의무분사) -(i/e)tabba', example: 'pac → pacitabba (요리되어야 할)\nbhuj → bhuñjitabba (먹어져야 할)\nkar → kātabba (행해져야 할)\ndā → dātabba (주어져야 할)\ngam → gantabba (가야 할 / 도달되어야 할)', exampleKo: '어근 + (i)tabba = ~되어야 할', explanation: '-tabba 미래수동분사(의무분사):\n• pacitabba = 요리되어야 할 (pac + itabba)\n• bhuñjitabba = 먹어져야 할 (bhuj + itabba)\n• kātabba = 행해져야 할 (kar → kā + tabba)\n• dātabba = 주어져야 할 (dā + tabba)\n• gantabba = 가야 할 / 도달되어야 할 (gam + tabba)\n\n의미: 의무(~되어야 할), 가능(~될 수 있는), 적합(~될 만한)\n\n수동인가 능동인가:\n• 타동사 → 수동 "~되어야 할"\n  pacitabba 요리되어야 할 · kātabba 행해져야 할\n  행위자는 도구격: samaṇena desitabbo (사문에 의해 설해져야 할)\n• 자동사(가다·오다·서다 등) → "~해야 할"\n  gantabba 가야 할' },
 
   // === -anīya 형태 ===
-  { type: 'teach-grammar', title: '미래수동분사(의무분사) -anīya', example: 'pac → pacanīya (요리되어야 할)\nbhuj → bhojanīya (먹어져야 할)\nkar → karaṇīya (행해져야 할)\nvand → vandanīya (경배받아야 할)\npūj → pūjanīya (공경받아야 할)', exampleKo: '어근 + anīya = ~해야 할', explanation: '-anīya 미래수동분사(의무분사):\n• pacanīya = 요리되어야 할\n• bhojanīya = 먹을 만한, 먹어져야 할\n• karaṇīya = 행해져야 할\n• pūjanīya = 공경받아야 할\n\n-tabba와 -anīya는 의미 동일:\npacitabba = pacanīya\n\n(어근에 따라 한쪽 형태만 주로 쓰이기도 함:\n예) dātabba는 흔하지만 dānīya는 드묾)' },
+  { type: 'teach-grammar', title: '미래수동분사(의무분사) -anīya', example: 'pac → pacanīya (요리되어야 할)\nbhuj → bhojanīya (먹어져야 할)\nkar → karaṇīya (행해져야 할)\nvand → vandanīya (경배받아야 할)\npūj → pūjanīya (공경받아야 할)', exampleKo: '어근 + anīya = ~되어야 할', explanation: '-anīya 미래수동분사(의무분사):\n• pacanīya = 요리되어야 할\n• bhojanīya = 먹을 만한, 먹어져야 할\n• karaṇīya = 행해져야 할\n• pūjanīya = 공경받아야 할\n\n-tabba와 -anīya는 의미 동일:\npacitabba = pacanīya\n\n(어근에 따라 한쪽 형태만 주로 쓰이기도 함:\n예) dātabba는 흔하지만 dānīya는 드묾)' },
 
   // === 단어 학습 ===
   { type: 'teach', word: 'pacitabba / pacanīya', pronKo: '빠찌땁바 / 빠짜니-야', meaning: '요리되어야 할', icon: '🍳', grammar: '미래수동분사(의무분사) (pac)', formNote: '-tabba형 = -anīya형' },
@@ -27,7 +27,7 @@ export const LESSON_21: StepWithoutId[] = [
   // === 연습문제 10개 ===
   { type: 'quiz', question: '1. Dhammo bhikkhūhi desitabbo.', options: ['법은 비구들에 의해 설해져야 한다', '비구들은 법을 설한다', '법은 비구들에게 설해졌다', '비구들이 법을 설할 것이다'], answer: 0, hint: 'desitabbo = 설해져야 할 (미래수동분사(의무분사))' },
   { type: 'quiz', question: '2. "karaṇīya"의 의미는?', options: ['행해져야 할', '행해진', '행하는', '행할 것이다'], answer: 0, hint: 'kar + anīya = 미래수동분사(의무분사)' },
-  { type: 'quiz', question: '3. Odanaṃ pacitabbaṃ dāsiyā.', options: ['밥은 하녀에 의해 요리되어야 한다', '하녀는 밥을 요리한다', '밥은 하녀에 의해 요리되었다', '하녀가 밥을 요리할 것이다'], answer: 0, hint: 'pacitabbaṃ = 요리해야 할 (중성)' },
+  { type: 'quiz', question: '3. Odanaṃ pacitabbaṃ dāsiyā.', options: ['밥은 하녀에 의해 요리되어야 한다', '하녀는 밥을 요리한다', '밥은 하녀에 의해 요리되었다', '하녀가 밥을 요리할 것이다'], answer: 0, hint: 'pacitabbaṃ = 요리되어야 할 (중성)' },
   { type: 'quiz', question: '4. -tabba와 -anīya의 관계는?', options: ['의미 동일, 형태만 다름', '능동과 수동의 차이', '현재와 미래의 차이', '의무와 가능의 차이'], answer: 0, hint: 'pacitabba = pacanīya = 요리해야 할' },
   { type: 'quiz', question: '5. Dānaṃ dātabbaṃ upāsakena.', options: ['보시는 우바새에 의해 주어져야 한다', '우바새는 보시를 준다', '보시는 우바새에게 주어졌다', '우바새가 보시를 줄 것이다'], answer: 0, hint: 'dātabbaṃ = 주어야 할 (중성)' },
   { type: 'quiz', question: '6. "bhojanīya"는 어떤 동사에서 왔는가?', options: ['bhuñjati (먹다)', 'bhindati (부수다)', 'bhavati (되다)', 'bhāsati (말하다)'], answer: 0, hint: 'bhuj → bhojanīya' },

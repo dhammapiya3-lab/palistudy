@@ -77,7 +77,7 @@ export const GLOSS_EXTRA: Record<string, { meaning: string; grammar: string }> =
   khīṇā: { meaning: '다했다', grammar: '과거분사, 여성 주격 단수 (jāti와 짝)' },
   vusitaṃ: { meaning: '완성되었다 (닦아 마쳤다)', grammar: '과거분사, 주격 중성 단수' },
   kataṃ: { meaning: '행해졌다', grammar: '과거분사, 주격 중성 단수' },
-  karaṇīyaṃ: { meaning: '해야 할 일이', grammar: '미래수동분사(의무분사), 주격 중성 단수' },
+  karaṇīyaṃ: { meaning: '행해져야 할 일이', grammar: '미래수동분사(의무분사), 주격 중성 단수' },
   nāparaṃ: { meaning: '다른 것이 없다', grammar: 'na + aparaṃ(다른 것) — 연성' },
   itthattāyā: { meaning: '이러한 상태를 위한', grammar: '중성명사, 여격 단수 — itthattāya + iti' },
   // 보배경
