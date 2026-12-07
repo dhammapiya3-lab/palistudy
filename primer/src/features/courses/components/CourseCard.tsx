@@ -1,7 +1,6 @@
 import CircleProgress from './CircleProgress'
 import { estimateMinutes, chunkCount } from '../../../utils/lesson-time'
 import { friendlySubtitle } from '../subtitles'
-import { suttaLinksFor, suttaLessonUrl } from '../../reference/sutta-links'
 
 interface CourseCardProps {
   lesson: {
@@ -19,10 +18,8 @@ interface CourseCardProps {
 export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClick }: CourseCardProps) {
   const min = estimateMinutes(lesson.stepCount)
   const chunks = chunkCount(lesson.stepCount)
-  // 마친 과에는 '이 문법이 나오는 경전' 한 줄
-  const sutta = isCompleted ? suttaLinksFor(lesson.id)[0] : undefined
+  // 경전 연결은 문법표 화면에서만 보여 줌 (과 카드 아래 줄은 운영자 요청으로 뺌)
   return (
-    <div>
     <button
       onClick={onClick}
       className="w-full flex items-center gap-3 rounded-xl px-3.5 py-3 text-left
@@ -83,15 +80,5 @@ export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClic
         </span>
       )}
     </button>
-    {sutta && (
-      <a href={suttaLessonUrl(sutta.sutta)}
-        className="flex items-center gap-1.5 mt-1 ml-12 mr-1 px-2.5 py-1.5 rounded-lg text-sm"
-        style={{ color: 'var(--color-primary)', backgroundColor: 'color-mix(in srgb, var(--color-primary) 6%, transparent)' }}>
-        <span aria-hidden="true">🪷</span>
-        <span className="truncate">이 문법이 나오는 경전 · {sutta.title} — {sutta.note}</span>
-        <span aria-hidden="true" className="ml-auto shrink-0">›</span>
-      </a>
-    )}
-    </div>
   )
 }
