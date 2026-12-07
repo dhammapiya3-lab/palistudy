@@ -1,7 +1,7 @@
 // 기초 과정(발음·단어·문법·독해) — 실제 데이터가 있는 일반 레슨만 모은 목록과 완료 기록.
 // 학습맵의 '기초 다지기'와 과 상세(/skill/:id)에서 사용.
 import type { NavigateFunction } from 'react-router-dom'
-import { localDateStr } from '../../utils/local-date'
+import { markStudyToday } from '../../utils/study-time'
 
 export type BasicKind = 'alphabet' | 'vocab' | 'grammar' | 'reading'
 
@@ -51,6 +51,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'sandhi-more', title: '연성 더 보기 (yadaniccaṃ, netaṃ, nayidaṃ)', desc: 'Yadaniccaṃ taṃ dukkhaṃ · SN 35.1' },
       { kind: 'grammar', id: 'simile', title: '비유 (va · iva · viya)', desc: '떠나지 않는 그림자처럼 · Dhp 2' },
       { kind: 'grammar', id: 'emphasis', title: '강조하는 작은 낱말 (eva, pi, kho, hi)', desc: 'Na hi verena verāni · Dhp 5' },
+      { kind: 'grammar', id: 'conj-pair', title: '짝을 이루는 이음말 (ca … ca, vā … vā, neva … no)', desc: 'Sīlaṃ samādhi paññā ca · DN 16' },
       { kind: 'grammar', id: 'negative-prefix', title: '부정 접두사 (a-, an-: anicca, anattā)', desc: 'Rūpaṃ, bhikkhave, anattā · SN 22.59' },
       { kind: 'grammar', id: 'compound', title: '복합어 (buddhasāsana …)', desc: '여섯 가지 복합어' },
       { kind: 'grammar', id: 'derivation', title: '파생 접미사 (-ika, -tā)', desc: 'sandiṭṭhiko akāliko · DN 16' },
@@ -58,8 +59,14 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'abstract-noun', title: '추상명사 더 보기 (-tta, -anā, -ya)', desc: 'soko socanā socitattaṃ · DN 22' },
       { kind: 'grammar', id: 'comparison', title: '비교 표현 (samaṃ, uttara·uttama)', desc: 'Na no samaṃ atthi tathāgatena · Khp 6' },
       { kind: 'grammar', id: 'relative', title: '관계대명사 (yo … so)', desc: '법을 보는 자는 나를 본다 · SN 22.87' },
+      { kind: 'grammar', id: 'correlative', title: 'ya- … ta- 짝 구문 (yathā … tathā, yadā … atha)', desc: 'yathāvādī tathākārī · DN 29' },
+      { kind: 'grammar', id: 'reason-purpose', title: '이유와 목적 (yasmā … tasmā, kissa hetu, atthāya)', desc: 'Yasmā … anattā, tasmā … · SN 22.59' },
+      { kind: 'grammar', id: 'conditional', title: '조건문 더 보기 (sace, no ce, -issa)', desc: 'Sace bhāyatha dukkhassa · Ud 5.4' },
       { kind: 'grammar', id: 'question', title: '의문문과 인용 (kiṃ, ‘…’ti)', desc: 'Taṃ kiṃ maññatha · SN 22.59' },
       { kind: 'grammar', id: 'loc-absolute', title: '처소격 절대구 (evaṃ vutte)', desc: '~하자, ~할 때 · MN 5' },
+      { kind: 'grammar', id: 'gen-absolute', title: '소유격 절대구 (rudantānaṃ mātāpitūnaṃ)', desc: '부모님이 우시는데도 · MN 26' },
+      { kind: 'grammar', id: 'peyyala', title: '줄임표 읽기 (…pe…)', desc: 'Saññā anattā…pe… · SN 22.59' },
+      { kind: 'grammar', id: 'verse-order', title: '게송의 어순 (mātā yathā, cakkaṃva)', desc: '운율 때문에 바뀐 순서 · Khp 9' },
     ],
   },
   {
@@ -179,14 +186,6 @@ export function finishBasicLesson(nav: NavigateFunction, kind: BasicKind, id: st
   markStudyToday()
   const skill = skillOfLesson(kind, id)
   nav(skill ? `/skill/${skill.id}` : '/map', { replace: true, state: { justDone: title } })
-}
-
-/** 오늘(현지 날짜)을 학습일로 기록 */
-export function markStudyToday(): void {
-  const today = localDateStr()
-  let dates: string[] = []
-  try { dates = JSON.parse(localStorage.getItem('suttalog-study-dates') || '[]') } catch { /* 무시 */ }
-  if (!dates.includes(today)) { dates.push(today); localStorage.setItem('suttalog-study-dates', JSON.stringify(dates)) }
 }
 
 /** 레슨 닫기(✕): 앱 안에서 들어왔으면 뒤로, 주소로 바로 열었으면 과 상세(없으면 학습맵)로 */

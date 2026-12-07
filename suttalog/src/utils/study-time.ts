@@ -89,3 +89,11 @@ export function longestStreak(dates: Set<string>): number {
   }
   return best
 }
+
+/** 오늘(현지 날짜)을 학습일로 기록 */
+export function markStudyToday(): void {
+  const today = localDateStr()
+  let dates: string[] = []
+  try { dates = JSON.parse(localStorage.getItem('suttalog-study-dates') || '[]') } catch { /* 무시 */ }
+  if (!dates.includes(today)) { dates.push(today); localStorage.setItem('suttalog-study-dates', JSON.stringify(dates)) }
+}
