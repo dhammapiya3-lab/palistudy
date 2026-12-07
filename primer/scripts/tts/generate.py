@@ -17,6 +17,11 @@ from pali_script import CONSONANTS, VOWELS_IND, to_script
 HERE = Path(__file__).resolve().parent
 PRIMER = HERE.parent.parent
 RATE = '-30%'
+# 아주 긴 낱말 때문에 다른 녹음보다 빨리 들리는 것만 더 느리게(운영자 요청 2026-12): 소문자·끝 마침표 뺀 글 → 속도
+SLOW_TEXTS = {
+    'mālāgandhavilepanadhāraṇamaṇḍanavibhūsanaṭṭhānā': '-38%',
+    'naccagītavāditavisūkadassana mālāgandhavilepanadhāraṇamaṇḍanavibhūsanaṭṭhānā veramaṇī sikkhāpadaṃ samādiyāmi': '-38%',
+}
 
 # 비교할 목소리: 키 → (edge-tts 목소리, 문자, 설명)
 VOICES = {
@@ -77,9 +82,10 @@ async def speak(text: str, voice_key: str, out: Path, retries: int = 3) -> str:
         voice_key = 'te_ph'
     voice, script, _ = VOICES[voice_key]
     native = to_script(spoken_form(text), script)
+    rate = SLOW_TEXTS.get(text.lower().strip(' .'), RATE)
     for n in range(retries):
         try:
-            await edge_tts.Communicate(native, voice, rate=RATE).save(str(out))
+            await edge_tts.Communicate(native, voice, rate=rate).save(str(out))
             if out.stat().st_size > 0:
                 return native
         except Exception as e:  # 네트워크 오류 등 → 잠시 후 재시도
