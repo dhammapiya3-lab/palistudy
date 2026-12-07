@@ -1,5 +1,5 @@
-// 설정 > 글씨 크기의 '해설 글자 크기'·'빠알리 글자 크기' 조절
-// 경전으로 배우기 설정 화면과 같은 모양(shared/SizeStepper). 2026-12-08: 학습 카드 빠알리 글씨도 이 설정을 따름(운영자 결정). 2026-12-08: '큰 글씨' 켜기/끄기를 해설 글자 크기(px)로 바꿈.
+// 설정 > 글씨 크기의 '한글 글자 크기'·'빠알리 글자 크기' 조절
+// 경전으로 배우기 설정 화면과 같은 모양(shared/SizeStepper). 2026-12-08: 학습 카드 빠알리 글씨도 이 설정을 따름(운영자 결정). 2026-12-08: '큰 글씨' 켜기/끄기를 한글 글자 크기(px)로 바꿈.
 import { useState } from 'react'
 import SizeStepper from '../../shared/SizeStepper'
 import { NOTE_MIN, NOTE_MAX } from '../../shared/note-size'
@@ -12,7 +12,7 @@ export default function TextSizeExtra() {
 
   return (
     <>
-      <SizeStepper icon="📝" title="해설 글자 크기" desc="한국어 뜻·설명·문법 해설 글자의 크기예요"
+      <SizeStepper icon="📝" title="한글 글자 크기" desc="한국어 뜻·설명·문법 해설 글자의 크기예요"
         value={note} min={NOTE_MIN} max={NOTE_MAX} onChange={n => setNote(setNoteSize(n))}>
         <p className="text-sm text-center mt-3">주격은 문장의 주어를 나타내요</p>
       </SizeStepper>

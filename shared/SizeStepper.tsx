@@ -1,4 +1,4 @@
-// 설정 > 글씨 크기의 '− 숫자 +' 조절 칸 — 해설 글자 크기·빠알리 글자 크기에 함께 씀(두 앱 공용)
+// 설정 > 글씨 크기의 '− 숫자 +' 조절 칸 — 한글 글자 크기·빠알리 글자 크기에 함께 씀(두 앱 공용)
 import type { ReactNode } from 'react'
 
 const stepBtn = 'w-11 h-11 rounded-full flex items-center justify-center text-lg font-bold active:scale-90 shrink-0 disabled:opacity-40'

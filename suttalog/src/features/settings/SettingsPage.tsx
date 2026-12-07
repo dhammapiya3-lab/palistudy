@@ -275,11 +275,11 @@ export default function SettingsPage() {
             <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔠 </span>앱 전체 글씨 크기</p>
             <FontSizeButtons value={uiFont} onChange={changeUiFont} />
           </div>
-          <SizeStepper icon="📝" title="해설 글자 크기" desc="한국어 뜻·설명·문법 해설 글자의 크기예요"
+          <SizeStepper icon="📝" title="한글 글자 크기" desc="한국어 뜻·설명·문법 해설 글자의 크기예요"
             value={noteSize} min={NOTE_MIN} max={NOTE_MAX} onChange={changeNoteSize}>
             <p className="text-sm text-center mt-3">이와 같이 나는 들었다</p>
           </SizeStepper>
-          <SizeStepper icon="📜" title="경전 빠알리 글자 크기"
+          <SizeStepper icon="📜" title="빠알리 글자 크기"
             desc="경전 공부 카드의 빠알리 낱말(예: Namo)과 경전 구절(예: Namo tassa Bhagavato…) 글자예요"
             value={fontSize} min={12} max={24} onChange={changeFontSize}>
             <p lang="pi" className="pali-text mt-3 text-center" style={{ fontSize: paliSizeCss(fontSize), color: 'var(--color-primary)' }}>

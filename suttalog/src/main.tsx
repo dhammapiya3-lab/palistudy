@@ -29,7 +29,7 @@ applySavedFonts()
 // 다른 기기에서 바꾼 글씨 크기를 가져오면 바로 적용
 window.addEventListener('suttalog-synced', applySavedFonts)
 
-// 해설 글자 크기 (다른 기기에서 바꾼 값도 가져오면 바로 적용)
+// 한글 글자 크기 (다른 기기에서 바꾼 값도 가져오면 바로 적용)
 applySavedDisplayPrefs()
 window.addEventListener('suttalog-synced', applySavedDisplayPrefs)
 

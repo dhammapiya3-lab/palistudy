@@ -5,7 +5,7 @@ import { getNoteSize, setNoteSize } from './display-prefs'
 import { NOTE_DEFAULT } from '../shared/note-size'
 
 const KEY = 'suttalog-easy-mode'
-const BEFORE = 'suttalog-note-before-easy' // 쉬운 화면을 켜기 전의 해설 글자 크기
+const BEFORE = 'suttalog-note-before-easy' // 쉬운 화면을 켜기 전의 한글 글자 크기
 
 export function isEasyMode(): boolean {
   try { return localStorage.getItem(KEY) === 'on' } catch { return false }

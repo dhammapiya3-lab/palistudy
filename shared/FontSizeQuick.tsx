@@ -1,6 +1,6 @@
 // 학습 화면 머리줄의 '글씨 크기' 단추 — 누르면 작은 창에서 작게~가장 크게(6단계)를 바로 고름
-// 두 앱 공용. 고른 값은 설정 화면의 '화면 글씨 크기'와 같은 기록에 저장됨(각 앱이 onChange로 저장)
-// 2026-12-08: 창 아래에 각 앱이 '해설 글자 크기'·'빠알리 글자 크기' 조절 칸(children)을 넣을 수 있게 함
+// 두 앱 공용. 고른 값은 설정 화면의 '앱 전체 글씨 크기'와 같은 기록에 저장됨(각 앱이 onChange로 저장)
+// 2026-12-08: 창 아래에 각 앱이 '한글 글자 크기'·'빠알리 글자 크기' 조절 칸(children)을 넣을 수 있게 함
 // 2026-12-08: 창이 아래 '다음' 단추 띠에 가려 눌리지 않던 문제 — 창을 머리줄 밖(body 바로 아래)에 띄워 늘 맨 위에 보이게 함
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -61,7 +61,7 @@ export default function FontSizeQuick({ initial, onChange, className = 'w-11 h-1
             backgroundColor: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
           }}>
-          <p className="text-sm font-semibold mb-2" style={{ color: 'var(--color-text-secondary)' }}>글씨 크기</p>
+          <p className="text-sm font-semibold mb-2" style={{ color: 'var(--color-text-secondary)' }}>앱 전체 글씨 크기</p>
           <FontSizeButtons value={value} onChange={pick} />
           {children && <div className="mt-3 space-y-3">{children}</div>}
         </div>,

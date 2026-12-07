@@ -1006,7 +1006,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
           <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-10 h-11">
             <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }}
               pali={{ get: getPaliSize, set: setPaliSize, min: PALI_MIN, max: PALI_MAX,
-                title: '경전 빠알리 글자 크기', desc: '낱말 카드의 큰 빠알리 낱말과 경전 구절 글자' }} />
+                title: '빠알리 글자 크기', desc: '낱말 카드의 큰 빠알리 낱말과 경전 구절 글자' }} />
           </FontSizeQuick>
           {!easy && (
           <span className="shrink-0 flex items-center gap-0.5" role="img" aria-label={`연꽃잎 ${hearts}개 남음 (최대 ${MAX_HEARTS}개)`}>

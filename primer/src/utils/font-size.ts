@@ -26,8 +26,8 @@ export function applyFontSize() {
   applyTextPrefs()
 }
 
-// ── 해설 글자 크기 · 빠알리 글자 크기 (경전으로 배우기 설정과 똑같이) ──
-// 2026-12-08 운영자 결정: '큰 글씨' 켜기/끄기 대신 '해설 글자 크기'를 px로 조절(기본 16 = 예전 큰 글씨 켜짐).
+// ── 한글 글자 크기 · 빠알리 글자 크기 (경전으로 배우기 설정과 똑같이) ──
+// 2026-12-08 운영자 결정: '큰 글씨' 켜기/끄기 대신 '한글 글자 크기'를 px로 조절(기본 16 = 예전 큰 글씨 켜짐).
 // 빠알리 글자 16px(보통 화면 16px 기준)이 기본(2026-12-08 운영자 결정, 예전 13px·15px).
 const NOTE_KEY = 'primer-note-size'      // 숫자(px)
 const LEGACY_LARGE_KEY = 'primer-large-text' // 예전 '큰 글씨' 기록 — 새 기록이 없을 때만 이어받음
@@ -36,12 +36,12 @@ export const DEFAULT_PALI_SIZE = 16
 export const PALI_MIN = 12
 export const PALI_MAX = 24
 
-/** 저장된 해설 글자 크기 */
+/** 저장된 한글 글자 크기 */
 export function getNoteSize(): number {
   return readNoteSize(NOTE_KEY, LEGACY_LARGE_KEY)
 }
 
-/** 해설 글자 크기 저장 + 적용 */
+/** 한글 글자 크기 저장 + 적용 */
 export function setNoteSize(px: number): number {
   return saveNoteSize(NOTE_KEY, px)
 }
@@ -62,7 +62,7 @@ export function setPaliSize(px: number): number {
   return n
 }
 
-/** 앱 시작·동기화 뒤: 해설 글자 크기·빠알리 글자 크기 적용 */
+/** 앱 시작·동기화 뒤: 한글 글자 크기·빠알리 글자 크기 적용 */
 export function applyTextPrefs() {
   applyNoteSize(getNoteSize())
   document.documentElement.style.setProperty('--pali-fontsize', paliSizeCss(getPaliSize()))
