@@ -25,7 +25,7 @@ export default function InstallNudge() {
   const signalDevice = device === 'desktop' || device === 'android' || device === 'samsung'
   useEffect(() => {
     if (isRunningAsApp()) return
-    // 시험 주소: 주소 끝에 ?install-test → 이 기기 기록을 지우고 1.5초 뒤 안내 창을 한 번 띄움 (주소에서 그 말은 빠짐)
+    // 시험 주소: 주소 끝에 ?install-test → 이 기기 기록을 지우고 0.8초 뒤 안내 창을 한 번 띄움 (주소에서 그 말은 빠짐)
     const q = new URLSearchParams(window.location.search)
     if (q.has('install-test')) {
       q.delete('install-test')
@@ -37,7 +37,7 @@ export default function InstallNudge() {
         // 설정 칸과 같은 판단: 기록·브라우저 알림 = 확실, 크롬·엣지·삼성 인터넷인데 설치 신호 없음 = '것 같아요'
         setAlready(was === 'installed' ? true : await probeInstalled())
         setShow(true); setNudgeState('1')
-      }, 1500)
+      }, 800) // 설치 신호가 올 틈만 두고 바로 (예전 1.5초는 휴대폰에서 늦게 느껴짐)
       return () => window.clearTimeout(tt)
     }
     let t = 0

@@ -115,7 +115,12 @@ export async function probeInstalled(): Promise<true | 'maybe' | false> {
 export async function knownInstalled(): Promise<boolean> {
   try {
     const nav = navigator as Navigator & { getInstalledRelatedApps?: () => Promise<unknown[]> }
-    if (nav.getInstalledRelatedApps) { const a = await nav.getInstalledRelatedApps(); if (a && a.length) { markInstalled(); return true } }
+    if (nav.getInstalledRelatedApps) {
+      // 휴대폰에서 답이 늦게 올 때가 있어 0.7초까지만 기다림 (2026-12-07 '시험 창이 너무 늦게 뜸')
+      const late = new Promise<unknown[]>(r => window.setTimeout(() => r([]), 700))
+      const a = await Promise.race([nav.getInstalledRelatedApps(), late])
+      if (a && a.length) { markInstalled(); return true }
+    }
   } catch { /* 지원하지 않는 브라우저 */ }
   return false
 }
