@@ -27,7 +27,8 @@ startVersionCheck()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <HashRouter>
+    {/* 화면 전환을 '기다렸다 바꾸기'로 하지 않음 — 새 화면 파일을 받는 동안 예전 화면이 멈춰 보이던 문제 */}
+    <HashRouter unstable_useTransitions={false}>
       <App />
     </HashRouter>
   </StrictMode>,

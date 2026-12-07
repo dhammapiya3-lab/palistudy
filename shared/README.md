@@ -15,3 +15,4 @@
 | `Library.tsx` | 내 서재 화면 |
 | `library-account.ts` | 법보시 도서관(dhammadana.kr) 회원 로그인·학습 기록 저장 (프라이머 ps-primer, 경전 ps-sutta 칸) |
 | `LibraryLogin.tsx` | 설정 화면의 '법보시 도서관 아이디로 로그인' 칸 (회원 가입은 도서관으로 보냄) |
+| `lazy-screen.ts` | 화면 나눠 받기 — `lazy()` 대신 `lazyScreen()`을 씀. 한가할 때 모든 화면 파일을 미리 받아 두고(`preloadScreens()`), 받기에 실패하면 한 번 새로고침 → 그래도 안 되면 '다시 시도' 안내 |

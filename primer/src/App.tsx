@@ -1,5 +1,5 @@
 // 라우트 정의 + 동기화 초기화 + 하단 네비게이션
-import { useEffect, lazy, Suspense } from 'react'
+import { useEffect, Suspense } from 'react'
 import { Routes, Route, useParams, Navigate } from 'react-router-dom'
 import Home from './features/home/Home'
 import Courses from './features/courses/Courses'
@@ -12,18 +12,28 @@ import UpdateBanner from './components/UpdateBanner'
 import InstallNudge from './shared/InstallNudge'
 import { initSyncIfSignedIn } from './utils/sync'
 import { schedulePrefetch } from './features/settings/offline-prefetch'
+import { lazyScreen, preloadScreens } from './shared/lazy-screen'
 
-// 복습 안쪽 화면·문법표는 열 때만 받음 (첫 화면을 가볍게)
-const ReviewQuiz = lazy(() => import('./features/review/ReviewQuiz'))
-const WordBook = lazy(() => import('./features/review/WordBook'))
-const Recite = lazy(() => import('./features/review/Recite'))
-const GrammarTables = lazy(() => import('./features/reference/GrammarTables'))
-const LibraryPage = lazy(() => import('./features/library/LibraryPage'))
+// 복습 안쪽 화면·문법표는 첫 화면에서 빼 두었다가, 한가할 때 미리 받아 둠 (누르면 바로 넘어가게)
+const ReviewQuiz = lazyScreen(() => import('./features/review/ReviewQuiz'))
+const WordBook = lazyScreen(() => import('./features/review/WordBook'))
+const Recite = lazyScreen(() => import('./features/review/Recite'))
+const GrammarTables = lazyScreen(() => import('./features/reference/GrammarTables'))
+const LibraryPage = lazyScreen(() => import('./features/library/LibraryPage'))
 
 // 과가 바뀌면 화면 상태(단계 위치)를 새로 시작
 function KeyedGrammarLearn() {
   const { lessonId } = useParams()
   return <GrammarLearn key={lessonId} />
+}
+
+// 화면 파일을 받는 동안 보여 줄 안내 (예전 화면이 멈춘 것처럼 보이지 않게)
+function Loading() {
+  return (
+    <div className="flex items-center justify-center pt-32" role="status" aria-live="polite">
+      <span className="text-sm opacity-60">불러오는 중…</span>
+    </div>
+  )
 }
 
 export default function App() {
@@ -32,12 +42,14 @@ export default function App() {
     initSyncIfSignedIn()
     // 와이파이일 때 한가한 틈에 모든 과를 미리 받아 둠 (오프라인 대비, 설정에서 끌 수 있음)
     schedulePrefetch()
+    // 나머지 화면 파일도 미리 받아 둠 → 메뉴를 처음 누를 때 멈칫하지 않음
+    preloadScreens()
   }, [])
 
   return (
     <div className="overflow-x-clip min-h-screen">
       <UpdateBanner />
-      <Suspense fallback={null}>
+      <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/courses" element={<Courses />} />

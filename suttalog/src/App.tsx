@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import Layout from './components/Layout'
 import Onboarding from './features/onboarding/Onboarding'
 import Home from './features/home/Home'
@@ -9,33 +9,27 @@ import { migrateLocalMemos } from './utils/memo-cloud'
 import { getLessonTitle } from './utils/lessons-meta'
 import { initSyncOnStart } from './utils/sync'
 import InstallNudge from './shared/InstallNudge'
+import { lazyScreen, preloadScreens } from './shared/lazy-screen'
+import Loading from './components/Loading'
 
-// 홈 외의 화면은 필요할 때 불러옴(첫 로딩을 가볍게). 경전 데이터(약 2MB)는 경전 학습 화면을 열 때만 받음.
-const StudyMap = lazy(() => import('./features/studymap/StudyMap'))
-const SkillDetail = lazy(() => import('./features/studymap/SkillDetail'))
-const AlphabetLesson = lazy(() => import('./features/lessons/AlphabetLesson'))
-const VocabLesson = lazy(() => import('./features/lessons/VocabLesson'))
-const GrammarLesson = lazy(() => import('./features/lessons/GrammarLesson'))
-const ReadingLesson = lazy(() => import('./features/lessons/ReadingLesson'))
-const ScriptureLearn = lazy(() => import('./features/lessons/ScriptureLearn'))
-const Lesson = lazy(() => import('./features/lesson/Lesson'))
-const LessonComplete = lazy(() => import('./features/lesson/LessonComplete'))
-const Review = lazy(() => import('./features/review/Review'))
-const Settings = lazy(() => import('./features/settings/SettingsPage'))
-const MemoList = lazy(() => import('./features/memo/MemoList'))
-const NotFound = lazy(() => import('./features/notfound/NotFound'))
-const WordReview = lazy(() => import('./features/review/WordReview'))
-const WordBook = lazy(() => import('./features/review/WordBook'))
-const Library = lazy(() => import('./features/library/LibraryPage'))
-const Recite = lazy(() => import('./features/recite/Recite'))
-
-function Loading() {
-  return (
-    <div className="flex items-center justify-center pt-32" role="status" aria-live="polite">
-      <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>불러오는 중…</span>
-    </div>
-  )
-}
+// 홈 외의 화면은 첫 로딩에서 빼 두었다가 한가할 때 미리 받아 둠(누르면 바로 넘어가게). 경전 데이터(약 2MB)는 경전 학습 화면을 열 때만 받음.
+const StudyMap = lazyScreen(() => import('./features/studymap/StudyMap'))
+const SkillDetail = lazyScreen(() => import('./features/studymap/SkillDetail'))
+const AlphabetLesson = lazyScreen(() => import('./features/lessons/AlphabetLesson'))
+const VocabLesson = lazyScreen(() => import('./features/lessons/VocabLesson'))
+const GrammarLesson = lazyScreen(() => import('./features/lessons/GrammarLesson'))
+const ReadingLesson = lazyScreen(() => import('./features/lessons/ReadingLesson'))
+const ScriptureLearn = lazyScreen(() => import('./features/lessons/ScriptureLearn'))
+const Lesson = lazyScreen(() => import('./features/lesson/Lesson'))
+const LessonComplete = lazyScreen(() => import('./features/lesson/LessonComplete'))
+const Review = lazyScreen(() => import('./features/review/Review'))
+const Settings = lazyScreen(() => import('./features/settings/SettingsPage'))
+const MemoList = lazyScreen(() => import('./features/memo/MemoList'))
+const NotFound = lazyScreen(() => import('./features/notfound/NotFound'))
+const WordReview = lazyScreen(() => import('./features/review/WordReview'))
+const WordBook = lazyScreen(() => import('./features/review/WordBook'))
+const Library = lazyScreen(() => import('./features/library/LibraryPage'))
+const Recite = lazyScreen(() => import('./features/recite/Recite'))
 
 export default function App() {
   const [onboarded, setOnboarded] = useState(
@@ -43,7 +37,12 @@ export default function App() {
   )
 
   // 오프라인 대비: 한가할 때 모든 경전 레슨을 미리 받아 둠(설정에서 끌 수 있음)
-  useEffect(() => { if (onboarded) schedulePrefetch() }, [onboarded])
+  useEffect(() => {
+    if (!onboarded) return
+    schedulePrefetch()
+    // 다른 화면 파일도 미리 받아 둠 → 메뉴를 처음 누를 때 멈칫하지 않음
+    preloadScreens()
+  }, [onboarded])
 
   // 예전에 기기에만 저장된 메모를 온라인 메모 저장소로 옮김 (옮긴 뒤 기기에서 지움, 인터넷이 안 되면 다음에 다시)
   useEffect(() => {
@@ -70,14 +69,15 @@ export default function App() {
 
   if (!onboarded) {
     return (
-      <BrowserRouter basename="/suttalog">
+      <BrowserRouter basename="/suttalog" unstable_useTransitions={false}>
         <Onboarding onComplete={completeOnboarding} />
       </BrowserRouter>
     )
   }
 
+  // unstable_useTransitions={false}: 새 화면 파일을 받는 동안 예전 화면이 멈춰 보이지 않고 '불러오는 중…'이 바로 뜨게
   return (
-    <BrowserRouter basename="/suttalog">
+    <BrowserRouter basename="/suttalog" unstable_useTransitions={false}>
       <Suspense fallback={<Loading />}>
         <Routes key={syncTick}>
           <Route element={<Layout />}>
