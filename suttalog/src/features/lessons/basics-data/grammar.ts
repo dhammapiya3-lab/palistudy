@@ -1,4 +1,4 @@
-// 문법 학습 데이터 — GrammarLesson.tsx에서 씀. 추가 과는 grammar-decl~decl4·verb~verb9·sentence~sentence9.ts에 나눠 둠 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
+// 문법 학습 데이터 — GrammarLesson.tsx에서 씀. 추가 과는 grammar-decl~decl4·verb~verb10·sentence~sentence9.ts에 나눠 둠 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
 import { GRAMMAR_DECL } from './grammar-decl'
 import { GRAMMAR_VERB } from './grammar-verb'
 import { GRAMMAR_SENTENCE } from './grammar-sentence'
@@ -26,6 +26,7 @@ import { GRAMMAR_VERB8 } from './grammar-verb8'
 import { GRAMMAR_SENTENCE8 } from './grammar-sentence8'
 import { GRAMMAR_SENTENCE9 } from './grammar-sentence9'
 import { GRAMMAR_VERB9 } from './grammar-verb9'
+import { GRAMMAR_VERB10 } from './grammar-verb10'
 export type CheckQ = { q: string; options: string[]; answer: number; explain: string }
 
 export type GrammarLessonData = {
@@ -152,5 +153,5 @@ export const GRAMMAR_DATA: Record<string, GrammarLessonData> = {
   ...GRAMMAR_CASE, ...GRAMMAR_SENTENCE5, ...GRAMMAR_VERB6,
   ...GRAMMAR_DECL5, ...GRAMMAR_SENTENCE6, ...GRAMMAR_DECL6, ...GRAMMAR_SENTENCE7,
   ...GRAMMAR_DECL7, ...GRAMMAR_VERB7, ...GRAMMAR_DECL8, ...GRAMMAR_VERB8, ...GRAMMAR_SENTENCE8,
-  ...GRAMMAR_SENTENCE9, ...GRAMMAR_VERB9,
+  ...GRAMMAR_SENTENCE9, ...GRAMMAR_VERB9, ...GRAMMAR_VERB10,
 }
