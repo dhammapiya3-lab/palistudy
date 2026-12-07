@@ -28,6 +28,7 @@ export const LESSON_00: StepWithoutId[] = [
   {
     fixedId: 'lesson-00-teach-grammar-1',
     type: 'teach-grammar',
+    icon: '🅰️',
     title: '모음 — 짧은 소리 · 긴 소리 · e와 o',
     example:
       'a(아)   i(이)   u(우)\nā(아-)  ī(이-)  ū(우-)\ne(에-)  o(오-)',
@@ -114,6 +115,7 @@ export const LESSON_00: StepWithoutId[] = [
   {
     fixedId: 'lesson-00-teach-grammar-2',
     type: 'teach-grammar',
+    icon: '🗣️',
     title: '자음 ① 목구멍 쪽 소리 (후음 喉音)',
     example: 'ka(까)  kha(카)  ga(가)\ngha(가ʰ)  ṅa(응아)',
     exampleKo: '자음은 다섯 글자씩 한 줄 — 그 첫 줄',
@@ -134,6 +136,7 @@ export const LESSON_00: StepWithoutId[] = [
   {
     fixedId: 'lesson-00-teach-grammar-3',
     type: 'teach-grammar',
+    icon: '👅',
     title: '자음 ② 입천장 소리 (구개음 口蓋音)',
     example: 'ca(짜)  cha(차)  ja(자)\njha(자ʰ)  ña(냐)',
     exampleKo: '혀를 단단한 입천장에 대고 내는 소리',
@@ -160,6 +163,7 @@ export const LESSON_00: StepWithoutId[] = [
   {
     fixedId: 'lesson-00-teach-grammar-4',
     type: 'teach-grammar',
+    icon: '👅',
     title: '자음 ③ 혀를 말아 내는 소리 (반설음 反舌音)',
     example: 'ṭa(따)  ṭha(타)  ḍa(다)\nḍha(다ʰ)  ṇa(나)',
     exampleKo: '글자 아래에 점(.)이 있으면 혀를 말아요',
@@ -177,6 +181,7 @@ export const LESSON_00: StepWithoutId[] = [
   {
     fixedId: 'lesson-00-teach-grammar-5',
     type: 'teach-grammar',
+    icon: '🦷',
     title: '자음 ④ 이에 대는 소리 (치음 齒音)',
     example: 'ta(따)  tha(타)  da(다)\ndha(다ʰ)  na(나)',
     exampleKo: '혀끝을 윗니 뒤에 대고 내는 소리',
@@ -193,6 +198,7 @@ export const LESSON_00: StepWithoutId[] = [
   {
     fixedId: 'lesson-00-teach-grammar-6',
     type: 'teach-grammar',
+    icon: '👄',
     title: '자음 ⑤ 입술 소리 (순음 脣音)',
     example: 'pa(빠)  pha(파)  ba(바)\nbha(바ʰ)  ma(마)',
     exampleKo: '두 입술을 모아서 내는 소리',
@@ -208,6 +214,7 @@ export const LESSON_00: StepWithoutId[] = [
   {
     fixedId: 'lesson-00-teach-grammar-7',
     type: 'teach-grammar',
+    icon: '🔤',
     title: '자음 ⑥ 나머지 8개',
     example:
       'ya(야)  ra(라)  la(라)  va(와)\n' +
@@ -231,6 +238,7 @@ export const LESSON_00: StepWithoutId[] = [
     fixedId: 'lesson-00-teach-grammar-8',
     more: MORE_CHART,
     type: 'teach-grammar',
+    icon: '🔤',
     title: '자음 전체 도표 (5×5 + 기타 8 = 33개)',
     example:
       '        무성무기  무성대기  유성무기  유성대기  비음\n' +
@@ -267,6 +275,7 @@ export const LESSON_00: StepWithoutId[] = [
   {
     fixedId: 'lesson-00-teach-grammar-9',
     type: 'teach-grammar',
+    icon: '🔊',
     title: '핵심 발음 규칙',
     example:
       '겹자음 앞 → 짧게:  mettā(멧따-), khetta(켓따)\n' +
@@ -430,6 +439,7 @@ export const LESSON_00: StepWithoutId[] = [
     fixedId: 'lesson-00-teach-grammar-10',
     more: MORE_CASES,
     type: 'teach-grammar',
+    icon: '🎱',
     title: '명사의 8격(八格) 개요',
     example:
       '빠알리어는 3성(남·여·중) × 2수(단·복) × 8격',
@@ -450,6 +460,7 @@ export const LESSON_00: StepWithoutId[] = [
     fixedId: 'lesson-00-teach-grammar-11',
     more: MORE_CASES,
     type: 'teach-grammar',
+    icon: '🎱',
     title: '8격 상세 해석 (p.6~7)',
     example:
       '주격(N.)   ~은, 는, 이, 가\n' +

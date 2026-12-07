@@ -6,7 +6,7 @@ export const LESSON_19: StepWithoutId[] = [
   { type: 'intro', title: '20과: -i/-ī 여성명사', subtitle: 'Itthiliṅga -i/-ī nāma', description: '-i 여성명사 격변화 (bhūmi 기준)\n-ī 여성명사 격변화 (nadī 기준)\n새 동사 학습', icon: '👩' },
 
   // === bhūmi 격변화표 ===
-  { type: 'teach-grammar', title: '-i 여성명사 격변화 (bhūmi)', example: '주격: bhūmi / bhūmiyo\n목적격: bhūmiṃ / bhūmiyo\n도구격: bhūmiyā / bhūmīhi\n여격: bhūmiyā / bhūmīnaṃ\n탈격: bhūmiyā / bhūmīhi\n소유격: bhūmiyā / bhūmīnaṃ\n처소격: bhūmiyā,bhūmiyaṃ / bhūmīsu\n호격: bhūmi / bhūmiyo', exampleKo: '단수: 도구격~처소격 모두 -iyā\n복수: -iyo/-īhi/-īnaṃ/-īsu', explanation: '-i 여성명사 핵심:\n• 단수: 도구격·여격·탈격·소유격·처소격 = bhūmiyā\n• 복수 주격/목적격 = -iyo\n• 복수 도구격/탈격 = -īhi\n• 복수 여격/소유격 = -īnaṃ\n• 복수 처소격 = -īsu' },
+  { type: 'teach-grammar', icon: '🌍', title: '-i 여성명사 격변화 (bhūmi)', example: '주격: bhūmi / bhūmiyo\n목적격: bhūmiṃ / bhūmiyo\n도구격: bhūmiyā / bhūmīhi\n여격: bhūmiyā / bhūmīnaṃ\n탈격: bhūmiyā / bhūmīhi\n소유격: bhūmiyā / bhūmīnaṃ\n처소격: bhūmiyā,bhūmiyaṃ / bhūmīsu\n호격: bhūmi / bhūmiyo', exampleKo: '단수: 도구격~처소격 모두 -iyā\n복수: -iyo/-īhi/-īnaṃ/-īsu', explanation: '-i 여성명사 핵심:\n• 단수: 도구격·여격·탈격·소유격·처소격 = bhūmiyā\n• 복수 주격/목적격 = -iyo\n• 복수 도구격/탈격 = -īhi\n• 복수 여격/소유격 = -īnaṃ\n• 복수 처소격 = -īsu' },
 
   // === -i 여성명사 단어 ===
   { type: 'teach', word: 'bhūmi', pronKo: '부-미', meaning: '땅, 대지', icon: '🌍', grammar: '-i 여성명사', formNote: '주격: bhūmi / bhūmiyo' },
@@ -20,7 +20,7 @@ export const LESSON_19: StepWithoutId[] = [
   { type: 'teach', word: 'iddhi', pronKo: '잇디', meaning: '신통력', icon: '✨', grammar: '-i 여성명사', formNote: '주격: iddhi / iddhiyo', buddhism: 'iddhipāda = 신족(神足), 사여의족' },
 
   // === nadī 격변화표 ===
-  { type: 'teach-grammar', title: '-ī 여성명사 격변화 (nadī)', example: '주격: nadī / nadiyo,najjo\n목적격: nadiṃ / nadiyo,najjo\n도구격: nadiyā / nadīhi\n여격: nadiyā / nadīnaṃ\n탈격: nadiyā / nadīhi\n소유격: nadiyā / nadīnaṃ\n처소격: nadiyā,nadiyaṃ / nadīsu\n호격: nadi / nadiyo', exampleKo: '단수: -iyā 형태 / 복수: -iyo,-īhi,-īnaṃ,-īsu', explanation: '-ī 여성명사는 -i형과 유사하나\n주격 단수가 -ī (장음)입니다.\n\n핵심 차이:\n• -i형: bhūmi (주격 단수 -i)\n• -ī형: nadī (주격 단수 -ī)\n• 격변화 패턴은 거의 동일' },
+  { type: 'teach-grammar', icon: '🏞️', title: '-ī 여성명사 격변화 (nadī)', example: '주격: nadī / nadiyo,najjo\n목적격: nadiṃ / nadiyo,najjo\n도구격: nadiyā / nadīhi\n여격: nadiyā / nadīnaṃ\n탈격: nadiyā / nadīhi\n소유격: nadiyā / nadīnaṃ\n처소격: nadiyā,nadiyaṃ / nadīsu\n호격: nadi / nadiyo', exampleKo: '단수: -iyā 형태 / 복수: -iyo,-īhi,-īnaṃ,-īsu', explanation: '-ī 여성명사는 -i형과 유사하나\n주격 단수가 -ī (장음)입니다.\n\n핵심 차이:\n• -i형: bhūmi (주격 단수 -i)\n• -ī형: nadī (주격 단수 -ī)\n• 격변화 패턴은 거의 동일' },
 
   // === -ī 여성명사 단어 ===
   { type: 'teach', word: 'nadī', pronKo: '나디-', meaning: '강', icon: '🏞️', grammar: '-ī 여성명사', formNote: '주격: nadī / nadiyo' },

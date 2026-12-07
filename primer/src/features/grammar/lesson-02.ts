@@ -15,7 +15,7 @@ export const LESSON_02: StepWithoutId[] = [
   { type: 'verse', pali: V_DHAMMA, pronKo: '따타-가또- 담망 바-사띠', translation: V_DHAMMA_K, highlight: ['dhammaṃ'], note: 'dhammaṃ = dhamma(법) + ṃ(목적격 어미)\n여래가 "무엇을" 말하는가? → 법을(dhammaṃ)' },
 
   // === 목적격 문법 ===
-  { type: 'teach-grammar', title: '목적격 (Accusative) — ~을/를', example: 'nara + ṃ = naraṃ (사람을)\nnara → nare (사람들을)', exampleKo: '단수: 기본형 + -ṃ / 복수: -a → -e', explanation: '목적격은 동작의 대상을 나타냅니다.\n\n-a 남성명사:\n• 단수: 기본형 + -ṃ (naraṃ, dhammaṃ)\n• 복수: -a → -e (nare, dhamme)\n\n해석: ~을, ~를, ~에게로, ~로' },
+  { type: 'teach-grammar', icon: '🎯', title: '목적격 (Accusative) — ~을/를', example: 'nara + ṃ = naraṃ (사람을)\nnara → nare (사람들을)', exampleKo: '단수: 기본형 + -ṃ / 복수: -a → -e', explanation: '목적격은 동작의 대상을 나타냅니다.\n\n-a 남성명사:\n• 단수: 기본형 + -ṃ (naraṃ, dhammaṃ)\n• 복수: -a → -e (nare, dhamme)\n\n해석: ~을, ~를, ~에게로, ~로' },
 
   // === 명사 14개 (교재 전체) ===
   { type: 'teach', word: 'dhammaṃ', pronKo: '담망', meaning: '법을', icon: '☸️', grammar: '남성명사 · 목적격 단수', baseForm: 'dhamma (법, 진리, 가르침)', formNote: 'dhamma + ṃ → dhammaṃ', buddhism: '"Tathāgato dhammaṃ bhāsati" — 교재 예문의 핵심 목적격 용례', verseLine: V_DHAMMA, verseLineKo: V_DHAMMA_K },

@@ -13,7 +13,7 @@ export const LESSON_07: StepWithoutId[] = [
   { type: 'verse', pali: V_EKAM, pronKo: '에-깡 사마양 바가와- 바-라-나시양 위하라띠 이시빠따네- 미가다-예-', translation: V_EKAM_K, highlight: ['bārāṇasiyaṃ', 'isipatane', 'migadāye'], note: 'bārāṇasiyaṃ = bārāṇasī(여성명사 -ī)의 처소격 단수 -iyaṃ (바라나시에) — 여성명사는 뒤 과에서 다룸\nisipatane = 이시빠따나에 (처소격 -e)\nmigadāye = 녹야원(鹿野苑)에 (처소격 -e)\n※ 이 장소(바라나시 이시빠따나 녹야원)는 초전법륜경(SN 56.11) 등 일부 경에만 나오지만,\n많은 경이 "Ekaṃ samayaṃ bhagavā [장소] viharati" 형식으로 시작' },
 
   // === 처소격 문법 ===
-  { type: 'teach-grammar', title: '처소격 (Locative) — ~에/~에서', example: 'nara + e = nare (사람에서/사람에 대해서)\nnara + mhi = naramhi (사람에서/사람에 대해서)\nnara + smiṃ = narasmiṃ (사람에서/사람에 대해서)\nnara + esu = naresu (사람들에서/사람들에 대해서)', exampleKo: '단수: -e / -mhi / -smiṃ\n복수: -esu', explanation: '처소격의 다양한 의미:\n• 장소: gāme vasati (마을에 산다)\n• 위치: rukkhe nisīdati (나무에 앉다)\n• 대상: Buddhe pasīdati (붓다에 대해 기뻐하다)\n• ~가운데: manussesu (사람들 가운데)\n\n단수 3형태(-e/-mhi/-smiṃ)는 의미 동일\n-e가 가장 보편적' },
+  { type: 'teach-grammar', icon: '📍', title: '처소격 (Locative) — ~에/~에서', example: 'nara + e = nare (사람에서/사람에 대해서)\nnara + mhi = naramhi (사람에서/사람에 대해서)\nnara + smiṃ = narasmiṃ (사람에서/사람에 대해서)\nnara + esu = naresu (사람들에서/사람들에 대해서)', exampleKo: '단수: -e / -mhi / -smiṃ\n복수: -esu', explanation: '처소격의 다양한 의미:\n• 장소: gāme vasati (마을에 산다)\n• 위치: rukkhe nisīdati (나무에 앉다)\n• 대상: Buddhe pasīdati (붓다에 대해 기뻐하다)\n• ~가운데: manussesu (사람들 가운데)\n\n단수 3형태(-e/-mhi/-smiṃ)는 의미 동일\n-e가 가장 보편적' },
 
   // === 명사 13개 ===
   { type: 'teach', word: 'nāvika', pronKo: '나-위까', meaning: '선원', icon: '⛵', grammar: '남성명사', baseForm: 'nāvika', formNote: '처소격: nāvike/nāvikamhi\n복수: nāvikesu' },

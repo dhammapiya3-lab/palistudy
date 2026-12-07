@@ -8,7 +8,7 @@ export default function TeachGrammarStep({ step }: TeachGrammarStepProps) {
   return (
     <div className="flex-1 flex flex-col pt-2">
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-3xl" aria-hidden="true">📐</span>
+        <span className="text-3xl" aria-hidden="true">{step.icon ?? '📐'}</span>
         <h2 className="text-lg font-bold">{step.title}</h2>
       </div>
 

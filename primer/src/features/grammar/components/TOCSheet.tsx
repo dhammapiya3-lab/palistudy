@@ -44,7 +44,7 @@ export default function TOCSheet({
             const skipped = (isSkipped?.(i) ?? false) && reason !== 'more'
             const isMore = reason === 'more'
             const typeIcon = s.type === 'intro' ? '📖' : s.type === 'teach' ? '📝'
-              : s.type === 'teach-grammar' ? '📐' : s.type === 'quiz' ? '❓'
+              : s.type === 'teach-grammar' ? (s.icon ?? '📐') : s.type === 'quiz' ? '❓'
               : s.type === 'match-listen' ? '🔊' : s.type === 'match-reverse' ? '🎯'
               : s.type === 'writing' ? '✍️' : s.type === 'speak' ? '🎤'
               : s.type === 'arrange' ? '🧩' : s.type === 'verse' ? '☸️' : '•'

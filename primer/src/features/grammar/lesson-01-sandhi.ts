@@ -21,6 +21,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ① 앞 모음 탈락 (삭제)
   {
     type: 'teach-grammar',
+    icon: '✂️',
     title: '① 앞 모음 탈락 (삭제)',
     example:
       'na + atthi → natthi\neva + idaṃ → evidaṃ\n' +
@@ -38,6 +39,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ② 앞 모음 탈락 + 뒷 모음 장음화
   {
     type: 'teach-grammar',
+    icon: '✂️',
     title: '② 앞 모음 탈락 + 뒷 모음 장음화',
     example:
       'idha + upapanno → idhūpapanno\n' +
@@ -57,6 +59,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ③ 혼유 (결합)
   {
     type: 'teach-grammar',
+    icon: '🔗',
     title: '③ 혼유 — 서로 결합 (contamination)',
     example:
       'na + assa → nāssa\nsu + akkhāto → svakkhāto\n' +
@@ -79,6 +82,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ④ 자음 삽입
   {
     type: 'teach-grammar',
+    icon: '➕',
     title: '④ 자음 삽입 (insertion)',
     example:
       'na + idaṃ → nayidaṃ\nsammā + aññā → sammadaññā\n' +
@@ -98,6 +102,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑤ 뒷 모음 탈락
   {
     type: 'teach-grammar',
+    icon: '✂️',
     title: '⑤ 뒷 모음 탈락 (삭제)',
     example:
       'ko + asi → kosi\nkilanto + asmi → kilantosmi\n' +
@@ -126,6 +131,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑥ 뒷 모음 탈락 + 앞 모음 장음화
   {
     type: 'teach-grammar',
+    icon: '✂️',
     title: '⑥ 뒷 모음 탈락 + 앞 모음 장음화',
     example: 'vi + atikkamati → vītikkamati',
     exampleKo: '넘어서다, 범하다 (vi + atikkamati)',
@@ -140,6 +146,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑦ i/e→y, u/o→v 변화
   {
     type: 'teach-grammar',
+    icon: '🔄',
     title: '⑦ i/e → y, u/o → v 변화',
     example:
       'te + ahaṃ → tyāhaṃ\nme + ayaṃ → myāyaṃ\n' +
@@ -161,6 +168,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑧ 모음충돌 그대로
   {
     type: 'teach-grammar',
+    icon: '🤝',
     title: '⑧ 모음충돌(Hiatus) 유지',
     example: 'anu + esi → anuesi\nsa + upapāda → saupapāda',
     exampleKo: '따라간다\n태어나는 것이 있는',
@@ -173,6 +181,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑨ 모음 + 자음 결합 (ti/pi 앞 장음화)
   {
     type: 'teach-grammar',
+    icon: '🔗',
     title: '⑨ 모음 + 자음 결합 (ti/pi 장음화)',
     example:
       'bhikkhu + ti → bhikkhūti\nasmi + ti → asmīti\n' +
@@ -250,6 +259,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑩ 장모음 + 이중자음 → 단모음 + 이중자음
   {
     type: 'teach-grammar',
+    icon: '🔄',
     title: '⑩ 장모음 + 이중자음 → 단모음 + 이중자음',
     example: 'ā + (k)khāti → akkhāti',
     exampleKo: '말하다, 설하다',
@@ -262,6 +272,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑪ r 관련 자음 변화
   {
     type: 'teach-grammar',
+    icon: '🔄',
     title: '⑪ r+k→kkh, r+t→tth, d+h→ddh',
     example:
       'ni(r) + (k)kamati → nikkhamati\n' +
@@ -282,6 +293,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑫ ti/ṭi + 모음 → cc + 모음
   {
     type: 'teach-grammar',
+    icon: '🔄',
     title: '⑫ ti/ṭi+모음→cc, dhi+모음→jjh',
     example:
       'iti + alaṃ → iccalaṃ / iccālaṃ\n' +
@@ -302,6 +314,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ⑬ r+v / v+r → vv → bb
   {
     type: 'teach-grammar',
+    icon: '🔄',
     title: '⑬ r+v / v+r → vv → bb',
     example:
       'ni(r) + veṭheti → nibbeṭheti\n' +
@@ -346,6 +359,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // 억제음 → 동일계 비음
   {
     type: 'teach-grammar',
+    icon: '👃',
     title: '억제음(ṃ) → 동일계 비음으로 변화',
     example:
       'saṃ + kamati → saṅkamati\n' +
@@ -373,6 +387,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // 억제음 + 모음 → m
   {
     type: 'teach-grammar',
+    icon: '👃',
     title: '억제음(ṃ) + 모음 → m으로 변화',
     example:
       'idaṃ + āsanaṃ → idamāsanaṃ\n' +
@@ -393,6 +408,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // 억제음 + eva → yeva
   {
     type: 'teach-grammar',
+    icon: '👃',
     title: '억제음(ṃ) + eva → ṃyeva',
     example: 'ekaṃ + eva → ekaṃ yeva',
     exampleKo: '오직 하나',
@@ -408,6 +424,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
   // ─── 경전 실례: 전법륜경 ───
   {
     type: 'teach-grammar',
+    icon: '☸️',
     title: '경전 실례: 전법륜경 사성제',
     example:
       'jātipi dukkhā = jāti + pi\n' +

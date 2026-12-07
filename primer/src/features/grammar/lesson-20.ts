@@ -6,10 +6,10 @@ export const LESSON_20: StepWithoutId[] = [
   { type: 'intro', title: '21과: 현재분사 여성형', subtitle: 'Itthiliṅga vattamāna kita', description: '현재분사 여성형:\n-ntī (능동): pacantī = 요리하는 (여자)\n-mānā (중간): pacamānā = 요리하는 (여자)\n\npacantī 격변화표 학습', icon: '👩‍🍳' },
 
   // === 현재분사 여성형 문법 ===
-  { type: 'teach-grammar', title: '현재분사 여성형 -ntī / -mānā', example: 'pac → pacantī / pacamānā (요리하는 여자)\ngam → gacchantī / gacchamānā (가고 있는 여자)\nṭhā → tiṭṭhantī / tiṭṭhamānā (서 있는 여자)', exampleKo: '-ntī = 능동 현재분사 여성\n-mānā = 중간 현재분사 여성', explanation: '남성 현재분사 -nt(a) → 여성 -ntī:\n• pacanto (요리하는 남자) → pacantī (요리하는 여자)\n• gacchanto → gacchantī\n\n남성 -māna → 여성 -mānā:\n• pacamāno → pacamānā\n\n-ntī와 -mānā는 의미 동일,\n형태만 다릅니다.\n\n※ 수동태 동사로 만든 -mānā는 수동 뜻입니다:\n  paccamānā 요리되는 (여성)' },
+  { type: 'teach-grammar', icon: '👩', title: '현재분사 여성형 -ntī / -mānā', example: 'pac → pacantī / pacamānā (요리하는 여자)\ngam → gacchantī / gacchamānā (가고 있는 여자)\nṭhā → tiṭṭhantī / tiṭṭhamānā (서 있는 여자)', exampleKo: '-ntī = 능동 현재분사 여성\n-mānā = 중간 현재분사 여성', explanation: '남성 현재분사 -nt(a) → 여성 -ntī:\n• pacanto (요리하는 남자) → pacantī (요리하는 여자)\n• gacchanto → gacchantī\n\n남성 -māna → 여성 -mānā:\n• pacamāno → pacamānā\n\n-ntī와 -mānā는 의미 동일,\n형태만 다릅니다.\n\n※ 수동태 동사로 만든 -mānā는 수동 뜻입니다:\n  paccamānā 요리되는 (여성)' },
 
   // === pacantī 격변화표 ===
-  { type: 'teach-grammar', title: 'pacantī 격변화표 (여성 현재분사)', example: '주격: pacantī / pacantiyo\n목적격: pacantiṃ / pacantiyo\n도구격: pacantiyā / pacantīhi\n여격: pacantiyā / pacantīnaṃ\n탈격: pacantiyā / pacantīhi\n소유격: pacantiyā / pacantīnaṃ\n처소격: pacantiyā,pacantiyaṃ / pacantīsu\n호격: pacanti / pacantiyo', exampleKo: '-ī 여성명사와 동일한 격변화 패턴', explanation: '여성 현재분사 -ntī는\n-ī 여성명사(nadī형)와 동일하게 변화합니다.\n\n단수: -iyā (도구격~처소격)\n복수: -iyo(주격/목적격), -īhi, -īnaṃ, -īsu\n\n-mānā는 -ā 여성명사와 동일하게 변화:\n주격: pacamānā / pacamānāyo\n목적격: pacamānaṃ / pacamānāyo' },
+  { type: 'teach-grammar', icon: '🍳', title: 'pacantī 격변화표 (여성 현재분사)', example: '주격: pacantī / pacantiyo\n목적격: pacantiṃ / pacantiyo\n도구격: pacantiyā / pacantīhi\n여격: pacantiyā / pacantīnaṃ\n탈격: pacantiyā / pacantīhi\n소유격: pacantiyā / pacantīnaṃ\n처소격: pacantiyā,pacantiyaṃ / pacantīsu\n호격: pacanti / pacantiyo', exampleKo: '-ī 여성명사와 동일한 격변화 패턴', explanation: '여성 현재분사 -ntī는\n-ī 여성명사(nadī형)와 동일하게 변화합니다.\n\n단수: -iyā (도구격~처소격)\n복수: -iyo(주격/목적격), -īhi, -īnaṃ, -īsu\n\n-mānā는 -ā 여성명사와 동일하게 변화:\n주격: pacamānā / pacamānāyo\n목적격: pacamānaṃ / pacamānāyo' },
 
   // === 단어 학습 ===
   { type: 'teach', word: 'pacantī', pronKo: '빠짠띠-', meaning: '요리하는 (여자)', icon: '👩‍🍳', grammar: '여성 현재분사 (-ntī)', formNote: 'pac + antī\n복수: pacantiyo' },

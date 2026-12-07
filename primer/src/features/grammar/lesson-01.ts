@@ -15,7 +15,7 @@ export const LESSON_01: StepWithoutId[] = [
   { type: 'verse', pali: V1, pronKo: '에-깡 사마양 바가와- 바-라-나시양 위하라띠 이시빠따네- 미가다-예-', translation: V1K, highlight: ['bhagavā', 'viharati'], note: 'bhagavā(세존)는 주격, viharati(머무시다)는 현재 3인칭 동사입니다.\n오늘 이 문법을 배웁니다!' },
 
   // === 주격 문법 ===
-  { type: 'teach-grammar', title: '주격 (Nominative) — ~은/는/이/가', example: 'nara + o = naro (사람은)\nnara + ā = narā (사람들은)', exampleKo: '단수: -a → -o / 복수: -a → -ā', explanation: '주격은 문장의 주어입니다.\n\n-a로 끝나는 남성명사:\n• 단수: -a → -o (naro, buddho, kassako)\n• 복수: -a → -ā (narā, buddhā, kassakā)' },
+  { type: 'teach-grammar', icon: '🙋', title: '주격 (Nominative) — ~은/는/이/가', example: 'nara + o = naro (사람은)\nnara + ā = narā (사람들은)', exampleKo: '단수: -a → -o / 복수: -a → -ā', explanation: '주격은 문장의 주어입니다.\n\n-a로 끝나는 남성명사:\n• 단수: -a → -o (naro, buddho, kassako)\n• 복수: -a → -ā (narā, buddhā, kassakā)' },
 
   // === 명사 13개 (교재 전체) ===
   { type: 'teach', word: 'Buddho', pronKo: '붓도-', meaning: '붓다는', icon: '🙏', grammar: '남성명사 · 주격 단수', baseForm: 'Buddha (붓다, 깨달은 자)', formNote: 'Buddha → Buddho (-a → -o)' },
@@ -33,7 +33,7 @@ export const LESSON_01: StepWithoutId[] = [
   { type: 'teach', word: 'sahāyako', pronKo: '사하-야꼬-', meaning: '친구는', icon: '🤝', grammar: '남성명사 · 주격 단수', baseForm: 'sahāya / sahāyaka / mitta (친구, 벗)', formNote: 'sahāyaka → sahāyako / mitta → mitto' },
 
   // === 동사 10개 (교재 전체) ===
-  { type: 'teach-grammar', title: '현재 3인칭 동사', example: '단수: 어간 + -ti (bhāsati 말한다)\n복수: 어간 + -nti (bhāsanti 말한다)', exampleKo: '단수 -ti / 복수 -nti', explanation: '현재 3인칭 동사 활용:\n• 단수: 어간 + -ti → bhāsati, pacati\n• 복수: 어간 + -nti → bhāsanti, pacanti' },
+  { type: 'teach-grammar', icon: '🧍', title: '현재 3인칭 동사', example: '단수: 어간 + -ti (bhāsati 말한다)\n복수: 어간 + -nti (bhāsanti 말한다)', exampleKo: '단수 -ti / 복수 -nti', explanation: '현재 3인칭 동사 활용:\n• 단수: 어간 + -ti → bhāsati, pacati\n• 복수: 어간 + -nti → bhāsanti, pacanti' },
   { type: 'teach', word: 'bhāsati', pronKo: '바-사띠', meaning: '말하다', icon: '🗣️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'bhāsa (말하다)', formNote: 'bhāsa + ti / 복수: bhāsanti' },
   { type: 'teach', word: 'pacati', pronKo: '빠짜띠', meaning: '요리하다', icon: '🍳', grammar: '동사 · 현재 3인칭 단수', baseForm: 'paca (요리하다)', formNote: 'paca + ti / 복수: pacanti' },
   { type: 'teach', word: 'kasati', pronKo: '까사띠', meaning: '쟁기질하다', icon: '🌾', grammar: '동사 · 현재 3인칭 단수', baseForm: 'kasa (쟁기질하다)', formNote: 'kasa + ti / 복수: kasanti' },

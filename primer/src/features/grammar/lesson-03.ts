@@ -15,10 +15,10 @@ export const LESSON_03: StepWithoutId[] = [
   { type: 'verse', pali: V_MAJJHIMA, pronKo: '에-떼- 코- 빅카웨- 우보- 안떼- 아누빠감마 맛지마- 빠띠빠다- 따타-가떼-나 아비삼붓다-', translation: V_MAJJHIMA_K, highlight: ['tathāgatena'], note: 'tathāgatena = tathāgata(여래) + -ena(도구격 어미)\n"여래에 의해" 깨달아진 — 행위자를 도구격으로 표현!' },
 
   // === 도구격 문법 ===
-  { type: 'teach-grammar', title: '도구격 (Instrumental) — ~로/함께/의해', example: 'nara + ena = narena (사람에 의해)\nnara + ehi = narehi (사람들에 의해)', exampleKo: '단수: -a → -ena / 복수: -a → -ehi(-ebhi)', explanation: '도구격의 다양한 의미:\n• 수단/도구: kakacena chindati (톱으로 자르다)\n• 동행: saddhiṃ/saha + 도구격 (함께)\n• 행위자: tathāgatena abhisambuddhā (여래에 의해 깨달아진)\n\n-a 남성명사:\n• 단수: -ena (narena, tathāgatena)\n• 복수: -ehi/-ebhi (narehi, sāvakehi)\nehi = ebhi (bh가 h로 약화된 형태)' },
+  { type: 'teach-grammar', icon: '🛠️', title: '도구격 (Instrumental) — ~로/함께/의해', example: 'nara + ena = narena (사람에 의해)\nnara + ehi = narehi (사람들에 의해)', exampleKo: '단수: -a → -ena / 복수: -a → -ehi(-ebhi)', explanation: '도구격의 다양한 의미:\n• 수단/도구: kakacena chindati (톱으로 자르다)\n• 동행: saddhiṃ/saha + 도구격 (함께)\n• 행위자: tathāgatena abhisambuddhā (여래에 의해 깨달아진)\n\n-a 남성명사:\n• 단수: -ena (narena, tathāgatena)\n• 복수: -ehi/-ebhi (narehi, sāvakehi)\nehi = ebhi (bh가 h로 약화된 형태)' },
 
   // === saddhiṃ/saha 설명 ===
-  { type: 'teach-grammar', title: 'saddhiṃ / saha — ~와 함께', example: 'sāvakehi saddhiṃ (제자들과 함께)\nmātulena saha (삼촌과 함께)', exampleKo: 'saddhiṃ 또는 saha + 도구격 명사', explanation: 'saddhiṃ과 saha는 도구격과 함께 사용하여\n"~와 함께"를 나타냅니다.\n\n보통 사물에는 사용하지 않습니다.\n(사람/생물과의 동행에 사용)\n\n예: narena saddhiṃ = 사람과 함께\n예: mātulena saha = 삼촌과 함께' },
+  { type: 'teach-grammar', icon: '🤝', title: 'saddhiṃ / saha — ~와 함께', example: 'sāvakehi saddhiṃ (제자들과 함께)\nmātulena saha (삼촌과 함께)', exampleKo: 'saddhiṃ 또는 saha + 도구격 명사', explanation: 'saddhiṃ과 saha는 도구격과 함께 사용하여\n"~와 함께"를 나타냅니다.\n\n보통 사물에는 사용하지 않습니다.\n(사람/생물과의 동행에 사용)\n\n예: narena saddhiṃ = 사람과 함께\n예: mātulena saha = 삼촌과 함께' },
 
   // === 명사 17개 (교재 전체) ===
   { type: 'teach', word: 'rathena', pronKo: '라테-나', meaning: '마차로', icon: '🛞', grammar: '남성명사 · 도구격 단수', baseForm: 'ratha (마차)', formNote: 'ratha + ena → rathena' },

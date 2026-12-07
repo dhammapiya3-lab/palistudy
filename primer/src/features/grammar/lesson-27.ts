@@ -6,13 +6,13 @@ export const LESSON_27: StepWithoutId[] = [
   { type: 'intro', title: '30과: -vantu/-mantu 소유 형용사', subtitle: '-vantu/-mantu Taddhita', description: '-vantu: "~을 가진" (guṇavantu = 덕을 가진)\n-mantu: "~을 가진" (satimantu = 마음챙김을 가진)\n\nBhagavā는 Bhagavantu의 주격!', icon: '👑' },
 
   // === -vantu 남성 격변화 (guṇavantu) ===
-  { type: 'teach-grammar', title: '-vantu 남성 격변화 (guṇavantu 유덕한)', example: '주격: guṇavā / guṇavanto,guṇavantā\n목적격: guṇavantaṃ / guṇavante\n도구격: guṇavatā,guṇavantena / guṇavantehi\n여격: guṇavato,guṇavantassa / guṇavataṃ,guṇavantānaṃ\n탈격: guṇavatā,guṇavantamhā / guṇavantehi\n소유격: guṇavato,guṇavantassa / guṇavataṃ,guṇavantānaṃ\n처소격: guṇavati,guṇavantamhi / guṇavantesu\n호격: guṇava,guṇavaṃ / guṇavanto,guṇavantā', exampleKo: '주격 단수: -vā (특이한 형태!)\n도구격 단수: -vatā/-vantena\n여/소유 단수: -vato/-vantassa', explanation: '-vantu 남성명사 핵심:\n• 주격 단수: -vā (어간 -vantu → -vā)\n• 주격 복수: -vanto/-vantā\n• 도구격 단수: -vatā 또는 -vantena\n• 여/소유격: -vato 또는 -vantassa\n• 처소격 단수: -vati 또는 -vantamhi\n\n-a 명사와 -nt 어간이 혼합된 패턴' },
+  { type: 'teach-grammar', icon: '🌟', title: '-vantu 남성 격변화 (guṇavantu 유덕한)', example: '주격: guṇavā / guṇavanto,guṇavantā\n목적격: guṇavantaṃ / guṇavante\n도구격: guṇavatā,guṇavantena / guṇavantehi\n여격: guṇavato,guṇavantassa / guṇavataṃ,guṇavantānaṃ\n탈격: guṇavatā,guṇavantamhā / guṇavantehi\n소유격: guṇavato,guṇavantassa / guṇavataṃ,guṇavantānaṃ\n처소격: guṇavati,guṇavantamhi / guṇavantesu\n호격: guṇava,guṇavaṃ / guṇavanto,guṇavantā', exampleKo: '주격 단수: -vā (특이한 형태!)\n도구격 단수: -vatā/-vantena\n여/소유 단수: -vato/-vantassa', explanation: '-vantu 남성명사 핵심:\n• 주격 단수: -vā (어간 -vantu → -vā)\n• 주격 복수: -vanto/-vantā\n• 도구격 단수: -vatā 또는 -vantena\n• 여/소유격: -vato 또는 -vantassa\n• 처소격 단수: -vati 또는 -vantamhi\n\n-a 명사와 -nt 어간이 혼합된 패턴' },
 
   // === -vantu 중성 격변화 ===
-  { type: 'teach-grammar', title: '-vantu 중성 격변화 (ojavantu 영양있는)', example: '주격: ojavantaṃ / ojavantā,ojavantāni\n목적격: ojavantaṃ / ojavante,ojavantāni\n(나머지 격은 남성과 동일)', exampleKo: '중성은 주격/목적격만 남성과 다르다', explanation: '중성 -vantu 핵심:\n• 주격 단수: -vantaṃ (남성 -vā와 다름)\n• 주격 복수: -vantā 또는 -vantāni\n• 나머지(도구격~처소격)는 남성과 동일\n\n중성 주격=목적격 원칙 적용' },
+  { type: 'teach-grammar', icon: '🍎', title: '-vantu 중성 격변화 (ojavantu 영양있는)', example: '주격: ojavantaṃ / ojavantā,ojavantāni\n목적격: ojavantaṃ / ojavante,ojavantāni\n(나머지 격은 남성과 동일)', exampleKo: '중성은 주격/목적격만 남성과 다르다', explanation: '중성 -vantu 핵심:\n• 주격 단수: -vantaṃ (남성 -vā와 다름)\n• 주격 복수: -vantā 또는 -vantāni\n• 나머지(도구격~처소격)는 남성과 동일\n\n중성 주격=목적격 원칙 적용' },
 
   // === -vantu 여성형 ===
-  { type: 'teach-grammar', title: '-vantu 여성형 (-vatī/-vantī)', example: '남성: guṇavā (유덕한 남자)\n여성: guṇavatī, guṇavantī (유덕한 여자)\n\n여성형은 -ī 여성명사처럼 변화', exampleKo: '-vatī/-vantī → -ī 여성명사 패턴', explanation: '-vantu 여성형 규칙:\n• -vantu → -vatī 또는 -vantī\n• 이후 nadī(-ī 여성명사) 패턴으로 격변화\n• 주격: guṇavatī / guṇavatiyo\n• 도구격~처소격: nadī와 동일' },
+  { type: 'teach-grammar', icon: '👩', title: '-vantu 여성형 (-vatī/-vantī)', example: '남성: guṇavā (유덕한 남자)\n여성: guṇavatī, guṇavantī (유덕한 여자)\n\n여성형은 -ī 여성명사처럼 변화', exampleKo: '-vatī/-vantī → -ī 여성명사 패턴', explanation: '-vantu 여성형 규칙:\n• -vantu → -vatī 또는 -vantī\n• 이후 nadī(-ī 여성명사) 패턴으로 격변화\n• 주격: guṇavatī / guṇavatiyo\n• 도구격~처소격: nadī와 동일' },
 
   // === -vantu 형용사 단어 ===
   { type: 'teach', word: 'guṇavantu', pronKo: '구나완뚜', meaning: '유덕한, 덕이 있는', icon: '🙏', grammar: '-vantu 형용사', formNote: '남성 주격: guṇavā' },
@@ -26,7 +26,7 @@ export const LESSON_27: StepWithoutId[] = [
   { type: 'teach', word: 'himavantu', pronKo: '히마완뚜', meaning: '눈(雪)이 있는 → 히말라야', icon: '🏔️', grammar: '-vantu 형용사 → 고유명사', formNote: '남성 주격: himavā', buddhism: 'Himavā = 히말라야 산 (히마와-)' },
 
   // === -mantu 형용사 단어 ===
-  { type: 'teach-grammar', title: '-mantu 형용사 (-vantu와 동일 패턴)', example: '남성 주격: satimā (← satimantu)\n도구격: satimatā, satimantena\n여/소유격: satimato, satimantassa\n처소격: satimati, satimantamhi', exampleKo: '-mantu는 -vantu와 완전히 같은 변화', explanation: '-mantu = -vantu와 동일 패턴:\n• v → m 만 다름\n• 주격 -mā, 도구격 -matā/-mantena\n• 여성: -matī/-mantī\n\n어떤 접미사가 붙는지는 어간 끝 모음으로 갈립니다:\n• -a/-ā 어간 + vantu (guṇavantu, sīlavantu)\n• -i/-u 어간 + mantu (satimantu, buddhimantu,\n  cakkhumantu, bhānumantu)' },
+  { type: 'teach-grammar', icon: '🧠', title: '-mantu 형용사 (-vantu와 동일 패턴)', example: '남성 주격: satimā (← satimantu)\n도구격: satimatā, satimantena\n여/소유격: satimato, satimantassa\n처소격: satimati, satimantamhi', exampleKo: '-mantu는 -vantu와 완전히 같은 변화', explanation: '-mantu = -vantu와 동일 패턴:\n• v → m 만 다름\n• 주격 -mā, 도구격 -matā/-mantena\n• 여성: -matī/-mantī\n\n어떤 접미사가 붙는지는 어간 끝 모음으로 갈립니다:\n• -a/-ā 어간 + vantu (guṇavantu, sīlavantu)\n• -i/-u 어간 + mantu (satimantu, buddhimantu,\n  cakkhumantu, bhānumantu)' },
 
   { type: 'teach', word: 'satimantu', pronKo: '사띠만뚜', meaning: '마음챙김이 있는', icon: '🧘', grammar: '-mantu 형용사', formNote: '남성 주격: satimā', buddhism: 'sati(마음챙김) = 사념처(四念處)의 핵심. satimā = 사띠마-' },
   { type: 'teach', word: 'cakkhumantu', pronKo: '짝쿠만뚜', meaning: '눈이 있는 → 통찰력 있는', icon: '👁️', grammar: '-mantu 형용사', formNote: '남성 주격: cakkhumā', buddhism: '붓다의 별칭으로 사용. cakkhumā = 짝쿠마-' },

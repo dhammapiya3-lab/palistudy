@@ -6,7 +6,7 @@ export const LESSON_24: StepWithoutId[] = [
   { type: 'intro', title: '27과: -u/-ū 남성명사', subtitle: 'Puliṅga -u/-ū nāma', description: '-u 남성명사 (garu 기준) 격변화\n-ū 남성명사 (vidū 기준) 격변화\n\nbhikkhu 호격 특수형 학습', icon: '📖' },
 
   // === -u 남성명사 격변화표 (garu 스승) ===
-  { type: 'teach-grammar', title: '-u 남성명사 격변화 (garu 스승)', example: '주격: garu / garū,garavo\n목적격: garuṃ / garū,garavo\n도구격: garunā / garūhi\n여격: garuno,garussa / garūnaṃ\n탈격: garunā,garumhā / garūhi\n소유격: garuno,garussa / garūnaṃ\n처소격: garumhi,garusmiṃ / garūsu\n호격: garu / garū,garavo', exampleKo: '단수: -unā(도구격), -uno/-ussa(여/소유)\n복수: -ū/-ūhi/-ūnaṃ/-ūsu', explanation: '-u 남성명사 핵심:\n• 도구격 단수: -unā\n• 여격/소유격 단수: -uno 또는 -ussa\n• 탈격: -unā 또는 -umhā\n• 처소격: -umhi 또는 -usmiṃ\n• 복수: -ū/-ūhi/-ūnaṃ/-ūsu\n• 복수 주격/목적격/호격 이형: -avo (garavo, bhikkhavo)\n  (-uyo는 -u 여성명사 어미: dhenuyo)' },
+  { type: 'teach-grammar', icon: '🧑‍🏫', title: '-u 남성명사 격변화 (garu 스승)', example: '주격: garu / garū,garavo\n목적격: garuṃ / garū,garavo\n도구격: garunā / garūhi\n여격: garuno,garussa / garūnaṃ\n탈격: garunā,garumhā / garūhi\n소유격: garuno,garussa / garūnaṃ\n처소격: garumhi,garusmiṃ / garūsu\n호격: garu / garū,garavo', exampleKo: '단수: -unā(도구격), -uno/-ussa(여/소유)\n복수: -ū/-ūhi/-ūnaṃ/-ūsu', explanation: '-u 남성명사 핵심:\n• 도구격 단수: -unā\n• 여격/소유격 단수: -uno 또는 -ussa\n• 탈격: -unā 또는 -umhā\n• 처소격: -umhi 또는 -usmiṃ\n• 복수: -ū/-ūhi/-ūnaṃ/-ūsu\n• 복수 주격/목적격/호격 이형: -avo (garavo, bhikkhavo)\n  (-uyo는 -u 여성명사 어미: dhenuyo)' },
 
   // === -u 남성명사 단어 ===
   { type: 'teach', word: 'garu', pronKo: '가루', meaning: '스승', icon: '🧑‍🏫', grammar: '-u 남성명사', formNote: '주격: garu / garū' },
@@ -26,7 +26,7 @@ export const LESSON_24: StepWithoutId[] = [
   { type: 'teach', word: 'susu', pronKo: '수수', meaning: '청년', icon: '👦', grammar: '-u 남성명사', formNote: '주격: susu / susū' },
 
   // === -ū 남성명사 격변화표 (vidū 현자) ===
-  { type: 'teach-grammar', title: '-ū 남성명사 격변화 (vidū 현자)', example: '주격: vidū / vidū,viduno\n목적격: viduṃ / vidū,viduno\n도구격: vidunā / vidūhi\n여격: viduno,vidussa / vidūnaṃ\n탈격: vidunā,vidumhā / vidūhi\n소유격: viduno,vidussa / vidūnaṃ\n처소격: vidumhi,vidusmiṃ / vidūsu\n호격: vidu / vidū,viduno', exampleKo: '-u 남성과 유사, 주격이 -ū(장음)', explanation: '-ū 남성명사는 -u 남성과 거의 동일:\n• 주격 단수: -ū (장음)\n• 나머지 격변화는 -u 남성과 같은 패턴\n\n복수 주격/목적격에 -uno 형태 추가' },
+  { type: 'teach-grammar', icon: '🦉', title: '-ū 남성명사 격변화 (vidū 현자)', example: '주격: vidū / vidū,viduno\n목적격: viduṃ / vidū,viduno\n도구격: vidunā / vidūhi\n여격: viduno,vidussa / vidūnaṃ\n탈격: vidunā,vidumhā / vidūhi\n소유격: viduno,vidussa / vidūnaṃ\n처소격: vidumhi,vidusmiṃ / vidūsu\n호격: vidu / vidū,viduno', exampleKo: '-u 남성과 유사, 주격이 -ū(장음)', explanation: '-ū 남성명사는 -u 남성과 거의 동일:\n• 주격 단수: -ū (장음)\n• 나머지 격변화는 -u 남성과 같은 패턴\n\n복수 주격/목적격에 -uno 형태 추가' },
 
   // === -ū 남성명사 단어 ===
   { type: 'teach', word: 'vidū', pronKo: '위두-', meaning: '현자', icon: '🦉', grammar: '-ū 남성명사', formNote: '주격: vidū / vidū,viduno' },

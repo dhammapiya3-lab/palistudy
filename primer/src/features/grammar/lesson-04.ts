@@ -13,7 +13,7 @@ export const LESSON_04: StepWithoutId[] = [
   { type: 'verse', pali: V_MAJJHIMA, pronKo: '빠-나-띠빠-따- 웨-라마니- 식카-빠당 사마-디야-미\n아딘나-다-나- 웨-라마니- 식카-빠당 사마-디야-미\n까-메-수밋차-짜-라- 웨-라마니- 식카-빠당 사마-디야-미', translation: V_MAJJHIMA_K, highlight: ['pāṇātipātā', 'adinnādānā', 'kāmesumicchācārā', 'veramaṇī'], note: 'pāṇātipātā = 살생(pāṇa+atipāta)으로부터(탈격)\nadinnādānā = 도둑질(adinna+ādāna)로부터(탈격)\nkāmesumicchācārā = kāmesu(욕망들에 대해, 처소격 복수) + micchācārā(삿된 행위로부터, 탈격)\n  ※ 앞부분의 처소격 어미가 그대로 남은 복합어(aluttasamāsa)\nveramaṇī = 멀어짐, 삼감\n※ 오계(Pañca Sīla) 중 처음 세 가지' },
 
   // === 탈격 문법 ===
-  { type: 'teach-grammar', title: '탈격 (Ablative) — ~로부터/때문에/에게서', example: 'nara + mhā = naramhā (사람으로부터)\nnara + ehi = narehi (사람들로부터)', exampleKo: '단수: -ā / -mhā / -smā\n복수: -ehi / -ebhi', explanation: '탈격의 주요 의미:\n• 분리/출발: gāmamhā nikkhamati (마을로부터 떠나다)\n• 원인/이유: bhayā palāyati (두려움 때문에 도망치다)\n• 출처: naramhā yācati (사람에게서 구하다)\n\n-a 남성명사:\n• 단수: -ā (narā), -mhā (naramhā), -smā (narasmā)\n• 복수: -ehi/-ebhi (narehi)\n※ 도구격 복수와 탈격 복수 형태 동일!' },
+  { type: 'teach-grammar', icon: '↩️', title: '탈격 (Ablative) — ~로부터/때문에/에게서', example: 'nara + mhā = naramhā (사람으로부터)\nnara + ehi = narehi (사람들로부터)', exampleKo: '단수: -ā / -mhā / -smā\n복수: -ehi / -ebhi', explanation: '탈격의 주요 의미:\n• 분리/출발: gāmamhā nikkhamati (마을로부터 떠나다)\n• 원인/이유: bhayā palāyati (두려움 때문에 도망치다)\n• 출처: naramhā yācati (사람에게서 구하다)\n\n-a 남성명사:\n• 단수: -ā (narā), -mhā (naramhā), -smā (narasmā)\n• 복수: -ehi/-ebhi (narehi)\n※ 도구격 복수와 탈격 복수 형태 동일!' },
 
   // === 명사 14개 (교재 전체) ===
   { type: 'teach', word: 'dhīvara', pronKo: '디-와라', meaning: '어부', icon: '🎣', grammar: '남성명사', baseForm: 'dhīvara', formNote: '탈격 단수: dhīvaramhā / dhīvarasmā\n탈격 복수: dhīvarehi' },

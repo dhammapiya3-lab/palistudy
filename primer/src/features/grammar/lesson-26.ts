@@ -6,7 +6,7 @@ export const LESSON_26: StepWithoutId[] = [
   { type: 'intro', title: '29과: -i/-u 중성명사', subtitle: 'Napuṃsakaliṅga -i/-u nāma', description: '-i 중성명사 (aṭṭhi 기준)\n-u 중성명사 (cakkhu 기준)\n\n중성명사는 주격=목적격이 핵심!', icon: '🦴' },
 
   // === -i 중성명사 격변화 (aṭṭhi) ===
-  { type: 'teach-grammar', title: '-i 중성명사 격변화 (aṭṭhi 뼈)', example: '주격: aṭṭhi,aṭṭhiṃ / aṭṭhī,aṭṭhīni\n목적격: aṭṭhiṃ,aṭṭhi / aṭṭhī,aṭṭhīni\n도구격: aṭṭhinā / aṭṭhīhi\n여격: aṭṭhino,aṭṭhissa / aṭṭhīnaṃ\n탈격: aṭṭhinā / aṭṭhīhi\n소유격: aṭṭhino,aṭṭhissa / aṭṭhīnaṃ\n처소격: aṭṭhini,aṭṭhimhi,aṭṭhismiṃ / aṭṭhīsu\n호격: aṭṭhi / aṭṭhī,aṭṭhīni', exampleKo: '단수: -inā(도구격), -ino/-issa(여/소유)\n복수: -ī/-īni/-īhi/-īnaṃ/-īsu', explanation: '-i 중성명사 핵심:\n• 주격=목적격 (중성의 특징)\n• 단수 주격: -i 또는 -iṃ / 복수 주격: -ī 또는 -īni\n• 도구격/탈격 단수: -inā\n• 처소격 단수: -ini, -imhi 또는 -ismiṃ\n• 남성 -i와 비교: 주격/목적격만 차이' },
+  { type: 'teach-grammar', icon: '🦴', title: '-i 중성명사 격변화 (aṭṭhi 뼈)', example: '주격: aṭṭhi,aṭṭhiṃ / aṭṭhī,aṭṭhīni\n목적격: aṭṭhiṃ,aṭṭhi / aṭṭhī,aṭṭhīni\n도구격: aṭṭhinā / aṭṭhīhi\n여격: aṭṭhino,aṭṭhissa / aṭṭhīnaṃ\n탈격: aṭṭhinā / aṭṭhīhi\n소유격: aṭṭhino,aṭṭhissa / aṭṭhīnaṃ\n처소격: aṭṭhini,aṭṭhimhi,aṭṭhismiṃ / aṭṭhīsu\n호격: aṭṭhi / aṭṭhī,aṭṭhīni', exampleKo: '단수: -inā(도구격), -ino/-issa(여/소유)\n복수: -ī/-īni/-īhi/-īnaṃ/-īsu', explanation: '-i 중성명사 핵심:\n• 주격=목적격 (중성의 특징)\n• 단수 주격: -i 또는 -iṃ / 복수 주격: -ī 또는 -īni\n• 도구격/탈격 단수: -inā\n• 처소격 단수: -ini, -imhi 또는 -ismiṃ\n• 남성 -i와 비교: 주격/목적격만 차이' },
 
   // === -i 중성명사 단어 ===
   { type: 'teach', word: 'aṭṭhi', pronKo: '앗티', meaning: '뼈', icon: '🦴', grammar: '-i 중성명사', formNote: '주격: aṭṭhi / aṭṭhī,aṭṭhīni' },
@@ -18,7 +18,7 @@ export const LESSON_26: StepWithoutId[] = [
   { type: 'teach', word: 'satthi', pronKo: '삿티', meaning: '넓적다리', icon: '🦵', grammar: '-i 중성명사', formNote: '주격: satthi / satthī,satthīni' },
 
   // === -u 중성명사 격변화 (cakkhu) ===
-  { type: 'teach-grammar', title: '-u 중성명사 격변화 (cakkhu 눈)', example: '주격: cakkhu,cakkhuṃ / cakkhū,cakkhūni\n목적격: cakkhuṃ,cakkhu / cakkhū,cakkhūni\n도구격: cakkhunā / cakkhūhi\n여격: cakkhuno,cakkhussa / cakkhūnaṃ\n탈격: cakkhunā / cakkhūhi\n소유격: cakkhuno,cakkhussa / cakkhūnaṃ\n처소격: cakkhuni,cakkhumhi,cakkhusmiṃ / cakkhūsu\n호격: cakkhu / cakkhū,cakkhūni', exampleKo: '단수: -unā(도구격), -uno/-ussa(여/소유)\n복수: -ū/-ūni/-ūhi/-ūnaṃ/-ūsu', explanation: '-u 중성명사 핵심:\n• 주격=목적격 (중성의 특징)\n• -i 중성과 동일 패턴: i→u 치환\n• 단수 주격: -u 또는 -uṃ (cakkhu / cakkhuṃ)\n• 단수 처소격: -uni, -umhi 또는 -usmiṃ\n• 복수 주격: -ū 또는 -ūni' },
+  { type: 'teach-grammar', icon: '👁️', title: '-u 중성명사 격변화 (cakkhu 눈)', example: '주격: cakkhu,cakkhuṃ / cakkhū,cakkhūni\n목적격: cakkhuṃ,cakkhu / cakkhū,cakkhūni\n도구격: cakkhunā / cakkhūhi\n여격: cakkhuno,cakkhussa / cakkhūnaṃ\n탈격: cakkhunā / cakkhūhi\n소유격: cakkhuno,cakkhussa / cakkhūnaṃ\n처소격: cakkhuni,cakkhumhi,cakkhusmiṃ / cakkhūsu\n호격: cakkhu / cakkhū,cakkhūni', exampleKo: '단수: -unā(도구격), -uno/-ussa(여/소유)\n복수: -ū/-ūni/-ūhi/-ūnaṃ/-ūsu', explanation: '-u 중성명사 핵심:\n• 주격=목적격 (중성의 특징)\n• -i 중성과 동일 패턴: i→u 치환\n• 단수 주격: -u 또는 -uṃ (cakkhu / cakkhuṃ)\n• 단수 처소격: -uni, -umhi 또는 -usmiṃ\n• 복수 주격: -ū 또는 -ūni' },
 
   // === -u 중성명사 단어 ===
   { type: 'teach', word: 'cakkhu', pronKo: '짝쿠', meaning: '눈(目)', icon: '👁️', grammar: '-u 중성명사', formNote: '주격: cakkhu / cakkhū,cakkhūni', buddhism: '6근(saḷāyatana) 중 하나' },
