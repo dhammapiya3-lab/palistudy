@@ -141,6 +141,15 @@ function startAutoSave() {
     if (document.visibilityState === 'hidden') { if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; pushToCloud() } }
     else pullFromCloud()
   })
+  // 컴퓨터는 창을 옮겨 다녀도 '숨김'이 되지 않는 일이 많음 → 창으로 돌아올 때도 가져옴 (20초에 한 번까지)
+  let lastFocusPull = 0
+  const onBack = () => {
+    if (!isSyncLoggedIn() || Date.now() - lastFocusPull < 20_000) return
+    lastFocusPull = Date.now()
+    pullFromCloud()
+  }
+  window.addEventListener('focus', onBack)
+  window.addEventListener('pageshow', e => { if (e.persisted) onBack() })
 }
 
 export async function syncLogin(): Promise<boolean> {
@@ -160,6 +169,11 @@ export async function syncLogout() {
   try { localStorage.removeItem(SIGNED_IN_FLAG) } catch { /* 무시 */ }
 }
 
+const LAST_STUDIED = 'suttalog-last-studied'
+function studiedAt(raw: string | null): number {
+  try { return Number(JSON.parse(raw || 'null')?.at) || 0 } catch { return 0 }
+}
+
 /** 클라우드 기록을 이 기기에 넣음 (진도는 더 많이 한 쪽) */
 function applyCloud(data: Record<string, unknown>, all: boolean): boolean {
   let changed = false
@@ -173,7 +187,10 @@ function applyCloud(data: Record<string, unknown>, all: boolean): boolean {
     for (const [key, value] of Object.entries(data)) {
       if (!isSyncKey(key) || typeof value !== 'string') continue
       if (key === 'suttalog-library' || key === 'suttalog-library-removed') continue
-      if (key.startsWith('suttalog-progress-')) {
+      if (key === LAST_STUDIED) {
+        // 마지막으로 공부한 과: 더 늦게 공부한 기기 쪽 ('이어서 학습하기'가 두 기기에서 같게)
+        if (studiedAt(value) > studiedAt(localStorage.getItem(key))) put(key, value)
+      } else if (key.startsWith('suttalog-progress-')) {
         const local = Number(localStorage.getItem(key) || '0')
         put(key, String(Math.max(local, Number(value) || 0)))
       } else if (all || localStorage.getItem(key) === null) {

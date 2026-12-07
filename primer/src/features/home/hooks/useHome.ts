@@ -61,10 +61,18 @@ export function useHome() {
     }
   }, [progress, best, completed])
 
-  // 이어서 할 과 = 아직 마치지 않은 첫 과
-  const currentLesson = useMemo(() =>
-    LESSONS.find(l => !isLessonCompleted({ progress, best, completed }, l.id, l.stepCount)) ?? LESSONS[0]
-  , [progress, best, completed])
+  // 이어서 할 과 = 가장 최근에 공부한 과(아직 안 마침) → 그 과를 마쳤으면 그다음 안 마친 과 → 아직 마치지 않은 첫 과
+  const lastLesson = useStore(state => state.lastLesson)
+  const currentLesson = useMemo(() => {
+    const undone = (l: typeof LESSONS[number]) => !isLessonCompleted({ progress, best, completed }, l.id, l.stepCount)
+    const lastIdx = lastLesson ? LESSONS.findIndex(l => l.id === lastLesson.id) : -1
+    if (lastIdx >= 0) {
+      if (undone(LESSONS[lastIdx])) return LESSONS[lastIdx]
+      const after = LESSONS.slice(lastIdx + 1).find(undone)
+      if (after) return after
+    }
+    return LESSONS.find(undone) ?? LESSONS[0]
+  }, [progress, best, completed, lastLesson])
 
   // '이어서 학습'할 과 내용을 미리 받아 둠 (눌렀을 때 바로 열리게) — 화면이 다 뜬 뒤 잠깐 있다가
   useEffect(() => {

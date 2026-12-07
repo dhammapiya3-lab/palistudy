@@ -13,6 +13,8 @@ interface AppState {
   best: Record<string, number>
   // 끝까지 마친 과 — 다시 학습해도 지워지지 않음
   completed: Record<string, boolean>
+  // 가장 최근에 앞으로 나아가며 공부한 과 (홈 '이어서 학습'에 씀, 기기 사이에는 더 늦은 쪽을 따름)
+  lastLesson: { id: string; at: number } | null
   setProgress: (lessonId: string, stepIndex: number) => void
   markCompleted: (lessonId: string) => void
   resetProgress: () => void
@@ -73,6 +75,7 @@ export const useStore = create<AppState>()(
       progress: {},
       best: {},
       completed: {},
+      lastLesson: null,
       // 처음 사용자는 쓰기 꺼짐 (기존 사용자는 저장된 값이 그대로 쓰임)
       writingEnabled: false,
       fontSize: 'large',
@@ -93,12 +96,14 @@ export const useStore = create<AppState>()(
         set((state) => ({
           progress: { ...state.progress, [lessonId]: stepIndex },
           best: { ...state.best, [lessonId]: Math.max(state.best[lessonId] || 0, stepIndex) },
+          // 앞 단계로 넘어갔을 때만 '최근 공부한 과'로 (열어만 보거나 되돌아간 것은 치지 않음)
+          ...(stepIndex > (state.progress[lessonId] ?? 0) ? { lastLesson: { id: lessonId, at: Date.now() } } : {}),
         })),
 
       markCompleted: (lessonId) =>
         set((state) => ({ completed: { ...state.completed, [lessonId]: true } })),
 
-      resetProgress: () => set({ progress: {}, best: {}, completed: {} }),
+      resetProgress: () => set({ progress: {}, best: {}, completed: {}, lastLesson: null }),
 
       // 설정 업데이트
       setWritingEnabled: (enabled) => set({ writingEnabled: enabled }),
@@ -187,6 +192,7 @@ export const useStore = create<AppState>()(
         progress: s.progress,
         best: s.best,
         completed: s.completed,
+        lastLesson: s.lastLesson,
         writingEnabled: s.writingEnabled,
         fontSize: s.fontSize,
         theme: s.theme,
@@ -210,6 +216,7 @@ export const useStore = create<AppState>()(
           progress: p.progress || {},
           best: p.best || {},
           completed: p.completed || {},
+          lastLesson: p.lastLesson ?? null,
           studySeconds: p.studySeconds || {},
           quizRecords: p.quizRecords || {},
           seenWords: p.seenWords || {},

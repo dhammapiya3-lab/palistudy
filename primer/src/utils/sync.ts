@@ -185,6 +185,15 @@ function hookVisibility() {
     if (document.visibilityState === 'hidden') { if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; pushToCloud() } }
     else pullFromCloud()
   })
+  // 컴퓨터는 창을 옮겨 다녀도 '숨김'이 되지 않는 일이 많음 → 창으로 돌아올 때도 가져옴 (20초에 한 번까지)
+  let lastFocusPull = 0
+  const onBack = () => {
+    if (!isSyncLoggedIn() || Date.now() - lastFocusPull < 20_000) return
+    lastFocusPull = Date.now()
+    pullFromCloud()
+  }
+  window.addEventListener('focus', onBack)
+  window.addEventListener('pageshow', e => { if (e.persisted) onBack() })
 }
 
 function startAutoSave() {
@@ -254,6 +263,7 @@ interface StoreSnapshot {
   dailyGoalMin?: 5 | 10 | 15
   onboardingSeen?: boolean
   writingOffered?: boolean
+  lastLesson?: { id: string; at: number } | null
   studySeconds?: Record<string, number>
   quizRecords?: Record<string, { ok: number; ng: number; last: string }>
   seenWords?: Record<string, { lessonId: string; word: string; meaning: string; pronKo: string }>
@@ -310,7 +320,12 @@ function mergeStore(cloud: StoreSnapshot, adoptSettings: boolean) {
   // 본 낱말: 양쪽 모두
   const seenWords = { ...(cloud.seenWords || {}), ...(local.seenWords || {}) }
 
-  const next: Partial<ReturnType<typeof useStore.getState>> = { progress, best, completed, streak, lastStudyDate, studySeconds, quizRecords, seenWords }
+  // 최근 공부한 과: 더 늦게 공부한 기기 쪽 ('이어서 학습'이 두 기기에서 같게)
+  let lastLesson = local.lastLesson
+  const cl = cloud.lastLesson
+  if (cl && typeof cl.id === 'string' && Number(cl.at) > (lastLesson?.at || 0)) lastLesson = { id: cl.id, at: Number(cl.at) }
+
+  const next: Partial<ReturnType<typeof useStore.getState>> = { progress, best, completed, lastLesson, streak, lastStudyDate, studySeconds, quizRecords, seenWords }
   // 처음 안내·쓰기 권유는 한 기기에서 봤으면 본 것으로
   if (cloud.onboardingSeen) next.onboardingSeen = true
   if (cloud.writingOffered) next.writingOffered = true
