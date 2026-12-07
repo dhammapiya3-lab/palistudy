@@ -189,6 +189,16 @@ export default function Settings() {
           </div>
         </section>
 
+        {/* 글씨 크기 */}
+        <section>
+          <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
+          <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
+            <p className="text-sm font-semibold"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
+            <FontSizeButtons value={settings.fontSize} onChange={actions.changeFontSize} />
+            <TextSizeExtra />
+          </div>
+        </section>
+
         {/* 안내·오프라인 */}
         <section>
           <h2 className={sectionTitle} style={sectionTitleStyle}>도움말 · 오프라인</h2>
@@ -207,16 +217,6 @@ export default function Settings() {
               desc="와이파이일 때 쉬는 틈에 받아 두어 인터넷이 없어도 공부 (데이터 절약 모드에서는 받지 않음)"
               right={<Toggle label="모든 과 미리 받아 두기" value={settings.prefetch} onChange={actions.togglePrefetch} />}
             />
-          </div>
-        </section>
-
-        {/* 글씨 크기 */}
-        <section>
-          <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
-          <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-            <p className="text-sm font-semibold"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
-            <FontSizeButtons value={settings.fontSize} onChange={actions.changeFontSize} />
-            <TextSizeExtra />
           </div>
         </section>
 

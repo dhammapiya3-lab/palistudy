@@ -327,19 +327,6 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      {/* ── 도움말 · 오프라인 ── */}
-      <section>
-        <h2 className={sectionTitle} style={sectionTitleStyle}>도움말 · 오프라인</h2>
-        <div className="space-y-3">
-          <InstallApp />
-          <SettingRow icon="🪷" title="처음 안내 다시 보기" desc="앱 소개·공부 방법·하루 목표 안내를 다시 봐요 (진도는 그대로)"
-            onClick={replayOnboarding} right={chevron} />
-          <SettingRow icon="📥" title="모든 과 미리 받아 두기"
-            desc="와이파이일 때 쉬는 틈에 받아 두어 인터넷이 없어도 공부 (데이터 절약 모드에서는 받지 않음)"
-            right={<Toggle on={prefetch} onClick={togglePrefetch} label="모든 과 미리 받아 두기" />} />
-        </div>
-      </section>
-
       {/* ── 글씨 크기 ── */}
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
@@ -496,6 +483,19 @@ export default function SettingsPage() {
 
         </>
       )}
+        </div>
+      </section>
+
+      {/* ── 도움말 · 오프라인 ── */}
+      <section>
+        <h2 className={sectionTitle} style={sectionTitleStyle}>도움말 · 오프라인</h2>
+        <div className="space-y-3">
+          <InstallApp />
+          <SettingRow icon="🪷" title="처음 안내 다시 보기" desc="앱 소개·공부 방법·하루 목표 안내를 다시 봐요 (진도는 그대로)"
+            onClick={replayOnboarding} right={chevron} />
+          <SettingRow icon="📥" title="모든 과 미리 받아 두기"
+            desc="와이파이일 때 쉬는 틈에 받아 두어 인터넷이 없어도 공부 (데이터 절약 모드에서는 받지 않음)"
+            right={<Toggle on={prefetch} onClick={togglePrefetch} label="모든 과 미리 받아 두기" />} />
         </div>
       </section>
 
