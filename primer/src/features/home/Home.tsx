@@ -111,28 +111,13 @@ export default function Home() {
 
       <SuttaShortcuts suggestion={suttaSuggestion} />
 
-      {/* ── 푸터 ── */}
+      {/* ── 푸터: 제작자·의견 알리기만 (교재 출처·이용 조건·앱 소스는 설정 > 정보) ── */}
       <div className="pt-6 pb-4 text-center">
         <p className="text-[11px]" style={{ color: 'var(--color-text-tertiary)' }}>
           제작: 혜통, 담마삐야
         </p>
         <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
-          Lily de Silva, 『Pali Primer』(위빳사나 연구소 VRI 펴냄, 2008년 무료 전자책판)<br />
-          백도수 편역 『빠알리 프라이머』(2024, 고요한소리)<br />
-          위 법보시 교재를 바탕으로 법보시 학습용으로 엮음<br />
-          용어·번역은 이 앱에서 새로 다듬었고, 경전 읽기 문법은 새로 더한 내용
-        </p>
-        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
-          원서: <a href="https://www.vridhamma.org/node/361" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">VRI 사이트에서 무료로 읽기 ↗</a>
-        </p>
-        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
-          의견·오류 알리기: <a href="mailto:dhammapiya3@gmail.com" className="underline underline-offset-2">dhammapiya3@gmail.com</a>
-        </p>
-        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
-          앱과 새로 더한 내용: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0 (저작자표시-비영리-동일조건변경허락)</a>
-        </p>
-        <p className="text-[11px] mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
-          앱 소스(GitHub): <a href="https://github.com/dhammapiya3-lab/palistudy" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">github.com/dhammapiya3-lab/palistudy</a>
+          의견·오류 알리기: <a href="mailto:dhammapiya3@gmail.com">dhammapiya3@gmail.com</a>
         </p>
       </div>
 
