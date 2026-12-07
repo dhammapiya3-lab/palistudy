@@ -46,6 +46,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'negative-prefix', title: '부정 접두사 (a-, an-: anicca, anattā)', desc: 'Rūpaṃ, bhikkhave, anattā · SN 22.59' },
       { kind: 'grammar', id: 'compound', title: '복합어 (buddhasāsana …)', desc: '여섯 가지 복합어' },
       { kind: 'grammar', id: 'derivation', title: '파생 접미사 (-ika, -tā)', desc: 'sandiṭṭhiko akāliko · DN 16' },
+      { kind: 'grammar', id: 'adverbs', title: '부사 만들기 (sādhukaṃ, yena … tena, sabbaso, bahudhā)', desc: 'ekopi hutvā bahudhā hoti · DN 2' },
       { kind: 'grammar', id: 'abstract-noun', title: '추상명사 더 보기 (-tta, -anā, -ya)', desc: 'soko socanā socitattaṃ · DN 22' },
       { kind: 'grammar', id: 'comparison', title: '비교 표현 (samaṃ, uttara·uttama)', desc: 'Na no samaṃ atthi tathāgatena · Khp 6' },
       { kind: 'grammar', id: 'relative', title: '관계대명사 (yo … so)', desc: '법을 보는 자는 나를 본다 · SN 22.87' },
@@ -85,6 +86,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
     id: '5', title: '동사 활용', icon: '🏃', desc: '시제·분사·명령', source: '빠알리 문법',
     lessons: [
       { kind: 'grammar', id: 'present', title: '현재시제 활용', desc: 'gacchati, passati, karoti' },
+      { kind: 'grammar', id: 'person-more', title: '1·2인칭 동사 더 보기 (gacchāma, maññasi, ehi)', desc: 'saraṇaṃ gacchāmi · Taṃ kiṃ maññasi · DN 2·MN 61' },
       { kind: 'grammar', id: 'atthi-hoti', title: '있다·이다 (atthi, hoti)', desc: 'Atthi, bhikkhave, ajātaṃ · Ud 8.3' },
       { kind: 'grammar', id: 'imperative', title: '명령형·원망형 (bhavantu, hontu)', desc: '자애경 Khp 9' },
       { kind: 'grammar', id: 'optative', title: '원망형·조건 표현 (bhāvaye, yathā … evaṃ, ce)', desc: 'mānasaṃ bhāvaye aparimāṇaṃ · Khp 9' },
@@ -114,6 +116,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'reading', id: 'anatta-qa', title: 'SN 22.59 ‘이것은 내 것이 아니다’ 무아의 문답', desc: 'Netaṃ mama, nesohamasmi, na meso attā' },
       { kind: 'reading', id: 'ye-dhamma', title: '율장 대품 ‘Ye dhammā’ 사리뿟따를 깨우친 게송', desc: 'Ye dhammā hetuppabhavā' },
       { kind: 'reading', id: 'sn12-21', title: 'SN 12.21 연기의 정형구', desc: 'Imasmiṃ sati idaṃ hoti' },
+      { kind: 'reading', id: 'dhp1', title: 'Dhp 1–2 마음이 앞서간다', desc: 'Manopubbaṅgamā dhammā' },
       { kind: 'reading', id: 'dhp5', title: 'Dhp 5 원한은 원한으로 그치지 않는다', desc: 'Na hi verena verāni' },
       { kind: 'reading', id: 'dhp21', title: 'Dhp 21 불방일은 불사의 길', desc: 'Appamādo amatapadaṃ' },
       { kind: 'reading', id: 'dhp183', title: 'Dhp 183 모든 부처님의 가르침', desc: 'Sabbapāpassa akaraṇaṃ' },
