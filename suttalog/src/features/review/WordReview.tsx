@@ -138,7 +138,7 @@ export default function WordReview() {
         {item.kind === 'meaning' && (
           <>
             <p className="text-xs font-semibold mb-2" style={{ color: 'var(--color-text-secondary)' }}>뜻 고르기</p>
-            <p lang="pi" className="pali-text text-3xl font-bold" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(item.word.word, 'var(--text-3xl)') }}>{item.word.word}</p>
+            <p lang="pi" className="pali-text text-3xl font-bold" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(item.word.word, 'calc(var(--pali-fontsize, 18px) * 1.65)') }}>{item.word.word}</p>
             <p className="text-sm mt-1 mb-2" style={{ color: 'var(--color-text-secondary)' }}>[{item.word.pronKo}]</p>
             <p className="text-base font-semibold">이 낱말의 뜻은?</p>
           </>

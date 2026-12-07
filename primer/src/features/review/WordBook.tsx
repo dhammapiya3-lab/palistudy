@@ -6,6 +6,7 @@ import { useWordSrs, isWordDue } from '../../store/useWordSrs'
 import { speakPali, stopPali } from '../../utils/pali-tts'
 import SubHeader from './SubHeader'
 import { useStudyTimer } from './useStudyTimer'
+import { fitWordSize } from '../../shared/fit-word'
 import { collectWords, loadStudied, shortTitle, type WordEntry } from './review-data'
 
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -86,7 +87,7 @@ export default function WordBook() {
                 className="w-full rounded-3xl p-6 mt-4 flex flex-col items-center justify-center text-center card-shadow active:scale-[0.99] transition-transform animate-fadeIn"
                 style={{ minHeight: 260, backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
                 <p className="text-[11px] mb-4" style={{ color: 'var(--color-text-tertiary)' }}>{shortTitle(w.lessonTitle)}</p>
-                <p lang="pi" className="pali-text font-bold" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize) * 2)', lineHeight: 1.3 }}>{w.word}</p>
+                <p lang="pi" className="pali-text font-bold" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(w.word, 'calc(var(--pali-fontsize) * 1.65)'), lineHeight: 1.3 }}>{w.word}</p>
                 {flipped ? (
                   <div className="mt-4 animate-fadeIn">
                     <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{w.pronKo}</p>
