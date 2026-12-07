@@ -63,7 +63,7 @@
   /* 폰트 */
   --font-pali: 'Noto Serif', Georgia, 'Times New Roman', serif;
   --font-ui: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
-  --pali-fontsize: 0.8125rem; /* 화면 글씨 크기를 따라 함께 커짐(보통 화면 16px일 때 13px — 2026-12-08 운영자 결정 기본값, 예전 15px) */
+  --pali-fontsize: 1rem; /* 화면 글씨 크기를 따라 함께 커짐(보통 화면 16px일 때 16px — 2026-12-08 운영자 결정 기본값, 예전 13px·15px) */
 
   /* 그림자 */
   --shadow-sm: 0 1px 2px rgba(30, 27, 22, 0.06);

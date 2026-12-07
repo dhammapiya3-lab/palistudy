@@ -28,11 +28,11 @@ export function applyFontSize() {
 
 // ── 해설 글자 크기 · 빠알리 글자 크기 (경전으로 배우기 설정과 똑같이) ──
 // 2026-12-08 운영자 결정: '큰 글씨' 켜기/끄기 대신 '해설 글자 크기'를 px로 조절(기본 16 = 예전 큰 글씨 켜짐).
-// 빠알리 글자 13px(보통 화면 16px 기준)이 기본(2026-12-08, 예전 15px).
+// 빠알리 글자 16px(보통 화면 16px 기준)이 기본(2026-12-08 운영자 결정, 예전 13px·15px).
 const NOTE_KEY = 'primer-note-size'      // 숫자(px)
 const LEGACY_LARGE_KEY = 'primer-large-text' // 예전 '큰 글씨' 기록 — 새 기록이 없을 때만 이어받음
 const PALI_KEY = 'primer-pali-size'     // 숫자(px)
-export const DEFAULT_PALI_SIZE = 13
+export const DEFAULT_PALI_SIZE = 16
 export const PALI_MIN = 12
 export const PALI_MAX = 24
 

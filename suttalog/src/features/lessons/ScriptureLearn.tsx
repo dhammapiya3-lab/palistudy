@@ -27,9 +27,10 @@ import {
 import { isEasyMode, twoChoices } from '../../utils/easy-mode'
 import { FoldToggle, GrammarChip, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
 import { fontPx, paliSizeCss, HEADER_ZOOM_STYLE } from '../../shared/font-scale'
-import { getUiFont, setUiFont } from '../../utils/ui-font'
+import { getUiFont, setUiFont, applySavedFonts } from '../../utils/ui-font'
 import { fitWordSize } from '../../shared/fit-word'
-import { DEFAULT_PALI_SIZE } from '../../utils/display-prefs'
+import { DEFAULT_PALI_SIZE, getNoteSize, setNoteSize, getPaliSize, setPaliSize, PALI_MIN, PALI_MAX } from '../../utils/display-prefs'
+import QuickTextSizes from '../../shared/QuickTextSizes'
 import { countQuizHint, shouldShowQuizHint, twoColumnOptions } from '../../shared/option-layout'
 
 type Step = StepType
@@ -500,9 +501,11 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     el.style.fontSize = `${Math.max(fontPx(getUiFont()), fontPx('xlarge'))}px`
     el.style.setProperty('--pali-fontsize', paliSizeCss(Math.max(pali, 22)))
     return () => {
+      // 쉬운 화면 동안 '가가' 창에서 바꾼 값도 살도록 저장된 값으로 되돌림
       el.style.fontSize = beforeFs
       if (beforePali) el.style.setProperty('--pali-fontsize', beforePali)
       else el.style.removeProperty('--pali-fontsize')
+      applySavedFonts()
     }
   }, [easy])
 
@@ -999,8 +1002,12 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
               <line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
             </svg>
           </button>
-          {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '화면 글씨 크기'와 같은 값) */}
-          <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-10 h-11" />
+          {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 화면 글씨·해설 글자·빠알리 글자 크기와 같은 값) */}
+          <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-10 h-11">
+            <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }}
+              pali={{ get: getPaliSize, set: setPaliSize, min: PALI_MIN, max: PALI_MAX,
+                title: '경전 빠알리 글자 크기', desc: '낱말 카드의 큰 빠알리 낱말과 경전 구절 글자' }} />
+          </FontSizeQuick>
           {!easy && (
           <span className="shrink-0 flex items-center gap-0.5" role="img" aria-label={`연꽃잎 ${hearts}개 남음 (최대 ${MAX_HEARTS}개)`}>
             {/* 빠알리 프라이머와 같은 🪷 연꽃 그림 + 숫자 */}
