@@ -170,6 +170,7 @@ export async function syncLogout() {
 }
 
 const LAST_STUDIED = 'suttalog-last-studied'
+const POS_AT = 'suttalog-posat-'
 function studiedAt(raw: string | null): number {
   try { return Number(JSON.parse(raw || 'null')?.at) || 0 } catch { return 0 }
 }
@@ -190,9 +191,19 @@ function applyCloud(data: Record<string, unknown>, all: boolean): boolean {
       if (key === LAST_STUDIED) {
         // 마지막으로 공부한 과: 더 늦게 공부한 기기 쪽 ('이어서 학습하기'가 두 기기에서 같게)
         if (studiedAt(value) > studiedAt(localStorage.getItem(key))) put(key, value)
+      } else if (key.startsWith(POS_AT)) {
+        continue // 아래 진도와 함께 다룸
       } else if (key.startsWith('suttalog-progress-')) {
-        const local = Number(localStorage.getItem(key) || '0')
-        put(key, String(Math.max(local, Number(value) || 0)))
+        // 과 안의 지금 위치: 더 늦게 공부한 기기 쪽 (되돌아가 복습하거나 처음부터 다시 한 것도 그대로)
+        const atKey = POS_AT + key.slice('suttalog-progress-'.length)
+        const cAt = Number(data[atKey]) || 0, lAt = Number(localStorage.getItem(atKey)) || 0
+        if (cAt || lAt) {
+          if (cAt > lAt) { put(key, value); put(atKey, String(cAt)) }
+        } else {
+          // 시각 기록이 없는 예전 기록: 더 많이 한 쪽
+          const local = Number(localStorage.getItem(key) || '0')
+          put(key, String(Math.max(local, Number(value) || 0)))
+        }
       } else if (all || localStorage.getItem(key) === null) {
         put(key, value)
       }

@@ -7,6 +7,7 @@ import { pageIdOf, relocateLessonMemos, type StepSnapshot } from '../../utils/me
 import { setMemoContext, stepLabel as memoStepLabel, type Memo as CloudMemo } from '../../utils/memo-cloud'
 import { canonicalLessonId, getLessonTitle } from '../../utils/lessons-meta'
 import { localDateStr } from '../../utils/local-date'
+import { PEEK_STEPS, setLessonPos } from '../../utils/lesson-progress'
 import { library } from '../../utils/library'
 import WritingCanvas from '../../components/WritingCanvas'
 import ScrubBar from '../../components/ScrubBar'
@@ -329,7 +330,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   const [showDoneChoice, setShowDoneChoice] = useState(initial.finishedBefore && !retryInit)
   const setStepIdx = useCallback((next: number) => {
     setStepIdxRaw(next)
-    localStorage.setItem(K.progress(lid), String(entries[next].raw))
+    setLessonPos(lid, entries[next].raw)
   }, [entries, lid])
 
   // 전체 단계 수 기록(홈·학습맵 진도 계산용, progress와 같은 원본 기준) + 메모 위치 바로잡기
@@ -554,7 +555,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
 
   const finishLesson = () => {
     const s = readSession(lid)
-    if (advanced.current >= 5) touchLastStudied(lid)
+    if (advanced.current > 0) touchLastStudied(lid)
     const result: LessonResult = {
       lid,
       correct: s.correct,
@@ -565,7 +566,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       retry: s.wrongs && s.wrongs.length ? s.wrongs : undefined,
     }
     localStorage.setItem(K.done(lid), 'true')
-    localStorage.setItem(K.progress(lid), String(lastRaw))
+    setLessonPos(lid, lastRaw)
     localStorage.setItem(K.hearts(lid), String(MAX_HEARTS))
     sessionStorage.removeItem(K.session(lid))
     nav('/lesson-complete', { state: result })
@@ -635,9 +636,10 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     try { dates = JSON.parse(localStorage.getItem('suttalog-study-dates') || '[]') } catch { /* 무시 */ }
     if (!dates.includes(today)) { dates.push(today); localStorage.setItem('suttalog-study-dates', JSON.stringify(dates)) }
 
-    // 마지막 학습 과 — 5단계 이상 실제로 넘겼을 때만(잠깐 열어 본 과는 '이어서 학습하기'를 바꾸지 않음)
+    // 마지막 학습 과 — 이번에 5단계 이상 넘겼거나, 이미 5단계 넘게 공부해 온 과를 이어 공부할 때
+    // (처음 잠깐 열어 본 과는 '이어서 학습하기'를 바꾸지 않음. 휴대폰에서 몇 장씩 짧게 공부해도 기록되게)
     advanced.current++
-    if (advanced.current >= 5) touchLastStudied(lid)
+    if (advanced.current >= PEEK_STEPS || entry.raw >= PEEK_STEPS) touchLastStudied(lid)
 
     // 구절이 끝나면 방금 배운 낱말 2~3개로 확인 문제(뒤에 연습 문제가 이미 있으면 생략)
     // 낱말 카드가 길게 이어지면 8장마다 중간 확인 문제

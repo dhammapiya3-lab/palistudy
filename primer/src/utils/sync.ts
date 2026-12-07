@@ -264,6 +264,7 @@ interface StoreSnapshot {
   onboardingSeen?: boolean
   writingOffered?: boolean
   lastLesson?: { id: string; at: number } | null
+  progressAt?: Record<string, number>
   studySeconds?: Record<string, number>
   quizRecords?: Record<string, { ok: number; ng: number; last: string }>
   seenWords?: Record<string, { lessonId: string; word: string; meaning: string; pronKo: string }>
@@ -281,14 +282,22 @@ function mergeStore(cloud: StoreSnapshot, adoptSettings: boolean) {
   const best = { ...local.best }
   const completed = { ...local.completed }
 
+  const progressAt = { ...(local.progressAt || {}) }
   const cp = cloud.progress || {}
   const cb = cloud.best || {}
+  const cat = cloud.progressAt || {}
   const ids = new Set([...Object.keys(cp), ...Object.keys(cb)])
   for (const id of ids) {
     const cloudReach = Math.max(cb[id] || 0, cp[id] || 0)
     const localReach = Math.max(best[id] || 0, progress[id] || 0)
-    // 더 많이 한 쪽의 위치를 이어서 공부
-    if (cloudReach > localReach && cp[id] !== undefined) progress[id] = cp[id]
+    const cAt = Number(cat[id]) || 0, lAt = progressAt[id] || 0
+    if (cAt || lAt) {
+      // 지금 위치는 더 늦게 공부한 기기 쪽 (되돌아가 복습한 것도 그대로 이어지게)
+      if (cAt > lAt && cp[id] !== undefined) { progress[id] = cp[id]; progressAt[id] = cAt }
+    } else if (cloudReach > localReach && cp[id] !== undefined) {
+      // 시각 기록이 없는 예전 기록: 더 많이 한 쪽의 위치
+      progress[id] = cp[id]
+    }
     best[id] = Math.max(cloudReach, best[id] || 0)
   }
   for (const [id, v] of Object.entries(cloud.completed || {})) if (v) completed[id] = true
@@ -325,7 +334,7 @@ function mergeStore(cloud: StoreSnapshot, adoptSettings: boolean) {
   const cl = cloud.lastLesson
   if (cl && typeof cl.id === 'string' && Number(cl.at) > (lastLesson?.at || 0)) lastLesson = { id: cl.id, at: Number(cl.at) }
 
-  const next: Partial<ReturnType<typeof useStore.getState>> = { progress, best, completed, lastLesson, streak, lastStudyDate, studySeconds, quizRecords, seenWords }
+  const next: Partial<ReturnType<typeof useStore.getState>> = { progress, best, completed, lastLesson, progressAt, streak, lastStudyDate, studySeconds, quizRecords, seenWords }
   // 처음 안내·쓰기 권유는 한 기기에서 봤으면 본 것으로
   if (cloud.onboardingSeen) next.onboardingSeen = true
   if (cloud.writingOffered) next.writingOffered = true

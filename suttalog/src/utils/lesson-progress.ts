@@ -4,7 +4,8 @@
 //   suttalog-progress-<id> : 현재 스텝 인덱스(0부터)
 //   suttalog-done-<id>     : 'true' 이면 끝까지 마침
 //   suttalog-total-<id>    : (있으면) 원본 데이터 기준 스텝 수 (진도 번호도 원본 기준)
-//   suttalog-last-studied  : { id, at } — 5단계 이상 실제로 넘긴 마지막 과
+//   suttalog-posat-<id>    : 위치를 마지막으로 옮긴 시각 — 기기 사이에는 더 늦게 공부한 쪽 위치를 따름
+//   suttalog-last-studied  : { id, at } — 실제로 공부한 마지막 과(잠깐 열어 본 과는 빼고)
 // total 키가 없으면 레슨 데이터의 원본 스텝 수(RAW_TOTALS)를 쓴다.
 // 레슨 데이터(약 2MB)를 홈에서 불러오지 않으려고 스텝 수만 상수로 둔다.
 import { LESSON_ORDER, LESSON_META } from './lessons-meta'
@@ -42,6 +43,12 @@ export type LessonProgress = {
   ratio: number     // 0~1
   done: boolean
   started: boolean
+}
+
+/** 과 안의 지금 위치(원본 단계 번호)를 기록 — 옮긴 시각도 함께(기기 사이 비교용) */
+export function setLessonPos(id: string, raw: number) {
+  localStorage.setItem(`suttalog-progress-${id}`, String(raw))
+  localStorage.setItem(`suttalog-posat-${id}`, String(Date.now()))
 }
 
 function num(key: string): number {

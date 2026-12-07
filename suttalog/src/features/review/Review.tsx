@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LESSON_META, isReciteLesson, lessonNumber } from '../../utils/lessons-meta'
-import { getAllProgress } from '../../utils/lesson-progress'
+import { getAllProgress, setLessonPos } from '../../utils/lesson-progress'
 import { BASIC_SKILLS, basicRoute, isBasicDone } from '../lessons/basics'
 import { backfillSeenWords, getDueSummary, uniqueSeenWords } from '../../utils/word-review'
 
@@ -25,7 +25,7 @@ export default function Review() {
   }, [])
 
   const restart = (id: string) => {
-    localStorage.setItem(`suttalog-progress-${id}`, '0')
+    setLessonPos(id, 0)
     setConfirmId(null)
     setVer(v => v + 1)
     nav(`/learn/scripture/${id}`)
