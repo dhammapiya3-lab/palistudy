@@ -16,10 +16,10 @@ export default function QuickTextSizes({ note, pali }: {
   return (
     <>
       <SizeStepper icon="📝" title="한글 글자 크기" desc="한국어 뜻·설명·문법 해설 글자"
-        value={n} min={NOTE_MIN} max={NOTE_MAX} onChange={v => setN(note.set(v))} />
+        compact value={n} min={NOTE_MIN} max={NOTE_MAX} onChange={v => setN(note.set(v))} />
       {pali && (
         <SizeStepper icon="📜" title={pali.title} desc={pali.desc}
-          value={p} min={pali.min} max={pali.max} onChange={v => setP(pali.set(v))} />
+          compact value={p} min={pali.min} max={pali.max} onChange={v => setP(pali.set(v))} />
       )}
     </>
   )
