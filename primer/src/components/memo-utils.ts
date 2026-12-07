@@ -85,4 +85,4 @@ export interface ImageItem {
 }
 
 // 탭 타입
-export type Tab = 'write' | 'list'
+export type Tab = 'write' | 'list' | 'study'

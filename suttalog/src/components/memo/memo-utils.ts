@@ -46,4 +46,4 @@ export function formatDate(iso: string): string {
 }
 
 export interface ImageItem { file?: File; preview: string; dataUrl?: string; name: string; order: number }
-export type Tab = 'write' | 'list'
+export type Tab = 'write' | 'list' | 'study'

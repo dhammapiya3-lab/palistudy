@@ -1,3 +1,4 @@
+import { openMemo, MEMO_FAB_HIDE_CSS } from '../../utils/open-memo'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../../store/useStore'
@@ -127,8 +128,18 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
 
   // 쉬운 화면: 메모 버튼 숨김 (학습 화면에 있는 동안만)
   // 문제 화면에서는 오른쪽 아래 메모 버튼이 보기를 가리므로 숨기고 머리 줄에 작게 둠
-  const memoInHeader = !easyMode && (isQuizType || step.type === 'arrange')
-  const memoHideCss = <style>{'button[aria-label="피드백 메모 남기기"]{display:none!important}'}</style>
+  // 책갈피가 있는 단계(구절·따라 읽기·낱말 카드)는 책갈피 옆에, 그 밖의 단계는 머리줄에 메모 단추
+  const hasMark = step.type === 'verse' || step.type === 'speak' || step.type === 'teach'
+  const memoInHeader = !easyMode && !hasMark
+  // 공부 화면에서는 떠 있는 메모 버튼을 늘 숨김(화면을 가리지 않게)
+  const memoHideCss = <style>{MEMO_FAB_HIDE_CSS}</style>
+  const memoBtn = easyMode ? null : (
+    <button type="button" onClick={openMemo} aria-label="메모 남기기"
+      className="px-4 py-2 rounded-full text-sm font-semibold active:scale-95 transition-transform"
+      style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', backgroundColor: 'var(--color-surface)' }}>
+      📝 메모
+    </button>
+  )
   const hideMemo = easyMode ? memoHideCss : null
 
   // 정답을 확인하면 풀이 칸이 보이게 아래로 내림 → 내려가는 동안 메모 버튼이 옆으로 비켜서 풀이를 가리지 않음
@@ -230,7 +241,7 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
-      {easyMode || memoInHeader ? memoHideCss : null}
+      {memoHideCss}
       <div className="max-w-lg mx-auto w-full min-w-0 flex flex-col flex-1">
         <LearnHeader
           onClose={close}
@@ -277,11 +288,11 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
           />
           {(step.type === 'verse' || step.type === 'speak') && (
             <MarkButton key={`${lid}:${stepIdx}`} lessonId={lid} raw={stepIdx}
-              pali={step.pali} pronKo={step.pronKo} translation={step.translation} />
+              pali={step.pali} pronKo={step.pronKo} translation={step.translation}>{memoBtn}</MarkButton>
           )}
           {step.type === 'teach' && (
             <MarkButton key={`${lid}:${stepIdx}`} lessonId={lid} raw={stepIdx}
-              pali={step.word} pronKo={step.pronKo} translation={step.grammar ? `${step.meaning} · ${step.grammar}` : step.meaning} />
+              pali={step.word} pronKo={step.pronKo} translation={step.grammar ? `${step.meaning} · ${step.grammar}` : step.meaning}>{memoBtn}</MarkButton>
           )}
 
           {/* 바로 뒤에 붙은 '더 알아보기' — 원할 때만 */}

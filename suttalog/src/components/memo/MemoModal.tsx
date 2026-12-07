@@ -9,6 +9,10 @@ import MemoWriteTab from './MemoWriteTab'
 import MemoListTab from './MemoListTab'
 import AdminUnlock from './AdminUnlock'
 import { isAdmin } from '../../utils/admin'
+import { useNavigate } from 'react-router-dom'
+import { useMemoKind } from '../../shared/memo-kind'
+import StudyMemoList from '../../shared/StudyMemoList'
+import { studyMemos } from '../../utils/study-memo'
 
 const DRAFT_KEY = 'suttalog-memo-draft'
 
@@ -21,9 +25,10 @@ export default function MemoModal({ open, onClose, initialTab, editMemo }: {
   editMemo?: Memo | null
 }) {
   const [admin, setAdmin] = useState(isAdmin)
-  const [tab, setTab] = useState<Tab>(() => {
-    try { return localStorage.getItem(DRAFT_KEY) ? 'write' : 'list' } catch { return 'list' }
-  })
+  // 메모 단추를 누르면 먼저 쓰는 칸 (목록은 위쪽 탭으로)
+  const [tab, setTab] = useState<Tab>('write')
+  const [kind, setKind] = useMemoKind()
+  const navigate = useNavigate()
   // 쓰던 새 메모는 기기에 임시 저장 → 창을 닫거나 새로고침해도 남아 있음
   const [text, setTextState] = useState(() => {
     try { return localStorage.getItem(DRAFT_KEY) || '' } catch { return '' }
@@ -95,7 +100,7 @@ export default function MemoModal({ open, onClose, initialTab, editMemo }: {
     onClose()
     // 수정 중이던 것만 초기화. 새 메모로 쓰던 글·사진은 남겨 둠 (다시 열면 이어 쓰기)
     if (editingId) resetForm()
-    setTab(text || images.length ? 'write' : 'list')
+    setTab('write')
   }
 
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -163,12 +168,18 @@ export default function MemoModal({ open, onClose, initialTab, editMemo }: {
                       ? 'border-amber-600 text-amber-700 dark:text-amber-400'
                       : 'border-transparent text-neutral-500 dark:text-neutral-400'
                   }`}>새 메모</button>
+                <button role="tab" aria-selected={tab === 'study'} onClick={() => setTab('study')}
+                  className={`pb-2 text-sm font-medium border-b-2 transition-colors ${
+                    tab === 'study'
+                      ? 'border-amber-600 text-amber-700 dark:text-amber-400'
+                      : 'border-transparent text-neutral-500 dark:text-neutral-400'
+                  }`}>학습 메모</button>
                 <button role="tab" aria-selected={tab === 'list'} onClick={() => setTab('list')}
                   className={`pb-2 text-sm font-medium border-b-2 transition-colors ${
                     tab === 'list'
                       ? 'border-amber-600 text-amber-700 dark:text-amber-400'
                       : 'border-transparent text-neutral-500 dark:text-neutral-400'
-                  }`}>{admin ? '전체 메모' : '내 메모'}</button>
+                  }`}>{admin ? '전체 피드백' : '피드백 메모'}</button>
               </div>
             </div>
 
@@ -183,7 +194,17 @@ export default function MemoModal({ open, onClose, initialTab, editMemo }: {
                 resetForm={resetForm}
                 setTab={setTab} loadMemos={loadMemos}
                 orderCounter={orderCounter}
+                kind={kind} setKind={setKind}
               />
+            )}
+
+            {/* 학습 메모 목록 — 나만 보는 메모 */}
+            {tab === 'study' && (
+              <div className="flex-1 overflow-y-auto p-4">
+                <p className="text-xs mb-3 text-neutral-500 dark:text-neutral-400">🔒 학습 메모는 나만 봐요. 로그인하면 내 다른 기기에서도 보여요.</p>
+                <StudyMemoList store={studyMemos}
+                  onOpen={b => { navigate(`/learn/scripture/${b.lessonId}?step=${b.raw ?? 0}`); handleClose() }} />
+              </div>
             )}
 
             {/* 목록 탭 */}

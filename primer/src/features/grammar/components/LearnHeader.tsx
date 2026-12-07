@@ -1,3 +1,4 @@
+import { openMemo } from '../../../utils/open-memo'
 import FontSizeQuick from '../../../shared/FontSizeQuick'
 import { getSavedFontSize, setFontSize } from '../../../utils/font-size'
 import { useStore } from '../../../store/useStore'
@@ -104,10 +105,10 @@ export default function LearnHeader({
           </button>
         )}
 
-        {/* 메모 — 문제 화면에서만. 숨겨 둔 오른쪽 아래 메모 버튼을 대신 눌러 같은 메모 창을 엶 */}
+        {/* 메모 — 책갈피가 없는 단계에서. 숨겨 둔 오른쪽 아래 메모 버튼을 대신 눌러 같은 메모 창을 엶 */}
         {showMemo && (
           <button
-            onClick={() => document.querySelector<HTMLButtonElement>('button[aria-label="피드백 메모 남기기"]')?.click()}
+            onClick={openMemo}
             className={iconBtn}
             style={{ color: 'var(--color-text-secondary)' }}
             aria-label="메모 남기기"

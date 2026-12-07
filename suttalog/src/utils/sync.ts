@@ -2,6 +2,7 @@
 // Google 로그인 + Firestore로 기기간 학습 데이터 동기화
 import { isSecretStorageKey } from './memo-github'
 import { library } from './library'
+import { studyMemos } from './study-memo'
 import { libraryUser, libraryLogin, libraryLogout, libraryRead, libraryWrite } from '../shared/library-account'
 
 // palistudy 전용 Firebase 프로젝트 (빠알리 프라이머와 같은 로그인, 저장 칸만 suttalog-users로 분리)
@@ -185,9 +186,14 @@ function applyCloud(data: Record<string, unknown>, all: boolean): boolean {
     if (data['suttalog-library'] !== undefined || data['suttalog-library-removed'] !== undefined) {
       if (library.mergeFrom(data['suttalog-library'], data['suttalog-library-removed'])) changed = true
     }
+    // 학습 메모(나만 보는 메모)도 같은 방식
+    if (data['suttalog-study-memos'] !== undefined || data['suttalog-study-memos-removed'] !== undefined) {
+      if (studyMemos.mergeFrom(data['suttalog-study-memos'], data['suttalog-study-memos-removed'])) changed = true
+    }
     for (const [key, value] of Object.entries(data)) {
       if (!isSyncKey(key) || typeof value !== 'string') continue
       if (key === 'suttalog-library' || key === 'suttalog-library-removed') continue
+      if (key === 'suttalog-study-memos' || key === 'suttalog-study-memos-removed') continue
       if (key === LAST_STUDIED) {
         // 마지막으로 공부한 과: 더 늦게 공부한 기기 쪽 ('이어서 학습하기'가 두 기기에서 같게)
         if (studiedAt(value) > studiedAt(localStorage.getItem(key))) put(key, value)

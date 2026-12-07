@@ -2,7 +2,7 @@
 // 작성/수정은 MemoWriteTab, 목록은 MemoListTab에 위임
 
 import { useState, useRef, useCallback, useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { getMemos } from '../utils/memo'
 import type { Memo } from '../utils/memo'
 import type { ImageItem, Tab } from './memo-utils'
@@ -11,6 +11,9 @@ import MemoListTab from './MemoListTab'
 import AdminUnlock from './AdminUnlock'
 import { isAdmin } from '../utils/admin'
 import { useHideOnScroll } from './useHideOnScroll'
+import { useMemoKind } from '../shared/memo-kind'
+import StudyMemoList from '../shared/StudyMemoList'
+import { studyMemos } from '../utils/study-memo'
 
 const DRAFT_KEY = 'pali-memo-draft'
 
@@ -21,9 +24,10 @@ export default function MemoFab() {
   const { pathname } = useLocation()
   const hidden = useHideOnScroll()
   const raised = pathname.startsWith("/review/") || pathname.startsWith("/tables")
-  const [tab, setTab] = useState<Tab>(() => {
-    try { return localStorage.getItem(DRAFT_KEY) ? 'write' : 'list' } catch { return 'list' }
-  })
+  // 메모 단추를 누르면 먼저 쓰는 칸 (목록은 위쪽 탭으로)
+  const [tab, setTab] = useState<Tab>('write')
+  const [kind, setKind] = useMemoKind()
+  const navigate = useNavigate()
   // 쓰던 새 메모는 기기에 임시 저장 → 창을 닫거나 새로고침해도 남아 있음
   const [text, setTextState] = useState(() => {
     try { return localStorage.getItem(DRAFT_KEY) || '' } catch { return '' }
@@ -82,7 +86,7 @@ export default function MemoFab() {
     setOpen(false)
     // 수정 중이던 것만 초기화. 새 메모로 쓰던 글·사진은 남겨 둠 (다시 열면 이어 쓰기)
     if (editingId) resetForm()
-    setTab(text || images.length ? 'write' : 'list')
+    setTab('write')
     // 메모 버튼으로 포커스 되돌리기
     requestAnimationFrame(() => fabRef.current?.focus())
   }
@@ -125,7 +129,8 @@ export default function MemoFab() {
         className={`group fixed right-4 bottom-20 z-40 w-12 h-12 rounded-full
           bg-amber-600 text-white shadow-lg flex items-center justify-center
           hover:bg-amber-700 active:scale-95 transition-all duration-300 ${hidden ? 'translate-x-24 opacity-0 pointer-events-none' : ''}`}
-        aria-label="피드백 메모 남기기"
+        aria-label="메모 남기기"
+        data-memo-fab=""
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth={2} className="w-6 h-6" aria-hidden="true">
@@ -133,7 +138,7 @@ export default function MemoFab() {
           <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
         </svg>
         <span role="tooltip" className="pointer-events-none absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-neutral-800 px-2.5 py-1.5 text-xs text-white shadow opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-          피드백 메모 — 오류 신고·의견 남기기
+          메모 — 학습 메모·피드백 메모
         </span>
       </button>
 
@@ -173,12 +178,18 @@ export default function MemoFab() {
                       ? 'border-amber-600 text-amber-700 dark:text-amber-400'
                       : 'border-transparent text-neutral-500 dark:text-neutral-400'
                   }`}>새 메모</button>
+                <button role="tab" aria-selected={tab === 'study'} onClick={() => setTab('study')}
+                  className={`pb-2 text-sm font-medium border-b-2 transition-colors ${
+                    tab === 'study'
+                      ? 'border-amber-600 text-amber-700 dark:text-amber-400'
+                      : 'border-transparent text-neutral-500 dark:text-neutral-400'
+                  }`}>학습 메모</button>
                 <button role="tab" aria-selected={tab === 'list'} onClick={() => setTab('list')}
                   className={`pb-2 text-sm font-medium border-b-2 transition-colors ${
                     tab === 'list'
                       ? 'border-amber-600 text-amber-700 dark:text-amber-400'
                       : 'border-transparent text-neutral-500 dark:text-neutral-400'
-                  }`}>{admin ? '전체 메모' : '내 메모'}</button>
+                  }`}>{admin ? '전체 피드백' : '피드백 메모'}</button>
               </div>
             </div>
 
@@ -193,7 +204,17 @@ export default function MemoFab() {
                 resetForm={resetForm}
                 setTab={setTab} loadMemos={loadMemos}
                 orderCounter={orderCounter}
+                kind={kind} setKind={setKind}
               />
+            )}
+
+            {/* 학습 메모 목록 — 나만 보는 메모 */}
+            {tab === 'study' && (
+              <div className="flex-1 overflow-y-auto p-4">
+                <p className="text-xs mb-3 text-neutral-500 dark:text-neutral-400">🔒 학습 메모는 나만 봐요. 로그인하면 내 다른 기기에서도 보여요.</p>
+                <StudyMemoList store={studyMemos}
+                  onOpen={b => { navigate(`/learn/${b.lessonId}?step=${b.raw ?? 0}`); handleClose() }} />
+              </div>
             )}
 
             {/* 목록 탭 */}

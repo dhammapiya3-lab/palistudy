@@ -4,8 +4,24 @@ import { useLocation } from 'react-router-dom'
 import { saveMemo, updateMemo, fileToDataUrl, lastMemoError } from '../utils/memo'
 import { friendlyError } from '../utils/memo-fit'
 import type { MemoImage } from '../utils/memo'
-import { getPageName, getCurrentPageId, type ImageItem } from './memo-utils'
+import { getPageName, getCurrentPageId, type ImageItem, type Tab } from './memo-utils'
 import { isAdmin } from '../utils/admin'
+import { studyMemos } from '../utils/study-memo'
+import { getLoadedLesson } from '../features/grammar/lessons'
+import MemoKindPicker from '../shared/MemoKindPicker'
+import { memoKindHint, type MemoKind } from '../shared/memo-kind'
+
+/** 학습 메모에 함께 적을 자리 — 지금 보고 있는 과·단계와 그 단계의 빠알리 */
+function studyPlace(path: string) {
+  const info = window.currentLessonInfo
+  if (!path.startsWith('/learn/') || !info) return { translation: getPageName(path) }
+  const lesson = getLoadedLesson(info.lessonId)
+  const step = lesson?.steps[info.stepIndex] as { word?: string; pali?: string } | undefined
+  return {
+    translation: `${lesson?.title || info.lessonId} · ${info.stepIndex + 1}단계`,
+    pali: step?.word || step?.pali || '', lessonId: info.lessonId, raw: info.stepIndex,
+  }
+}
 
 interface Props {
   text: string
@@ -18,15 +34,18 @@ interface Props {
   done: boolean
   setDone: (v: boolean) => void
   resetForm: () => void
-  setTab: (t: 'write' | 'list') => void
+  setTab: (t: Tab) => void
   loadMemos: () => void
   orderCounter: React.MutableRefObject<number>
+  /** 학습 메모(나만 봄) / 피드백 메모(운영자도 봄) */
+  kind: MemoKind
+  setKind: (k: MemoKind) => void
 }
 
 export default function MemoWriteTab({
   text, setText, images, setImages,
   editingId, sending, setSending, done, setDone,
-  resetForm, setTab, loadMemos, orderCounter,
+  resetForm, setTab, loadMemos, orderCounter, kind, setKind,
 }: Props) {
   const fileRef = useRef<HTMLInputElement>(null)
   const location = useLocation()
@@ -83,9 +102,16 @@ export default function MemoWriteTab({
     setError('')
     const pageId = getCurrentPageId(location.pathname)
 
+    // 학습 메모: 이 기기에 저장(로그인하면 내 다른 기기와 맞춤) — 사진은 넣지 않음
+    const study = kind === 'study' && !editingId
+
     let ok = false
     try {
-      if (editingId) {
+      if (study) {
+        const { pali = '', ...place } = studyPlace(location.pathname)
+        studyMemos.addNote({ note: text.trim(), pali, ...place })
+        ok = true
+      } else if (editingId) {
         const finalImages: MemoImage[] = []
         const sorted = [...images].sort((a, b) => a.order - b.order)
         for (let i = 0; i < sorted.length; i++) {
@@ -113,7 +139,8 @@ export default function MemoWriteTab({
       setTimeout(() => {
         setDone(false)
         resetForm()
-        if (editingId) {
+        if (study) setTab('study')
+        else if (editingId) {
           setTab('list')
           loadMemos()
         }
@@ -127,14 +154,13 @@ export default function MemoWriteTab({
         {editingId && (
           <p className="text-xs text-amber-600 font-medium">수정 중...</p>
         )}
+        {/* 메모 종류 — 고치는 중(피드백 메모)에는 바꿀 수 없음 */}
+        <MemoKindPicker kind={editingId ? 'feedback' : kind} onChange={setKind} disabled={!!editingId} />
         <p className="text-xs text-neutral-500 dark:text-neutral-400">
           {editingId
             ? '내용을 수정하고 저장하세요.'
-            : `오류 수정, 개선 의견, 아이디어를 자유롭게 남겨 주세요 — ${getPageName(location.pathname)}`}
+            : memoKindHint(kind, studyPlace(location.pathname).translation)}
         </p>
-        {!editingId && (
-          <p className="text-[11px] text-neutral-500 dark:text-neutral-400">🔒 보내 주신 메모는 관리자만 볼 수 있어요.</p>
-        )}
         {/* 위치 번호는 관리자 기기에서만 (일반 사용자에게는 필요 없는 글자) */}
         {isAdmin() && (
           <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
@@ -178,6 +204,7 @@ export default function MemoWriteTab({
           </div>
         )}
 
+        {(kind === 'feedback' || editingId) && <>
         <input ref={fileRef} type="file" accept="image/*" multiple
           className="hidden"
           onChange={e => e.target.files && addImages(e.target.files)} />
@@ -192,6 +219,7 @@ export default function MemoWriteTab({
           </svg>
           이미지 첨부
         </button>
+        </>}
       </div>
 
       {/* 저장 실패 안내 — 쓴 글은 그대로 남아 있으니 다시 보내기 가능 */}
@@ -216,14 +244,14 @@ export default function MemoWriteTab({
         <div className="flex-1">
           {done ? (
             <div className="text-center text-green-600 font-medium py-2">
-              {editingId ? '수정 완료!' : '전송 완료!'}
+              {editingId ? '수정 완료!' : kind === 'study' ? '저장했어요!' : '전송 완료!'}
             </div>
           ) : (
             <button onClick={handleSubmit} disabled={sending}
               className="w-full py-2.5 rounded-lg bg-amber-600 text-white
                 font-medium hover:bg-amber-700 disabled:opacity-50
                 transition-colors">
-              {sending ? '저장 중...' : editingId ? '수정 저장' : error ? '다시 보내기' : '메모 보내기'}
+              {sending ? '저장 중...' : editingId ? '수정 저장' : kind === 'study' ? '학습 메모 저장' : error ? '다시 보내기' : '피드백 보내기'}
             </button>
           )}
         </div>

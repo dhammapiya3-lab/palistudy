@@ -13,8 +13,6 @@ import { library } from '../../utils/library'
 import WritingCanvas from '../../components/WritingCanvas'
 import ScrubBar from '../../components/ScrubBar'
 import MemoModal from '../../components/memo/MemoModal'
-import { MEMO_FAB_STYLE } from '../../components/memo/fab-style'
-import { useHideOnScroll } from '../../components/memo/useHideOnScroll'
 import type { StepType } from './lesson-data-sn56-11'
 import { getCachedLesson, hasLessonData, loadLesson, LESSON_IDS } from './lesson-registry'
 import { normPali, splitByRanges, speakableText, teachRanges, verseRanges, type Range } from './pali-highlight'
@@ -284,7 +282,6 @@ function LessonLoader({ lid }: { lid: string }) {
 // ───────────────────────── 레슨 진행 ─────────────────────────
 
 function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[]; learned: Set<string> | null }) {
-  const fabHidden = useHideOnScroll()
   const nav = useNavigate()
   const location = useLocation()
   const canSpeak = ttsAvailable()
@@ -435,6 +432,15 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
         ? { backgroundColor: 'var(--color-accent)', color: '#fff' }
         : { border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', backgroundColor: 'var(--color-surface)' }}>
       {marked ? '🔖 내 서재에 저장됨' : '🔖 책갈피'}
+    </button>
+  )
+
+  // 메모 단추 — 책갈피 바로 오른쪽에 고정 (학습 메모·피드백 메모를 고르는 창을 엶)
+  const memoBtn = easy ? null : (
+    <button onClick={() => { setEditMemo(null); setShowMemo(true) }} aria-label="메모 남기기"
+      className="px-3 py-1.5 rounded-full text-xs font-semibold"
+      style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', backgroundColor: 'var(--color-surface)' }}>
+      📝 메모
     </button>
   )
 
@@ -760,6 +766,8 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       page: memoStepLabel(getLessonTitle(lid) || lid, entry.raw),
       snapshot: JSON.stringify(buildSnapshot(entry.step)),
       lessonId: lid,
+      raw: entry.raw,
+      pali: 'word' in entry.step ? entry.step.word : 'pali' in entry.step ? entry.step.pali : '',
     })
   }, [pageId, lid, entry])
   useEffect(() => () => setMemoContext(null), [])
@@ -947,7 +955,9 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     : isWriting && !writingChecked ? { label: '정답 확인', onClick: handleRevealWriting, disabled: false }
     : { label: !virtual && stepIdx + 1 >= entries.length ? '완료 🪷' : '다음 →', onClick: handleNext, disabled: false }
   const showSkip = (isQuizType || isArrange) ? !showResult : isWriting ? !writingChecked : false
-  const memoInHeader = !easy && (isQuizType || isArrange)
+  // 책갈피가 있는 단계(낱말 카드·구절·따라 읽기)는 책갈피 옆에, 그 밖의 단계는 머리줄에 메모 단추
+  const hasMark = (step.type === 'teach' && !vItem) || step.type === 'verse' || step.type === 'speak'
+  const memoInHeader = !easy && !hasMark
   const disabledHint =
     !hintOn ? ''
     : primaryAction.disabled && isQuizType ? '보기를 하나 고른 뒤 확인을 눌러 주세요'
@@ -960,20 +970,20 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       <header className="sticky top-0 z-30 shrink-0 px-2 pt-2 pb-2" style={{ backgroundColor: 'var(--color-bg)' }}>
         <div className="flex items-center gap-1 min-w-0">
           <button onClick={() => { stopSpeech(); nav('/') }} aria-label="레슨 나가기"
-            className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-lg active:scale-90 transition-transform"
+            className="w-10 h-11 shrink-0 flex items-center justify-center rounded-full text-lg active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}>✕</button>
           <span className="min-w-0 truncate text-xs font-semibold px-2 py-0.5 rounded-full"
             style={{ backgroundColor: 'color-mix(in srgb, var(--color-primary) 10%, var(--color-surface))', color: 'var(--color-primary)', border: '1px solid var(--color-border-light)' }}>
             {getLessonTitle(lid)}
           </span>
-          <span className="ml-auto shrink-0 text-xs tabular-nums px-1" style={{ color: 'var(--color-text-tertiary)' }}>
+          <span className="ml-auto shrink-0 text-xs tabular-nums" style={{ color: 'var(--color-text-tertiary)' }}>
             {/* 긴 과는 진도 막대 아래에 '마디' 기준으로 보여 줌 */}
             {!useMadi && <>{stepIdx + 1} / {entries.length}</>}
           </span>
           {memoInHeader && (
-            // 문제 화면: 메모 버튼을 오른쪽 아래 대신 여기(보기를 가리지 않게)
-            <button onClick={() => { setEditMemo(null); setShowMemo(true) }} aria-label="피드백 메모 남기기"
-              className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
+            // 책갈피가 없는 단계: 메모 버튼을 여기에(화면 위를 가리는 떠 있는 버튼은 쓰지 않음)
+            <button onClick={() => { setEditMemo(null); setShowMemo(true) }} aria-label="메모 남기기"
+              className="w-10 h-11 shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
               style={{ color: 'var(--color-text-secondary)' }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
@@ -982,7 +992,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             </button>
           )}
           <button onClick={() => setShowTOC(true)} aria-label="단계 목차 열기" aria-haspopup="dialog"
-            className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
+            className="w-10 h-11 shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" />
@@ -990,9 +1000,9 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             </svg>
           </button>
           {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '화면 글씨 크기'와 같은 값) */}
-          <FontSizeQuick initial={getUiFont()} onChange={setUiFont} />
+          <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-10 h-11" />
           {!easy && (
-          <span className="shrink-0 flex items-center gap-0.5 pr-1" role="img" aria-label={`연꽃잎 ${hearts}개 남음 (최대 ${MAX_HEARTS}개)`}>
+          <span className="shrink-0 flex items-center gap-0.5" role="img" aria-label={`연꽃잎 ${hearts}개 남음 (최대 ${MAX_HEARTS}개)`}>
             {/* 빠알리 프라이머와 같은 🪷 연꽃 그림 + 숫자 */}
             <span className={`text-lg ${hearts > 0 ? '' : 'opacity-30 grayscale'} ${heartShake ? 'heart-shake inline-block' : ''}`} aria-hidden="true">🪷</span>
             <span className="text-sm font-bold tabular-nums" style={{ color: 'var(--color-primary)' }}>{hearts}</span>
@@ -1093,7 +1103,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
                 <hr className="my-3" style={{ borderColor: 'var(--color-border)' }} />
                 <p className="text-lg font-bold whitespace-pre-line">{step.meaning}</p>
                 {step.grammar && <GrammarChip grammar={step.grammar} />}
-                {!vItem && <div className="flex justify-center mt-3">{markBtn}</div>}
+                {!vItem && <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>}
               </div>
               {step.parts && step.parts.length > 1 && (
                 <div className="rounded-xl p-3 mt-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
@@ -1209,7 +1219,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
               {!wordNote && verseRanges(step.pali, step.highlight).length > 0 && (
                 <p className="text-[11px] mt-2" style={{ color: 'var(--color-text-tertiary)' }}>💡 색칠된 낱말을 누르면 뜻을 다시 볼 수 있어요</p>
               )}
-              <div className="flex justify-end mt-2">{markBtn}</div>
+              <div className="flex justify-end gap-2 mt-2">{markBtn}{memoBtn}</div>
             </div>
             {wordNote && (() => {
               const t = wordNote.teachRaw !== null ? rawSteps[wordNote.teachRaw] : lookupGloss(wordNote.text)
@@ -1230,7 +1240,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
               <p className="pali-font font-semibold whitespace-pre-line" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.pali, 'calc(var(--pali-fontsize, 18px) * 0.95)') }}>{step.pali}</p>
               <p className="text-sm mt-2 font-medium">{step.pronKo}</p>
               {step.translation && <p className="text-sm mt-1.5" style={{ color: 'var(--color-text-secondary)' }}>{step.translation}</p>}
-              <div className="flex justify-center mt-3">{markBtn}</div>
+              <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>
             </div>
             <div className="mt-5 flex gap-3 w-full">
               {canSpeak && (
@@ -1382,23 +1392,6 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
           )}
         </div>
       </div>
-
-      {/* 메모 버튼 — 빠알리 프라이머와 같은 자리·모양 (화면 오른쪽 아래, 쉬운 화면에서는 숨김) */}
-      {!easy && !memoInHeader && <button
-        onClick={() => { setEditMemo(null); setShowMemo(true) }}
-        // 아래 막대(정답 풀이 칸 포함) 바로 위에 띄워 풀이 글을 가리지 않게
-        style={{ ...MEMO_FAB_STYLE, bottom: Math.max(Number(MEMO_FAB_STYLE.bottom), barH + 8) }}
-        className={`group fixed z-40 rounded-full bg-amber-600 text-white shadow-lg flex items-center justify-center hover:bg-amber-700 active:scale-95 transition-all duration-300 ${fabHidden ? 'translate-x-24 opacity-0 pointer-events-none' : ''}`}
-        aria-label="피드백 메모 남기기"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={28} height={28} aria-hidden="true">
-          <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
-          <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
-        </svg>
-        <span role="tooltip" className="pointer-events-none absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-neutral-800 px-2.5 py-1.5 text-xs text-white shadow opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-          피드백 메모 — 오류 신고·의견 남기기
-        </span>
-      </button>}
 
       {/* 메모 창 — 빠알리 프라이머와 같은 모양 (위치는 원본 데이터 기준 단계 번호) */}
       <MemoModal

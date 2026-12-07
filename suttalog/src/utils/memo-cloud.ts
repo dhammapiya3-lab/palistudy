@@ -194,7 +194,7 @@ export function stepLabel(lessonTitle: string, rawIdx: number): string {
 }
 
 // ── 지금 보고 있는 위치 (경전 과 화면이 알려 줌) ──
-export interface MemoContext { stepId: string; page: string; snapshot?: string; lessonId?: string }
+export interface MemoContext { stepId: string; page: string; snapshot?: string; lessonId?: string; raw?: number; pali?: string }
 let ctx: MemoContext | null = null
 export function setMemoContext(c: MemoContext | null) { ctx = c }
 export function getMemoContext(): MemoContext | null { return ctx }

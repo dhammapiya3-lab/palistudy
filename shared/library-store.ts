@@ -72,6 +72,12 @@ export function createLibraryStore(storageKey: string) {
       write(list)
       return true
     },
+    /** 학습 메모 저장소로 쓸 때: 메모 한 개 더하기 (같은 자리에 여러 개 가능, 책갈피처럼 넣고 빼지 않음) */
+    addNote(m: { pali: string; note: string; translation?: string; lessonId?: string; raw?: number }): Bookmark {
+      const b: Bookmark = { id: newId(), kind: 'lesson', at: Date.now(), ...m }
+      write([b, ...read()])
+      return b
+    },
     addMine(pali: string, translation?: string): Bookmark {
       const b: Bookmark = { id: newId(), kind: 'mine', pali: pali.trim(), translation: translation?.trim() || undefined, at: Date.now() }
       write([b, ...read()])
