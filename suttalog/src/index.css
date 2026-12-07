@@ -619,3 +619,5 @@ html.large-text .text-\[11px\] { font-size: 0.8125rem; } /* 13px — 작은 꼬�
    그때만 줄을 바꿈. 보통 글에는 아무 변화 없음.
    ═══════════════════════════════════════════ */
 body { overflow-wrap: break-word; }
+/* 아주 긴 빠알리 복합어는 칸을 넘치지 않게 낱말 안에서도 줄바꿈 (짧은 낱말은 그대로) */
+[lang="pi"] { overflow-wrap: anywhere; }

@@ -126,7 +126,10 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
   const glossary = useMemo(() => buildGlossary(STEPS, lid), [STEPS, lid])
 
   // 쉬운 화면: 메모 버튼 숨김 (학습 화면에 있는 동안만)
-  const hideMemo = easyMode ? <style>{'button[aria-label="피드백 메모 남기기"]{display:none!important}'}</style> : null
+  // 문제 화면에서는 오른쪽 아래 메모 버튼이 보기를 가리므로 숨기고 머리 줄에 작게 둠
+  const memoInHeader = !easyMode && (isQuizType || step.type === 'arrange')
+  const memoHideCss = <style>{'button[aria-label="피드백 메모 남기기"]{display:none!important}'}</style>
+  const hideMemo = easyMode ? memoHideCss : null
 
   // 정답을 확인하면 풀이 칸이 보이게 아래로 내림 → 내려가는 동안 메모 버튼이 옆으로 비켜서 풀이를 가리지 않음
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -227,7 +230,7 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
-      {hideMemo}
+      {easyMode || memoInHeader ? memoHideCss : null}
       <div className="max-w-lg mx-auto w-full min-w-0 flex flex-col flex-1">
         <LearnHeader
           onClose={close}
@@ -244,6 +247,7 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
           hideHearts={easyMode || retryMode}
           chunkLabel={chunkLabel}
           visibleSteps={visibleSteps}
+          showMemo={memoInHeader}
         />
 
         <div ref={scrollRef} className={`flex-1 flex flex-col overflow-y-auto px-4 pt-3 pb-36 scroll-smooth ${phase === 'enter' ? 'step-enter' : phase === 'exit' ? 'step-exit' : ''}`}>

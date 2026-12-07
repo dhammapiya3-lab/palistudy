@@ -21,6 +21,8 @@ interface LearnHeaderProps {
   chunkLabel?: string
   /** 지금 흐름에서 보이는 단계 번호들 (건너뛰는 단계 빼고) — 진도 막대와 'n/전체'를 이것으로 */
   visibleSteps?: number[]
+  /** 문제 화면: 메모 버튼을 오른쪽 아래 대신 머리 줄에 작게 (보기를 가리지 않게) */
+  showMemo?: boolean
 }
 
 // 머리 줄 아이콘 버튼 — 손가락으로 누르기 쉬운 44px
@@ -41,6 +43,7 @@ export default function LearnHeader({
   hideHearts,
   chunkLabel,
   visibleSteps,
+  showMemo,
 }: LearnHeaderProps) {
   // 보이는 단계 기준 위치 (건너뛰는 쓰기·더 알아보기 단계는 세지 않음)
   const vis = visibleSteps && visibleSteps.length ? visibleSteps : STEPS.map((_, i) => i)
@@ -94,6 +97,23 @@ export default function LearnHeader({
               <line x1="3" y1="10" x2="21" y2="10" />
               <line x1="3" y1="15" x2="21" y2="15" />
               <line x1="10" y1="4" x2="10" y2="20" />
+            </svg>
+          </button>
+        )}
+
+        {/* 메모 — 문제 화면에서만. 숨겨 둔 오른쪽 아래 메모 버튼을 대신 눌러 같은 메모 창을 엶 */}
+        {showMemo && (
+          <button
+            onClick={() => document.querySelector<HTMLButtonElement>('button[aria-label="피드백 메모 남기기"]')?.click()}
+            className={iconBtn}
+            style={{ color: 'var(--color-text-secondary)' }}
+            aria-label="메모 남기기"
+            title="메모 남기기"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+              stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
             </svg>
           </button>
         )}

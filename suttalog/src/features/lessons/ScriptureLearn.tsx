@@ -31,6 +31,7 @@ import { fontPx, paliSizeCss } from '../../shared/font-scale'
 import { getUiFont } from '../../utils/ui-font'
 import { fitWordSize } from '../../shared/fit-word'
 import { DEFAULT_PALI_SIZE } from '../../utils/display-prefs'
+import { countQuizHint, shouldShowQuizHint, twoColumnOptions } from '../../shared/option-layout'
 
 type Step = StepType
 type Entry = { step: Step; raw: number } // raw = 원본 데이터(필터 전) 기준 번호
@@ -373,6 +374,10 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   const [contextOpen, setContextOpen] = useState(false)
   const [showTOC, setShowTOC] = useState(false)
   const [showMemo, setShowMemo] = useState(false)
+  // '보기를 하나 고른 뒤 확인을…' 안내는 처음 몇 번만 (option-layout.ts)
+  const [hintOn, setHintOn] = useState(shouldShowQuizHint)
+  // '연꽃잎은 줄지 않아요'는 처음 한 번(처음 만난 과)만
+  const [freeNote] = useState(() => { try { return !localStorage.getItem('suttalog-free-note-seen') } catch { return false } })
 
   // 해설 깊이: 'easy'(기본)면 원형·형태·불교 해설을 접어 둠. 한 번 펼치면 이번 학습 동안 펼친 채로
   const [depth] = useState(explainDepth)
@@ -391,6 +396,11 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   const advanced = useRef(0) // 이번에 '다음'으로 실제로 넘긴 단계 수
   const lastActive = useRef(Date.now())
   const pendingMadiDone = useRef<MadiDone | null>(null)
+  // '연꽃잎은 줄지 않아요'를 한 번 보여 줬으면 다음부터는 숨김
+  useEffect(() => {
+    if (!virtual || !freeNote) return
+    try { localStorage.setItem('suttalog-free-note-seen', '1') } catch { /* 무시 */ }
+  }, [virtual, freeNote])
 
   const entry = entries[stepIdx]
   const vItem = virtual ? virtual.items[virtual.idx] : null
@@ -703,11 +713,13 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   }
   const handleCheckQuiz = () => {
     if (selected === null) return
+    countQuizHint(); setHintOn(shouldShowQuizHint())
     setShowResult(true)
     score(isCorrectAnswer)
   }
   const handleCheckArrange = () => {
     if (!isArrange || arrangeOrder.length < step.blocks.length) return
+    countQuizHint(); setHintOn(shouldShowQuizHint())
     setShowResult(true)
     score(arrangeCorrect)
   }
@@ -849,8 +861,10 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   }
 
   // layout='fill': 선택지가 세로 공간을 균등 분할 (퀴즈 화면)
+  const twoCol = twoColumnOptions(shuffledOpts)
   const renderOptions = () => (
-    <div className="flex flex-col gap-3 pb-1">
+    // 보기가 모두 짧으면 2칸씩 나란히 — 스크롤 없이 한눈에
+    <div className={twoCol ? 'grid grid-cols-2 gap-2 pb-1' : 'flex flex-col gap-2 pb-1'}>
       {shuffledOpts.map((opt, i) => {
         const isAns = showResult && opt === answerText
         const isWrn = showResult && selected === i && opt !== answerText
@@ -858,7 +872,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
         return (
           <button key={i} onClick={() => !showResult && setSelected(i)} disabled={showResult}
             aria-pressed={selected === i}
-            className="w-full px-5 py-4 rounded-2xl text-left text-base font-medium transition-all active:scale-[0.98] flex items-center min-h-[60px]"
+            className="w-full px-4 py-2.5 rounded-2xl text-left text-base font-medium transition-all active:scale-[0.98] flex items-center min-h-[48px]"
             style={{
               backgroundColor: isAns ? C.okBg : isWrn ? C.errBg : isSelected ? 'color-mix(in srgb, var(--color-primary) 8%, var(--color-surface))' : 'var(--color-surface)',
               border: isAns ? `2px solid ${C.okStrong}` : isWrn ? `2px solid ${C.errStrong}` : isSelected ? '2px solid var(--color-primary)' : '1.5px solid var(--color-border)',
@@ -886,7 +900,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
               if (canSpeak) speak(seg.text)
               setWordNote(open ? null : { text: speakableText(seg.text), teachRaw: findTeach(teachIdx, seg.text, entry.raw) })
             }}
-            className="font-bold px-0.5 rounded"
+            className="font-bold px-0.5 rounded text-left"
             style={{ backgroundColor: 'var(--color-primary)', color: 'white', font: 'inherit', fontWeight: 700,
               outline: open ? '2px solid var(--color-accent)' : undefined, outlineOffset: 1 }}
             aria-expanded={open}
@@ -932,8 +946,10 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     : isWriting && !writingChecked ? { label: '정답 확인', onClick: handleRevealWriting, disabled: false }
     : { label: !virtual && stepIdx + 1 >= entries.length ? '완료 🪷' : '다음 →', onClick: handleNext, disabled: false }
   const showSkip = (isQuizType || isArrange) ? !showResult : isWriting ? !writingChecked : false
+  const memoInHeader = !easy && (isQuizType || isArrange)
   const disabledHint =
-    primaryAction.disabled && isQuizType ? '보기를 하나 고른 뒤 확인을 눌러 주세요'
+    !hintOn ? ''
+    : primaryAction.disabled && isQuizType ? '보기를 하나 고른 뒤 확인을 눌러 주세요'
     : primaryAction.disabled && isArrange ? '블록을 모두 놓은 뒤 확인을 눌러 주세요'
     : ''
 
@@ -953,6 +969,17 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             {/* 긴 과는 진도 막대 아래에 '마디' 기준으로 보여 줌 */}
             {!useMadi && <>{stepIdx + 1} / {entries.length}</>}
           </span>
+          {memoInHeader && (
+            // 문제 화면: 메모 버튼을 오른쪽 아래 대신 여기(보기를 가리지 않게)
+            <button onClick={() => { setEditMemo(null); setShowMemo(true) }} aria-label="피드백 메모 남기기"
+              className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
+              style={{ color: 'var(--color-text-secondary)' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+            </button>
+          )}
           <button onClick={() => setShowTOC(true)} aria-label="단계 목차 열기" aria-haspopup="dialog"
             className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}>
@@ -970,9 +997,9 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
           )}
         </div>
         {/* 진도 막대 — 머리줄 아래 전체 폭. 누르거나 끌어서 원하는 단계로 이동 */}
-        <div className="px-2 pt-1.5">
-          {useMadi && (
-            // 마디 안에서의 진도 — 다른 마디로는 목차에서 이동
+        <div className={`px-2 pt-1.5 ${useMadi ? 'flex items-center gap-2' : ''}`}>
+          {useMadi && (<div className="flex-1 min-w-0">
+            {/* 마디 안에서의 진도 — 다른 마디로는 목차에서 이동 */}
             <ScrubBar
               total={madiRange.last - madiRange.first + 1}
               current={stepIdx - madiRange.first}
@@ -981,10 +1008,11 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
               fillColor="var(--color-primary)"
               unitLabel={`${curMadi + 1}마디`}
             />
-          )}
+          </div>)}
           {useMadi ? (
-            <p className="text-xs mt-1.5 text-center tabular-nums" style={{ color: 'var(--color-text-tertiary)' }}>
-              {madi.ranges.length}마디 중 {curMadi + 1} · 이 마디 {stepIdx - madiRange.first + 1}/{madiRange.last - madiRange.first + 1}
+            // 막대 오른쪽에 작게 — 한 줄 아낌
+            <p className="shrink-0 text-xs tabular-nums" style={{ color: 'var(--color-text-tertiary)' }}>
+              {curMadi + 1}/{madi.ranges.length}마디 · {stepIdx - madiRange.first + 1}/{madiRange.last - madiRange.first + 1}
               <span className="sr-only"> (전체 {stepIdx + 1}/{entries.length}단계)</span>
             </p>
           ) : (
@@ -1025,7 +1053,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             {virtual.purpose === 'check'
               ? `🌱 방금 배운 낱말 확인 ${virtual.idx + 1}/${virtual.items.length}`
               : `🔁 틀린 문제 다시 풀기 ${virtual.idx + 1}/${virtual.items.length}`}
-            <span className="font-normal" style={{ color: 'var(--color-text-tertiary)' }}> · 연꽃잎은 줄지 않아요</span>
+            {freeNote && <span className="font-normal" style={{ color: 'var(--color-text-tertiary)' }}> · 연꽃잎은 줄지 않아요</span>}
           </p>
         )}
         {step.type === 'intro' && (
@@ -1347,7 +1375,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       </div>
 
       {/* 메모 버튼 — 빠알리 프라이머와 같은 자리·모양 (화면 오른쪽 아래, 쉬운 화면에서는 숨김) */}
-      {!easy && <button
+      {!easy && !memoInHeader && <button
         onClick={() => { setEditMemo(null); setShowMemo(true) }}
         // 아래 막대(정답 풀이 칸 포함) 바로 위에 띄워 풀이 글을 가리지 않게
         style={{ ...MEMO_FAB_STYLE, bottom: Math.max(Number(MEMO_FAB_STYLE.bottom), barH + 8) }}

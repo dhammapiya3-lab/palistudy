@@ -1,3 +1,5 @@
+import { twoColumnOptions } from '../../../../shared/option-layout'
+
 
 interface OptionsListProps {
   showResult: boolean
@@ -23,8 +25,10 @@ export default function OptionsList({
   hideGloss,
   large,
 }: OptionsListProps) {
+  // 보기가 모두 짧으면 2칸씩 나란히 (스크롤 없이 한눈에)
+  const twoCol = twoColumnOptions(hideGloss && !showResult ? shuffledOpts.map(stripGloss) : shuffledOpts)
   return (
-    <div className="space-y-3">
+    <div className={twoCol ? 'grid grid-cols-2 gap-2' : 'flex flex-col gap-2'}>
       {shuffledOpts.map((opt, i) => {
         const isAns = showResult && opt === answerText
         const isWrn = showResult && selected === i && opt !== answerText
@@ -34,7 +38,7 @@ export default function OptionsList({
             key={i}
             onClick={() => !showResult && onSelect(i)}
             disabled={showResult}
-            className={`w-full flex items-center gap-3 p-4 rounded-2xl text-left ${large ? 'text-lg' : 'text-sm'}
+            className={`w-full flex items-center ${twoCol ? 'gap-2' : 'gap-3'} px-4 py-2.5 rounded-2xl text-left ${large ? 'text-lg' : 'text-sm'}
               font-medium transition-all active:scale-[0.98]
               ${isAns ? 'option-correct' : ''}
               ${isWrn ? 'option-wrong' : ''}`}
@@ -51,7 +55,7 @@ export default function OptionsList({
                   : isSelected
                     ? '2px solid var(--color-primary)'
                     : '1.5px solid var(--color-border)',
-              minHeight: large ? '60px' : '48px',
+              minHeight: large ? '56px' : '48px',
             }}
           >
             <span

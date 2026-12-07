@@ -27,7 +27,8 @@ export function GrammarChip({ grammar, small = false }: { grammar: string; small
   const terms = grammarTermsIn(grammar).slice(0, 3)
   const [open, setOpen] = useState(false)
   const panelId = useId()
-  const chipCls = `${small ? 'text-[11px]' : 'text-xs'} mt-1 px-2 py-0.5 rounded-full inline-block`
+  // 긴 빠알리 낱말이 들어 있어도 카드 밖으로 넘치지 않게 줄바꿈(max-w-full + overflow-wrap)
+  const chipCls = `${small ? 'text-[11px]' : 'text-xs'} mt-1 px-2.5 py-0.5 rounded-xl inline-block max-w-full text-left [overflow-wrap:anywhere]`
   if (!terms.length) {
     return <p className={chipCls} style={{ backgroundColor: 'var(--color-border)' }}>{grammar}</p>
   }
@@ -79,6 +80,7 @@ export function WordNote({ text, teach, canSpeak, onSpeak, onClose }: {
   onSpeak: () => void
   onClose: () => void
 }) {
+  const title = teach?.word || text
   return (
     <div className="mt-3 rounded-xl p-3 relative" role="status"
       style={{ backgroundColor: BOX.bg, border: `1px solid ${BOX.border}` }}>
@@ -86,7 +88,8 @@ export function WordNote({ text, teach, canSpeak, onSpeak, onClose }: {
         className="absolute top-1 right-1 w-9 h-9 flex items-center justify-center rounded-full"
         style={{ color: 'var(--color-text-tertiary)' }}>✕</button>
       <div className="flex items-center gap-2 pr-8">
-        <span className="pali-font font-bold" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(text, 'calc(var(--pali-fontsize, 18px) * 1.05)') }}>{text}</span>
+        {/* 누른 글이 긴 복합어이고 찾은 카드가 그 일부(끝 낱말 등)면 카드의 낱말을 제목으로 — 발음·뜻과 맞게 */}
+        <span className="pali-font font-bold min-w-0" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(title, 'calc(var(--pali-fontsize, 18px) * 1.05)') }}>{title}</span>
         {canSpeak && (
           <button type="button" onClick={onSpeak} aria-label={`${text} 발음 듣기`}
             className="text-sm px-2 py-1 rounded-full" style={{ color: 'var(--color-accent)' }}>🔊</button>
