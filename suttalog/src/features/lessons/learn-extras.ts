@@ -160,9 +160,9 @@ export function checkWordsAfterVerse(steps: Step[], verseRaw: number): number[] 
   // 낱말 카드가 길게 이어지면 중간 확인(checkWordsMidRun)에서 이미 물었으므로, 그 뒤의 낱말만
   let start = verseRaw
   while (start > 0 && steps[start - 1].type === 'teach') start--
-  const n = verseRaw - start
-  const tail = n - Math.floor((n - 1) / CHECK_EVERY) * CHECK_EVERY
-  return pickCheck(steps, verseRaw - tail, verseRaw - 1)
+  const cps = midCheckpoints(steps, start, verseRaw - 1)
+  const from = cps.length ? cps[cps.length - 1] + 1 : start
+  return pickCheck(steps, from, verseRaw - 1)
 }
 
 /** 낱말 카드가 이 수만큼 이어지면 중간에 확인 문제 */
@@ -193,17 +193,36 @@ export function checkWordsMidRun(steps: Step[], raw: number): number[] {
   if (steps[raw]?.type !== 'teach') return []
   let start = raw
   while (start > 0 && steps[start - 1].type === 'teach') start--
-  const count = raw - start + 1
-  const next = steps[raw + 1]
-  if (next && next.type === 'teach') {
-    if (count % CHECK_EVERY !== 0) return []
-    return pickCheck(steps, raw - CHECK_EVERY + 1, raw)
-  }
+  let end = raw
+  while (steps[end + 1]?.type === 'teach') end++
+  const cps = midCheckpoints(steps, start, end)
+  const prev = cps.filter(c => c < raw)
+  const from = prev.length ? prev[prev.length - 1] + 1 : start
+  if (raw < end) return cps.includes(raw) ? pickCheck(steps, from, raw) : []
   // 낱말 카드 다음이 구절이면 구절 뒤 확인 문제가 맡음, 연습 문제가 바로 오면 생략
+  const next = steps[raw + 1]
   if (next && (next.type === 'verse' || PRACTICE_TYPES.has(next.type) || next.type === 'speak')) return []
-  const tail = count - Math.floor((count - 1) / CHECK_EVERY) * CHECK_EVERY
-  if (tail < 3) return []
-  return pickCheck(steps, raw - tail + 1, raw)
+  if (raw - from + 1 < 3) return []
+  return pickCheck(steps, from, raw)
+}
+
+/** 이루는 낱말(🧩) 카드인지 — 앞 복합어·연성어 카드에 붙어 이어지는 카드 */
+const isPartCard = (s: Step | undefined) =>
+  s?.type === 'teach' && ((s as { label?: string }).label ?? '').startsWith('이루는 낱말')
+
+/**
+ * 이어지는 낱말 카드 [start, end]에서 중간 확인 문제를 넣을 자리(그 카드 뒤에 문제).
+ * 카드 8장마다 넣되, 다음 카드가 이루는 낱말 카드면 그 묶음이 끝날 때까지 미룸
+ * (예: Bhagavāti → bhagavā → ti 사이에 문제가 끼지 않게).
+ */
+function midCheckpoints(steps: Step[], start: number, end: number): number[] {
+  const out: number[] = []
+  let count = 0
+  for (let i = start; i < end; i++) {
+    count++
+    if (count >= CHECK_EVERY && !isPartCard(steps[i + 1])) { out.push(i); count = 0 }
+  }
+  return out
 }
 
 // 결정적 의사 난수(같은 문제는 늘 같은 보기)
