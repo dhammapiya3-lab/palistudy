@@ -30,26 +30,28 @@ function SettingRow({
   return (
     <Tag
       onClick={onClick}
-      className={`flex items-center gap-3 w-full p-4 rounded-2xl text-left transition-all ${onClick ? 'active:scale-[0.98]' : ''}`}
+      className={`block w-full p-4 rounded-2xl text-left transition-all ${onClick ? 'active:scale-[0.98]' : ''}`}
       style={{
         backgroundColor: 'var(--color-surface)',
         border: `1px solid ${danger ? 'var(--color-error-light, #EF5350)' : 'var(--color-border)'}`,
       }}
     >
+      {/* 윗줄: 그림·제목·스위치, 아랫줄: 설명은 카드 너비 전체 — 큰 글씨에서 설명이 좁게 줄바뀌지 않게 */}
+      <span className="flex items-center" style={{ gap: 12 }}>
       <span
         aria-hidden="true"
-        className="flex items-center justify-center w-9 h-9 rounded-xl text-base flex-shrink-0"
+        className="flex items-center justify-center rounded-xl flex-shrink-0"
         style={{
+          width: 36, height: 36, fontSize: 18, // 글씨 크기와 상관없이 — 큰 글씨에서 설명 줄이 좁아지지 않게
           backgroundColor: danger ? 'rgba(198,40,40,0.08)' : 'var(--color-surface-elevated)',
         }}
       >
         {icon}
       </span>
-      <div className="flex-1 min-w-0">
-        <p className="font-semibold text-sm" style={danger ? { color: 'var(--color-error)' } : undefined}>{title}</p>
-        <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{desc}</p>
-      </div>
+      <span className="flex-1 min-w-0 font-semibold text-sm" style={danger ? { color: 'var(--color-error)' } : undefined}>{title}</span>
       {right}
+      </span>
+      <span className="block text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>{desc}</span>
     </Tag>
   )
 }
@@ -100,8 +102,8 @@ function LinkRow({ href, icon, title, desc }: { href: string; icon: string; titl
       className="flex items-center gap-3 w-full p-4 rounded-2xl text-left transition-all active:scale-[0.98]"
       style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', color: 'var(--color-text)' }}
     >
-      <span aria-hidden="true" className="flex items-center justify-center w-9 h-9 rounded-xl text-base flex-shrink-0"
-        style={{ backgroundColor: 'var(--color-surface-elevated)' }}>{icon}</span>
+      <span aria-hidden="true" className="flex items-center justify-center rounded-xl flex-shrink-0"
+        style={{ width: 36, height: 36, fontSize: 18, backgroundColor: 'var(--color-surface-elevated)' }}>{icon}</span>
       <div className="flex-1 min-w-0">
         <p className="font-semibold text-sm">{title}</p>
         <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{desc}</p>

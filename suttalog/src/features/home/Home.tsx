@@ -92,17 +92,20 @@ export default function Home() {
               <span className="absolute inset-0 flex items-center justify-center text-white text-[11px] font-bold">{currentPct}%</span>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[11px] font-semibold tracking-wide text-white/90">{cur.started ? '이어서 학습하기' : '학습 시작하기'} · 제{lessonNo}과</p>
-              <p className="text-base font-bold text-white truncate leading-tight">{current.icon} {current.title}</p>
-              <p className="text-xs text-white/90 truncate">
-                {cur.started ? `남은 분량 ${formatDuration(remainSteps)}` : `${cur.total}단계 · ${formatDuration(cur.total)}`} · {current.subtitle}
-              </p>
-              <div className="mt-2 h-1 rounded-full overflow-hidden bg-white/20">
-                <div className="h-full rounded-full" style={{ width: `${currentPct}%`, background: 'linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0.9))' }} />
-              </div>
+              <p className="text-[11px] font-semibold tracking-wide text-white/90">{cur.started ? '이어서 학습하기' : '학습 시작하기'}</p>
+              <p className="text-base font-bold text-white leading-tight">{current.icon} 제{lessonNo}과 {current.title}</p>
             </div>
-            <div aria-hidden="true" className="shrink-0 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+            <div aria-hidden="true" className="shrink-0 rounded-full bg-white/20 flex items-center justify-center" style={{ width: 32, height: 32 }}>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </div>
+          </div>
+          {/* 분량·부제·막대는 카드 너비를 다 써서(큰 글씨에서 잘리거나 좁게 줄바뀌지 않게) */}
+          <div className="relative z-10 mt-2">
+            <p className="text-xs text-white/90">
+              {cur.started ? `남은 분량 ${formatDuration(remainSteps)}` : `${cur.total}단계 · ${formatDuration(cur.total)}`} · {current.subtitle}
+            </p>
+            <div className="mt-2 h-1 rounded-full overflow-hidden bg-white/20">
+              <div className="h-full rounded-full" style={{ width: `${currentPct}%`, background: 'linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0.9))' }} />
             </div>
           </div>
         </div>
@@ -125,7 +128,7 @@ export default function Home() {
         <div className="flex-1 min-w-0">
           <p className="text-xs font-semibold">
             <span aria-hidden="true">{goalPct >= 100 ? '🪷 ' : '⏱️ '}</span>
-            {goalPct >= 100 ? `오늘 목표 ${goal}분을 채웠어요!` : `오늘 목표 ${goal}분 중 ${todayMin}분`}
+            {goalPct >= 100 ? `오늘 목표 ${goal}분을 채웠어요!` : `오늘 목표 ${todayMin}/${goal}분`}
           </p>
           <div className="mt-1.5 h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-border-light)' }}
             role="progressbar" aria-valuenow={goalPct} aria-valuemin={0} aria-valuemax={100} aria-label="오늘 목표 채운 정도">
@@ -141,7 +144,7 @@ export default function Home() {
       </div>
 
       {/* ── 통계 3칸 ── */}
-      <div className="grid grid-cols-3 gap-2 mb-3 ">
+      <div className="flex flex-wrap gap-2 mb-3">
         {[
           { icon: '📚', label: '경전 과', value: `${overall.doneLessons}/${overall.lessons}과`, sub: `전체 ${overall.pct}%`, bg: 'rgba(192,107,10,0.1)' },
           { icon: '🔥', label: '이번 주', value: `${weekDays}/7일`, sub: streak > 1 ? `${streak}일째 이어 가요` : '하루 쉼은 괜찮아요', bg: 'rgba(239,83,80,0.1)' },
@@ -157,8 +160,8 @@ export default function Home() {
           )
           const style = { background: 'var(--color-surface)', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--color-border-light)' }
           return s.to
-            ? <button key={i} onClick={() => nav(s.to!)} className="rounded-xl p-2.5 text-center active:scale-[0.97]" style={style}>{body}</button>
-            : <div key={i} className="rounded-xl p-2.5 text-center" style={style}>{body}</div>
+            ? <button key={i} onClick={() => nav(s.to!)} className="rounded-xl p-2.5 text-center active:scale-[0.97]" style={{ ...style, flex: '1 1 4.5rem' }}>{body}</button>
+            : <div key={i} className="rounded-xl p-2.5 text-center" style={{ ...style, flex: '1 1 4.5rem' }}>{body}</div>
         })}
       </div>
 
@@ -184,13 +187,13 @@ export default function Home() {
       {showCal && <StudyCalendar />}
 
       {/* 다른 공부 앱 */}
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-3 flex flex-wrap gap-2">
         <a href="/primer/" className="rounded-xl px-3 py-2.5 text-xs font-semibold flex items-center justify-between"
-          style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-light)', color: 'var(--color-text)' }}>
+          style={{ flex: '1 1 7.5rem', background: 'var(--color-surface)', border: '1px solid var(--color-border-light)', color: 'var(--color-text)' }}>
           <span><span aria-hidden="true">📿 </span>빠알리 프라이머<span className="block text-[10px] font-normal" style={{ color: 'var(--color-text-tertiary)' }}>문법이 막히면 여기서</span></span><span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </a>
         <a href="/" className="rounded-xl px-3 py-2.5 text-xs font-semibold flex items-center justify-between"
-          style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-light)', color: 'var(--color-text)' }}>
+          style={{ flex: '1 1 7.5rem', background: 'var(--color-surface)', border: '1px solid var(--color-border-light)', color: 'var(--color-text)' }}>
           <span><span aria-hidden="true">🏠 </span>빠알리어 공부 대문</span><span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </a>
       </div>

@@ -72,29 +72,15 @@ export default function HeroCard({ currentLesson, currentPct, todayMin, goalMin,
                   : <span className="text-[15px]">{Math.min(todayMin, 99)}<span className="text-[9px] font-semibold">분</span></span>}
               </span>
             </div>
-            <span className="text-[10px] font-semibold text-white/90 mt-1 whitespace-nowrap">
-              {reached ? '오늘 목표 달성' : `오늘 ${todayMin}/${goalMin}분`}
-            </span>
           </div>
 
           <div className="flex-1 min-w-0">
             <p className="text-[0.75rem] font-semibold tracking-wider text-white/90 mb-0.5">
               {currentPct > 0 ? '학습 이어가기' : '학습 시작하기'}
             </p>
-            <p className="text-lg font-bold text-white truncate leading-tight">
+            <p className="text-lg font-bold text-white leading-tight">
               {currentLesson.title}
             </p>
-            <p className="text-sm text-white/90 mt-0.5 line-clamp-2">
-              {currentLesson.subtitle}
-            </p>
-            <div className="mt-2.5 flex items-center gap-2">
-              <div className="flex-1 h-1.5 rounded-full overflow-hidden bg-white/20">
-                <div className="h-full rounded-full transition-all"
-                  style={{ width: `${currentPct}%`, background: 'linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.95))' }} />
-              </div>
-              <span className="text-[11px] font-bold text-white/95">{currentPct}%</span>
-            </div>
-            {meta && <p className="text-[11px] text-white/85 mt-1">{meta}</p>}
           </div>
 
           <div className="flex-shrink-0 w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
@@ -102,6 +88,22 @@ export default function HeroCard({ currentLesson, currentPct, todayMin, goalMin,
               <path d="M6 3l5 5-5 5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
+        </div>
+        {/* 부제·막대·분량은 카드 너비를 다 써서(큰 글씨에서 좁게 줄바뀌지 않게) */}
+        <div className="relative z-10 mt-3">
+          <p className="text-sm text-white/90">{currentLesson.subtitle}</p>
+          <div className="mt-2 flex items-center gap-2">
+            <div className="flex-1 h-1.5 rounded-full overflow-hidden bg-white/20">
+              <div className="h-full rounded-full transition-all"
+                style={{ width: `${currentPct}%`, background: 'linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.95))' }} />
+            </div>
+            <span className="text-[11px] font-bold text-white/95">{currentPct}%</span>
+          </div>
+          {/* 오늘 공부 시간은 링 아래 대신 여기(링 칸이 좁아야 과 이름이 한 줄에 들어감) */}
+          <p className="text-[11px] text-white/85 mt-1">
+            <span className="font-semibold text-white/95">{reached ? '오늘 목표 달성' : `오늘 ${todayMin}/${goalMin}분`}</span>
+            {meta && <> · {meta}</>}
+          </p>
         </div>
         {bloom && (
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center z-20" aria-hidden="true">

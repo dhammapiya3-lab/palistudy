@@ -16,11 +16,12 @@ export default function SuttaShortcuts({ suggestion }: { suggestion: SuttaLink |
           <p className="text-xs font-bold mt-2" style={{ color: 'var(--color-primary)' }}>경전으로 배우기에서 한 낱말씩 읽기 →</p>
         </a>
       )}
-      <div className="grid grid-cols-2 gap-2">
-        <a href={SUTTA_APP} className={cell} style={cellStyle}>
+      {/* 글씨가 커서 둘이 한 줄에 안 들어가면 위아래로 */}
+      <div className="flex flex-wrap gap-2">
+        <a href={SUTTA_APP} className={cell} style={{ ...cellStyle, flex: '1 1 7.5rem' }}>
           <span><span aria-hidden="true">🪷 </span>경전으로 배우기</span><span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </a>
-        <a href="/" className={cell} style={cellStyle}>
+        <a href="/" className={cell} style={{ ...cellStyle, flex: '1 1 7.5rem' }}>
           <span><span aria-hidden="true">🏠 </span>빠알리어 공부 대문</span><span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>
         </a>
       </div>

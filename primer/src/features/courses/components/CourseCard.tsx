@@ -63,22 +63,20 @@ export default function CourseCard({ lesson, isCompleted, isCurrent, pct, onClic
 
       {/* 과 정보 */}
       <div className="flex-1 min-w-0">
-        <p className="font-bold text-base leading-snug truncate">
+        <p className="font-bold text-base leading-snug">
           {lesson.title}
         </p>
-        <p className="text-sm mt-0.5 leading-snug line-clamp-2"
+        <p className="text-sm mt-0.5 leading-snug"
           style={{ color: 'var(--color-text-secondary)' }}>
           {friendlySubtitle(lesson.id, lesson.subtitle)}
         </p>
+        {/* 예상 시간 · 마디 수 — 오른쪽 칸 대신 아래 줄(큰 글씨에서 제목·설명이 좁아지지 않게) */}
+        {min > 0 && (
+          <p className="text-xs font-semibold mt-0.5" style={{ color: 'var(--color-text-tertiary)' }}>
+            약 {min}분 · {chunks}마디
+          </p>
+        )}
       </div>
-
-      {/* 예상 시간 · 마디 수 */}
-      {min > 0 && (
-        <span className="text-xs font-semibold shrink-0 text-right leading-tight"
-          style={{ color: 'var(--color-text-tertiary)' }}>
-          약 {min}분<br />{chunks}마디
-        </span>
-      )}
     </button>
   )
 }

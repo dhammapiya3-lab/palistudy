@@ -76,7 +76,7 @@ export default function StudyMap() {
 
           <div className="relative">
             {/* 세로 연결선 */}
-            <div className="absolute left-7 top-2 bottom-2 w-0.5" style={{ backgroundColor: 'var(--color-border)' }} aria-hidden="true" />
+            <div className="absolute top-2 bottom-2" style={{ left: 23, width: 2, backgroundColor: 'var(--color-border)' }} aria-hidden="true" />
             {g.ids.map(id => (
               <LessonCard key={id} id={id} p={byId[id]} isCurrent={id === currentId && !byId[id].done}
                 cardRef={id === currentId ? currentRef : undefined} goal={goal} />
@@ -109,10 +109,11 @@ function LessonCard({ id, p, isCurrent, cardRef, goal }: {
     <div ref={cardRef} className="relative flex items-start gap-3 mb-2">
       {/* 노드 원 */}
       <div aria-hidden="true"
-        className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center text-xl shrink-0 ${
+        className={`relative z-10 rounded-full flex items-center justify-center shrink-0 ${
           isCurrent ? 'ring-4 ring-offset-2 ring-[var(--color-primary-light)] ring-offset-[var(--color-bg)]' : ''
         }`}
         style={{
+          width: 48, height: 48, fontSize: 22,
           backgroundColor: p.done ? 'var(--color-accent)' : isCurrent ? 'var(--color-primary)' : 'var(--color-surface)',
           border: p.done || isCurrent ? 'none' : '2px solid var(--color-border)',
           color: p.done ? '#fff' : undefined,
@@ -123,19 +124,18 @@ function LessonCard({ id, p, isCurrent, cardRef, goal }: {
       <div className="flex-1 min-w-0 rounded-xl overflow-hidden"
         style={{ backgroundColor: 'var(--color-surface)', border: isCurrent ? '2px solid var(--color-primary)' : '1px solid var(--color-border)' }}>
         <button onClick={() => nav(`/learn/scripture/${id}`)} className="w-full p-3 text-left active:opacity-80">
+          {/* 제목 줄에만 진행 표시를 나란히 — 나머지 줄은 카드 너비를 다 써서 불필요한 줄바꿈이 없게 */}
           <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="font-bold text-sm" style={isCurrent ? { color: 'var(--color-primary)' } : {}}>제{no}과: {meta.title}</p>
-              <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{meta.subtitle}</p>
-              <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-                <span className="pali-font" style={{ color: 'var(--color-primary)' }}><span aria-hidden="true">📜 </span>{meta.source}</span>
-                <span> · {amount}</span>
-              </p>
-            </div>
+            <p className="flex-1 min-w-0 font-bold text-sm" style={isCurrent ? { color: 'var(--color-primary)' } : {}}>제{no}과: {meta.title}</p>
             {status && (
-              <span className="text-xs font-bold shrink-0 mt-0.5" style={{ color: p.done ? 'var(--color-accent)' : 'var(--color-primary)' }}>{status}</span>
+              <span className="text-xs font-bold shrink-0 mt-0.5 whitespace-nowrap" style={{ color: p.done ? 'var(--color-accent)' : 'var(--color-primary)' }}>{status}</span>
             )}
           </div>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{meta.subtitle}</p>
+          <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>
+            <span className="pali-font" style={{ color: 'var(--color-primary)' }}><span aria-hidden="true">📜 </span>{meta.source}</span>
+            <span> · {amount}</span>
+          </p>
           {p.started && !p.done && (
             <div className="mt-2 h-1 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-border-light)' }}
               role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${meta.title} 진도`}>

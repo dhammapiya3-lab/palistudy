@@ -48,10 +48,11 @@ const card = { backgroundColor: 'var(--color-surface)', border: '1px solid var(-
 function Toggle({ on, onClick, label }: { on: boolean; onClick: () => void; label: string }) {
   return (
     <button onClick={onClick} role="switch" aria-checked={on} aria-label={label}
-      className="w-14 h-11 shrink-0 flex items-center justify-center -mr-1">
-      <span className="w-12 h-7 rounded-full transition-all relative block"
-        style={{ backgroundColor: on ? 'var(--color-accent)' : 'var(--color-border)' }}>
-        <span className="absolute w-5 h-5 bg-white rounded-full top-1 transition-all shadow-sm" style={{ left: on ? 24 : 4 }} />
+      className="shrink-0 flex items-center justify-center -mr-1" style={{ width: 56, height: 44 }}>
+      {/* 크기는 px로 고정 — 글씨를 키워도 스위치가 커져 설명 칸을 좁히지 않게 */}
+      <span className="rounded-full transition-all relative block"
+        style={{ width: 48, height: 28, backgroundColor: on ? 'var(--color-accent)' : 'var(--color-border)' }}>
+        <span className="absolute bg-white rounded-full transition-all shadow-sm" style={{ width: 20, height: 20, top: 4, left: on ? 24 : 4 }} />
       </span>
     </button>
   )
@@ -63,19 +64,21 @@ function SettingRow({ icon, title, desc, right, onClick, danger }: {
 }) {
   const inner = (
     <>
-      <span aria-hidden="true" className="flex items-center justify-center w-9 h-9 rounded-xl text-base shrink-0"
-        style={{ backgroundColor: danger ? 'color-mix(in srgb, var(--color-error) 10%, var(--color-surface))' : 'var(--color-bg)' }}>{icon}</span>
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold" style={danger ? { color: 'var(--color-error)' } : undefined}>{title}</p>
-        <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{desc}</p>
-      </div>
+      {/* 윗줄: 그림·제목·스위치, 아랫줄: 설명은 카드 너비 전체 — 큰 글씨에서 설명이 좁게 줄바뀌지 않게 */}
+      <span className="flex items-center" style={{ gap: 12 }}>
+      {/* 그림 칸은 글씨 크기와 상관없이 36px — 큰 글씨에서 설명 줄이 좁아지지 않게 */}
+      <span aria-hidden="true" className="flex items-center justify-center rounded-xl shrink-0"
+        style={{ width: 36, height: 36, fontSize: 18, backgroundColor: danger ? 'color-mix(in srgb, var(--color-error) 10%, var(--color-surface))' : 'var(--color-bg)' }}>{icon}</span>
+      <span className="flex-1 min-w-0 text-sm font-semibold" style={danger ? { color: 'var(--color-error)' } : undefined}>{title}</span>
       {right}
+      </span>
+      <span className="block text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>{desc}</span>
     </>
   )
   const style = { backgroundColor: 'var(--color-surface)', border: `1px solid ${danger ? 'var(--color-error-light)' : 'var(--color-border)'}`, color: 'var(--color-text)' }
   return onClick
-    ? <button onClick={onClick} className="w-full flex items-center gap-3 p-4 rounded-2xl text-left active:scale-[0.98] transition-transform" style={style}>{inner}</button>
-    : <div className="w-full flex items-center gap-3 p-4 rounded-2xl" style={style}>{inner}</div>
+    ? <button onClick={onClick} className="block w-full p-4 rounded-2xl text-left active:scale-[0.98] transition-transform" style={style}>{inner}</button>
+    : <div className="w-full p-4 rounded-2xl" style={style}>{inner}</div>
 }
 
 const chevron = <span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>›</span>

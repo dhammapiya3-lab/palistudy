@@ -10,7 +10,7 @@ interface StatCardProps {
 function StatCard({ icon, label, value, iconBg, sub }: StatCardProps) {
   return (
     <div className="p-3.5 rounded-xl text-center"
-      style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', boxShadow: 'var(--shadow-sm)' }}>
+      style={{ flex: '1 1 4.5rem', background: 'var(--color-surface)', border: '1px solid var(--color-border)', boxShadow: 'var(--shadow-sm)' }}>
       <div className="w-10 h-10 rounded-full mx-auto flex items-center justify-center mb-2"
         style={{ background: iconBg }}>
         <span className="text-lg" aria-hidden="true">{icon}</span>
@@ -32,8 +32,9 @@ interface StatCardsProps {
 }
 
 export default function StatCards({ completed, streak, pct, monthDays, totalDays }: StatCardsProps) {
+  // 글씨가 커서 셋이 한 줄에 안 들어가면 다음 줄로(남은 칸은 줄을 꽉 채움)
   return (
-    <div className="grid grid-cols-3 gap-3 mb-5">
+    <div className="flex flex-wrap gap-3 mb-5">
       <StatCard icon="📚" label="완료한 과" value={`${completed}`} iconBg="rgba(192,107,10,0.1)" />
       {streak > 0
         ? <StatCard icon="🔥" label="연속 학습" value={`${streak}일`} iconBg="rgba(239,83,80,0.1)" sub={monthDays > streak ? `이번 달 ${monthDays}일` : undefined} />

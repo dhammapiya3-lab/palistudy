@@ -56,13 +56,14 @@ function TableCard({ t, learned, open, onToggle }: { t: TableView; learned: bool
           <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>
             <span lang="pi" className="font-semibold" style={{ color: 'var(--color-primary)' }}>{t.word}</span> · {t.meaning}
           </p>
+          {/* '몇 과에서 배워요'는 오른쪽 칸 대신 아래 줄(큰 글씨에서 표 이름이 좁게 줄바뀌지 않게) */}
+          {!learned && (
+            <span className="inline-block mt-1 text-[10px] font-semibold px-2 py-1 rounded-full"
+              style={{ backgroundColor: 'var(--color-surface-elevated)', color: 'var(--color-text-secondary)' }}>
+              {lessonNo(t.lessonId)}에서 배워요
+            </span>
+          )}
         </div>
-        {!learned && (
-          <span className="text-[10px] font-semibold px-2 py-1 rounded-full shrink-0"
-            style={{ backgroundColor: 'var(--color-surface-elevated)', color: 'var(--color-text-secondary)' }}>
-            {lessonNo(t.lessonId)}에서 배워요
-          </span>
-        )}
         <span aria-hidden="true" className="shrink-0 transition-transform" style={{ transform: open ? 'rotate(90deg)' : 'none', color: 'var(--color-text-tertiary)' }}>›</span>
       </button>
       {open && (

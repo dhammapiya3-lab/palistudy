@@ -111,8 +111,10 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
 
       {canSpeak && tts.setGender && (
         <div className="mb-4">
-          <div className="flex items-center gap-2" role="radiogroup" aria-label="발음 목소리">
-            <span className="text-sm font-semibold mr-1">🗣️ 내 서재 목소리</span>
+          {/* 글씨가 커서 한 줄에 안 들어가면 단추만 다음 줄로(이름은 한 줄 그대로) */}
+          <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="발음 목소리">
+            <span className="text-sm font-semibold mr-1 whitespace-nowrap">🗣️ 내 서재 목소리</span>
+            <span className="flex gap-2">
             {([['m', '남성'], ['f', '여성']] as const).map(([g, label]) => (
               <button key={g} role="radio" aria-checked={gender === g} onClick={() => chooseGender(g)}
                 className="px-4 py-1.5 rounded-full text-sm font-semibold"
@@ -122,6 +124,7 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
                 {label}
               </button>
             ))}
+            </span>
           </div>
           {gender === 'f' && (
             <p className="text-[11px] mt-1.5 leading-relaxed" style={{ color: 'var(--color-text-tertiary)' }}>
