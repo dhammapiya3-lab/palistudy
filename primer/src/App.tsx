@@ -10,6 +10,7 @@ import BottomNav from './components/BottomNav'
 import MemoFab from './components/MemoFab'
 import UpdateBanner from './components/UpdateBanner'
 import InstallNudge from './shared/InstallNudge'
+import ScrollToTop from './shared/ScrollToTop'
 import { initSyncIfSignedIn } from './utils/sync'
 import { schedulePrefetch } from './features/settings/offline-prefetch'
 import { lazyScreen, preloadScreens } from './shared/lazy-screen'
@@ -49,6 +50,8 @@ export default function App() {
   return (
     <div className="overflow-x-clip min-h-screen">
       <UpdateBanner />
+      {/* 새 화면은 맨 위부터 */}
+      <ScrollToTop />
       <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<Home />} />

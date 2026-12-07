@@ -9,6 +9,7 @@ import { migrateLocalMemos } from './utils/memo-cloud'
 import { getLessonTitle } from './utils/lessons-meta'
 import { initSyncOnStart } from './utils/sync'
 import InstallNudge from './shared/InstallNudge'
+import ScrollToTop from './shared/ScrollToTop'
 import { lazyScreen, preloadScreens } from './shared/lazy-screen'
 import Loading from './components/Loading'
 
@@ -78,6 +79,8 @@ export default function App() {
   // unstable_useTransitions={false}: 새 화면 파일을 받는 동안 예전 화면이 멈춰 보이지 않고 '불러오는 중…'이 바로 뜨게
   return (
     <BrowserRouter basename="/suttalog" unstable_useTransitions={false}>
+      {/* 새 화면은 맨 위부터 (기초 다지기 세부 항목 등이 아래쪽에서 시작하던 문제) */}
+      <ScrollToTop />
       <Suspense fallback={<Loading />}>
         <Routes key={syncTick}>
           <Route element={<Layout />}>
