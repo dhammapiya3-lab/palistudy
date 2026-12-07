@@ -185,15 +185,6 @@ export default function SettingsPage() {
   const [uiFont, setUiFontState] = useState<FontSizeKey>(getUiFont())
   const changeUiFont = (key: FontSizeKey) => { setUiFontState(key); setUiFont(key) }
 
-  // SSOT: 연꽃(목숨) 개수 — 기본값 5, 범위 1~10
-  const [heartsCount, setHeartsCount] = useState(Number(localStorage.getItem('suttalog-hearts-count') || '5'))
-
-  const changeHeartsCount = (n: number) => {
-    const clamped = Math.max(1, Math.min(10, n))
-    setHeartsCount(clamped)
-    localStorage.setItem('suttalog-hearts-count', String(clamped))
-  }
-
   // 단어 설명 단계 설정
   // 'all'   : 모두 표시 (기본)
   // 'first' : 과 내 첫 등장만 (중복 단어 스킵)
@@ -293,7 +284,7 @@ export default function SettingsPage() {
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>학습 및 화면</h2>
         <div className="space-y-3">
-          <SettingRow icon="👓" title="쉬운 화면" desc="해설 글자 크게 · 메모·쓰기 숨김 · 보기 2개 · 연꽃잎 없이 공부"
+          <SettingRow icon="👓" title="쉬운 화면" desc="해설 글자 크게 · 메모·쓰기 숨김 · 보기 2개"
             right={<Toggle on={easy} onClick={toggleEasy} label="쉬운 화면" />} />
           <SettingRow icon="⏭️" title="한 번 학습한 단어는 건너뛰기"
             desc={skipLearned
@@ -358,28 +349,6 @@ export default function SettingsPage() {
         </p>
         <Segmented label="해설 깊이" value={depth} onChange={changeDepth}
           options={[{ value: 'easy', label: '쉽게' }, { value: 'detail', label: '자세히' }]} />
-      </div>
-
-      {/* 연꽃(목숨) 개수 */}
-      <div className="rounded-2xl p-4" style={card}>
-        <p className="text-sm font-semibold mb-1">🪷 연꽃 개수 (목숨)</p>
-        <p className="text-xs mb-3" style={sub}>
-          {easy ? '쉬운 화면에서는 연꽃잎 없이 공부해요' : '오답 시 차감되는 연꽃 개수 (1~10)'}
-        </p>
-        <div className="flex items-center gap-3">
-          <button onClick={() => changeHeartsCount(heartsCount - 1)} aria-label="연꽃 하나 줄이기"
-            className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>−</button>
-          <div className="flex-1 flex items-center justify-center gap-1 flex-wrap" aria-hidden="true">
-            {Array.from({ length: heartsCount }, (_, i) => (
-              <span key={i} className="text-base">🪷</span>
-            ))}
-          </div>
-          <button onClick={() => changeHeartsCount(heartsCount + 1)} aria-label="연꽃 하나 늘리기"
-            className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>+</button>
-        </div>
-        <p className="text-center mt-2 text-sm font-bold" style={{ color: 'var(--color-primary)' }}>
-          {heartsCount}개
-        </p>
       </div>
 
       {/* 더 자세한 설정 */}

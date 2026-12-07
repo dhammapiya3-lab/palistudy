@@ -182,3 +182,21 @@ export function MadiDoneScreen({ madiNo, madiCount, words, correct, wrong, secti
     </div>
   )
 }
+
+/** 머리 줄 오른쪽 — 🌱 이번에 익힌 낱말 수, 🔁 마디 끝에 다시 풀 문제 수(있을 때만) */
+export function LearnCounts({ learned, toRetry }: { learned: number; toRetry: number }) {
+  return (
+    <span className="shrink-0 flex items-center gap-1.5 pr-1">
+      <span className="flex items-center gap-0.5" role="img" aria-label={`이번에 익힌 낱말 ${learned}개`} title="이번에 익힌 낱말">
+        <span className="text-base" aria-hidden="true">🌱</span>
+        <span className="text-sm font-bold tabular-nums" style={{ color: 'var(--color-primary)' }}>{learned}</span>
+      </span>
+      {toRetry > 0 && (
+        <span className="flex items-center gap-0.5" role="img" aria-label={`마디 끝에 다시 풀 문제 ${toRetry}개`} title="마디 끝에 다시 풀 문제">
+          <span className="text-base" aria-hidden="true">🔁</span>
+          <span className="text-sm font-bold tabular-nums" style={{ color: 'var(--color-error)' }}>{toRetry}</span>
+        </span>
+      )}
+    </span>
+  )
+}

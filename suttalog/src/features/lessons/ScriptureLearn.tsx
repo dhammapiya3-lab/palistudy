@@ -25,7 +25,7 @@ import {
   type CheckMode, type PracticeRef,
 } from './learn-extras'
 import { isEasyMode, twoChoices } from '../../utils/easy-mode'
-import { FoldToggle, GrammarChip, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
+import { FoldToggle, GrammarChip, LearnCounts, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
 import { fontPx, paliSizeCss, HEADER_ZOOM_STYLE } from '../../shared/font-scale'
 import { getUiFont, setUiFont, applySavedFonts } from '../../utils/ui-font'
 import { fitWordSize } from '../../shared/fit-word'
@@ -53,13 +53,11 @@ const C = {
 // suttalog-progress-<id> : 지금 단계 — 원본 데이터 기준 번호(설정을 바꿔도 같은 단계)
 // suttalog-total-<id>    : 원본 전체 단계 수 (progress와 같은 기준)
 // suttalog-done-<id>     : 'true' = 끝까지 마침
-// suttalog-hearts-<id>   : 남은 연꽃잎 수 (새로고침해도 유지)
 // suttalog-rawidx-<id>   : 예전(걸러진 번호) 진도를 원본 번호로 한 번 옮겼다는 표시
 const K = {
   progress: (id: string) => `suttalog-progress-${id}`,
   total: (id: string) => `suttalog-total-${id}`,
   done: (id: string) => `suttalog-done-${id}`,
-  hearts: (id: string) => `suttalog-hearts-${id}`,
   rawMigrated: (id: string) => `suttalog-rawidx-${id}`,
   session: (id: string) => `suttalog-session-${id}`,
 }
@@ -161,7 +159,8 @@ function typeIcon(s: Step): string {
 }
 
 // ───────────────────────── 이번 학습 기록(완료 화면용) ─────────────────────────
-type Session = { startedAt: number; correct: number; wrong: number; words: string[]; wrongs?: PracticeRef[] }
+// seen: 이번에 넘긴 낱말 카드(머리 줄 '🌱 익힌 낱말' 수)
+type Session = { startedAt: number; correct: number; wrong: number; words: string[]; wrongs?: PracticeRef[]; seen?: string[] }
 function readSession(lid: string): Session {
   try {
     const s = JSON.parse(sessionStorage.getItem(K.session(lid)) || 'null')
@@ -346,26 +345,6 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     return 0
   })
 
-  // 연꽃잎 — 설정의 개수(기본 5), 남은 수는 레슨별로 저장
-  const MAX_HEARTS = Math.max(1, Number(localStorage.getItem('suttalog-hearts-count') || '5') || 5)
-  const [hearts, setHeartsRaw] = useState(() => {
-    const v = localStorage.getItem(K.hearts(lid))
-    const n = v === null ? MAX_HEARTS : Number(v)
-    return Number.isFinite(n) ? Math.min(MAX_HEARTS, Math.max(0, n)) : MAX_HEARTS
-  })
-  const [heartShake, setHeartShake] = useState(false)
-  const setHearts = (n: number) => {
-    const v = Math.min(MAX_HEARTS, Math.max(0, n))
-    setHeartsRaw(v)
-    localStorage.setItem(K.hearts(lid), String(v))
-  }
-  const loseHeart = () => {
-    if (easy) return // 쉬운 화면: 연꽃잎 없이 공부
-    setHearts(hearts - 1)
-    setHeartShake(true)
-    window.setTimeout(() => setHeartShake(false), 600)
-  }
-
   const [selected, setSelected] = useState<number | null>(null)
   const [showResult, setShowResult] = useState(false)
   const [writingChecked, setWritingChecked] = useState(false)
@@ -375,8 +354,6 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   const [showMemo, setShowMemo] = useState(false)
   // '보기를 하나 고른 뒤 확인을…' 안내는 처음 몇 번만 (option-layout.ts)
   const [hintOn, setHintOn] = useState(shouldShowQuizHint)
-  // '연꽃잎은 줄지 않아요'는 처음 한 번(처음 만난 과)만
-  const [freeNote] = useState(() => { try { return !localStorage.getItem('suttalog-free-note-seen') } catch { return false } })
 
   // 해설 깊이: 'easy'(기본)면 원형·형태·불교 해설을 접어 둠. 한 번 펼치면 이번 학습 동안 펼친 채로
   const [depth] = useState(explainDepth)
@@ -395,11 +372,6 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   const advanced = useRef(0) // 이번에 '다음'으로 실제로 넘긴 단계 수
   const lastActive = useRef(Date.now())
   const pendingMadiDone = useRef<MadiDone | null>(null)
-  // '연꽃잎은 줄지 않아요'를 한 번 보여 줬으면 다음부터는 숨김
-  useEffect(() => {
-    if (!virtual || !freeNote) return
-    try { localStorage.setItem('suttalog-free-note-seen', '1') } catch { /* 무시 */ }
-  }, [virtual, freeNote])
 
   const entry = entries[stepIdx]
   const vItem = virtual ? virtual.items[virtual.idx] : null
@@ -592,7 +564,6 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     }
     localStorage.setItem(K.done(lid), 'true')
     setLessonPos(lid, lastRaw)
-    localStorage.setItem(K.hearts(lid), String(MAX_HEARTS))
     sessionStorage.removeItem(K.session(lid))
     nav('/lesson-complete', { state: result })
   }
@@ -617,9 +588,16 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
         if (st.type === 'teach') words.add(st.word.toLowerCase().trim())
       }
       const ms = statsFor(m)
-      setMadiDone({ madiNo: m + 1, words: words.size, correct: ms.correct, wrong: ms.wrong, sectionDone, wrongs: [...ms.wrongs], isRetryResult: false })
+      const done: MadiDone = { madiNo: m + 1, words: words.size, correct: ms.correct, wrong: ms.wrong, sectionDone, wrongs: [...ms.wrongs], isRetryResult: false }
       madiStats.current = { madi: madi.of[next], correct: 0, wrong: 0, wrongs: [] }
       window.scrollTo(0, 0)
+      // 틀린 문제가 있으면 마디 마침 화면 전에 한 번 더 풀기(끝나면 마침 화면)
+      if (done.wrongs.length) {
+        pendingMadiDone.current = { ...done, wrongs: [] }
+        setVirtual({ purpose: 'retry-madi', items: done.wrongs, idx: 0, correct: 0, wrong: 0 })
+        return
+      }
+      setMadiDone(done)
       return
     }
     if (sectionDone) setToast(`${sectionDone} 편 완료 🪷`)
@@ -641,7 +619,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       else if (v.purpose === 'retry-madi') {
         const p = pendingMadiDone.current
         pendingMadiDone.current = null
-        if (p) setMadiDone({ ...p, wrongs: [], isRetryResult: true })
+        if (p) setMadiDone({ ...p, wrongs: [] })
       }
       else setRetryDone({ correct: v.correct, wrong: v.wrong })
       return
@@ -652,6 +630,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       let counts: Record<string, number> = {}
       try { counts = JSON.parse(localStorage.getItem('suttalog-word-counts') || '{}') } catch { /* 무시 */ }
       if (!counts[word]) updateSession(lid, s => { if (!s.words.includes(word)) s.words.push(word) })
+      updateSession(lid, s => { s.seen = s.seen || []; if (!s.seen.includes(word)) s.seen.push(word) })
       counts[word] = (counts[word] || 0) + 1
       localStorage.setItem('suttalog-word-counts', JSON.stringify(counts))
     }
@@ -696,7 +675,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   }
   const canPrev = virtual ? (virtual.idx > 0 || virtual.purpose === 'check') : stepIdx > 0
 
-  // 채점 기록 — 확인 문제·다시 풀기는 연꽃잎을 잃지 않음
+  // 채점 기록 — 틀린 문제는 마디 끝 '다시 풀기'에 모음(연꽃잎은 이 앱에서 쓰지 않음)
   const score = (ok: boolean) => {
     if (virtual && vItem) {
       setVirtual({ ...virtual, correct: virtual.correct + (ok ? 1 : 0), wrong: virtual.wrong + (ok ? 0 : 1) })
@@ -718,7 +697,6 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
       ms.wrong++; pushUnique(ms.wrongs, ref)
       updateSession(lid, s => { s.wrong++; s.wrongs = s.wrongs || []; pushUnique(s.wrongs, ref) })
       recordWrong(lid, entry.raw)
-      loseHeart()
     }
   }
   const handleCheckQuiz = () => {
@@ -787,26 +765,6 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     return out
   }, [entries])
 
-  // ── 연꽃잎을 모두 잃음: 진도는 그대로, 지금 단계에서 다시 도전 ──
-  if (hearts <= 0 && !easy) {
-    return (
-      <CenterScreen>
-        <span className="text-6xl" aria-hidden="true">🥀</span>
-        <h2 className="text-xl font-bold mt-4">연꽃잎을 모두 잃었습니다</h2>
-        <p className="text-sm mt-2 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-          괜찮습니다. 진도는 그대로 남아 있어요.<br />연꽃잎을 다시 채우고 지금 단계({stepIdx + 1}/{entries.length})부터 이어서 도전해 보세요 🙏
-        </p>
-        <button
-          onClick={() => { setHearts(MAX_HEARTS); resetStepState() }}
-          className="mt-6 w-full max-w-xs px-6 py-3 rounded-xl text-white font-bold"
-          style={{ backgroundColor: 'var(--color-primary)' }}
-        >🪷 연꽃잎 채우고 다시 도전</button>
-        <button onClick={() => nav('/')} className="mt-3 w-full max-w-xs px-6 py-3 rounded-xl font-bold"
-          style={{ border: '1px solid var(--color-border)' }}>홈으로</button>
-      </CenterScreen>
-    )
-  }
-
   // ── 마디 마침 ──
   if (madiDone) {
     return (
@@ -823,7 +781,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
         onStop={() => { stopSpeech(); nav('/') }}
         onRetry={() => {
           // 다시 풀기가 끝나면 마디 마침 화면으로 돌아옴
-          pendingMadiDone.current = madiDone
+          pendingMadiDone.current = { ...madiDone, isRetryResult: true }
           setMadiDone(null)
           setVirtual({ purpose: 'retry-madi', items: madiDone.wrongs, idx: 0, correct: 0, wrong: 0 })
           resetStepState()
@@ -1002,19 +960,13 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
               <line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
             </svg>
           </button>
-          {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 화면 글씨·해설 글자·빠알리 글자 크기와 같은 값) */}
+          {/* 글씨 크기 — 머리 줄 오른쪽에서 바로 조절(설정의 화면 글씨·해설 글자·빠알리 글자 크기와 같은 값) */}
           <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-10 h-11">
             <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }}
               pali={{ get: getPaliSize, set: setPaliSize, min: PALI_MIN, max: PALI_MAX,
                 title: '빠알리 글자 크기', desc: '낱말 카드의 큰 빠알리 낱말과 경전 구절 글자' }} />
           </FontSizeQuick>
-          {!easy && (
-          <span className="shrink-0 flex items-center gap-0.5" role="img" aria-label={`연꽃잎 ${hearts}개 남음 (최대 ${MAX_HEARTS}개)`}>
-            {/* 빠알리 프라이머와 같은 🪷 연꽃 그림 + 숫자 */}
-            <span className={`text-lg ${hearts > 0 ? '' : 'opacity-30 grayscale'} ${heartShake ? 'heart-shake inline-block' : ''}`} aria-hidden="true">🪷</span>
-            <span className="text-sm font-bold tabular-nums" style={{ color: 'var(--color-primary)' }}>{hearts}</span>
-          </span>
-          )}
+          <LearnCounts learned={(readSession(lid).seen || []).length} toRetry={madiStats.current.madi === curMadi ? madiStats.current.wrongs.length : 0} />
         </div>
         {/* 진도 막대 — 머리줄 아래 전체 폭. 누르거나 끌어서 원하는 단계로 이동 */}
         <div className={`px-2 pt-1.5 ${useMadi ? 'flex items-center gap-2' : ''}`}>
@@ -1072,8 +1024,9 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             style={{ backgroundColor: 'color-mix(in srgb, var(--color-accent) 12%, var(--color-surface))', color: 'var(--color-accent)' }}>
             {virtual.purpose === 'check'
               ? `🌱 방금 배운 낱말 확인 ${virtual.idx + 1}/${virtual.items.length}`
-              : `🔁 틀린 문제 다시 풀기 ${virtual.idx + 1}/${virtual.items.length}`}
-            {freeNote && <span className="font-normal" style={{ color: 'var(--color-text-tertiary)' }}> · 연꽃잎은 줄지 않아요</span>}
+              : virtual.purpose === 'retry-madi'
+                ? `🔁 틀린 문제 한 번 더 ${virtual.idx + 1}/${virtual.items.length}`
+                : `🔁 틀린 문제 다시 풀기 ${virtual.idx + 1}/${virtual.items.length}`}
           </p>
         )}
         {step.type === 'intro' && (

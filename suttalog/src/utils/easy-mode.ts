@@ -1,6 +1,6 @@
 // 쉬운 화면 — 빠알리 프라이머의 '쉬운 화면'과 같은 동작
 // 저장 키: 'suttalog-easy-mode' = 'on' | 'off'(기본)
-// 켜면: 해설 글자 16px 이상(예전 '큰 글씨') · 메모 버튼·쓰기 문제 숨김 · 보기 2개 · 연꽃잎 없이 공부 · 구절이 나오면 소리 자동 재생
+// 켜면: 해설 글자 16px 이상(예전 '큰 글씨') · 메모 버튼·쓰기 문제 숨김 · 보기 2개 · 구절이 나오면 소리 자동 재생
 import { getNoteSize, setNoteSize } from './display-prefs'
 import { NOTE_DEFAULT } from '../shared/note-size'
 
