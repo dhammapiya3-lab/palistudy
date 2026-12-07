@@ -1,4 +1,4 @@
-// 경전 독해 학습 데이터 — ReadingLesson.tsx에서 씀. 추가 과는 reading2~reading8.ts에 나눠 둠 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
+// 경전 독해 학습 데이터 — ReadingLesson.tsx에서 씀. 추가 과는 reading2~reading9.ts에 나눠 둠 (발음 녹음 목록 scripts/tts-texts.mts도 이 파일을 읽음)
 import { READING_DATA2 } from './reading2'
 import { READING_DATA3 } from './reading3'
 import { READING_DATA4 } from './reading4'
@@ -6,6 +6,7 @@ import { READING_DATA5 } from './reading5'
 import { READING_DATA6 } from './reading6'
 import { READING_DATA7 } from './reading7'
 import { READING_DATA8 } from './reading8'
+import { READING_DATA9 } from './reading9'
 
 export type ReadingLessonData = {
   title: string; source: string;
@@ -188,4 +189,4 @@ const READING_BASE: Record<string, ReadingLessonData> = {
 }
 
 // 나눠 둔 추가 과를 한데 모음
-export const READING_DATA: Record<string, ReadingLessonData> = { ...READING_BASE, ...READING_DATA2, ...READING_DATA3, ...READING_DATA4, ...READING_DATA5, ...READING_DATA6, ...READING_DATA7, ...READING_DATA8 }
+export const READING_DATA: Record<string, ReadingLessonData> = { ...READING_BASE, ...READING_DATA2, ...READING_DATA3, ...READING_DATA4, ...READING_DATA5, ...READING_DATA6, ...READING_DATA7, ...READING_DATA8, ...READING_DATA9 }

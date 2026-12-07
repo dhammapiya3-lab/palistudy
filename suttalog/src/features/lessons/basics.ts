@@ -32,6 +32,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'vocab', id: 'practice', title: '수행 (sīla, samādhi, paññā …)', desc: 'DN 16 계·정·혜 게송' },
       { kind: 'vocab', id: 'animals', title: '동물 (sīha, hatthī, assa, go …)', desc: 'Sn 71 사자처럼, 무소의 뿔처럼' },
       { kind: 'vocab', id: 'elements', title: '네 가지 요소 (pathavī, āpo, tejo, vāyo)', desc: 'DN 22 이 몸에는 땅·물·불·바람의 요소가' },
+      { kind: 'vocab', id: 'body', title: '몸 (kāya, kesā, lomā, nakhā, dantā, taco …)', desc: 'DN 22 이 몸에는 머리카락, 몸털, 손발톱, 이, 살갗이' },
     ],
   },
   {
@@ -100,6 +101,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'present-participle', title: '현재분사 (gacchanto)', desc: '~하면서 · 대념처경' },
       { kind: 'grammar', id: 'middle', title: '중간태 (nikubbetha, vedayamāno)', desc: '-etha · -māna · Khp 9' },
       { kind: 'grammar', id: 'absolutive', title: '절대분사 (-tvā: ~하고서)', desc: 'upasaṅkamitvā … nisīdi' },
+      { kind: 'grammar', id: 'absolutive-ya', title: '절대분사 -ya 꼴 더 보기 (ādāya, upasampajja, abhisamecca)', desc: 'sacchikatvā upasampajja viharati · MN 12' },
       { kind: 'grammar', id: 'causative', title: '사역형 (bhāveti: 닦다)', desc: 'maggaṃ bhāveti · SN 45.2' },
       { kind: 'grammar', id: 'prohibitive', title: '금지 (mā pamādattha)', desc: '방일하지 마라 · MN 19' },
       { kind: 'grammar', id: 'passive', title: '수동태 (vuccati)', desc: 'ayaṃ vuccati … sammādiṭṭhi · DN 22' },
@@ -114,6 +116,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'reading', id: 'dukkha-sacca', title: 'SN 56.11 괴로움의 성스러운 진리', desc: 'jātipi dukkhā …' },
       { kind: 'reading', id: 'sacca-three', title: 'SN 56.11 일어남·사라짐·길의 성스러운 진리', desc: 'dukkhasamudayaṃ ariyasaccaṃ …' },
       { kind: 'reading', id: 'bhikkhavo', title: '"Bhikkhavo" 비구들을 부르는 정형구', desc: 'MN 1 등 많은 경의 첫머리' },
+      { kind: 'reading', id: 'closing', title: '경을 끝맺는 정형구 ‘Idamavoca bhagavā’', desc: 'Attamanā … abhinanduṃ · SN 22.59 · MN 1' },
       { kind: 'reading', id: 'itipiso', title: 'AN 11.11 ‘Itipi so’ 붓다를 거듭 새기는 정형구', desc: 'Itipi so bhagavā arahaṃ sammāsambuddho' },
       { kind: 'reading', id: 'anatta-qa', title: 'SN 22.59 ‘이것은 내 것이 아니다’ 무아의 문답', desc: 'Netaṃ mama, nesohamasmi, na meso attā' },
       { kind: 'reading', id: 'ye-dhamma', title: '율장 대품 ‘Ye dhammā’ 사리뿟따를 깨우친 게송', desc: 'Ye dhammā hetuppabhavā' },
