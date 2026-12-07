@@ -1,43 +1,28 @@
-// 설정 > 글씨 크기의 '큰 글씨' 켜기와 '빠알리 글자 크기' 조절
-// 경전으로 배우기 설정 화면과 같은 모양·같은 기본값(큰 글씨 켜짐, 빠알리 15px)
+// 설정 > 글씨 크기의 '해설 글자 크기'·'빠알리 글자 크기' 조절
+// 경전으로 배우기 설정 화면과 같은 모양(shared/SizeStepper). 2026-12-08: '큰 글씨' 켜기/끄기를 해설 글자 크기(px)로 바꿈.
 import { useState } from 'react'
-import Toggle from './SettingsToggle'
-import { isLargeText, setLargeText, getPaliSize, setPaliSize } from '../../utils/font-size'
+import SizeStepper from '../../shared/SizeStepper'
+import { NOTE_MIN, NOTE_MAX } from '../../shared/note-size'
+import { getNoteSize, setNoteSize, getPaliSize, setPaliSize, PALI_MIN, PALI_MAX } from '../../utils/font-size'
 import { paliSizeCss } from '../../shared/font-scale'
 
-const stepBtn = 'w-11 h-11 rounded-full flex items-center justify-center text-lg font-bold active:scale-90 shrink-0'
-const sub = { color: 'var(--color-text-secondary)' }
-
 export default function TextSizeExtra() {
-  const [large, setLarge] = useState(isLargeText())
+  const [note, setNote] = useState(getNoteSize())
   const [pali, setPali] = useState(getPaliSize())
-
-  const toggleLarge = () => { const next = !large; setLarge(next); setLargeText(next) }
-  const changePali = (n: number) => setPali(setPaliSize(n))
 
   return (
     <>
-      <div className="flex items-center justify-between gap-3 pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
-        <div>
-          <p className="text-sm font-semibold"><span aria-hidden="true">🔎 </span>큰 글씨</p>
-          <p className="text-xs mt-0.5" style={sub}>한국어 뜻·해설까지 글자를 크게 보여 줘요</p>
-        </div>
-        <Toggle label="큰 글씨" value={large} onChange={toggleLarge} />
-      </div>
-      <div className="pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
-        <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔤 </span>빠알리 글자 크기</p>
-        <div className="flex items-center gap-4">
-          <button onClick={() => changePali(pali - 1)} aria-label="글자 작게"
-            className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>−</button>
-          <span className="text-sm font-mono flex-1 text-center" aria-live="polite">{pali}px</span>
-          <button onClick={() => changePali(pali + 1)} aria-label="글자 크게"
-            className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>+</button>
-        </div>
+      <SizeStepper icon="📝" title="해설 글자 크기" desc="한국어 뜻·설명·문법 해설 글자의 크기예요"
+        value={note} min={NOTE_MIN} max={NOTE_MAX} onChange={n => setNote(setNoteSize(n))}>
+        <p className="text-sm text-center mt-3">주격은 문장의 주어를 나타내요</p>
+      </SizeStepper>
+      <SizeStepper icon="🔤" title="빠알리 제목·경구 글자 크기"
+        desc="과 첫 화면의 빠알리 제목(예: Tatiyā vibhatti)과 첫 화면 경구 글자예요. 학습 카드의 빠알리 낱말·문장은 '화면 글씨 크기'를 따라요"
+        value={pali} min={PALI_MIN} max={PALI_MAX} onChange={n => setPali(setPaliSize(n))}>
         <p lang="pi" className="pali-text mt-3 text-center" style={{ fontSize: paliSizeCss(pali), color: 'var(--color-primary)' }}>
-          Dhammaṃ care sucaritaṃ
+          Appamādo amatapadaṃ
         </p>
-        <p className="text-center mt-1" style={{ fontSize: paliSizeCss(pali - 2) }}>법을 잘 실천하라</p>
-      </div>
+      </SizeStepper>
     </>
   )
 }

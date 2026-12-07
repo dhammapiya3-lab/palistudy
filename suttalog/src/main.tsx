@@ -29,8 +29,9 @@ applySavedFonts()
 // 다른 기기에서 바꾼 글씨 크기를 가져오면 바로 적용
 window.addEventListener('suttalog-synced', applySavedFonts)
 
-// 큰 글씨 모드
+// 해설 글자 크기 (다른 기기에서 바꾼 값도 가져오면 바로 적용)
 applySavedDisplayPrefs()
+window.addEventListener('suttalog-synced', applySavedDisplayPrefs)
 
 // 다크 모드(밝게/어둡게/휴대폰 설정 따르기)
 applyTheme()

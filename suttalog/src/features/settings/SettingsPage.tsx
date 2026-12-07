@@ -7,7 +7,9 @@ import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syn
 import { useSyncStatusText } from '../../shared/useSyncStatus'
 import { clearGithubConfig, getGithubUser, githubIsConfigured, setGithubConfig } from '../../utils/memo-github'
 import { GOAL_OPTIONS, getDailyGoal, setDailyGoal, type DailyGoal } from '../../utils/study-time'
-import { applyLargeText, isLargeTextOn, DEFAULT_PALI_SIZE } from '../../utils/display-prefs'
+import { getNoteSize, setNoteSize, DEFAULT_PALI_SIZE } from '../../utils/display-prefs'
+import { NOTE_MIN, NOTE_MAX } from '../../shared/note-size'
+import SizeStepper from '../../shared/SizeStepper'
 import { getUiFont, setUiFont } from '../../utils/ui-font'
 import { paliSizeCss, type FontSizeKey } from '../../shared/font-scale'
 import FontSizeButtons from '../../shared/FontSizeButtons'
@@ -106,7 +108,7 @@ export default function SettingsPage() {
   }
   const [soundOn, setSoundOn] = useState(localStorage.getItem('suttalog-sound') !== 'off')
   const [audioRate, setAudioRate] = useState<'0.75' | '1'>(localStorage.getItem('suttalog-audio-rate') === '0.75' ? '0.75' : '1')
-  const [largeText, setLargeText] = useState(isLargeTextOn())
+  const [noteSize, setNoteSizeState] = useState(getNoteSize())
   const [depth, setDepth] = useState<'easy' | 'detail'>(localStorage.getItem('suttalog-explain-depth') === 'detail' ? 'detail' : 'easy')
   const [goal, setGoal] = useState<DailyGoal>(getDailyGoal())
   const [showMore, setShowMore] = useState(false)
@@ -133,19 +135,14 @@ export default function SettingsPage() {
   const changeAudioRate = (r: '0.75' | '1') => { setAudioRate(r); localStorage.setItem('suttalog-audio-rate', r) }
   const [voice, setVoice] = useState<VoiceGender>(readVoiceGender)
   const changeVoice = (g: VoiceGender) => { stopSpeech(); setVoice(g); setVoiceGender(g) }
-  // 쉬운 화면 — 켜면 큰 글씨도 함께 켬(끄면 전에 쓰던 상태로)
+  // 쉬운 화면 — 켜면 해설 글자도 16px 이상으로(끄면 전에 쓰던 크기로)
   const toggleEasy = () => {
     const next = !easy
     setEasyMode(next)
     setEasy(next)
-    setLargeText(isLargeTextOn())
+    setNoteSizeState(getNoteSize())
   }
-  const toggleLargeText = () => {
-    const next = !largeText
-    setLargeText(next)
-    localStorage.setItem('suttalog-large-text', next ? 'true' : 'false')
-    applyLargeText(next)
-  }
+  const changeNoteSize = (n: number) => setNoteSizeState(setNoteSize(n))
   const changeDepth = (d: 'easy' | 'detail') => { setDepth(d); localStorage.setItem('suttalog-explain-depth', d) }
   const changeGoal = (g: DailyGoal) => { setGoal(g); setDailyGoal(g) }
   const [syncLoggedIn, setSyncLoggedIn] = useState(isSyncLoggedIn())
@@ -278,29 +275,17 @@ export default function SettingsPage() {
             <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
             <FontSizeButtons value={uiFont} onChange={changeUiFont} />
           </div>
-          <div className="flex items-center justify-between pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
-            <div>
-              <p className="text-sm font-semibold"><span aria-hidden="true">🔎 </span>큰 글씨</p>
-              <p className="text-xs mt-0.5" style={sub}>한국어 뜻·해설까지 글자를 크게 보여 줘요</p>
-            </div>
-            <Toggle on={largeText} onClick={toggleLargeText} label="큰 글씨" />
-          </div>
-          <div className="pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔤 </span>빠알리 글자 크기</p>
-            <div className="flex items-center gap-4">
-              <button onClick={() => changeFontSize(fontSize - 1)} aria-label="글자 작게"
-                className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>−</button>
-              <span className="text-sm font-mono flex-1 text-center" aria-live="polite">{fontSize}px</span>
-              <button onClick={() => changeFontSize(fontSize + 1)} aria-label="글자 크게"
-                className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>+</button>
-            </div>
+          <SizeStepper icon="📝" title="해설 글자 크기" desc="한국어 뜻·설명·문법 해설 글자의 크기예요"
+            value={noteSize} min={NOTE_MIN} max={NOTE_MAX} onChange={changeNoteSize}>
+            <p className="text-sm text-center mt-3">이와 같이 나는 들었다</p>
+          </SizeStepper>
+          <SizeStepper icon="📜" title="경전 빠알리 글자 크기"
+            desc="경전 공부 카드의 빠알리 낱말(예: Namo)과 경전 구절(예: Namo tassa Bhagavato…) 글자예요"
+            value={fontSize} min={12} max={24} onChange={changeFontSize}>
             <p lang="pi" className="pali-text mt-3 text-center" style={{ fontSize: paliSizeCss(fontSize), color: 'var(--color-primary)' }}>
               Evaṃ me sutaṃ
             </p>
-            <p className="text-center mt-1" style={{ fontSize: paliSizeCss(fontSize - 2) }}>
-              이와 같이 나는 들었다
-            </p>
-          </div>
+          </SizeStepper>
         </div>
       </section>
 
@@ -308,7 +293,7 @@ export default function SettingsPage() {
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>학습 및 화면</h2>
         <div className="space-y-3">
-          <SettingRow icon="👓" title="쉬운 화면" desc="큰 글씨 · 메모·쓰기 숨김 · 보기 2개 · 연꽃잎 없이 공부"
+          <SettingRow icon="👓" title="쉬운 화면" desc="해설 글자 크게 · 메모·쓰기 숨김 · 보기 2개 · 연꽃잎 없이 공부"
             right={<Toggle on={easy} onClick={toggleEasy} label="쉬운 화면" />} />
           <SettingRow icon="⏭️" title="한 번 학습한 단어는 건너뛰기"
             desc={skipLearned

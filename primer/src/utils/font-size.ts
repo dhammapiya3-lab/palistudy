@@ -3,6 +3,7 @@
 // 단계표는 두 앱 공용(shared/font-scale.ts)
 
 import { FONT_SIZES, readFontKey, applyFontKey, paliSizeCss, type FontSizeKey } from '../shared/font-scale'
+import { readNoteSize, saveNoteSize, applyNoteSize } from '../shared/note-size'
 
 export { FONT_SIZES, type FontSizeKey }
 
@@ -25,23 +26,24 @@ export function applyFontSize() {
   applyTextPrefs()
 }
 
-// ── 큰 글씨 · 빠알리 글자 크기 (경전으로 배우기 설정과 똑같이, 2026-12-07) ──
-// 운영자 결정: 처음 쓰는 사람은 '큰 글씨' 켜짐, 빠알리 글자 13px(보통 화면 16px 기준)이 기본(2026-12-08, 예전 15px).
-const LARGE_KEY = 'primer-large-text'   // 'true' | 'false' (없으면 켜짐)
+// ── 해설 글자 크기 · 빠알리 글자 크기 (경전으로 배우기 설정과 똑같이) ──
+// 2026-12-08 운영자 결정: '큰 글씨' 켜기/끄기 대신 '해설 글자 크기'를 px로 조절(기본 16 = 예전 큰 글씨 켜짐).
+// 빠알리 글자 13px(보통 화면 16px 기준)이 기본(2026-12-08, 예전 15px).
+const NOTE_KEY = 'primer-note-size'      // 숫자(px)
+const LEGACY_LARGE_KEY = 'primer-large-text' // 예전 '큰 글씨' 기록 — 새 기록이 없을 때만 이어받음
 const PALI_KEY = 'primer-pali-size'     // 숫자(px)
 export const DEFAULT_PALI_SIZE = 13
 export const PALI_MIN = 12
 export const PALI_MAX = 24
 
-/** 큰 글씨가 켜져 있는지 */
-export function isLargeText(): boolean {
-  try { return localStorage.getItem(LARGE_KEY) !== 'false' } catch { return true }
+/** 저장된 해설 글자 크기 */
+export function getNoteSize(): number {
+  return readNoteSize(NOTE_KEY, LEGACY_LARGE_KEY)
 }
 
-/** 큰 글씨 켜기/끄기 */
-export function setLargeText(on: boolean) {
-  try { localStorage.setItem(LARGE_KEY, on ? 'true' : 'false') } catch { /* 저장 못 해도 화면엔 적용 */ }
-  document.documentElement.classList.toggle('large-text', on)
+/** 해설 글자 크기 저장 + 적용 */
+export function setNoteSize(px: number): number {
+  return saveNoteSize(NOTE_KEY, px)
 }
 
 /** 저장된 빠알리 글자 크기 */
@@ -60,8 +62,8 @@ export function setPaliSize(px: number): number {
   return n
 }
 
-/** 앱 시작·동기화 뒤: 큰 글씨·빠알리 글자 크기 적용 */
+/** 앱 시작·동기화 뒤: 해설 글자 크기·빠알리 글자 크기 적용 */
 export function applyTextPrefs() {
-  document.documentElement.classList.toggle('large-text', isLargeText())
+  applyNoteSize(getNoteSize())
   document.documentElement.style.setProperty('--pali-fontsize', paliSizeCss(getPaliSize()))
 }

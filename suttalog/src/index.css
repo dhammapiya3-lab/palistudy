@@ -51,7 +51,7 @@
   --font-pali: 'Noto Serif', Georgia, 'Times New Roman', serif;
   --font-ui: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
   --pali-fontsize: 0.8125rem; /* 화면 글씨 크기를 따라 함께 커짐(보통 화면 16px일 때 13px — 2026-12-08 운영자 결정 기본값, 예전 15px) */
-  /* 한국어 글자 크기 — 본문(뜻·번역)과 해설(문법·불교 해설). 큰 글씨 모드에서 커짐 */
+  /* 한국어 글자 크기 — 본문(뜻·번역)과 해설(문법·불교 해설). 실제 값은 아래 '해설 글자 크기'(--note-n) 규칙이 정함 */
   --fs-body: 0.875rem;  /* 14px */
   --fs-note: 0.75rem;   /* 12px */
 
@@ -546,22 +546,6 @@ body {
   position: relative;
 }
 
-/* ═══════════════════════════════════════════
-   큰 글씨 모드 (설정 → 큰 글씨, suttalog-large-text)
-   본문 16px 이상, 해설 14px 이상. Tailwind 크기 변수를 함께 키워
-   text-xs·text-sm 을 쓰는 화면도 따로 고치지 않고 커지게 함.
-   ═══════════════════════════════════════════ */
-html.large-text {
-  --fs-body: 1.0625rem; /* 17px */
-  --fs-note: 0.9375rem; /* 15px */
-  --text-xs: 0.875rem;  /* 12 → 14px */
-  --text-xs--line-height: 1.5;
-  --text-sm: 1rem;      /* 14 → 16px */
-  --text-sm--line-height: 1.55;
-  --text-base: 1.0625rem; /* 16 → 17px */
-}
-html.large-text .text-\[10px\],
-html.large-text .text-\[11px\] { font-size: 0.8125rem; } /* 13px — 작은 꼬리표 */
 
 /* ═══════════════════════════════════════════
    작은 글씨 키우기 (2026-12, 두 앱 같음)
@@ -574,15 +558,22 @@ html.large-text .text-\[11px\] { font-size: 0.8125rem; } /* 13px — 작은 꼬�
 /* 2026-12-07 한 번 더 키움(운영자 요청: 작은 글씨가 아직 작음).
    Tailwind의 text-xs·text-sm도 함께 키워 설명·꼬리표·안내 글이 고루 커지게 함.
    (기본 '크게' 21px 화면에서: xs 12.6→17, sm 14.7→19.7, 10·11px 꼬리표 → 15.8px) */
+/* 2026-12-08: 한국어 뜻·설명·해설 글자는 설정의 '해설 글자 크기'(--note-n, shared/note-size.ts)를 따름.
+   --note-n = 보통 화면 16px 기준의 text-sm 크기(기본 16 = 예전 '큰 글씨' 켜짐, 15 = 꺼짐).
+   xs = n−2, base = n+1, 10·11px 꼬리표 = n−3 (예전 큰 글씨 켜짐/꺼짐과 같은 차례) */
 :root {
-  --text-xs: 0.8125rem;
+  --note-n: 16;
+  --text-xs: calc((var(--note-n) - 2) * 1rem / 16);
   --text-xs--line-height: 1.5;
-  --text-sm: 0.9375rem;
+  --text-sm: calc(var(--note-n) * 1rem / 16);
   --text-sm--line-height: 1.55;
+  --text-base: calc((var(--note-n) + 1) * 1rem / 16);
+  --fs-body: calc((var(--note-n) + 1) * 1rem / 16); /* 경전 앱 본문(뜻·번역) */
+  --fs-note: calc((var(--note-n) - 1) * 1rem / 16); /* 경전 앱 해설 */
 }
 .text-\[9px\] { font-size: 0.68rem; }
-.text-\[10px\] { font-size: 0.75rem; }
-.text-\[11px\] { font-size: 0.75rem; }
+.text-\[10px\],
+.text-\[11px\] { font-size: calc((var(--note-n) - 3) * 1rem / 16); }
 .text-\[13px\] { font-size: 0.875rem; }
 .text-\[15px\] { font-size: 0.9375rem; }
 
@@ -599,19 +590,19 @@ html.large-text .text-\[11px\] { font-size: 0.8125rem; } /* 13px — 작은 꼬�
 
 /* ═══════════════════════════════════════════
    '문법 더 보기'·'뜻 깊이 이해하기' 해설 칸은 늘 큰 글씨 (운영자 결정 2026-12)
-   설정의 '큰 글씨'(html.large-text)와 같은 크기를 이 칸에만 기본으로 씀.
+   설정의 '해설 글자 크기'를 따르되, 예전 '큰 글씨'(16)보다 작아지지 않음.
    ═══════════════════════════════════════════ */
 .note-large {
-  --fs-body: 1.0625rem;
-  --fs-note: 0.9375rem;
-  --text-xs: 0.875rem;
+  --fs-body: max(calc((var(--note-n) + 1) * 1rem / 16), 1.0625rem);
+  --fs-note: max(calc((var(--note-n) - 1) * 1rem / 16), 0.9375rem);
+  --text-xs: max(calc((var(--note-n) - 2) * 1rem / 16), 0.875rem);
   --text-xs--line-height: 1.5;
-  --text-sm: 1rem;
+  --text-sm: max(calc(var(--note-n) * 1rem / 16), 1rem);
   --text-sm--line-height: 1.55;
-  --text-base: 1.0625rem;
+  --text-base: max(calc((var(--note-n) + 1) * 1rem / 16), 1.0625rem);
 }
 .note-large .text-\[10px\],
-.note-large .text-\[11px\] { font-size: 0.8125rem; }
+.note-large .text-\[11px\] { font-size: max(calc((var(--note-n) - 3) * 1rem / 16), 0.8125rem); }
 
 /* ═══════════════════════════════════════════
    화면 밖으로 넘치는 글 막기 (2026-12-07 검수)
