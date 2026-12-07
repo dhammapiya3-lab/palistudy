@@ -34,13 +34,13 @@ export const LESSON_09: StepWithoutId[] = [
   { type: 'teach', word: 'vandati', pronKo: '완다띠', meaning: '예배하다, 절하다', icon: '🙇', grammar: '동사 · 현재 3인칭 단수', baseForm: 'vandati', formNote: '복수: vandanti\nvandana = 예배, 경배' },
 
   // === 교재 예문 ===
-  { type: 'verse', pali: 'Kassako khettamhā āgantvā bhattaṃ bhuñjati.', pronKo: '깟사꼬- 켓땀하- 아-간뜨와- 밧땅 분자띠', translation: '농부는 밭에서 돌아와서(āgantvā) 밥을 먹는다.', highlight: ['āgantvā', 'khettamhā', 'bhattaṃ'], note: 'āgantvā = 와서 (절대분사)\nkhettamhā = 밭에서 (탈격)\nbhattaṃ = 밥을 (목적격)' },
+  { type: 'verse', pali: 'Kassako khettamhā āgantvā bhattaṃ bhuñjati.', pronKo: '깟사꼬- 켓땀하- 아-간뜨와- 밧땅 분자띠', translation: '농부는 밭에서 돌아와서(āgantvā) 밥을 먹는다.', highlight: ['āgantvā', 'khettamhā', 'bhattaṃ'], note: 'āgantvā = 와서 (절대분사)\nkhettamhā = 밭으로부터 (탈격)\nbhattaṃ = 밥을 (목적격)' },
   { type: 'verse', pali: 'Vānarā rukkhaṃ āruyha phalāni khādanti.', pronKo: '와-나라- 룩캉 아-루이하 팔라-니 카-단띠', translation: '원숭이들은 나무에 올라서(āruyha) 과일들을 먹는다.', highlight: ['āruyha', 'rukkhaṃ', 'phalāni'], note: 'āruyha = 올라서 (-ya형 절대분사)\nrukkhaṃ = 나무를 (āruyha의 목적어)' },
   { type: 'verse', pali: 'Dārako bhattaṃ yācitvā rodati.', pronKo: '다-라꼬- 밧땅 야-찌뜨와- 로-다띠', translation: '아이는 밥을 구걸하고서(yācitvā) 운다.', highlight: ['yācitvā', 'bhattaṃ', 'rodati'], note: 'yācitvā = 구걸하고서 (절대분사)\nrodati = 울다' },
   { type: 'verse', pali: 'Samaṇo Buddhaṃ passitvā vandati.', pronKo: '사마노- 붓당 빳시뜨와- 완다띠', translation: '사문은 부처님을 보고서(passitvā) 예배한다.', highlight: ['passitvā', 'Buddhaṃ', 'vandati'], note: 'passitvā = 보고서 (disvā와 동의)\nvandati = 예배하다' },
 
   // === 연습문제 10개 ===
-  { type: 'quiz', question: '1. Kassako khettamhā āgantvā bhattaṃ bhuñjati.', options: ['농부는 밭에서 와서 밥을 먹는다', '농부는 밭으로 가서 밥을 먹는다', '농부들은 밭에서 와서 밥을 먹는다', '농부는 밭에서 와서 밥을 짓는다'], answer: 0, hint: 'āgantvā=와서(절대분사), khettamhā=밭에서(탈격)' },
+  { type: 'quiz', question: '1. Kassako khettamhā āgantvā bhattaṃ bhuñjati.', options: ['농부는 밭에서 와서 밥을 먹는다', '농부는 밭으로 가서 밥을 먹는다', '농부들은 밭에서 와서 밥을 먹는다', '농부는 밭에서 와서 밥을 짓는다'], answer: 0, hint: 'āgantvā=와서(절대분사), khettamhā=밭으로부터(탈격)' },
   { type: 'quiz', question: '2. Vānarā rukkhaṃ āruyha phalāni khādanti.', options: ['원숭이들은 나무에 올라 과일들을 먹는다', '원숭이는 나무에 올라 과일을 먹는다', '원숭이들은 나무에서 내려와 과일들을 먹는다', '원숭이들은 나무에 올라 나뭇잎들을 먹는다'], answer: 0, hint: 'āruyha=올라서, phalāni=과일들을(복수)' },
   { type: 'quiz', question: '3. Dārako bhattaṃ yācitvā rodati.', options: ['아이는 밥을 구걸하고서 운다', '아이는 밥을 먹고서 운다', '아이들은 밥을 구걸하고서 운다', '아이는 밥을 구걸하고서 웃는다'], answer: 0, hint: 'yācitvā=구걸하고서, rodati=울다' },
   { type: 'quiz', question: '4. Samaṇo Buddhaṃ passitvā vandati.', options: ['사문은 부처님을 보고서 예배한다', '사문은 부처님을 보고서 가르친다', '사문들은 부처님을 보고서 예배한다', '사문은 부처님을 듣고서 예배한다'], answer: 0, hint: 'passitvā=보고서(절대분사), vandati=예배하다' },
@@ -49,7 +49,7 @@ export const LESSON_09: StepWithoutId[] = [
   { type: 'quiz', question: '7. Upāsako pupphaṃ ādāya vihāraṃ gacchati.', options: ['우바새는 꽃을 가지고 정사에 간다', '우바새는 꽃을 버리고 정사에 간다', '우바새들은 꽃을 가지고 정사에 간다', '우바새는 과일을 가지고 정사에 간다'], answer: 0, hint: 'ādāya=가지고서(-ya형), vihāraṃ=정사로(방향)' },
   { type: 'quiz', question: '8. Brāhmaṇo Buddhaṃ disvā dhammaṃ suṇāti.', options: ['바라문은 부처님을 보고서 법을 듣는다', '바라문은 부처님을 보고서 법을 가르친다', '바라문들은 부처님을 보고서 법을 듣는다', '바라문은 부처님을 듣고서 법을 본다'], answer: 0, hint: 'disvā=보고서(불규칙), suṇāti=듣다' },
   { type: 'quiz', question: '9. Mātā bhattaṃ pacitvā puttānaṃ deti.', options: ['어머니는 밥을 요리하고서 아들들에게 준다', '어머니는 밥을 요리하고서 아들들과 함께 먹는다', '어머니는 밥을 먹고서 아들들에게 준다', '아버지는 밥을 요리하고서 아들들에게 준다'], answer: 0, hint: 'pacitvā=요리하고서, puttānaṃ=아들들에게(여격)' },
-  { type: 'quiz', question: '10. Bhikkhū āsanamhā uṭṭhāya Buddhaṃ vandanti.', options: ['비구들은 자리에서 일어나서 부처님께 예배한다', '비구는 자리에서 일어나서 부처님께 예배한다', '비구들은 자리에 앉아서 부처님께 예배한다', '비구들은 자리에서 일어나서 법을 듣는다'], answer: 0, hint: 'uṭṭhāya=일어나서(-ya형), āsanamhā=자리에서(탈격)' },
+  { type: 'quiz', question: '10. Bhikkhū āsanamhā uṭṭhāya Buddhaṃ vandanti.', options: ['비구들은 자리에서 일어나서 부처님께 예배한다', '비구는 자리에서 일어나서 부처님께 예배한다', '비구들은 자리에 앉아서 부처님께 예배한다', '비구들은 자리에서 일어나서 법을 듣는다'], answer: 0, hint: 'uṭṭhāya=일어나서(-ya형), āsanamhā=자리로부터(탈격)' },
 
   // === 마무리 ===
   { type: 'speak', pali: 'Bhagavantaṃ vanditvā padakkhiṇaṃ katvā pakkāmi', pronKo: '바가완땅 완디뜨와- 빠닥키낭 까뜨와- 빡까-미', translation: '세존께 예배하고 오른쪽으로 도는 예를 행하고서 떠나갔다.' },

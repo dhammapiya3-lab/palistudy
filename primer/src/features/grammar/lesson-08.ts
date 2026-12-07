@@ -64,7 +64,7 @@ export const LESSON_08: StepWithoutId[] = [
   // === 연습문제 10개 ===
   { type: 'quiz', question: '1. Bhikkhave, rūpaṃ anattā.', options: ['비구들이여, 물질은 무아이다', '비구여, 물질은 무상하다', '비구들이여, 물질들은 무아이다', '비구들이여, 물질은 고통이다'], answer: 0, hint: 'bhikkhave=비구들이여(호격), rūpaṃ=물질(중성 주격 단수)' },
   { type: 'quiz', question: '2. Kassako khette tiṇaṃ saṃharati.', options: ['농부는 들에서 풀을 모은다', '농부는 들에서 풀을 심는다', '농부들은 들에서 풀을 모은다', '농부는 들에서 꽃을 모은다'], answer: 0, hint: 'khette=들에서(처소격), tiṇaṃ=풀을(중성 목적격)' },
-  { type: 'quiz', question: '3. Kumāra, gehamhā nikkhama!', options: ['소년이여, 집에서 나와라!', '소년들이여, 집에서 나와라!', '소년이여, 집으로 가라!', '소년이여, 숲에서 나와라!'], answer: 0, hint: 'kumāra=소년이여(호격 단수), gehamhā=집에서(탈격), nikkhama=나와라(명령형 2인칭 단수, = nikkhamāhi)' },
+  { type: 'quiz', question: '3. Kumāra, gehamhā nikkhama!', options: ['소년이여, 집에서 나와라!', '소년들이여, 집에서 나와라!', '소년이여, 집으로 가라!', '소년이여, 숲에서 나와라!'], answer: 0, hint: 'kumāra=소년이여(호격 단수), gehamhā=집으로부터(탈격), nikkhama=나와라(명령형 2인칭 단수, = nikkhamāhi)' },
   { type: 'quiz', question: '4. Manussā nagaramhi bhaṇḍāni āharanti.', options: ['사람들은 도시에서 상품들을 가져온다', '사람은 도시에서 상품을 가져온다', '사람들은 도시로 상품들을 가져간다', '사람들은 도시에서 물을 가져온다'], answer: 0, hint: 'nagaramhi=도시에서(처소격), bhaṇḍāni=상품들을(중성 복수)' },
   { type: 'quiz', question: '5. Upāsako vihāre āsanaṃ nikkhipati.', options: ['우바새는 정사에서 자리를 놓는다', '우바새는 정사에서 자리를 치운다', '우바새들은 정사에서 자리를 놓는다', '우바새는 정사에서 꽃을 놓는다'], answer: 0, hint: 'āsanaṃ=자리를(중성 목적격), nikkhipati=내려놓다' },
   { type: 'quiz', question: '6. Puttā uyyāne pupphāni saṃharanti.', options: ['아들들은 공원에서 꽃들을 모은다', '아들은 공원에서 꽃을 모은다', '아들들은 공원에서 나뭇잎들을 모은다', '아들들은 숲에서 꽃들을 모은다'], answer: 0, hint: 'uyyāne=공원에서(처소격), pupphāni=꽃들을(중성 복수)' },

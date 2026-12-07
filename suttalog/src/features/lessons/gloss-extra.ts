@@ -107,7 +107,7 @@ export const GLOSS_EXTRA: Record<string, { meaning: string; grammar: string }> =
   // 축복경·무아상경 '낱말 보강' 카드를 정리하면서 색인에서 빠진 본문 낱말
   puttadārassa: { meaning: '자식과 아내의', grammar: '복합어, 남성 소유격 단수' },
   ñātakānañca: { meaning: '그리고 친족들의', grammar: 'ñātakānaṃ(남성명사, 소유격 복수) + ca — 연성' },
-  majjapānā: { meaning: '술 마시는 것에서', grammar: '복합어, 중성 탈격 단수' },
+  majjapānā: { meaning: '술 마시는 것으로부터', grammar: '복합어, 중성 탈격 단수' },
   samaṇānañca: { meaning: '그리고 사문들의', grammar: 'samaṇānaṃ(남성명사, 소유격 복수) + ca — 연성' },
   dhammassavanaṃ: { meaning: '법을 들음', grammar: '복합어, 중성 주격 단수' },
   dhammasākacchā: { meaning: '법에 대한 담론', grammar: '복합어, 여성 주격 단수' },

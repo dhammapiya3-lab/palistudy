@@ -33,8 +33,8 @@ export const VERSE_GLOSS_EXTRA: Record<string, Record<string, G>> = {
     mātulamhā: ['삼촌에게서', '남성명사, 탈격 단수'], mātulehi: ['삼촌들에게서', '남성명사, 탈격 복수'],
     pañhaṃ: ['질문을', '남성명사, 목적격 단수'], pañhe: ['질문들을', '남성명사, 목적격 복수'],
     pucchanti: V3('묻는다'), puttā: ['아들들은', '남성명사, 주격 복수'],
-    kassakā: ['농부들은', '남성명사, 주격 복수'], rukkhasmā: ['나무에서', '남성명사, 탈격 단수'],
-    rukkhehi: ['나무들에서', '남성명사, 탈격 복수'], patanti: V3('떨어진다'),
+    kassakā: ['농부들은', '남성명사, 주격 복수'], rukkhasmā: ['나무로부터', '남성명사, 탈격 단수'],
+    rukkhehi: ['나무들로부터', '남성명사, 탈격 복수'], patanti: V3('떨어진다'),
   },
   'lesson-05': {
     dhīvaro: ['어부는', '남성명사, 주격 단수'], dhīvarā: ['어부들은', '남성명사, 주격 복수'],
@@ -146,7 +146,7 @@ export const VERSE_GLOSS_EXTRA: Record<string, Record<string, G>> = {
     assumukhānaṃ: ['눈물 젖은 얼굴인', '소유 복합어, 소유격 복수 (절대 소유격)'],
     kesamassuṃ: ['머리와 수염을', '병렬 복합어, 목적격 단수'], ohāretvā: ['깎고', '절대분사'],
     kāsāyāni: ['가사색으로 물들인', '형용사, 중성 목적격 복수 (vatthāni와 짝)'], vatthāni: ['옷들을', '중성명사, 목적격 복수'],
-    acchādetvā: ['입고', '절대분사'], agārasmā: ['집에서', '중성명사, 탈격 단수'],
+    acchādetvā: ['입고', '절대분사'], agārasmā: ['집으로부터', '중성명사, 탈격 단수'],
     anagāriyaṃ: ['집 없는 곳으로', '여성명사, 목적격 단수 (방향)'], pabbajiṃ: ['나는 출가하였다', '동사 과거형, 1인칭 단수'],
   },
   'lesson-iti': {

@@ -34,7 +34,7 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
   - 문법 낱말(그리고·또는·~라고 등)은 가까운 뜻 그림(🔗 ➕ 🔀 💬)을 쓴다. 숫자는 1️⃣~🔟, 여덟 번째는 8️⃣처럼 숫자를 맞춘다.
   - 팔정도 낱말은 ①~⑧ 번호 대신 그림: 견해 👓·사유 💭·말 💬·행위 🤲·생계 🌾·정진 💪·마음챙김 🧘·삼매 🎯
 - 뜻 칸과 문법 칸을 나눈다. 뜻 칸에 문법 설명을 중복해 넣지 않는다. 형용사 뜻은 '~의' 대신 '~인'(sumanā 기쁜 마음인).
-- 탈격 낱말 뜻은 '~에서'가 아니라 '~으로부터'(받침 없거나 ㄹ 받침이면 '~로부터')로 쓴다(bhojanā 먹음으로부터, vādā 말로부터). 처소격(Kāmesu 감각적 욕망들에서)은 '~에서' 그대로.
+- 탈격 낱말 뜻은 '~에서'가 아니라 '~으로부터'(받침 없거나 ㄹ 받침이면 '~로부터')로 쓴다(bhojanā 먹음으로부터, vādā 말로부터). 처소격(Kāmesu 감각적 욕망들에서)은 '~에서' 그대로. **두 앱 공통**: 프라이머의 낱말 뜻·문제 힌트 풀이(hatthamhā=손으로부터), 괄호 풀이(yogasmā(속박으로부터))도 같다. 사람에게서 받는 '~에게서'(naramhā 사람에게서)와 문장 번역(계단에서 떨어진다)은 자연스러운 우리말로 둔다. 문법 설명의 탈격 뜻은 '~로부터, ~때문에, ~보다(비교)'.
 
 ## 3. 용어(두 앱 공통)
 
@@ -74,6 +74,13 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
    - 한 낱말을 두 가지로 나눈 카드(samādhimānantarikaṃ / samādhimānantarikaññamāhu)는 원문 꼴 카드 하나로 합치고, 해설은 남는 카드로 옮긴다.
    - 문제·쓰기·따라 읽기 묶음은 과의 맨 끝에 둔다.
    - 끝에 '해당 없음'(기초 과의 문법 묶음, 자애경 첫 카드처럼 일부러 둔 것)만 남으면 된다.
-3. **해설 원본 맞추기**: `scripts/commentary/<과>.json`은 카드의 **단계 번호(raw)**로 해설을 붙인다. 카드를 넣거나 빼거나 옮기면 번호를 다시 맞춘다. 그다음 `python3 scripts/inject-commentary.py`를 돌려 `git diff`에 해설 변화가 없어야 한다(앱에만 있는 해설이 있으면 원본 json에 넣는다).
+3. **해설 원본 맞추기**: `suttalog/scripts/commentary/<과>.json`(한 줄에 한 항목)은 카드의 **단계 번호(raw)**로 해설을 붙인다. 카드를 넣거나 빼거나 옮기면 번호를 다시 맞춘다. 그다음 `cd suttalog && python3 scripts/inject-commentary.py`를 돌려 `git diff`에 해설 변화가 없어야 한다(앱에만 있는 해설이 있으면 원본 json에 넣는다).
 4. 빠알리 글자가 바뀌었거나 카드를 더하거나 뺐으면 낱말 쪽지 색인과 발음 녹음도 맞춘다 → `palistudy-pronunciation` 스킬
 5. 올리는 순서 → `palistudy-work-routine` 스킬
+
+## 6. 낱말 색인 다시 만들기
+
+낱말 뜻을 고치면 두 앱의 `gloss-index.generated.ts`(문장 낱말 풀이)를 다시 만든다. 경전 쪽을 먼저, 프라이머가 그것을 가져다 쓴다.
+- 경전: `/tmp/dump.mts`에 `LESSON_IDS`·`loadLesson`(src/features/lessons/lesson-registry)으로 모든 과를 JSON으로 찍는 스크립트를 만들고 `cd suttalog && npx tsx /tmp/dump.mts > /tmp/lessons.json && python3 scripts/gen-gloss.py /tmp/lessons.json`
+- 프라이머: `/tmp/pdump2.mts`에 `LESSON_SOURCES`(src/features/grammar/lesson-sources)의 `load()`로 찍고 `cd primer && npx tsx /tmp/pdump2.mts > /tmp/primer_all.json && python3 scripts/gen-gloss.py /tmp/primer_all.json`
+- 아무것도 안 고친 상태에서 돌려 diff가 없으면 스크립트가 맞다. 프라이머 색인은 경전 쪽을 고친 뒤 안 맞춰 두면 옛 뜻이 남는다.
