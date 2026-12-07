@@ -270,6 +270,40 @@ export default function SettingsPage() {
     <div className="px-4 pt-6 pb-8 space-y-6 max-w-lg mx-auto">
       <h1 className="text-xl font-bold">⚙️ 설정</h1>
 
+      {/* ── 글씨 크기 ── */}
+      <section>
+        <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
+        <div className="rounded-2xl p-4 space-y-4" style={card}>
+          <div>
+            <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
+            <FontSizeButtons value={uiFont} onChange={changeUiFont} />
+          </div>
+          <div className="flex items-center justify-between pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
+            <div>
+              <p className="text-sm font-semibold"><span aria-hidden="true">🔎 </span>큰 글씨</p>
+              <p className="text-xs mt-0.5" style={sub}>한국어 뜻·해설까지 글자를 크게 보여 줘요</p>
+            </div>
+            <Toggle on={largeText} onClick={toggleLargeText} label="큰 글씨" />
+          </div>
+          <div className="pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
+            <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔤 </span>빠알리 글자 크기</p>
+            <div className="flex items-center gap-4">
+              <button onClick={() => changeFontSize(fontSize - 1)} aria-label="글자 작게"
+                className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>−</button>
+              <span className="text-sm font-mono flex-1 text-center" aria-live="polite">{fontSize}px</span>
+              <button onClick={() => changeFontSize(fontSize + 1)} aria-label="글자 크게"
+                className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>+</button>
+            </div>
+            <p lang="pi" className="pali-text mt-3 text-center" style={{ fontSize: paliSizeCss(fontSize), color: 'var(--color-primary)' }}>
+              Evaṃ me sutaṃ
+            </p>
+            <p className="text-center mt-1" style={{ fontSize: paliSizeCss(fontSize - 2) }}>
+              이와 같이 나는 들었다
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ── 학습 및 화면 (빠알리 프라이머와 같은 항목) ── */}
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>학습 및 화면</h2>
@@ -323,40 +357,6 @@ export default function SettingsPage() {
                 휴대폰(기기) 설정 따르기로 되돌리기
               </button>
             )}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 글씨 크기 ── */}
-      <section>
-        <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
-        <div className="rounded-2xl p-4 space-y-4" style={card}>
-          <div>
-            <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
-            <FontSizeButtons value={uiFont} onChange={changeUiFont} />
-          </div>
-          <div className="flex items-center justify-between pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
-            <div>
-              <p className="text-sm font-semibold"><span aria-hidden="true">🔎 </span>큰 글씨</p>
-              <p className="text-xs mt-0.5" style={sub}>한국어 뜻·해설까지 글자를 크게 보여 줘요</p>
-            </div>
-            <Toggle on={largeText} onClick={toggleLargeText} label="큰 글씨" />
-          </div>
-          <div className="pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-sm font-semibold mb-3"><span aria-hidden="true">🔤 </span>빠알리 글자 크기</p>
-            <div className="flex items-center gap-4">
-              <button onClick={() => changeFontSize(fontSize - 1)} aria-label="글자 작게"
-                className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>−</button>
-              <span className="text-sm font-mono flex-1 text-center" aria-live="polite">{fontSize}px</span>
-              <button onClick={() => changeFontSize(fontSize + 1)} aria-label="글자 크게"
-                className={stepBtn} style={{ backgroundColor: 'var(--color-border)' }}>+</button>
-            </div>
-            <p lang="pi" className="pali-text mt-3 text-center" style={{ fontSize: paliSizeCss(fontSize), color: 'var(--color-primary)' }}>
-              Evaṃ me sutaṃ
-            </p>
-            <p className="text-center mt-1" style={{ fontSize: paliSizeCss(fontSize - 2) }}>
-              이와 같이 나는 들었다
-            </p>
           </div>
         </div>
       </section>

@@ -138,6 +138,16 @@ export default function Settings() {
       </div>
 
       <div className="px-4 py-5 space-y-6 pb-28 animate-fadeIn">
+        {/* 글씨 크기 */}
+        <section>
+          <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
+          <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
+            <p className="text-sm font-semibold"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
+            <FontSizeButtons value={settings.fontSize} onChange={actions.changeFontSize} />
+            <TextSizeExtra />
+          </div>
+        </section>
+
         {/* 학습 설정 */}
         <section>
           <h2 className={sectionTitle} style={sectionTitleStyle}>학습 및 화면</h2>
@@ -186,16 +196,6 @@ export default function Settings() {
                 </button>
               )}
             </div>
-          </div>
-        </section>
-
-        {/* 글씨 크기 */}
-        <section>
-          <h2 className={sectionTitle} style={sectionTitleStyle}>글씨 크기</h2>
-          <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-            <p className="text-sm font-semibold"><span aria-hidden="true">🔠 </span>화면 글씨 크기</p>
-            <FontSizeButtons value={settings.fontSize} onChange={actions.changeFontSize} />
-            <TextSizeExtra />
           </div>
         </section>
 
