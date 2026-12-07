@@ -28,7 +28,9 @@ export default function InstallApp() {
 
   // 이 브라우저에서 설치한 적이 있고 지금 '설치할 수 있음' 신호가 없으면 = 아직 설치되어 있음
   // (앱을 지우면 브라우저가 다시 신호를 보내 아래의 추가 단추로 돌아감)
-  const installedHere = !direct && (nudgeState() === 'installed' || known === true)
+  // 삼성 인터넷은 설치했어도 신호를 또 보내므로, 설치 기록이 있으면 신호와 상관없이 '추가됨'으로 봄 (2026-12-07)
+  const samsung = device === 'samsung'
+  const installedHere = ((!direct || samsung) && nudgeState() === 'installed') || (!direct && known === true)
   const maybeHere = !direct && known === 'maybe'
 
   // 이미 홈 화면 앱으로 쓰는 중이거나 이 기기에 설치되어 있으면 안내만

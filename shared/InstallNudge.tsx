@@ -2,7 +2,7 @@
 // 바로 설치할 수 있는 기기(안드로이드 크롬·삼성 인터넷·컴퓨터 크롬/엣지)는 '지금 추가'로 설치 창을 띄우고,
 // 아이폰처럼 안 되는 기기는 따라 할 순서를 보여 준다. 설정에서 언제든 다시 할 수 있다고 함께 알린다.
 import { useEffect, useState } from 'react'
-import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, nudgeState, onInstallChange, promptInstall, setNudgeState, waitForInstall } from './install-prompt'
+import { canInstallDirectly, currentAppName, detectDevice, isRunningAsApp, knownInstalled, nudgeState, onInstallChange, promptInstall, setNudgeState, waitForInstall } from './install-prompt'
 import { STEPS } from './install-steps'
 
 // 학습 화면 한가운데서는 띄우지 않음 (다음 기회로)
@@ -19,6 +19,8 @@ export default function InstallNudge() {
   //    (신호가 안 오는 곳은 이미 설치했거나 설치가 안 되는 브라우저라 띄우지 않음 — 설정에서 순서를 볼 수 있음)
   //  - 신호를 보내지 않는 아이폰·카카오톡 등 앱 안 브라우저는 따라 할 순서와 함께 띄움
   //  - 처음 오신 분 한 번, 설치했다가 지운 뒤 다시 신호가 오면 한 번 더
+  //    단, 삼성 인터넷은 이미 설치했어도 신호를 또 보내므로 '한 번 더'를 하지 않음 (2026-12-07 운영자 휴대폰에서 아이콘이 겹쳐 생김)
+  //  - 띄우기 직전에 브라우저에 '이미 설치됐나' 물어보고, 그렇다면 띄우지 않음
   const signalDevice = device === 'desktop' || device === 'android' || device === 'samsung'
   useEffect(() => {
     if (isRunningAsApp()) return
@@ -27,15 +29,18 @@ export default function InstallNudge() {
       const st = nudgeState()
       const ok = canInstallDirectly()
       if (signalDevice && !ok) return // 신호가 올 때까지 기다림
-      const again = st === 'installed' && ok
+      const again = st === 'installed' && ok && device !== 'samsung'
       if ((st !== null && !again) || onLearnScreen()) return
       window.clearTimeout(t)
-      t = window.setTimeout(() => { setShow(true); setNudgeState('1') }, 300) // 화면이 그려지자마자
+      t = window.setTimeout(async () => {
+        if (await knownInstalled()) return // 이미 설치됨 → 안내하지 않음 (기록도 'installed')
+        setShow(true); setNudgeState('1')
+      }, 300) // 화면이 그려지자마자
     }
     tryShow()
     const off = onInstallChange(tryShow)
     return () => { off(); window.clearTimeout(t) }
-  }, [signalDevice])
+  }, [signalDevice, device])
 
   if (!show) return null
   const close = () => setShow(false)
@@ -59,6 +64,11 @@ export default function InstallNudge() {
         <p className="text-sm mt-2 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
           {where}에 아이콘을 만들어 두면 앱처럼 한 번에 열 수 있어요. 빠알리 프라이머와 경전으로 배우기는 따로따로 추가해요.
         </p>
+        {!pc && !steps && (
+          <p className="text-sm mt-2 leading-relaxed font-bold">
+            이미 {where}에 ‘{currentAppName()}’ 아이콘이 있다면 ‘나중에’를 누르세요. 또 누르면 아이콘이 하나 더 생겨요.
+          </p>
+        )}
         {steps && (
           <ol className="mt-3 space-y-1.5 text-sm list-decimal list-inside">
             {STEPS[device].map((s, i) => <li key={i}>{s}</li>)}

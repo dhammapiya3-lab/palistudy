@@ -104,13 +104,20 @@ export function detectDevice(): DeviceKind {
  *  false = 모름(아이폰·파이어폭스 등) */
 export async function probeInstalled(): Promise<true | 'maybe' | false> {
   if (nudgeState() === 'installed') return true
+  if (await knownInstalled()) return true
+  const d = detectDevice(); const ua = navigator.userAgent
+  const chromish = d === 'samsung' || (/Chrome|Edg\//.test(ua) && !/Firefox|OPR\/|YaBrowser|Whale/.test(ua))
+  return (d === 'desktop' || d === 'android' || d === 'samsung') && chromish && !saved ? 'maybe' : false
+}
+
+/** 브라우저가 '이미 설치된 앱'을 알려 주면 true (manifest related_applications 필요, 안 되는 브라우저는 false)
+ *  알려 주면 기록도 'installed' 로 적어 둠 */
+export async function knownInstalled(): Promise<boolean> {
   try {
     const nav = navigator as Navigator & { getInstalledRelatedApps?: () => Promise<unknown[]> }
     if (nav.getInstalledRelatedApps) { const a = await nav.getInstalledRelatedApps(); if (a && a.length) { markInstalled(); return true } }
   } catch { /* 지원하지 않는 브라우저 */ }
-  const d = detectDevice(); const ua = navigator.userAgent
-  const chromish = d === 'samsung' || (/Chrome|Edg\//.test(ua) && !/Firefox|OPR\/|YaBrowser|Whale/.test(ua))
-  return (d === 'desktop' || d === 'android' || d === 'samsung') && chromish && !saved ? 'maybe' : false
+  return false
 }
 
 /** 지우고 다시 설치하는 법 (바로가기 아이콘만 지우면 앱은 남아 있음) */
