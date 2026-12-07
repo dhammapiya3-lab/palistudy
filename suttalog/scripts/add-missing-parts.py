@@ -61,7 +61,7 @@ SPEC = [
 ]
 
 def card(o, c):
-    x = {'type': 'teach', 'icon': '🧩', 'word': c['word'], 'pronKo': to_hangul(c['word']), 'meaning': c['meaning'],
+    x = {'type': 'teach', 'icon': c.get('icon', '💬'), 'word': c['word'], 'pronKo': to_hangul(c['word']), 'meaning': c['meaning'],
          'grammar': c['grammar'], 'label': f'{MARK} · {o["word"]}'}
     for k in ('verseLine', 'verseLineKo'):
         if o.get(k): x[k] = o[k]

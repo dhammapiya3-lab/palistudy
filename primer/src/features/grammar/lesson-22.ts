@@ -14,7 +14,7 @@ export const LESSON_22: StepWithoutId[] = [
   // === 단어 학습 ===
   { type: 'teach', word: 'pāceti', pronKo: '빠-쩨-띠', meaning: '요리시키다', icon: '👨‍🍳', grammar: '사역형 (pac)', formNote: 'pac → pāc + eti\n복수: pācenti' },
   { type: 'teach', word: 'bhojeti', pronKo: '보-제-띠', meaning: '먹이다', icon: '🍽️', grammar: '사역형 (bhuj)', formNote: 'bhuj → bhoj + eti\n복수: bhojenti' },
-  { type: 'teach', word: 'kāreti', pronKo: '까-레-띠', meaning: '행하게 하다', icon: '📋', grammar: '사역형 (kar)', formNote: 'kar → kār + eti\n복수: kārenti' },
+  { type: 'teach', word: 'kāreti', pronKo: '까-레-띠', meaning: '행하게 하다', icon: '👉', grammar: '사역형 (kar)', formNote: 'kar → kār + eti\n복수: kārenti' },
   { type: 'teach', word: 'dāpeti', pronKo: '다-뻬-띠', meaning: '주게 하다', icon: '🤲', grammar: '사역형 (dā)', formNote: 'dā + āpe + ti → dāpeti (-āpe형 사역)\n복수: dāpenti' },
   { type: 'teach', word: 'corāpeti', pronKo: '쪼-라-뻬-띠', meaning: '훔치게 시키다', icon: '🦹', grammar: '사역형 (cor)', formNote: 'cor + āpeti\n복수: corāpenti' },
   { type: 'teach', word: 'kiṇāpeti', pronKo: '끼나-뻬-띠', meaning: '사게 시키다', icon: '🛒', grammar: '사역형 (kiṇ)', formNote: 'kiṇ + āpeti\n복수: kiṇāpenti' },
