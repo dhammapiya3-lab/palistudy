@@ -22,6 +22,7 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 - `shared/`를 고치면 각 앱 `src/shared/`로 복사된다(`scripts/sync-shared.mjs`, `npm run build`·`dev` 때 자동).
 - **새 화면을 추가할 때는 `lazy()` 대신 `shared/lazy-screen.ts`의 `lazyScreen()`을 쓴다.** 그래야 미리 받아 두기에 들어가 메뉴를 누르면 바로 넘어간다. 라우터에는 `unstable_useTransitions={false}`를 둔다(빼면 새 화면을 받는 동안 예전 화면이 멈춘 것처럼 남음 — 2026-12 '화면이 바로 안 넘어감' 원인).
 - 기록 이름(localStorage 키)과 과 id는 바꾸지 않는다. 이미 공부한 사람들의 진도·책갈피가 끊긴다. 예: 대념처경 id `mn10`.
+- **방문 통계 한 줄은 지우지 않는다** (운영자 요청, 2026-12-07): `portal/index.html`·`portal/404.html`·`primer/index.html`·`suttalog/index.html` 의 `</body>` 앞 `<script src="https://dhammadana.kr/assets/sbhit.js" defer></script>` — 법보시 도서관 통계 화면 '빠알리어 공부' 칸이 이것으로 셈. 새 HTML 쪽을 만들면 같은 줄을 넣는다. 관리자 기기 빼기는 그 기기에서 `/?dd-notrack=1` 을 한 번 연다.
 - 경전 글·낱말 카드·한글 발음을 고칠 때는 `palistudy-sutta-content` 스킬을 따른다.
 
 ## 3. 검사
