@@ -56,6 +56,9 @@ export default function Home() {
     setCelebrate(null)
   }, [milestones])
 
+  // 학습 달력은 접어 두고 눌러야 펼침
+  const [showCal, setShowCal] = useState(false)
+
   const handleCTA = () => {
     nav(`/learn/${currentLesson.id}`, { state: { from: '/' } })
   }
@@ -93,11 +96,18 @@ export default function Home() {
 
       <MilestoneBadges list={milestones} onOpen={setCelebrate} />
 
-      <StudyCalendar />
-
       <QuoteCard
         quote={todayQuote}
       />
+
+      {/* ── 학습 달력 (접어 둠 — 경전으로 배우기 홈과 같은 모양) ── */}
+      <button onClick={() => setShowCal(v => !v)} aria-expanded={showCal}
+        className="w-full rounded-xl px-3 py-2.5 mt-3 mb-2 text-xs font-semibold flex items-center justify-between"
+        style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border-light)', color: 'var(--color-text)' }}>
+        <span><span aria-hidden="true">📅 </span>학습 달력 · 모두 {totalDays}일 공부</span>
+        <span aria-hidden="true" style={{ color: 'var(--color-text-tertiary)' }}>{showCal ? '▲' : '▼'}</span>
+      </button>
+      {showCal && <div className="mb-3"><StudyCalendar /></div>}
 
       <SuttaShortcuts suggestion={suttaSuggestion} />
 
