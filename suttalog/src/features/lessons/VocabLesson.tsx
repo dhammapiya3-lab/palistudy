@@ -83,11 +83,11 @@ export default function VocabLesson() {
           <div className="w-full rounded-2xl p-6 min-h-[300px] flex flex-col justify-center items-center text-center"
             style={{ backgroundColor: 'var(--color-surface)', border: '2px solid var(--color-border)' }}>
 
-            <p lang="pi" className="pali-text text-3xl font-bold" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(word.pali, 'var(--text-3xl)') }}>{word.pali}</p>
-
-            <button onClick={() => speak(word.pali)}
-              className="mt-3 text-sm flex items-center gap-1 px-3 py-2 rounded-full" style={{ color: 'var(--color-accent)' }}>
-              🔊 발음 듣기
+            {/* 빠알리 프라이머처럼: 큰 빠알리 낱말이나 옆의 🔊를 누르면 소리가 남 */}
+            <button type="button" lang="pi" onClick={() => speak(word.pali)} aria-label={`${word.pali} 발음 듣기`}
+              className="pali-text text-3xl font-bold cursor-pointer active:opacity-60 transition-opacity"
+              style={{ color: 'var(--color-primary)', fontSize: fitWordSize(`${word.pali}xx`, 'var(--text-3xl)') }}>
+              {word.pali} <span className="text-base align-middle opacity-60" aria-hidden="true">🔊</span>
             </button>
 
             <p className="text-xs font-mono mt-2" style={{ color: 'var(--color-text-secondary)' }}>{word.ipa}</p>

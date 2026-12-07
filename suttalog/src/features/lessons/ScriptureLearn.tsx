@@ -1078,12 +1078,18 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             <div className="flex-1 flex flex-col pt-1">
               <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: 'var(--color-surface)', border: '2px solid var(--color-primary)' }}>
                 <span className="text-3xl" aria-hidden="true">{step.icon}</span>
-                <p className="pali-font font-bold mt-2 break-words" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.word, 'calc(var(--pali-fontsize, 18px) * 1.65)') }}>{step.word}</p>
+                {step.audio && canSpeak ? (
+                  // 빠알리 프라이머처럼: 큰 빠알리 낱말이나 옆의 🔊를 누르면 소리가 남
+                  <button type="button" lang="pi" onClick={() => speak(step.word)} aria-label={`${step.word} 발음 듣기`}
+                    className="pali-font font-bold mt-2 break-words block mx-auto cursor-pointer active:opacity-60 transition-opacity"
+                    style={{ color: 'var(--color-primary)', fontSize: fitWordSize(`${step.word}xx`, 'calc(var(--pali-fontsize, 18px) * 1.65)') }}>
+                    {step.word} <span className="text-base align-middle opacity-60" aria-hidden="true">🔊</span>
+                  </button>
+                ) : (
+                  <p className="pali-font font-bold mt-2 break-words" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.word, 'calc(var(--pali-fontsize, 18px) * 1.65)') }}>{step.word}</p>
+                )}
                 {step.label && <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-tertiary)' }}>{step.label}</p>}
                 <p className="text-sm mt-1 font-medium">{step.pronKo}</p>
-                {step.audio && canSpeak && (
-                  <button onClick={() => speak(step.word)} className="mt-2 px-4 py-2 rounded-full text-xs text-white" style={{ backgroundColor: 'var(--color-accent)' }}>🔊 발음</button>
-                )}
                 <hr className="my-3" style={{ borderColor: 'var(--color-border)' }} />
                 <p className="text-lg font-bold whitespace-pre-line">{step.meaning}</p>
                 {step.grammar && <GrammarChip grammar={step.grammar} />}
