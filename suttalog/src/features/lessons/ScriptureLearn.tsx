@@ -1047,7 +1047,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
                   <button onClick={() => speak(step.word)} className="mt-2 px-4 py-2 rounded-full text-xs text-white" style={{ backgroundColor: 'var(--color-accent)' }}>🔊 발음</button>
                 )}
                 <hr className="my-3" style={{ borderColor: 'var(--color-border)' }} />
-                <p className="text-lg font-bold">{step.meaning}</p>
+                <p className="text-lg font-bold whitespace-pre-line">{step.meaning}</p>
                 {step.grammar && <GrammarChip grammar={step.grammar} />}
                 {!vItem && <div className="flex justify-center mt-3">{markBtn}</div>}
               </div>
