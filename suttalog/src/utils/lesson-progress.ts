@@ -14,6 +14,7 @@ export const RAW_TOTALS: Record<string, number> = {
   'namo': 15,
   'trisarana': 36,
   'pancasila': 60,
+  'atthasila': 62,
   'tisarana-guna': 101,
   'sn45-8': 300,
   'mangala': 203,
@@ -26,7 +27,7 @@ export const RAW_TOTALS: Record<string, number> = {
 
 /** 과마다 낱말 카드(teach) 수 — '배운 낱말 n / 약 m' 표시용 */
 export const TEACH_TOTALS: Record<string, number> = {
-  'namo': 7, 'trisarana': 19, 'pancasila': 42, 'tisarana-guna': 85, 'sn45-8': 262, 'mangala': 179,
+  'namo': 7, 'trisarana': 19, 'pancasila': 42, 'atthasila': 44, 'tisarana-guna': 85, 'sn45-8': 262, 'mangala': 179,
   'sn56-11': 420, 'metta': 200, 'sn22-59': 249, 'ratana': 322, 'mn10': 1453,
 }
 

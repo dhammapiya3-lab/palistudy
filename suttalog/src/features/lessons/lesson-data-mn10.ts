@@ -1,4 +1,4 @@
-// 11과: 대념처경 (DN 22) — VRI 6차 결집본 대조: 전문(반복 생략 복원) + 모든 단어 형태 학습
+// 12과: 대념처경 (DN 22) — VRI 6차 결집본 대조: 전문(반복 생략 복원) + 모든 단어 형태 학습
 import type { StepType } from './lesson-data-sn56-11'
 
 export const LESSON_MN10: StepType[] = [

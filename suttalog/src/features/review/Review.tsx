@@ -123,7 +123,7 @@ export default function Review() {
           </div>
         ) : (
           <p className="text-xs rounded-xl p-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px dashed var(--color-border)', color: 'var(--color-text-secondary)' }}>
-            독송문 과(제1~7과: 나모땃사, 삼귀의, 오계 …)를 끝까지 마치면 한 줄씩 듣고 가리며 외우는 연습을 할 수 있어요.
+            독송문 과(제1~8과: 나모땃사, 삼귀의, 오계 …)를 끝까지 마치면 한 줄씩 듣고 가리며 외우는 연습을 할 수 있어요.
           </p>
         )}
       </section>

@@ -8,6 +8,7 @@ const LOADERS: Record<string, Loader> = {
   'namo': () => import('./lesson-data-namo').then(m => m.LESSON_NAMO),
   'trisarana': () => import('./lesson-data-trisarana').then(m => m.LESSON_TRISARANA),
   'pancasila': () => import('./lesson-data-pancasila').then(m => m.LESSON_PANCASILA),
+  'atthasila': () => import('./lesson-data-atthasila').then(m => m.LESSON_ATTHASILA),
   'tisarana-guna': () => import('./lesson-data-tisarana-guna').then(m => m.LESSON_TISARANA_GUNA),
   'sn45-8': () => import('./lesson-data-sn45-8').then(m => m.LESSON_SN45_8),
   'mangala': () => import('./lesson-data-mangala').then(m => m.LESSON_MANGALA),

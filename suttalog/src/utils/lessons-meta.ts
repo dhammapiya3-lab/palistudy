@@ -1,4 +1,4 @@
-// 11개 경전 과(課)의 메타 정보 — 이름·순서·아이콘의 단일 출처(SSOT).
+// 12개 경전 과(課)의 메타 정보 — 이름·순서·아이콘의 단일 출처(SSOT).
 // 홈, 온보딩, 학습맵, 복습, 메모, ScriptureLearn 등 경전 이름이 필요한 곳은 모두 여기서 가져온다.
 
 export type LessonMeta = {
@@ -8,17 +8,17 @@ export type LessonMeta = {
   icon: string
 }
 
-// 학습맵 순서(제1과 → 제11과) — 과 ID는 그대로 두고 보여 주는 순서·번호만 정함.
-// 귀에 익은 독송문을 먼저(제1~7과), 이어서 경전 읽기(제8~11과).
+// 학습맵 순서(제1과 → 제12과) — 과 ID는 그대로 두고 보여 주는 순서·번호만 정함.
+// 귀에 익은 독송문을 먼저(제1~8과), 이어서 경전 읽기(제9~12과).
 export const LESSON_ORDER = [
-  'namo', 'trisarana', 'pancasila', 'tisarana-guna', 'metta', 'mangala', 'ratana',
+  'namo', 'trisarana', 'pancasila', 'atthasila', 'tisarana-guna', 'metta', 'mangala', 'ratana',
   'sn45-8', 'sn56-11', 'sn22-59', 'mn10',
 ] as const
 
 /** 학습맵의 두 갈래 묶음 */
 export const LESSON_GROUPS: { key: string; title: string; desc: string; icon: string; ids: readonly string[] }[] = [
   { key: 'chant', title: '독송문 먼저', icon: '🙏', desc: '예불 때 귀에 익은 글부터 — 뜻을 알고 외워요',
-    ids: ['namo', 'trisarana', 'pancasila', 'tisarana-guna', 'metta', 'mangala', 'ratana'] },
+    ids: ['namo', 'trisarana', 'pancasila', 'atthasila', 'tisarana-guna', 'metta', 'mangala', 'ratana'] },
   { key: 'sutta', title: '경전 읽기', icon: '📜', desc: '부처님 말씀을 처음부터 끝까지 빠짐없이',
     ids: ['sn45-8', 'sn56-11', 'sn22-59', 'mn10'] },
 ]
@@ -41,6 +41,7 @@ export const LESSON_PREREQ: Record<string, LessonPrereq[]> = {
                     { kind: 'grammar', id: 'case-accusative', label: '목적격의 쓰임 (saraṇaṃ gacchāmi)' },
                     { kind: 'grammar', id: 'person-more', label: '1·2인칭 동사 (gacchāmi)' }],
   'pancasila':     [{ kind: 'grammar', id: 'declension-a', label: '격변화' }],
+  'atthasila':     [{ kind: 'grammar', id: 'declension-a', label: '격변화' }],
   'tisarana-guna': [{ kind: 'grammar', id: 'derivation', label: '파생 접미사 (sandiṭṭhiko)' },
                     { kind: 'grammar', id: 'declension-ant', label: '-ant 어간 (bhagavā)' },
                     { kind: 'reading', id: 'itipiso', label: 'Itipi so 정형구 독해' }],
@@ -89,6 +90,7 @@ export const LESSON_META: Record<string, LessonMeta> = {
   'namo':          { title: '나모땃사',     subtitle: '세존께 경배',                    source: '전통 예경문', icon: '🙏' },
   'trisarana':     { title: '삼귀의',       subtitle: '붓다·담마·상가에 귀의',          source: 'Khp 1',      icon: '🪷' },
   'pancasila':     { title: '오계',         subtitle: '다섯 가지 수행 규칙',            source: 'AN 8.39',    icon: '📿' },
+  'atthasila':     { title: '팔계',         subtitle: '포살일의 여덟 가지 계',          source: 'Khp 2 · AN 8.41', icon: '🌕' },
   'tisarana-guna': { title: '삼보공덕',     subtitle: '붓다·담마·상가의 공덕',          source: 'AN 11.12',   icon: '🙏' },
   'sn45-8':        { title: '도분별경',     subtitle: '팔정도 각 항목 분석',            source: 'SN 45.8',    icon: '📐' },
   'mangala':       { title: '축복경',       subtitle: '최상의 축복 38가지',             source: 'Snp 2.4',    icon: '🌸' },
