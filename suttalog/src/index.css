@@ -50,7 +50,7 @@
   /* 폰트 */
   --font-pali: 'Noto Serif', Georgia, 'Times New Roman', serif;
   --font-ui: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
-  --pali-fontsize: 0.9375rem; /* 화면 글씨 크기를 따라 함께 커짐(보통 화면 16px일 때 15px — 2026-12-07 운영자 결정 기본값) */
+  --pali-fontsize: 0.8125rem; /* 화면 글씨 크기를 따라 함께 커짐(보통 화면 16px일 때 13px — 2026-12-08 운영자 결정 기본값, 예전 15px) */
   /* 한국어 글자 크기 — 본문(뜻·번역)과 해설(문법·불교 해설). 큰 글씨 모드에서 커짐 */
   --fs-body: 0.875rem;  /* 14px */
   --fs-note: 0.75rem;   /* 12px */

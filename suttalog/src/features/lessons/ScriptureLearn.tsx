@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo, useRef, useCallback, Fragment } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { commentarySource } from './commentary-src'
+import FontSizeQuick from '../../shared/FontSizeQuick'
 import { soundOff, speakPali, speakSequence, stopSpeech, ttsAvailable } from '../../utils/pali-tts'
 import { pageIdOf, relocateLessonMemos, type StepSnapshot } from '../../utils/memo'
 import { setMemoContext, stepLabel as memoStepLabel, type Memo as CloudMemo } from '../../utils/memo-cloud'
@@ -28,7 +29,7 @@ import {
 import { isEasyMode, twoChoices } from '../../utils/easy-mode'
 import { FoldToggle, GrammarChip, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
 import { fontPx, paliSizeCss } from '../../shared/font-scale'
-import { getUiFont } from '../../utils/ui-font'
+import { getUiFont, setUiFont } from '../../utils/ui-font'
 import { fitWordSize } from '../../shared/fit-word'
 import { DEFAULT_PALI_SIZE } from '../../utils/display-prefs'
 import { countQuizHint, shouldShowQuizHint, twoColumnOptions } from '../../shared/option-layout'
@@ -988,6 +989,8 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
               <line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
             </svg>
           </button>
+          {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '화면 글씨 크기'와 같은 값) */}
+          <FontSizeQuick initial={getUiFont()} onChange={setUiFont} />
           {!easy && (
           <span className="shrink-0 flex items-center gap-0.5 pr-1" role="img" aria-label={`연꽃잎 ${hearts}개 남음 (최대 ${MAX_HEARTS}개)`}>
             {/* 빠알리 프라이머와 같은 🪷 연꽃 그림 + 숫자 */}

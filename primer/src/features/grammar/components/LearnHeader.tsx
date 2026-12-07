@@ -1,3 +1,6 @@
+import FontSizeQuick from '../../../shared/FontSizeQuick'
+import { getSavedFontSize, setFontSize } from '../../../utils/font-size'
+import { useStore } from '../../../store/useStore'
 import type { StepType } from '../types'
 import ScrubBar from '../../../components/ScrubBar'
 import { stepLabel } from './step-label'
@@ -136,6 +139,10 @@ export default function LearnHeader({
             <line x1="3" y1="18" x2="3.01" y2="18" />
           </svg>
         </button>
+
+        {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '화면 글씨 크기'와 같은 값) */}
+        <FontSizeQuick initial={getSavedFontSize()} className={iconBtn}
+          onChange={key => { useStore.getState().setFontSize(key); setFontSize(key) }} />
 
         {/* 연꽃잎 (남은 기회) — 아이콘 하나 + 숫자 */}
         {!hideHearts && <div

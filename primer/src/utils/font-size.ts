@@ -26,10 +26,10 @@ export function applyFontSize() {
 }
 
 // ── 큰 글씨 · 빠알리 글자 크기 (경전으로 배우기 설정과 똑같이, 2026-12-07) ──
-// 운영자 결정: 처음 쓰는 사람은 '큰 글씨' 켜짐, 빠알리 글자 15px(보통 화면 16px 기준)이 기본.
+// 운영자 결정: 처음 쓰는 사람은 '큰 글씨' 켜짐, 빠알리 글자 13px(보통 화면 16px 기준)이 기본(2026-12-08, 예전 15px).
 const LARGE_KEY = 'primer-large-text'   // 'true' | 'false' (없으면 켜짐)
 const PALI_KEY = 'primer-pali-size'     // 숫자(px)
-export const DEFAULT_PALI_SIZE = 15
+export const DEFAULT_PALI_SIZE = 13
 export const PALI_MIN = 12
 export const PALI_MAX = 24
 

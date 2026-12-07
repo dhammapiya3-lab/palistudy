@@ -1,0 +1,60 @@
+// 학습 화면 머리줄의 '글씨 크기' 단추 — 누르면 작은 창에서 작게·보통·크게·매우 크게를 바로 고름
+// 두 앱 공용. 고른 값은 설정 화면의 '화면 글씨 크기'와 같은 기록에 저장됨(각 앱이 onChange로 저장)
+import { useEffect, useRef, useState } from 'react'
+import FontSizeButtons from './FontSizeButtons'
+import type { FontSizeKey } from './font-scale'
+
+export default function FontSizeQuick({ initial, onChange, className = 'w-11 h-11' }: {
+  initial: FontSizeKey
+  onChange: (key: FontSizeKey) => void
+  className?: string
+}) {
+  const [open, setOpen] = useState(false)
+  const [top, setTop] = useState(0)
+  const [value, setValue] = useState<FontSizeKey>(initial)
+  const boxRef = useRef<HTMLDivElement>(null)
+
+  // 창 밖을 누르거나 Esc를 누르면 닫음
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const pick = (key: FontSizeKey) => { setValue(key); onChange(key) }
+
+  return (
+    <div ref={boxRef} className="relative shrink-0">
+      <button type="button" onClick={e => { setTop(e.currentTarget.getBoundingClientRect().bottom + 4); setOpen(o => !o) }}
+        aria-label="글씨 크기 조절" aria-haspopup="dialog" aria-expanded={open} title="글씨 크기"
+        className={`${className} flex items-center justify-center rounded-full active:scale-90 transition-transform`}
+        style={{ color: open ? 'var(--color-primary)' : 'var(--color-text-secondary)' }}>
+        {/* 작은 '가' + 큰 '가' 모양 (화면 글씨 크기와 상관없이 같은 크기) */}
+        <span aria-hidden="true" className="font-bold leading-none" style={{ fontSize: '12px' }}>가</span>
+        <span aria-hidden="true" className="font-bold leading-none" style={{ fontSize: '18px' }}>가</span>
+      </button>
+      {open && (
+        <div role="dialog" aria-label="글씨 크기"
+          className="fixed z-50 rounded-2xl p-3 shadow-lg"
+          style={{
+            // 화면 오른쪽에 붙여 띄움(머리줄 단추 위치와 상관없이 화면 밖으로 넘치지 않게)
+            top, right: '0.5rem',
+            width: 'min(22rem, calc(100vw - 1rem))',
+            backgroundColor: 'var(--color-surface)',
+            border: '1px solid var(--color-border)',
+          }}>
+          <p className="text-sm font-semibold mb-2" style={{ color: 'var(--color-text-secondary)' }}>글씨 크기</p>
+          <FontSizeButtons value={value} onChange={pick} />
+        </div>
+      )}
+    </div>
+  )
+}

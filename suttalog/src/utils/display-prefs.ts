@@ -10,8 +10,8 @@ export function isLargeTextOn(): boolean {
   try { return localStorage.getItem('suttalog-large-text') !== 'false' } catch { return true }
 }
 
-/** 빠알리 글자 크기 기본값(px, 보통 화면 16px 기준) — 운영자 결정(2026-12-07) 15 */
-export const DEFAULT_PALI_SIZE = 15
+/** 빠알리 글자 크기 기본값(px, 보통 화면 16px 기준) — 운영자 결정(2026-12-08) 13 (예전 15) */
+export const DEFAULT_PALI_SIZE = 13
 
 export function applySavedDisplayPrefs(): void {
   applyLargeText(isLargeTextOn())
