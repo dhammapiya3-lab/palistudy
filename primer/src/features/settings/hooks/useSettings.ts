@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { isSyncConfigured, isSyncLoggedIn, getSyncUser, initSync, syncLogin, syncLoginLibrary, syncLogout, overwriteCloud } from '../../../utils/sync'
 import { setFontSize as applyFontSize, getSavedFontSize, type FontSizeKey } from '../../../utils/font-size'
+import { fontPx } from '../../../shared/font-scale'
 import { isDarkTheme } from '../../../utils/theme'
 import { useStore } from '../../../store/useStore'
 import { useWordSrs } from '../../../store/useWordSrs'
@@ -26,14 +27,17 @@ export function useSettings() {
 
   const toggleWriting = () => store.setWritingEnabled(!store.writingEnabled)
 
-  // 쉬운 화면 — 켜면 글씨를 '매우 크게'로 (끄면 전에 쓰던 크기로 되돌림)
+  // 쉬운 화면 — 켜면 글씨를 '매우 크게'로(이미 그보다 크면 그대로) (끄면 전에 쓰던 크기로 되돌림)
   const toggleEasyMode = () => {
     const on = !store.easyMode
     store.setEasyMode(on)
     try {
       if (on) {
-        localStorage.setItem('primer-font-before-easy', getSavedFontSize())
-        changeFontSize('xlarge')
+        const cur = getSavedFontSize()
+        if (fontPx(cur) < fontPx('xlarge')) {
+          localStorage.setItem('primer-font-before-easy', cur)
+          changeFontSize('xlarge')
+        }
       } else {
         const prev = localStorage.getItem('primer-font-before-easy') as FontSizeKey | null
         if (prev) changeFontSize(prev)

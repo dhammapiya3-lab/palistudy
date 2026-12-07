@@ -84,13 +84,13 @@ function LessonLoadState({ error, isReview }: { error: boolean; isReview: boolea
   )
 }
 
-/** 쉬운 화면: 학습 화면에 있는 동안 글씨를 '매우 크게'로 — 나가면 원래대로 */
+/** 쉬운 화면: 학습 화면에 있는 동안 글씨를 '매우 크게' 이상으로(더 크게 골랐으면 그대로) — 나가면 원래대로 */
 function useEasyFont(on: boolean) {
   useEffect(() => {
     if (!on) return
     const el = document.documentElement
     const before = el.style.fontSize
-    el.style.fontSize = `${fontPx('xlarge')}px`
+    el.style.fontSize = `${Math.max(parseFloat(before) || 0, fontPx('xlarge'))}px`
     return () => { el.style.fontSize = before }
   }, [on])
 }

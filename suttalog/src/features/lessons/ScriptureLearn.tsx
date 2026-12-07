@@ -26,7 +26,7 @@ import {
 } from './learn-extras'
 import { isEasyMode, twoChoices } from '../../utils/easy-mode'
 import { FoldToggle, GrammarChip, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
-import { fontPx, paliSizeCss } from '../../shared/font-scale'
+import { fontPx, paliSizeCss, HEADER_ZOOM_STYLE } from '../../shared/font-scale'
 import { getUiFont, setUiFont } from '../../utils/ui-font'
 import { fitWordSize } from '../../shared/fit-word'
 import { DEFAULT_PALI_SIZE } from '../../utils/display-prefs'
@@ -968,7 +968,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     <div className="min-h-dvh flex flex-col" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
       {/* === 머리줄 === */}
       <header className="sticky top-0 z-30 shrink-0 px-2 pt-2 pb-2" style={{ backgroundColor: 'var(--color-bg)' }}>
-        <div className="flex items-center gap-1 min-w-0">
+        <div className="flex items-center gap-1 min-w-0" style={HEADER_ZOOM_STYLE}>
           <button onClick={() => { stopSpeech(); nav('/') }} aria-label="레슨 나가기"
             className="w-10 h-11 shrink-0 flex items-center justify-center rounded-full text-lg active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}>✕</button>

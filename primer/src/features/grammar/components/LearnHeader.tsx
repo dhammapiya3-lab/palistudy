@@ -1,5 +1,6 @@
 import { openMemo } from '../../../utils/open-memo'
 import FontSizeQuick from '../../../shared/FontSizeQuick'
+import { HEADER_ZOOM_STYLE } from '../../../shared/font-scale'
 import { getSavedFontSize, setFontSize } from '../../../utils/font-size'
 import { useStore } from '../../../store/useStore'
 import type { StepType } from '../types'
@@ -55,7 +56,7 @@ export default function LearnHeader({
   if (pos < 0) pos = Math.max(0, vis.findIndex(i => i > stepIdx) - 1)
   return (
     <div className="shrink-0 px-2 pt-2 pb-1 min-w-0">
-      <div className="flex items-center gap-1 min-w-0">
+      <div className="flex items-center gap-1 min-w-0" style={HEADER_ZOOM_STYLE}>
         {/* 닫기 */}
         <button
           onClick={onClose}

@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { localDateStr, localDateStrDaysAgo } from '../utils/date'
 import { applyTheme, type ThemeSetting } from '../utils/theme'
+import { DEFAULT_FONT_KEY } from '../shared/font-scale'
 import { markStudyDate } from '../utils/study-log'
 import { LESSON_00_ID, migrateLesson00Index, migrateLesson00Best, migrateLesson00Session } from '../features/grammar/lesson-00-order'
 
@@ -81,7 +82,7 @@ export const useStore = create<AppState>()(
       progressAt: {},
       // 처음 사용자는 쓰기 꺼짐 (기존 사용자는 저장된 값이 그대로 쓰임)
       writingEnabled: false,
-      fontSize: 'large',
+      fontSize: DEFAULT_FONT_KEY,
       theme: 'system',
       audioRate: 1,
       easyMode: false,

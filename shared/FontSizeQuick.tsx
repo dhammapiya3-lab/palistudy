@@ -1,8 +1,14 @@
-// 학습 화면 머리줄의 '글씨 크기' 단추 — 누르면 작은 창에서 작게·보통·크게·매우 크게를 바로 고름
+// 학습 화면 머리줄의 '글씨 크기' 단추 — 누르면 작은 창에서 작게~가장 크게(6단계)를 바로 고름
 // 두 앱 공용. 고른 값은 설정 화면의 '화면 글씨 크기'와 같은 기록에 저장됨(각 앱이 onChange로 저장)
 import { useEffect, useRef, useState } from 'react'
 import FontSizeButtons from './FontSizeButtons'
 import type { FontSizeKey } from './font-scale'
+
+/** 머리줄 축소 비율(font-scale.ts의 --hdr-zoom) — 줄어든 머리줄 안에서 창 위치를 맞추는 데 씀 */
+function hdrZoom(): number {
+  const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-zoom'))
+  return z > 0 ? z : 1
+}
 
 export default function FontSizeQuick({ initial, onChange, className = 'w-11 h-11' }: {
   initial: FontSizeKey
@@ -33,7 +39,7 @@ export default function FontSizeQuick({ initial, onChange, className = 'w-11 h-1
 
   return (
     <div ref={boxRef} className="relative shrink-0">
-      <button type="button" onClick={e => { setTop(e.currentTarget.getBoundingClientRect().bottom + 4); setOpen(o => !o) }}
+      <button type="button" onClick={e => { setTop(e.currentTarget.getBoundingClientRect().bottom / hdrZoom() + 4); setOpen(o => !o) }}
         aria-label="글씨 크기 조절" aria-haspopup="dialog" aria-expanded={open} title="글씨 크기"
         className={`${className} flex items-center justify-center rounded-full active:scale-90 transition-transform`}
         style={{ color: open ? 'var(--color-primary)' : 'var(--color-text-secondary)' }}>
