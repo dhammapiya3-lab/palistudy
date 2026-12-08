@@ -46,3 +46,25 @@ export function buildLines(steps: StepType[]): Line[] {
 
 /** 낱말 누르기용: 화면과 같은 방식으로 줄을 낱말로 나눔 */
 export const lineWords = (pali: string): string[] => pali.split(/\s+/).filter(Boolean)
+
+/** 전체 경전 보기용: 구절(verse) 단위로 모음. 앞에서 이미 다 나온 줄만 있는 구절(모아 읽기)은 뺌 */
+export function buildFull(steps: StepType[]): Line[] {
+  const out: Line[] = []
+  const seen = new Set<string>()
+  for (const s of steps) {
+    if (s.type !== 'verse') continue
+    const keys = s.pali.split('\n').map(l => bare(l.trim()).replace(/\s+/g, ' ')).filter(Boolean)
+    if (keys.every(k => seen.has(k))) continue
+    keys.forEach(k => seen.add(k))
+    out.push({ pali: s.pali.trim(), ko: s.translation.trim(), pronKo: s.pronKo.trim() })
+  }
+  return out
+}
+
+/** 전체 경전을 글로 (복사·내 서재 저장용) */
+export const fullText = (title: string, source: string, units: Line[]) =>
+  `${title} (${source})\n\n` + units.map(u => `${u.pali}\n${u.ko}`).join('\n\n')
+
+// 내 서재 책갈피 자리 번호 — 과 공부 화면의 단계 번호(0~)와 겹치지 않게 큰 수를 씀
+export const RECITE_LINE_RAW = 20000 // + 줄 번호
+export const RECITE_FULL_RAW = 29999 // 전체 경전

@@ -1,5 +1,6 @@
 // 내 서재 화면 — 책갈피한 구절과 직접 붙여넣은 빠알리어 글을 모아 보고, 발음을 들음
 // 두 앱(경전으로 배우기·빠알리 프라이머)이 함께 씀 — 앱마다 다른 것(저장소·소리·출처 이름)은 props로 받음
+import LongText, { isLongText } from './LongText'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toHangul } from './pali-hangul'
 import type { Bookmark, LibraryStore } from './library-store'
@@ -23,7 +24,7 @@ export type LibraryProps = {
   store: LibraryStore
   tts: LibraryTts
   /** 책갈피의 출처 이름(예: '제5과 자애경')과, 그 자리로 돌아가는 함수 */
-  sourceOf: (b: Bookmark) => { label: string; open?: () => void }
+  sourceOf: (b: Bookmark) => { label: string; open?: () => void; openLabel?: string }
   /** '경전 책갈피'처럼 공부 화면 책갈피를 부르는 이름 */
   lessonTabLabel: string
   /** 책갈피 단추가 있는 곳 (빈 서재 안내에 씀) */
@@ -265,7 +266,7 @@ function AddBox({ store, tts, onClose, canSpeak }: { store: LibraryStore; tts: L
 
 function ItemCard({ b, store, tts, canSpeak, active, gender, source, onRemove }: {
   b: Bookmark; store: LibraryStore; tts: LibraryTts; canSpeak: boolean; active: boolean; gender: VoiceGender
-  source: { label: string; open?: () => void } | null; onRemove: () => void
+  source: { label: string; open?: () => void; openLabel?: string } | null; onRemove: () => void
 }) {
   const onOpen = source?.open
   const [open, setOpen] = useState<'none' | 'lines' | 'words' | 'edit'>('none')
@@ -280,6 +281,7 @@ function ItemCard({ b, store, tts, canSpeak, active, gender, source, onRemove }:
   }, [b.pali, tts, gender])
 
   const pronLines = linesOf(pronOf(b))
+  const long = isLongText(b.pali) // 전체 경전처럼 긴 글은 접어 둠
   const toggle = (k: typeof open) => setOpen(o => o === k ? 'none' : k)
 
   return (
@@ -290,10 +292,12 @@ function ItemCard({ b, store, tts, canSpeak, active, gender, source, onRemove }:
             className="w-11 h-11 shrink-0 rounded-full flex items-center justify-center text-lg" style={soft}>🔊</button>
         )}
         <div className="flex-1 min-w-0">
+          {long ? <LongText pali={b.pali} translation={b.translation} paliStyle={PALI} onSpeak={canSpeak ? tts.speak : undefined} /> : (<>
           <p lang="pi" className="font-semibold whitespace-pre-line leading-relaxed"
             style={{ ...PALI, color: 'var(--color-primary)', fontSize: 'var(--pali-fontsize, 18px)' }}>{b.pali}</p>
           <p className="text-xs mt-1 whitespace-pre-line" style={{ color: 'var(--color-primary)', opacity: 0.8 }}>🗣️ {pronOf(b)}</p>
-          {b.translation && <p className="text-sm mt-1.5" style={{ color: 'var(--color-text-secondary)' }}>{b.translation}</p>}
+          {b.translation && <p className="text-sm mt-1.5 whitespace-pre-line" style={{ color: 'var(--color-text-secondary)' }}>{b.translation}</p>}
+          </>)}
           {b.note && <p className="text-xs mt-1.5 rounded-lg px-2 py-1" style={{ backgroundColor: 'var(--color-bg)' }}>📝 {b.note}</p>}
           <p className="text-[11px] mt-2" style={{ color: 'var(--color-text-tertiary)' }}>
             {source ? `🔖 ${source.label}` : '✏️ 내가 넣은 글'}
@@ -304,8 +308,8 @@ function ItemCard({ b, store, tts, canSpeak, active, gender, source, onRemove }:
 
       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 pl-0 text-xs font-semibold" style={{ color: 'var(--color-accent)' }}>
         {canSpeak && lines.length > 1 && <button className="py-1" onClick={() => toggle('lines')} aria-expanded={open === 'lines'}>한 줄씩 듣기</button>}
-        {canSpeak && words.length > 1 && <button className="py-1" onClick={() => toggle('words')} aria-expanded={open === 'words'}>낱말씩 듣기</button>}
-        {onOpen && <button className="py-1" onClick={onOpen}>공부하던 자리로 →</button>}
+        {canSpeak && !long && words.length > 1 && <button className="py-1" onClick={() => toggle('words')} aria-expanded={open === 'words'}>낱말씩 듣기</button>}
+        {onOpen && <button className="py-1" onClick={onOpen}>{source?.openLabel ?? '공부하던 자리로'} →</button>}
         <button className="py-1" onClick={() => toggle('edit')} aria-expanded={open === 'edit'} style={{ color: 'var(--color-text-secondary)' }}>
           {b.kind === 'mine' ? '고치기' : '메모'}
         </button>

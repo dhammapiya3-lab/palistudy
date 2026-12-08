@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import Library, { type LibraryTts } from '../../shared/Library'
 import { library } from '../../utils/library'
 import MyStudy from './MyStudy'
+import { RECITE_FULL_RAW, RECITE_LINE_RAW } from '../recite/recite-lines'
 import { getLessonTitle, lessonNumber } from '../../utils/lessons-meta'
 import { hasRecording, setVoiceGender, speakPali, speakSequence, stopSpeech, ttsAvailable } from '../../utils/pali-tts'
 
@@ -18,14 +19,17 @@ const tts: LibraryTts = {
 
 export default function LibraryPage() {
   const nav = useNavigate()
-  const sourceOf = useMemo(() => (b: { lessonId?: string; raw?: number }) => ({
-    label: b.lessonId ? `제${lessonNumber(b.lessonId)}과 ${getLessonTitle(b.lessonId)}` : '경전 책갈피',
-    open: b.lessonId && b.raw != null ? () => nav(`/learn/scripture/${b.lessonId}?step=${b.raw}`) : undefined,
-  }), [nav])
+  const sourceOf = useMemo(() => (b: { lessonId?: string; raw?: number }) => {
+    const name = b.lessonId ? `제${lessonNumber(b.lessonId)}과 ${getLessonTitle(b.lessonId)}` : '경전 책갈피'
+    // 독송문 외우기에서 넣은 책갈피(한 줄·전체 경전)
+    if (b.lessonId && b.raw === RECITE_FULL_RAW) return { label: `${name} 전체 경전`, openLabel: '전체 경전 보기', open: () => nav(`/recite/${b.lessonId}?full=1`) }
+    if (b.lessonId && b.raw != null && b.raw >= RECITE_LINE_RAW) return { label: `${name} 외우기`, openLabel: '외우던 줄로', open: () => nav(`/recite/${b.lessonId}?line=${b.raw! - RECITE_LINE_RAW}`) }
+    return { label: name, open: b.lessonId && b.raw != null ? () => nav(`/learn/scripture/${b.lessonId}?step=${b.raw}`) : undefined }
+  }, [nav])
   return (
     <>
       <Library store={library} tts={tts} sourceOf={sourceOf}
-        lessonTabLabel="경전 책갈피" bookmarkWhere="경전 공부 화면의 구절·낱말 카드" />
+        lessonTabLabel="경전 책갈피" bookmarkWhere="경전 공부 화면의 구절·낱말 카드, 독송문 외우기" />
       <MyStudy />
     </>
   )

@@ -1,26 +1,26 @@
 // 독송문 외우기 — 한 줄씩: ① 듣고 따라 읽기 → ② 첫 글자만 보고 읽기 → ③ 모두 가리고 읽기 → ④ 다음 낱말 고르기
 // 레슨 데이터의 구절(verse)을 줄 단위로 나눠 씀(데이터는 바꾸지 않음).
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { loadLesson, hasLessonData } from '../lessons/lesson-registry'
 import { speakPali, stopSpeech, ttsAvailable } from '../../utils/pali-tts'
-import { bare, buildLines, lineWords, type Line } from './recite-lines'
+import { bare, buildFull, buildLines, lineWords, RECITE_LINE_RAW, type Line } from './recite-lines'
+import Frame, { MarkButton, ReciteInvalid } from './ReciteFrame'
+import { STAGES, usePickOptions } from './recite-pick'
+import ReciteFull from './ReciteFull'
+import { useReciteMark } from './recite-mark'
 import { LESSON_META, canonicalLessonId, isReciteLesson } from '../../utils/lessons-meta'
-
-const STAGES = [
-  { key: 'listen', label: '듣고 따라 읽기', tip: '🔊를 눌러 듣고, 소리 내어 따라 읽어 보세요.' },
-  { key: 'initial', label: '첫 글자만 보고', tip: '첫 글자만 보고 소리 내어 읽어 보세요. 막히면 낱말을 누르면 보여요.' },
-  { key: 'hidden', label: '모두 가리고', tip: '모두 가렸어요. 외워서 읽어 보세요. 막히면 낱말을 누르세요.' },
-  { key: 'pick', label: '다음 낱말 고르기', tip: '이어지는 낱말을 차례로 골라 보세요.' },
-] as const
 
 export default function Recite() {
   const { lessonId = '' } = useParams<{ lessonId: string }>()
   const lid = canonicalLessonId(lessonId)
   const nav = useNavigate()
+  const [params] = useSearchParams() // 내 서재에서 올 때: ?line=줄 번호 / ?full=1
   const [lines, setLines] = useState<Line[] | null>(null)
+  const [full, setFull] = useState<Line[]>([])
+  const [showFull, setShowFull] = useState(params.get('full') === '1')
   const [error, setError] = useState(false)
-  const [lineIdx, setLineIdx] = useState(0)
+  const [lineIdx, setLineIdx] = useState(() => Math.max(0, Number(params.get('line')) || 0))
   const [stage, setStage] = useState(0)
   const [revealed, setRevealed] = useState<Set<number>>(new Set())
   const [picked, setPicked] = useState(0) // 고르기 단계에서 맞힌 낱말 수
@@ -31,26 +31,15 @@ export default function Recite() {
   useEffect(() => {
     if (!valid) return
     let alive = true
-    loadLesson(lid).then(steps => { if (alive) setLines(buildLines(steps)) }).catch(() => alive && setError(true))
+    loadLesson(lid).then(steps => { if (alive) { const ls = buildLines(steps); setLines(ls); setFull(buildFull(steps)); setLineIdx(i => Math.min(i, ls.length - 1)) } }).catch(() => alive && setError(true))
     return () => { alive = false; stopSpeech() }
   }, [lid, valid])
 
   const line = lines?.[lineIdx]
+  const mark = useReciteMark(lid, RECITE_LINE_RAW + lineIdx)
   const words = useMemo(() => line ? lineWords(line.pali) : [], [line])
+  const options = usePickOptions(lines, stage, picked, words)
 
-  // 고르기 단계 보기: 정답 + 이 과의 다른 낱말 2개
-  const pool = useMemo(() => {
-    const all = new Map<string, string>()
-    for (const l of lines ?? []) for (const w of l.pali.split(/\s+/)) if (bare(w)) all.set(bare(w), w.replace(/[.,;:!?'"‘’“”—–()]/g, ''))
-    return [...all.values()]
-  }, [lines])
-  const options = useMemo(() => {
-    if (stage !== 3 || picked >= words.length) return []
-    const ans = words[picked].replace(/[.,;:!?'"‘’“”—–()]/g, '')
-    const others = pool.filter(w => bare(w) !== bare(ans))
-    const shuffled = [...others].sort(() => Math.random() - 0.5).slice(0, 2)
-    return [ans, ...shuffled].sort(() => Math.random() - 0.5)
-  }, [stage, picked, words, pool])
 
   const close = () => {
     stopSpeech()
@@ -59,22 +48,17 @@ export default function Recite() {
     else nav('/review', { replace: true })
   }
 
-  if (!valid || error) {
+  if (!valid || error) return <ReciteInvalid error={error} onBack={() => nav('/review', { replace: true })} />
+
+  const meta = LESSON_META[lid]
+  if (lines && showFull) {
     return (
-      <Frame title="독송문 외우기" onClose={() => nav('/review', { replace: true })}>
-        <div className="text-center pt-20 px-6">
-          <p className="text-lg font-bold mb-2">{error ? '불러오지 못했어요' : '외우기를 할 수 없는 과예요'}</p>
-          <p className="text-sm mb-6" style={{ color: 'var(--color-text-secondary)' }}>
-            {error ? '인터넷 연결을 확인한 뒤 다시 열어 주세요.' : '독송문 과(나모땃사·삼귀의·오계·삼보공덕·자애경·축복경·보배경)에서 쓸 수 있어요.'}
-          </p>
-          <button onClick={() => nav('/review', { replace: true })} className="px-6 py-3 rounded-xl text-white font-bold"
-            style={{ background: 'var(--color-primary-gradient)' }}>복습 탭으로</button>
-        </div>
+      <Frame title={`${meta.icon} ${meta.title} 전체 경전`} onClose={close}>
+        <ReciteFull lessonId={lid} title={meta.title} source={meta.source} units={full}
+          onBack={() => { stopSpeech(); setShowFull(false) }} onClose={close} />
       </Frame>
     )
   }
-
-  const meta = LESSON_META[lid]
   if (!lines || !line) {
     return <Frame title={`${meta.title} 외우기`} onClose={close}><p className="text-sm text-center pt-20" role="status" style={{ color: 'var(--color-text-secondary)' }}>불러오는 중…</p></Frame>
   }
@@ -100,7 +84,7 @@ export default function Recite() {
       return <span key={i} className="inline-block rounded px-1.5 mx-0.5 my-1 align-middle" aria-label="가린 낱말"
         style={{ backgroundColor: i === picked ? 'color-mix(in srgb, var(--color-primary) 18%, transparent)' : 'var(--color-border-light)', minWidth: '2.5em', height: '1.4em' }} />
     }
-    if (shown) return <span key={i} className="mx-0.5">{w}</span>
+    if (shown) return <span key={i} className="inline-block mx-0.5">{w}</span> // inline-block: 낱말 중간에서 줄이 끊기지 않게
     const masked = stage === 1 ? w[0] + '‧'.repeat(Math.max(1, bare(w).length - 1)) : '‧'.repeat(Math.max(2, bare(w).length))
     return (
       <button key={i} onClick={() => { setRevealed(r => new Set(r).add(i)); speakPali(w) }}
@@ -111,8 +95,9 @@ export default function Recite() {
     )
   }
 
+  const markBtn = <MarkButton marked={mark.marked} onClick={() => mark.toggle({ pali: line.pali, pronKo: line.pronKo || undefined, translation: line.ko })} />
   return (
-    <Frame title={`${meta.icon} ${meta.title} 외우기`} onClose={close}>
+    <Frame title={`${meta.icon} ${meta.title} 외우기`} onClose={close} right={markBtn}>
       {/* 줄 진행 */}
       <div className="px-4 max-w-lg mx-auto">
         <div className="flex items-center justify-between text-xs mb-1.5" style={{ color: 'var(--color-text-secondary)' }}>
@@ -195,9 +180,9 @@ export default function Recite() {
               다음: {STAGES[stage + 1].label} →
             </button>
           ) : isLast ? (
-            <button onClick={close} disabled={!lineDone} className="flex-1 py-3.5 rounded-xl text-white font-bold disabled:opacity-50"
-              style={{ background: 'var(--color-primary-gradient)' }}>
-              {lineDone ? '🪷 다 외웠어요 · 마치기' : '낱말을 끝까지 골라 주세요'}
+            <button onClick={() => { stopSpeech(); setShowFull(true) }} className="flex-1 py-3.5 rounded-xl text-white font-bold"
+              style={{ background: lineDone ? 'var(--color-primary-gradient)' : 'var(--color-primary)', opacity: lineDone ? 1 : 0.85 }}>
+              📜 전체 경전 보기 →
             </button>
           ) : (
             <button onClick={() => goLine(lineIdx + 1)} className="flex-1 py-3.5 rounded-xl text-white font-bold"
@@ -208,17 +193,5 @@ export default function Recite() {
         </div>
       </div>
     </Frame>
-  )
-}
-
-function Frame({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  return (
-    <div className="min-h-dvh" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
-      <div className="flex items-center gap-2 px-3 pt-3 pb-2 max-w-lg mx-auto">
-        <button onClick={onClose} aria-label="외우기 닫기" className="w-11 h-11 flex items-center justify-center rounded-full text-xl">✕</button>
-        <h1 className="text-sm font-semibold flex-1 truncate">{title}</h1>
-      </div>
-      {children}
-    </div>
   )
 }
