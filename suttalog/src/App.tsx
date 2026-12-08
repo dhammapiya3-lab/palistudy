@@ -31,6 +31,7 @@ const WordReview = lazyScreen(() => import('./features/review/WordReview'))
 const WordBook = lazyScreen(() => import('./features/review/WordBook'))
 const Library = lazyScreen(() => import('./features/library/LibraryPage'))
 const Recite = lazyScreen(() => import('./features/recite/Recite'))
+const SuttaFull = lazyScreen(() => import('./features/recite/SuttaFull'))
 
 export default function App() {
   const [onboarded, setOnboarded] = useState(
@@ -96,6 +97,8 @@ export default function App() {
             {/* 낱말 복습·독송문 외우기는 하단 메뉴 없이 한 화면 */}
             <Route path="/review/words" element={<WordReview />} />
             <Route path="/recite/:lessonId" element={<Recite />} />
+            {/* 과 전체 경전 보기(과 마친 화면·내 서재에서) */}
+            <Route path="/full/:lessonId" element={<SuttaFull />} />
             {/* 학습 화면(/learn/*)과 레슨 완료 화면은 Layout이 하단 메뉴를 숨김 */}
             <Route path="/learn/alphabet/:lessonId" element={<AlphabetLesson />} />
             <Route path="/learn/vocab/:lessonId" element={<VocabLesson />} />

@@ -66,10 +66,10 @@ const TABS = [
   },
 ] as const
 
-/** 하단 메뉴를 숨기는 화면: 학습 화면, 레슨 완료 화면, 낱말 복습, 독송문 외우기 */
+/** 하단 메뉴를 숨기는 화면: 학습 화면, 레슨 완료 화면, 낱말 복습, 독송문 외우기, 과 전체 경전 */
 export function isNavHidden(pathname: string): boolean {
   return pathname.startsWith('/learn/') || pathname.startsWith('/lesson-complete') || pathname.startsWith('/lesson/')
-    || pathname.startsWith('/review/words') || pathname.startsWith('/recite/')
+    || pathname.startsWith('/review/words') || pathname.startsWith('/recite/') || pathname.startsWith('/full/')
 }
 
 /** 주소 → 활성 탭. 맞는 탭이 없으면(예: 없는 주소) 아무 탭도 켜지 않음 */

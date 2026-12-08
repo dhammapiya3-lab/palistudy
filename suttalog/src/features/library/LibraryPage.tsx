@@ -21,8 +21,8 @@ export default function LibraryPage() {
   const nav = useNavigate()
   const sourceOf = useMemo(() => (b: { lessonId?: string; raw?: number }) => {
     const name = b.lessonId ? `제${lessonNumber(b.lessonId)}과 ${getLessonTitle(b.lessonId)}` : '경전 책갈피'
-    // 독송문 외우기에서 넣은 책갈피(한 줄·전체 경전)
-    if (b.lessonId && b.raw === RECITE_FULL_RAW) return { label: `${name} 전체 경전`, openLabel: '전체 경전 보기', open: () => nav(`/recite/${b.lessonId}?full=1`) }
+    // 독송문 외우기·과 전체 경전에서 넣은 책갈피(한 줄·전체 경전). 전체 경전은 경전 과도 열리게 /full/ 로
+    if (b.lessonId && b.raw === RECITE_FULL_RAW) return { label: `${name} 전체 경전`, openLabel: '전체 경전 보기', open: () => nav(`/full/${b.lessonId}`) }
     if (b.lessonId && b.raw != null && b.raw >= RECITE_LINE_RAW) return { label: `${name} 외우기`, openLabel: '외우던 줄로', open: () => nav(`/recite/${b.lessonId}?line=${b.raw! - RECITE_LINE_RAW}`) }
     return { label: name, open: b.lessonId && b.raw != null ? () => nav(`/learn/scripture/${b.lessonId}?step=${b.raw}`) : undefined }
   }, [nav])
