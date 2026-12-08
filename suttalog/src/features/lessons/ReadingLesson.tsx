@@ -2,6 +2,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { speakPali } from '../../utils/pali-tts'
 import { closeBasicLesson, finishBasicLesson } from './basics'
+import BasicHeader from './BasicTools'
 import BasicLessonMissing from './BasicLessonMissing'
 import { READING_DATA } from './basics-data/reading'
 
@@ -17,10 +18,9 @@ export default function ReadingLesson() {
 
   return (
     <div className="min-h-screen pb-8" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
-      <div className="flex items-center gap-3 px-4 pt-4 pb-2">
-        <button onClick={() => closeBasicLesson(nav, 'reading', lessonId)} aria-label="레슨 닫기" className="text-xl w-11 h-11 -ml-2 flex items-center justify-center rounded-full shrink-0">✕</button>
-        <span className="text-sm font-semibold flex-1 truncate">{lesson.title}</span>
-      </div>
+      {/* 상단바 — 글씨 크기·책갈피(구절 전체: 빠알리어·번역을 구절마다 번갈아)·메모 */}
+      <BasicHeader kind="reading" id={lessonId} title={lesson.title} onClose={() => closeBasicLesson(nav, 'reading', lessonId)}
+        mark={{ pali: lesson.segments.map(g => g.pali).join('\n\n'), translation: lesson.segments.map(g => g.translation).join('\n\n') }} />
 
       <div className="px-5 pt-4 space-y-6">
         <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>📜 {lesson.source}</p>
@@ -29,7 +29,7 @@ export default function ReadingLesson() {
           <div key={i} className="space-y-3">
             {/* 빠알리 원문 */}
             <div className="rounded-2xl p-4" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-              <p lang="pi" className="pali-text text-lg font-semibold leading-relaxed" style={{ color: 'var(--color-primary)' }}>
+              <p lang="pi" className="pali-text font-semibold leading-relaxed" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize) * 1.15)' }}>
                 {seg.pali}
               </p>
               <button onClick={() => speak(seg.pali)}

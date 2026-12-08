@@ -6,6 +6,7 @@ import { library } from '../../utils/library'
 import MyStudy from './MyStudy'
 import { RECITE_FULL_RAW, RECITE_LINE_RAW } from '../recite/recite-lines'
 import { getLessonTitle, lessonNumber } from '../../utils/lessons-meta'
+import { basicOfMark } from '../lessons/basic-mark'
 import { hasRecording, setVoiceGender, speakPali, speakSequence, stopSpeech, ttsAvailable } from '../../utils/pali-tts'
 
 const tts: LibraryTts = {
@@ -20,6 +21,9 @@ const tts: LibraryTts = {
 export default function LibraryPage() {
   const nav = useNavigate()
   const sourceOf = useMemo(() => (b: { lessonId?: string; raw?: number }) => {
+    // 기초 다지기 레슨에서 넣은 책갈피(lessonId 'basic:종류/ID')
+    const basic = basicOfMark(b.lessonId)
+    if (basic) return { title: basic.title, label: `기초 다지기 · ${basic.title}`, open: () => nav(`/learn/${basic.kind}/${basic.id}`) }
     const name = b.lessonId ? `제${lessonNumber(b.lessonId)}과 ${getLessonTitle(b.lessonId)}` : '경전 책갈피'
     const title = b.lessonId ? getLessonTitle(b.lessonId) : undefined // PDF 파일 이름
     // 독송문 외우기·과 전체 경전에서 넣은 책갈피(한 줄·전체 경전). 전체 경전은 경전 과도 열리게 /full/ 로

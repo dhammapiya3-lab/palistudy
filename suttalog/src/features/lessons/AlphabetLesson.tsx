@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { preloadLetters, speakLetter, speakPali } from '../../utils/pali-tts'
 import { closeBasicLesson, finishBasicLesson } from './basics'
+import BasicHeader from './BasicTools'
 import BasicLessonMissing from './BasicLessonMissing'
 import { ALPHABET_DATA } from './basics-data/alphabet'
 
@@ -27,16 +28,14 @@ export default function AlphabetLesson() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
-      {/* 상단바 */}
-      <div className="flex items-center gap-3 px-4 pt-4 pb-2">
-        <button onClick={() => closeBasicLesson(nav, 'alphabet', lessonId)} aria-label="레슨 닫기" className="text-xl w-11 h-11 -ml-2 flex items-center justify-center rounded-full shrink-0">✕</button>
-        <div className="flex-1 h-2.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-border)' }}>
-          <div className="h-full rounded-full transition-all" style={{
-            width: phase === 'verse' ? '10%' : phase === 'letters' ? '40%' : `${40 + (quizIndex / Math.max(quizSteps.length, 1)) * 60}%`,
-            backgroundColor: 'var(--color-primary)',
-          }} />
-        </div>
-        <span className="text-xs max-w-[40%] truncate" style={{ color: 'var(--color-text-secondary)' }}>{lesson.title}</span>
+      {/* 상단바 — 글씨 크기·책갈피(게송)·메모 */}
+      <BasicHeader kind="alphabet" id={lessonId} title={lesson.title} onClose={() => closeBasicLesson(nav, 'alphabet', lessonId)}
+        mark={{ pali: lesson.verse, translation: lesson.translationKo }} />
+      <div className="h-2.5 mx-4 mb-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-border)' }}>
+        <div className="h-full rounded-full transition-all" style={{
+          width: phase === 'verse' ? '10%' : phase === 'letters' ? '40%' : `${40 + (quizIndex / Math.max(quizSteps.length, 1)) * 60}%`,
+          backgroundColor: 'var(--color-primary)',
+        }} />
       </div>
 
       {/* === 1단계: 경전 제시 + 발음 + 해석 === */}
@@ -51,7 +50,7 @@ export default function AlphabetLesson() {
 
           {/* 경전 원문 */}
           <div className="rounded-2xl p-5" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-            <p lang="pi" className="pali-text text-lg leading-relaxed whitespace-pre-line" style={{ color: 'var(--color-primary)' }}>
+            <p lang="pi" className="pali-text leading-relaxed whitespace-pre-line" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize) * 1.15)' }}>
               {lesson.verse}
             </p>
 

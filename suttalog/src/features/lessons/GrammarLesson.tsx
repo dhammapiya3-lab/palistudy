@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { speakPali } from '../../utils/pali-tts'
 import { closeBasicLesson, finishBasicLesson } from './basics'
+import BasicHeader from './BasicTools'
 import BasicLessonMissing from './BasicLessonMissing'
 import { GRAMMAR_DATA, type CheckQ } from './basics-data/grammar'
 
@@ -19,17 +20,15 @@ export default function GrammarLesson() {
 
   return (
     <div className="min-h-screen pb-8" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
-      {/* 상단바 */}
-      <div className="flex items-center gap-3 px-4 pt-4 pb-2">
-        <button onClick={() => closeBasicLesson(nav, 'grammar', lessonId)} aria-label="레슨 닫기" className="text-xl w-11 h-11 -ml-2 flex items-center justify-center rounded-full shrink-0">✕</button>
-        <span className="text-sm font-semibold flex-1">{lesson.title}</span>
-      </div>
+      {/* 상단바 — 글씨 크기·책갈피(예문)·메모 */}
+      <BasicHeader kind="grammar" id={lessonId} title={lesson.title} onClose={() => closeBasicLesson(nav, 'grammar', lessonId)}
+        mark={{ pali: lesson.verse, translation: lesson.verseKo }} />
 
       <div className="px-5 pt-4 space-y-5">
         {/* 경전 원문 */}
         <div className="rounded-2xl p-5" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
           <p className="text-xs mb-2" style={{ color: 'var(--color-text-secondary)' }}><span aria-hidden="true">📜 </span>{lesson.source}</p>
-          <p lang="pi" className="pali-text text-xl font-bold" style={{ color: 'var(--color-primary)' }}>{lesson.verse}</p>
+          <p lang="pi" className="pali-text font-bold" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize) * 1.25)' }}>{lesson.verse}</p>
           <p className="text-sm mt-2">{lesson.verseKo}</p>
           <button onClick={() => speak(lesson.verse)}
             className="mt-3 flex items-center gap-2 text-sm" style={{ color: 'var(--color-accent)' }}>

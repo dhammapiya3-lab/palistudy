@@ -6,6 +6,7 @@ import { getLessonTitle } from '../../utils/lessons-meta'
 import { buildSession, getDueSummary, recordAnswer, type ReviewItem } from '../../utils/word-review'
 import { isEasyMode, twoChoices } from '../../utils/easy-mode'
 import { fitWordSize } from '../../shared/fit-word'
+import ReviewTools from './ReviewTools'
 
 const C = {
   okBg: 'color-mix(in srgb, var(--color-accent) 12%, var(--color-surface))',
@@ -114,7 +115,7 @@ export default function WordReview() {
   const progressPct = Math.round((idx / queue.length) * 100)
 
   return (
-    <Screen onClose={close} title={`낱말 복습 ${idx + 1} / ${queue.length}`}>
+    <Screen onClose={close} title={`낱말 복습 ${idx + 1} / ${queue.length}`} right={<ReviewTools item={item} />}>
       <div className="h-1.5 mx-4 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-border-light)' }}
         role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100} aria-label="복습 진행">
         <div className="h-full rounded-full transition-all" style={{ width: `${progressPct}%`, background: 'var(--color-primary)' }} />
@@ -209,12 +210,13 @@ export default function WordReview() {
   )
 }
 
-function Screen({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+function Screen({ title, onClose, right, children }: { title: string; onClose: () => void; right?: ReactNode; children: ReactNode }) {
   return (
     <div className="min-h-dvh" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
       <div className="flex items-center gap-2 px-3 pt-3 pb-2 max-w-lg mx-auto">
         <button onClick={onClose} aria-label="복습 닫기" className="w-11 h-11 flex items-center justify-center rounded-full text-xl">✕</button>
-        <h1 className="text-sm font-semibold flex-1">{title}</h1>
+        <h1 className="text-sm font-semibold flex-1 min-w-0 truncate">{title}</h1>
+        {right}
       </div>
       {children}
     </div>

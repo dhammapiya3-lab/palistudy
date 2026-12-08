@@ -11,7 +11,9 @@ export default function MemoFab() {
   const { pathname } = useLocation()
   const hidden = useHideOnScroll()
   // 설정 화면은 오른쪽에 스위치가 줄지어 있어 버튼이 가리므로 숨김 (메모는 설정 안 '피드백 메모'로 열 수 있음)
-  if (pathname.startsWith('/learn/scripture/') || pathname === '/memos' || pathname === '/settings') return null
+  // 학습 화면(경전·기초 다지기)·독송문 외우기·전체 경전·낱말 복습은 머리줄에 메모 단추가 있어 숨김(2026-12-08)
+  if (pathname.startsWith('/learn/') || pathname.startsWith('/recite/') || pathname.startsWith('/full/') || pathname === '/review/words'
+    || pathname === '/memos' || pathname === '/settings') return null
   // 복습 안쪽 화면은 아래쪽에 큰 버튼이 있어 조금 올림 (빠알리 프라이머와 같은 규칙)
   const raised = pathname.startsWith('/review/')
   return (

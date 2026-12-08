@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { speakPali } from '../../utils/pali-tts'
 import { closeBasicLesson, finishBasicLesson } from './basics'
+import BasicHeader from './BasicTools'
 import BasicLessonMissing from './BasicLessonMissing'
 import { VOCAB_DATA } from './basics-data/vocab'
 import { fitWordSize } from '../../shared/fit-word'
@@ -24,15 +25,17 @@ export default function VocabLesson() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
-      {/* 상단바 */}
-      <div className="flex items-center gap-3 px-4 pt-4 pb-2">
-        <button onClick={() => closeBasicLesson(nav, 'vocab', lessonId)} aria-label="레슨 닫기" className="text-xl w-11 h-11 -ml-2 flex items-center justify-center rounded-full shrink-0">✕</button>
-        <div className="flex-1 h-2.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-border)' }}>
-          <div className="h-full rounded-full transition-all" style={{
-            width: phase === 'verse' ? '10%' : `${10 + (wordIndex / lesson.words.length) * 90}%`,
-            backgroundColor: 'var(--color-primary)',
-          }} />
-        </div>
+      {/* 상단바 — 글씨 크기·책갈피(구절, 낱말 카드에서는 그 낱말)·메모 */}
+      <BasicHeader kind="vocab" id={lessonId} title={lesson.title} onClose={() => closeBasicLesson(nav, 'vocab', lessonId)}
+        raw={phase === 'words' && word ? wordIndex + 1 : 0}
+        mark={phase === 'words' && word
+          ? { pali: word.pali, pronKo: word.pronKo, translation: word.grammar ? `${word.ko} · ${word.grammar}` : word.ko }
+          : { pali: lesson.sourceVerse, translation: lesson.sourceKo }} />
+      <div className="h-2.5 mx-4 mb-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-border)' }}>
+        <div className="h-full rounded-full transition-all" style={{
+          width: phase === 'verse' ? '10%' : `${10 + (wordIndex / lesson.words.length) * 90}%`,
+          backgroundColor: 'var(--color-primary)',
+        }} />
       </div>
 
       {/* 1단계: 경전 문맥 */}
@@ -45,7 +48,7 @@ export default function VocabLesson() {
 
           <div className="rounded-2xl p-5" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
             <p className="text-xs mb-2" style={{ color: 'var(--color-text-secondary)' }}>📜 {lesson.source}</p>
-            <p lang="pi" className="pali-text text-lg leading-relaxed whitespace-pre-line" style={{ color: 'var(--color-primary)' }}>
+            <p lang="pi" className="pali-text leading-relaxed whitespace-pre-line" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize) * 1.15)' }}>
               {lesson.sourceVerse}
             </p>
             <button onClick={() => speak(lesson.sourceVerse.replace(/\n/g, ' '))}
@@ -86,7 +89,7 @@ export default function VocabLesson() {
             {/* 빠알리 프라이머처럼: 큰 빠알리 낱말이나 옆의 🔊를 누르면 소리가 남 */}
             <button type="button" lang="pi" onClick={() => speak(word.pali)} aria-label={`${word.pali} 발음 듣기`}
               className="pali-text text-3xl font-bold cursor-pointer active:opacity-60 transition-opacity"
-              style={{ color: 'var(--color-primary)', fontSize: fitWordSize(`${word.pali}xx`, 'var(--text-3xl)') }}>
+              style={{ color: 'var(--color-primary)', fontSize: fitWordSize(`${word.pali}xx`, 'calc(var(--pali-fontsize) * 1.9)') }}>
               {word.pali} <span className="text-base align-middle opacity-60" aria-hidden="true">🔊</span>
             </button>
 

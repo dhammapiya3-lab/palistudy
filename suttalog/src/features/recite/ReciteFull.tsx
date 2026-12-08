@@ -1,10 +1,11 @@
 // 독송문 전체 경전 보기 — 구절마다 빠알리어 → 🔊 듣기 → 한글 번역. 길면 쪽으로 나눠 봄.
-// 전체 복사, PDF로 저장(인쇄 창), 전체를 내 서재에 책갈피.
+// 전체 복사, PDF로 저장(인쇄 창), 글씨 크기·전체 책갈피·메모.
 import { useEffect, useState } from 'react'
 import { speakPali, stopSpeech, ttsAvailable } from '../../utils/pali-tts'
 import { fullText, RECITE_FULL_RAW, type Line } from './recite-lines'
 import { useReciteMark } from './recite-mark'
 import { MarkButton } from './ReciteFrame'
+import ReciteTools from './ReciteTools'
 import { printWithTitle } from '../../shared/print-title'
 
 const PAGE = 6 // 한 쪽에 구절 몇 개
@@ -64,7 +65,9 @@ export default function ReciteFull({ lessonId, title, source, units, onBack, onC
       <div className="no-print flex flex-wrap gap-2 mt-4">
         <button onClick={copy} className="px-3 py-2 rounded-xl text-sm font-semibold" style={btn}>📋 전체 복사</button>
         <button onClick={() => printWithTitle(title)} className="px-3 py-2 rounded-xl text-sm font-semibold" style={btn}>📄 PDF로 저장</button>
-        <MarkButton marked={marked} onClick={mark} label="전체 책갈피" />
+        {/* 글씨 크기 · 전체 책갈피 · 메모 (2026-12-08: 다른 학습 화면과 같게) */}
+        <ReciteTools memoPage={`${title} 전체 경전`} memoStepId={`${lessonId}/full`} pali=""
+          mark={<MarkButton marked={marked} onClick={mark} label="전체 책갈피" />} />
       </div>
       <p className="no-print text-xs mt-2" style={{ color: 'var(--color-text-tertiary)' }}>
         PDF로 저장: 인쇄 창이 열리면 프린터를 ‘PDF로 저장’으로 고르세요.
