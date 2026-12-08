@@ -10,6 +10,6 @@
 | 스킬 | 언제 쓰나 | 스킬 고친 날 | 상태 |
 |---|---|---|---|
 | [palistudy-pronunciation](palistudy-pronunciation/SKILL.md) | palistudy 앱의 빠알리어 발음 목소리 규칙(텔루구어 TTS)을 고치거나, 빠알리 글을 바꾼 뒤 발음 mp3 녹음을 새로 만들어 사이트에 올릴 때 사용. | 2026-12-07 | ✅ |
-| [palistudy-sutta-content](palistudy-sutta-content/SKILL.md) | palistudy(빠알리 프라이머·경전으로 배우기)의 경전 구절·낱말 카드·한글 발음·문법 설명을 새로 넣거나 고치거나 검수할 때 사용. 정해 둔 원문·용어·표기 원칙과 원문 대조 검사 도구 포함. | 2026-12-07 | ✅ |
+| [palistudy-sutta-content](palistudy-sutta-content/SKILL.md) | palistudy(빠알리 프라이머·경전으로 배우기)의 경전 구절·낱말 카드·한글 발음·문법 설명을 새로 넣거나 고치거나 검수할 때 사용. 정해 둔 원문·용어·표기 원칙과 원문 대조 검사 도구 포함. | 2026-12-08 | ✅ |
 | [palistudy-work-routine](palistudy-work-routine/SKILL.md) | palistudy(빠알리 프라이머·경전으로 배우기) 저장소에서 기능을 고치거나 화면을 바꾸고 사이트에 올릴 때 사용. 받기·공용 코드·빌드·화면 확인·배포·사용자 안내 순서. | 2026-12-08 | ✅ |
 | [pwa-home-screen-install](pwa-home-screen-install/SKILL.md) | palistudy·법보시 도서관·그림책 사이트 등에 '홈 화면에 추가'(앱처럼 설치) 안내 창·설정 칸을 만들거나 고치거나, 휴대폰에서 설치가 안 된다는 문의를 풀 때 사용. | 2026-12-07 | ✅ |
