@@ -124,13 +124,6 @@ export default function LessonComplete() {
             {lid ? '모든 레슨을 마쳤습니다 · 학습맵 보기' : '학습맵 보기'}
           </button>
         )}
-        {lid && (
-          <button onClick={() => nav(`/full/${lid}`)}
-            className="w-full py-3.5 rounded-xl font-bold active:scale-[0.97] transition-transform"
-            style={{ border: '1.5px solid var(--color-border)', color: 'var(--color-text)', backgroundColor: 'var(--color-surface)' }}>
-            📜 전체 경전 보기 <span className="block text-xs font-normal mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>한꺼번에 읽기 · 전체 복사 · PDF로 저장 · 책갈피</span>
-          </button>
-        )}
         <button
           onClick={() => nav('/')}
           className="w-full py-3 text-sm font-medium"

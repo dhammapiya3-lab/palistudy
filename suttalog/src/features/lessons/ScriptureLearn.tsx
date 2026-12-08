@@ -6,7 +6,10 @@ import FontSizeQuick from '../../shared/FontSizeQuick'
 import { soundOff, speakPali, speakSequence, stopSpeech, ttsAvailable } from '../../utils/pali-tts'
 import { pageIdOf, relocateLessonMemos, type StepSnapshot } from '../../utils/memo'
 import { setMemoContext, stepLabel as memoStepLabel, type Memo as CloudMemo } from '../../utils/memo-cloud'
-import { canonicalLessonId, getLessonTitle } from '../../utils/lessons-meta'
+import { canonicalLessonId, getLessonTitle, LESSON_META } from '../../utils/lessons-meta'
+import Frame from '../recite/ReciteFrame'
+import ReciteFull from '../recite/ReciteFull'
+import { buildFull } from '../recite/recite-lines'
 import { localDateStr } from '../../utils/local-date'
 import { PEEK_STEPS, setLessonPos } from '../../utils/lesson-progress'
 import { library } from '../../utils/library'
@@ -352,6 +355,8 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   const [contextOpen, setContextOpen] = useState(false)
   const [showTOC, setShowTOC] = useState(false)
   const [showMemo, setShowMemo] = useState(false)
+  // 과 마지막 단계 다음: 전체 경전 보기(독송문 외우기 끝과 같은 화면) → '마치기'로 과 완료 화면
+  const [showFull, setShowFull] = useState(false)
   // '보기를 하나 고른 뒤 확인을…' 안내는 처음 몇 번만 (option-layout.ts)
   const [hintOn, setHintOn] = useState(shouldShowQuizHint)
 
@@ -570,7 +575,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
 
   // 다음 단계로 — 마디가 바뀌면 마디 마침 화면, 소단원이 끝나면 알림
   const advanceFrom = (i: number) => {
-    if (i + 1 >= entries.length) { finishLesson(); return }
+    if (i + 1 >= entries.length) { setShowFull(true); window.scrollTo(0, 0); return }
     const next = i + 1
     let sectionDone: string | null = null
     if (entries.length > 40 && entries[next].step.type === 'intro') {
@@ -914,7 +919,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     isQuizType && !showResult ? { label: '확인', onClick: handleCheckQuiz, disabled: selected === null }
     : isArrange && !showResult ? { label: '확인', onClick: handleCheckArrange, disabled: arrangeOrder.length < (isArrange ? step.blocks.length : 0) }
     : isWriting && !writingChecked ? { label: '정답 확인', onClick: handleRevealWriting, disabled: false }
-    : { label: !virtual && stepIdx + 1 >= entries.length ? '완료 🪷' : '다음 →', onClick: handleNext, disabled: false }
+    : { label: !virtual && stepIdx + 1 >= entries.length ? '📜 전체 경전 보기 →' : '다음 →', onClick: handleNext, disabled: false }
   const showSkip = (isQuizType || isArrange) ? !showResult : isWriting ? !writingChecked : false
   // 책갈피가 있는 단계(낱말 카드·구절·따라 읽기)는 책갈피 옆에, 그 밖의 단계는 머리줄에 메모 단추
   const hasMark = (step.type === 'teach' && !vItem) || step.type === 'verse' || step.type === 'speak'
@@ -924,6 +929,16 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     : primaryAction.disabled && isQuizType ? '보기를 하나 고른 뒤 확인을 눌러 주세요'
     : primaryAction.disabled && isArrange ? '블록을 모두 놓은 뒤 확인을 눌러 주세요'
     : ''
+
+  if (showFull) {
+    const meta = LESSON_META[lid]
+    return (
+      <Frame title={`${meta?.icon ?? '📜'} ${getLessonTitle(lid)} 전체 경전`} onClose={finishLesson}>
+        <ReciteFull lessonId={lid} title={getLessonTitle(lid)} source={meta?.source ?? ''} units={buildFull(rawSteps)}
+          backLabel="← 마지막 단계로" onBack={() => { stopSpeech(); setShowFull(false) }} onClose={finishLesson} />
+      </Frame>
+    )
+  }
 
   return (
     <div className="min-h-dvh flex flex-col" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>

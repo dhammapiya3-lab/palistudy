@@ -9,6 +9,7 @@ import Frame, { MarkButton, ReciteInvalid } from './ReciteFrame'
 import { STAGES, usePickOptions } from './recite-pick'
 import ReciteFull from './ReciteFull'
 import ReciteTools from './ReciteTools'
+import ScrubBar from '../../components/ScrubBar'
 import { useReciteMark } from './recite-mark'
 import { LESSON_META, canonicalLessonId, isReciteLesson } from '../../utils/lessons-meta'
 
@@ -40,7 +41,6 @@ export default function Recite() {
   const mark = useReciteMark(lid, RECITE_LINE_RAW + lineIdx)
   const words = useMemo(() => line ? lineWords(line.pali) : [], [line])
   const options = usePickOptions(lines, stage, picked, words)
-
 
   const close = () => {
     stopSpeech()
@@ -107,9 +107,9 @@ export default function Recite() {
           <span>{lineIdx + 1} / {lines.length}줄</span>
           <span>{STAGES[stage].label} ({stage + 1}/4)</span>
         </div>
-        <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-border-light)' }} aria-hidden="true">
-          <div className="h-full rounded-full" style={{ width: `${((lineIdx * 4 + stage + (lineDone ? 1 : 0)) / (lines.length * 4)) * 100}%`, background: 'var(--color-primary)' }} />
-        </div>
+        {/* 진도 막대 — 누르거나 끌어서 원하는 줄로 이동(경전 공부 화면과 같은 막대) */}
+        <ScrubBar total={lines.length} current={lineIdx} onSeek={goLine} fillColor="var(--color-primary)"
+          getLabel={i => `${i + 1}줄 · ${lines[i].pali.split(/\s+/).slice(0, 3).join(' ')}…`} />
 
         {/* 단계 고르기 */}
         <div className="grid grid-cols-4 gap-1.5 mt-3" role="tablist" aria-label="외우기 단계">

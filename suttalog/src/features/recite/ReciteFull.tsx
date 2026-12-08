@@ -5,6 +5,7 @@ import { speakPali, stopSpeech, ttsAvailable } from '../../utils/pali-tts'
 import { fullText, RECITE_FULL_RAW, type Line } from './recite-lines'
 import { useReciteMark } from './recite-mark'
 import { MarkButton } from './ReciteFrame'
+import { printWithTitle } from '../../shared/print-title'
 
 const PAGE = 6 // 한 쪽에 구절 몇 개
 // 인쇄(PDF)할 때는 단추를 숨기고 모든 쪽을 한꺼번에 찍음.
@@ -62,7 +63,7 @@ export default function ReciteFull({ lessonId, title, source, units, onBack, onC
 
       <div className="no-print flex flex-wrap gap-2 mt-4">
         <button onClick={copy} className="px-3 py-2 rounded-xl text-sm font-semibold" style={btn}>📋 전체 복사</button>
-        <button onClick={() => window.print()} className="px-3 py-2 rounded-xl text-sm font-semibold" style={btn}>📄 PDF로 저장</button>
+        <button onClick={() => printWithTitle(title)} className="px-3 py-2 rounded-xl text-sm font-semibold" style={btn}>📄 PDF로 저장</button>
         <MarkButton marked={marked} onClick={mark} label="전체 책갈피" />
       </div>
       <p className="no-print text-xs mt-2" style={{ color: 'var(--color-text-tertiary)' }}>

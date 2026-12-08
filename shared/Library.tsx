@@ -1,6 +1,7 @@
 // 내 서재 화면 — 책갈피한 구절과 직접 붙여넣은 빠알리어 글을 모아 보고, 발음을 들음
 // 두 앱(경전으로 배우기·빠알리 프라이머)이 함께 씀 — 앱마다 다른 것(저장소·소리·출처 이름)은 props로 받음
 import LongText, { isLongText } from './LongText'
+import { useLibraryExport } from './LibraryExport'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toHangul } from './pali-hangul'
 import type { Bookmark, LibraryStore } from './library-store'
@@ -23,8 +24,8 @@ export type LibraryTts = {
 export type LibraryProps = {
   store: LibraryStore
   tts: LibraryTts
-  /** 책갈피의 출처 이름(예: '제5과 자애경')과, 그 자리로 돌아가는 함수 */
-  sourceOf: (b: Bookmark) => { label: string; open?: () => void; openLabel?: string }
+  /** 책갈피의 출처 이름(예: '제5과 자애경')과, 그 자리로 돌아가는 함수. title: 경전 이름(PDF 파일 이름에 씀) */
+  sourceOf: (b: Bookmark) => { label: string; open?: () => void; openLabel?: string; title?: string }
   /** '경전 책갈피'처럼 공부 화면 책갈피를 부르는 이름 */
   lessonTabLabel: string
   /** 책갈피 단추가 있는 곳 (빈 서재 안내에 씀) */
@@ -56,6 +57,16 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
   const [playing, setPlaying] = useState<string | null>(null)   // 이어 듣기 중인 항목 id
   const [undo, setUndo] = useState<Bookmark | null>(null)
   const canSpeak = tts.available()
+  // 복사·PDF로 저장 — 출처 이름과 PDF 파일 이름(경전 이름; 여러 경전이 섞이면 '내 서재')
+  const ex = useLibraryExport()
+  const itemOf = (b: Bookmark) => ({ b, pron: pronOf(b), source: b.kind === 'lesson' ? sourceOf(b).label : '내가 넣은 글' })
+  const titleOf = (list: Bookmark[]) => {
+    const ts = new Set(list.map(b => b.kind === 'lesson' ? (sourceOf(b).title || sourceOf(b).label)
+      : list.length === 1 ? b.pali.split(/\s+/).slice(0, 3).join(' ') : '내가 넣은 글'))
+    return ts.size === 1 ? [...ts][0] : '내 서재'
+  }
+  const copyOf = (list: Bookmark[]) => ex.copy(list.map(itemOf))
+  const printOf = (list: Bookmark[]) => ex.print(list.map(itemOf), titleOf(list))
   // 내 서재 안에서만 쓰는 목소리 — 나가면 앱 전체 설정(설정 화면의 '발음 목소리')으로 돌아감
   const [gender, setGenderState] = useState<VoiceGender>(readLibraryVoice)
   useEffect(() => {
@@ -162,6 +173,16 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
               {playing ? '■ 이어 듣기 멈춤' : `🎧 ${shown.length}개 이어 듣기`}
             </button>
           )}
+          {shown.length > 0 && (
+            <div className="flex gap-2 mb-3">
+              <button onClick={() => copyOf(shown)} className="flex-1 py-2 rounded-xl text-sm font-semibold" style={{ ...box, color: 'var(--color-text)' }}>
+                📋 {shown.length > 1 ? `${shown.length}개 전체 복사` : '전체 복사'}
+              </button>
+              <button onClick={() => printOf(shown)} className="flex-1 py-2 rounded-xl text-sm font-semibold" style={{ ...box, color: 'var(--color-text)' }}>
+                📄 PDF로 저장
+              </button>
+            </div>
+          )}
         </>
       )}
 
@@ -181,7 +202,7 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
         {(expanded || query || playing ? shown : shown.slice(0, 1)).map(b => (
           <ItemCard key={b.id} b={b} store={store} tts={tts} canSpeak={canSpeak} active={playing === b.id} gender={gender}
             source={b.kind === 'lesson' ? sourceOf(b) : null}
-            onRemove={() => remove(b.id)} />
+            onRemove={() => remove(b.id)} onCopy={() => copyOf([b])} onPrint={() => printOf([b])} />
         ))}
       </ul>
 
@@ -193,6 +214,13 @@ export default function Library({ store, tts, sourceOf, lessonTabLabel, bookmark
         </button>
       )}
 
+      {ex.portal}
+      {ex.msg && (
+        <div role="status" className="fixed left-1/2 z-50 px-4 py-2.5 rounded-full text-sm shadow-lg"
+          style={{ bottom: 132, transform: 'translateX(-50%)', backgroundColor: 'var(--color-text)', color: 'var(--color-surface)', maxWidth: '92vw' }}>
+          {ex.msg}
+        </div>
+      )}
       {undo && (
         <div role="status" className="fixed left-1/2 z-50 px-4 py-2.5 rounded-full text-sm shadow-lg flex items-center gap-3"
           style={{ bottom: 84, transform: 'translateX(-50%)', backgroundColor: 'var(--color-text)', color: 'var(--color-surface)', maxWidth: '92vw' }}>
@@ -264,9 +292,10 @@ function AddBox({ store, tts, onClose, canSpeak }: { store: LibraryStore; tts: L
   )
 }
 
-function ItemCard({ b, store, tts, canSpeak, active, gender, source, onRemove }: {
+function ItemCard({ b, store, tts, canSpeak, active, gender, source, onRemove, onCopy, onPrint }: {
   b: Bookmark; store: LibraryStore; tts: LibraryTts; canSpeak: boolean; active: boolean; gender: VoiceGender
   source: { label: string; open?: () => void; openLabel?: string } | null; onRemove: () => void
+  onCopy: () => void; onPrint: () => void
 }) {
   const onOpen = source?.open
   const [open, setOpen] = useState<'none' | 'lines' | 'words' | 'edit'>('none')
@@ -310,6 +339,8 @@ function ItemCard({ b, store, tts, canSpeak, active, gender, source, onRemove }:
         {canSpeak && lines.length > 1 && <button className="py-1" onClick={() => toggle('lines')} aria-expanded={open === 'lines'}>한 줄씩 듣기</button>}
         {canSpeak && !long && words.length > 1 && <button className="py-1" onClick={() => toggle('words')} aria-expanded={open === 'words'}>낱말씩 듣기</button>}
         {onOpen && <button className="py-1" onClick={onOpen}>{source?.openLabel ?? '공부하던 자리로'} →</button>}
+        <button className="py-1" onClick={onCopy}>복사</button>
+        <button className="py-1" onClick={onPrint}>PDF</button>
         <button className="py-1" onClick={() => toggle('edit')} aria-expanded={open === 'edit'} style={{ color: 'var(--color-text-secondary)' }}>
           {b.kind === 'mine' ? '고치기' : '메모'}
         </button>
