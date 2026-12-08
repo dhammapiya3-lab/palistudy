@@ -32,7 +32,8 @@ interface LearnHeaderProps {
 }
 
 // 머리 줄 아이콘 버튼 — 손가락으로 누르기 쉬운 44px
-const iconBtn = 'w-11 h-11 flex items-center justify-center rounded-full active:scale-90 transition-transform shrink-0'
+// 머리줄이 좁으면(글자 크게·단추 많을 때) 단추 폭이 28px까지 줄어 단계 수 글자와 겹치지 않게 함
+const iconBtn = 'w-11 min-w-7 h-11 flex items-center justify-center rounded-full active:scale-90 transition-transform shrink'
 
 export default function LearnHeader({
   onClose,
@@ -57,7 +58,7 @@ export default function LearnHeader({
   if (pos < 0) pos = Math.max(0, vis.findIndex(i => i > stepIdx) - 1)
   return (
     <div className="shrink-0 px-2 pt-2 pb-1 min-w-0">
-      <div className="flex items-center gap-1 min-w-0" style={HEADER_ZOOM_STYLE}>
+      <div className="flex items-center gap-0.5 min-w-0" style={HEADER_ZOOM_STYLE}>
         {/* 닫기 */}
         <button
           onClick={onClose}
@@ -69,7 +70,8 @@ export default function LearnHeader({
         </button>
 
         {/* 진도 막대 + 단계 수 */}
-        <div className="flex-1 min-w-0 flex items-center gap-2 px-1">
+        {/* min-w-min: 막대는 줄어도 '20/31' 글자 폭만큼은 늘 남김 — 옆 단추와 겹침 방지 */}
+        <div className="flex-1 min-w-min flex items-center gap-1.5 px-0.5">
           <div className="flex-1 min-w-0">
             <ScrubBar
               total={vis.length}
@@ -153,7 +155,7 @@ export default function LearnHeader({
 
         {/* 연꽃잎 (남은 기회) — 아이콘 하나 + 숫자 */}
         {!hideHearts && <div
-          className={`flex items-center gap-0.5 shrink-0 pr-2 pl-1 ${heartShakeIdx !== null ? 'heart-shake' : ''}`}
+          className={`flex items-center gap-0.5 shrink-0 pr-1 pl-0.5 ${heartShakeIdx !== null ? 'heart-shake' : ''}`}
           role="img"
           aria-label={`연꽃잎 ${hearts}개 남음 (5개 중)`}
           title={`연꽃잎 ${hearts}/5`}
