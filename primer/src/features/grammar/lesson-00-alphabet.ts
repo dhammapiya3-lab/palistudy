@@ -328,7 +328,7 @@ export const LESSON_00: StepWithoutId[] = [
     pronKo: '나모- 땃사 바가와또- 아라하또- 삼마-삼붓닷사',
     translation:
       '저 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.',
-    highlight: ['Namo', 'bhagavato', 'arahato', 'sammāsambuddhassa'],
+    highlight: ['Namo', 'tassa', 'bhagavato', 'arahato', 'sammāsambuddhassa'],
     note:
       '예경문(vandanā). 삼귀의 앞에 3번 읊습니다.\n' +
       '• Namo — 경배, 예경 (불변화사처럼 쓰임; 대상은 여격)\n' +
