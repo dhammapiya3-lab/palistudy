@@ -356,7 +356,8 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   const [showTOC, setShowTOC] = useState(false)
   const [showMemo, setShowMemo] = useState(false)
   // 과 마지막 단계 다음: 전체 경전 보기(독송문 외우기 끝과 같은 화면) → '마치기'로 과 완료 화면
-  const [showFull, setShowFull] = useState(false)
+  // 'toc'은 단계 목차에서 중간에 연 경우 — 닫으면 과를 마치지 않고 공부하던 단계로 돌아감
+  const [showFull, setShowFull] = useState<false | 'end' | 'toc'>(false)
   // '보기를 하나 고른 뒤 확인을…' 안내는 처음 몇 번만 (option-layout.ts)
   const [hintOn, setHintOn] = useState(shouldShowQuizHint)
 
@@ -575,7 +576,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
 
   // 다음 단계로 — 마디가 바뀌면 마디 마침 화면, 소단원이 끝나면 알림
   const advanceFrom = (i: number) => {
-    if (i + 1 >= entries.length) { setShowFull(true); window.scrollTo(0, 0); return }
+    if (i + 1 >= entries.length) { setShowFull('end'); window.scrollTo(0, 0); return }
     const next = i + 1
     let sectionDone: string | null = null
     if (entries.length > 40 && entries[next].step.type === 'intro') {
@@ -932,10 +933,14 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
 
   if (showFull) {
     const meta = LESSON_META[lid]
+    const fromToc = showFull === 'toc'
+    const backToStep = () => { stopSpeech(); setShowFull(false); window.scrollTo(0, 0) }
     return (
-      <Frame title={`${meta?.icon ?? '📜'} ${getLessonTitle(lid)} 전체 경전`} onClose={finishLesson}>
+      <Frame title={`${meta?.icon ?? '📜'} ${getLessonTitle(lid)} 전체 경전`} onClose={fromToc ? backToStep : finishLesson}>
         <ReciteFull lessonId={lid} title={getLessonTitle(lid)} source={meta?.source ?? ''} units={buildFull(rawSteps)}
-          backLabel="← 마지막 단계로" onBack={() => { stopSpeech(); setShowFull(false) }} onClose={finishLesson} />
+          backLabel={fromToc ? '← 돌아가기' : '← 마지막 단계로'} onBack={backToStep}
+          closeLabel={fromToc ? '📖 공부 이어 하기' : undefined}
+          onClose={fromToc ? backToStep : finishLesson} />
       </Frame>
     )
   }
@@ -1021,6 +1026,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
           sections={sections}
           current={stepIdx}
           onPick={i => { goToStep(i); setShowTOC(false) }}
+          onFull={() => { stopSpeech(); setShowTOC(false); setShowFull('toc'); window.scrollTo(0, 0) }}
           onClose={() => setShowTOC(false)}
         />
       )}
@@ -1380,11 +1386,12 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
 
 // ───────────────────────── 단계 목차 ─────────────────────────
 
-function StepTOC({ entries, sections, current, onPick, onClose }: {
+function StepTOC({ entries, sections, current, onPick, onFull, onClose }: {
   entries: Entry[]
   sections: { start: number; end: number; title: string }[]
   current: number
   onPick: (i: number) => void
+  onFull: () => void
   onClose: () => void
 }) {
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -1473,6 +1480,15 @@ function StepTOC({ entries, sections, current, onPick, onClose }: {
               </div>
             )
           })}
+          {/* 목차 맨 끝: 마지막 단계 다음에 나오는 전체 경전 읽기 — 언제든 바로 열 수 있게 */}
+          <button onClick={onFull}
+            className="w-full flex items-center gap-3 px-3 py-2.5 mt-1 rounded-xl text-left transition-all duration-200 active:scale-[0.98]"
+            style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border-light)' }}>
+            <span className="text-sm shrink-0" aria-hidden="true">📜</span>
+            <span className="text-xs font-bold truncate flex-1" style={{ color: 'var(--color-text)' }}>
+              {entries.length + 1}. 전체 경전 읽기
+            </span>
+          </button>
         </div>
       </div>
     </div>

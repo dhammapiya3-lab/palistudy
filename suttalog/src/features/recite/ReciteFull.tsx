@@ -16,9 +16,9 @@ const PRINT_CSS = `.print-only{display:none}
 html,body,#root,#root *{min-height:0!important}.print-tight{padding-bottom:0!important;margin-bottom:0!important}
 .print-only>li:last-child{padding-bottom:0!important}}`
 
-type Props = { lessonId: string; title: string; source: string; units: Line[]; onBack: () => void; onClose: () => void; backLabel?: string }
+type Props = { lessonId: string; title: string; source: string; units: Line[]; onBack: () => void; onClose: () => void; backLabel?: string; closeLabel?: string }
 
-export default function ReciteFull({ lessonId, title, source, units, onBack, onClose, backLabel = '← 외우기로' }: Props) {
+export default function ReciteFull({ lessonId, title, source, units, onBack, onClose, backLabel = '← 외우기로', closeLabel = '🪷 마치기' }: Props) {
   const [page, setPage] = useState(0)
   const [msg, setMsg] = useState('')
   const canSpeak = ttsAvailable()
@@ -89,7 +89,7 @@ export default function ReciteFull({ lessonId, title, source, units, onBack, onC
           {page < pages - 1 ? (
             <button onClick={() => setPage(page + 1)} className="flex-1 py-3.5 rounded-xl text-white font-bold" style={{ background: 'var(--color-primary-gradient)' }}>다음 쪽 →</button>
           ) : (
-            <button onClick={onClose} className="flex-1 py-3.5 rounded-xl text-white font-bold" style={{ background: 'var(--color-primary-gradient)' }}>🪷 마치기</button>
+            <button onClick={onClose} className="flex-1 py-3.5 rounded-xl text-white font-bold" style={{ background: 'var(--color-primary-gradient)' }}>{closeLabel}</button>
           )}
         </div>
       </div>
