@@ -26,10 +26,10 @@ export default function TOCSheet({
       onClick={onClose}
       onKeyDown={e => { if (e.key === 'Escape') onClose() }}
       role="dialog" aria-modal="true" aria-label="단계 목차">
-      <div className="w-full max-w-lg rounded-3xl overflow-hidden animate-fadeIn shadow-lg"
+      <div className="w-full max-w-lg rounded-3xl overflow-hidden animate-fadeIn shadow-lg flex flex-col"
         style={{ backgroundColor: 'var(--color-bg)', maxHeight: '70vh' }}
         onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-5 pt-5 pb-3">
+        <div className="flex items-center justify-between px-5 pt-5 pb-3 shrink-0">
           <h3 className="text-base font-bold">단계 목차</h3>
           <button onClick={onClose} autoFocus
             className="w-11 h-11 flex items-center justify-center rounded-full shrink-0
@@ -37,7 +37,7 @@ export default function TOCSheet({
             style={{ color: 'var(--color-text-secondary)' }}
             aria-label="목차 닫기">✕</button>
         </div>
-        <div className="overflow-y-auto px-3 pb-4" style={{ maxHeight: 'calc(70vh - 68px)' }}>
+        <div className="overflow-y-auto px-3 pb-4 flex-1 min-h-0">
           {STEPS.map((s, i) => {
             const label = stepLabel(s, i)
             const isCur = i === stepIdx

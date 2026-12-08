@@ -1450,16 +1450,16 @@ function StepTOC({ entries, sections, current, onPick, onFull, onClose }: {
     <div className="fixed inset-0 z-50 flex items-start justify-center px-3"
       style={{ backgroundColor: 'rgba(0,0,0,0.4)', paddingTop: 'calc(env(safe-area-inset-top, 0px) + 56px)' }} onClick={onClose}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="toc-title"
-        className="w-full max-w-lg rounded-3xl overflow-hidden animate-fadeIn shadow-lg"
+        className="w-full max-w-lg rounded-3xl overflow-hidden animate-fadeIn shadow-lg flex flex-col"
         style={{ backgroundColor: 'var(--color-bg)', maxHeight: '75vh' }}
         onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-5 pt-4 pb-2">
+        <div className="flex items-center justify-between px-5 pt-4 pb-2 shrink-0">
           <h3 id="toc-title" className="text-base font-bold">단계 목차 <span className="text-xs font-normal" style={{ color: 'var(--color-text-tertiary)' }}>{current + 1} / {entries.length}</span></h3>
           <button ref={closeRef} onClick={onClose} aria-label="목차 닫기"
             className="w-11 h-11 flex items-center justify-center rounded-full active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}>✕</button>
         </div>
-        <div className="overflow-y-auto px-3" style={{ maxHeight: 'calc(75vh - 64px)', paddingBottom: '16px' }}>
+        <div className="overflow-y-auto px-3 flex-1 min-h-0" style={{ paddingBottom: '16px' }}>
           {!grouped && entries.map((_, i) => item(i))}
           {grouped && sections.map((sec, si) => {
             const isOpen = open.has(si)
