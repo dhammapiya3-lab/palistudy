@@ -7,9 +7,12 @@ import { useReciteMark } from './recite-mark'
 import { MarkButton } from './ReciteFrame'
 
 const PAGE = 6 // 한 쪽에 구절 몇 개
-// 인쇄(PDF)할 때는 단추를 숨기고 모든 쪽을 한꺼번에 찍음
+// 인쇄(PDF)할 때는 단추를 숨기고 모든 쪽을 한꺼번에 찍음.
+// 화면용 '화면 높이 채우기'·아래 여백(pb-36)을 없애 맨 뒤 빈 면이 생기지 않게 함
 const PRINT_CSS = `.print-only{display:none}
-@media print{.no-print{display:none!important}.print-only{display:block!important}body{background:#fff!important}}`
+@media print{.no-print{display:none!important}.print-only{display:block!important}body{background:#fff!important}
+html,body,#root,#root *{min-height:0!important}.print-tight{padding-bottom:0!important;margin-bottom:0!important}
+.print-only>li:last-child{padding-bottom:0!important}}`
 
 type Props = { lessonId: string; title: string; source: string; units: Line[]; onBack: () => void; onClose: () => void }
 
@@ -52,7 +55,7 @@ export default function ReciteFull({ lessonId, title, source, units, onBack, onC
   const btn = { border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)', color: 'var(--color-text)' }
 
   return (
-    <div className="px-5 pb-36 max-w-lg mx-auto">
+    <div className="print-tight px-5 pb-36 max-w-lg mx-auto">
       <style>{PRINT_CSS}</style>
       <h2 className="text-xl font-bold mt-1">📜 {title} 전체</h2>
       <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>{source}</p>

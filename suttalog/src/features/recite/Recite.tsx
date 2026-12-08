@@ -8,6 +8,7 @@ import { bare, buildFull, buildLines, lineWords, RECITE_LINE_RAW, type Line } fr
 import Frame, { MarkButton, ReciteInvalid } from './ReciteFrame'
 import { STAGES, usePickOptions } from './recite-pick'
 import ReciteFull from './ReciteFull'
+import ReciteTools from './ReciteTools'
 import { useReciteMark } from './recite-mark'
 import { LESSON_META, canonicalLessonId, isReciteLesson } from '../../utils/lessons-meta'
 
@@ -97,9 +98,11 @@ export default function Recite() {
 
   const markBtn = <MarkButton marked={mark.marked} onClick={() => mark.toggle({ pali: line.pali, pronKo: line.pronKo || undefined, translation: line.ko })} />
   return (
-    <Frame title={`${meta.icon} ${meta.title} 외우기`} onClose={close} right={markBtn}>
+    <Frame title={`${meta.icon} ${meta.title} 외우기`} onClose={close}
+      right={<ReciteTools mark={markBtn} memoPage={`독송문 외우기: ${meta.title} · ${lineIdx + 1}번째 줄`} memoStepId={`/recite/${lid}?line=${lineIdx}`} pali={line.pali} />}>
       {/* 줄 진행 */}
       <div className="px-4 max-w-lg mx-auto">
+        <p className="text-sm font-semibold truncate mb-1">{meta.icon} {meta.title}</p>
         <div className="flex items-center justify-between text-xs mb-1.5" style={{ color: 'var(--color-text-secondary)' }}>
           <span>{lineIdx + 1} / {lines.length}줄</span>
           <span>{STAGES[stage].label} ({stage + 1}/4)</span>
@@ -128,7 +131,7 @@ export default function Recite() {
         <p className="text-xs mb-3" style={{ color: 'var(--color-text-secondary)' }}>{STAGES[stage].tip}</p>
 
         <div className="rounded-2xl p-5" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-          <p lang="pi" className="pali-text text-xl font-semibold leading-loose" style={{ color: 'var(--color-text)' }}>
+          <p lang="pi" className="pali-text font-semibold leading-loose" style={{ color: 'var(--color-text)', fontSize: 'var(--pali-fontsize, 1.25rem)' }}>
             {words.map(renderWord)}
           </p>
           {stage === 0 && line.pronKo && <p className="text-sm mt-2" style={{ color: 'var(--color-text-secondary)' }}>[{line.pronKo}]</p>}
