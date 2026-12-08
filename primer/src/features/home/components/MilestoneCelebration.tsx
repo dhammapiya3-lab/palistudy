@@ -7,18 +7,19 @@ import { speakPali, stopPali } from '../../../utils/pali-tts'
 export function MilestoneCelebration({ m, onClose }: { m: Milestone; onClose: () => void }) {
   const btnRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    btnRef.current?.focus()
+    btnRef.current?.focus({ preventScroll: true }) // 창이 길어도 맨 위부터 보이게
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
     return () => { window.removeEventListener('keydown', onKey); stopPali() }
   }, [onClose])
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-4"
+    // 글자를 크게 해도 잘리지 않게: 창 높이를 화면 안으로 묶고, 넘치면 창 안쪽을 스크롤
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4"
       style={{ backgroundColor: 'rgba(0,0,0,0.45)' }} onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="ms-title" onClick={e => e.stopPropagation()}
-        className="w-full max-w-md rounded-3xl p-6 text-center animate-slideUp"
-        style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
+        className="w-full max-w-md rounded-3xl p-5 text-center animate-slideUp overflow-y-auto overscroll-contain"
+        style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', maxHeight: 'calc(100dvh - 2rem)' }}>
         <div className="text-5xl lotus-bloom" aria-hidden="true">🪷</div>
         <p className="text-xs font-semibold mt-2" style={{ color: 'var(--color-accent)' }}>이정표 달성 {m.badge}</p>
         <h2 id="ms-title" className="text-xl font-bold mt-1">{m.title}</h2>
@@ -26,15 +27,16 @@ export function MilestoneCelebration({ m, onClose }: { m: Milestone; onClose: ()
         <p className="text-xs mt-4 mb-1.5 font-semibold" style={{ color: 'var(--color-text-secondary)' }}>이제 읽을 수 있는 구절</p>
         <button onClick={() => speakPali(m.pali)} className="w-full rounded-2xl px-4 py-3 text-left"
           style={{ backgroundColor: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)' }} aria-label={`${m.pali} 소리 듣기`}>
-          <p lang="pi" className="pali-text font-bold" style={{ color: 'var(--color-primary)' }}>{m.pali} <span aria-hidden="true">🔊</span></p>
+          <p lang="pi" className="pali-text font-bold [overflow-wrap:anywhere]" style={{ color: 'var(--color-primary)' }}>{m.pali} <span aria-hidden="true">🔊</span></p>
           <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>{m.ko}</p>
         </button>
         <p className="text-sm mt-3 text-left leading-relaxed">{m.explain}</p>
 
         <div className="mt-5 space-y-2">
-          <a href={m.sutta.url} className="block w-full py-3.5 rounded-2xl text-sm font-bold text-white"
+          <a href={m.sutta.url} className="block w-full py-3.5 px-3 rounded-2xl text-sm font-bold text-white leading-snug"
             style={{ backgroundColor: 'var(--color-primary-dark)' }}>
-            경전으로 배우기 &lsquo;{m.sutta.title}&rsquo;에서 읽어 보기 →
+            &lsquo;{m.sutta.title}&rsquo; 읽어 보기 →
+            <span className="block text-xs font-normal opacity-85 mt-0.5">경전으로 배우기에서</span>
           </a>
           <button ref={btnRef} onClick={onClose} className="w-full py-3 rounded-2xl text-sm font-semibold"
             style={{ border: '1.5px solid var(--color-border)', color: 'var(--color-text-secondary)' }}>
