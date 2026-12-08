@@ -20,23 +20,24 @@ export default function TOCSheet({
   onClose
 }: TOCSheetProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center"
-      style={{ backgroundColor: 'var(--color-overlay)' }}
+    // 화면 위쪽(머리줄 바로 아래)에 띄움 — 아래에 붙어 있으면 끝 쪽 목차까지 스크롤하기 불편함
+    <div className="fixed inset-0 z-50 flex items-start justify-center px-3"
+      style={{ backgroundColor: 'var(--color-overlay)', paddingTop: 'calc(env(safe-area-inset-top, 0px) + 56px)' }}
       onClick={onClose}
       onKeyDown={e => { if (e.key === 'Escape') onClose() }}
       role="dialog" aria-modal="true" aria-label="단계 목차">
-      <div className="w-full max-w-lg rounded-t-3xl overflow-hidden animate-slideUp"
+      <div className="w-full max-w-lg rounded-3xl overflow-hidden animate-fadeIn shadow-lg"
         style={{ backgroundColor: 'var(--color-bg)', maxHeight: '70vh' }}
         onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 pt-5 pb-3">
-          <h3 className="text-base font-bold">스텝 목차</h3>
+          <h3 className="text-base font-bold">단계 목차</h3>
           <button onClick={onClose} autoFocus
             className="w-11 h-11 flex items-center justify-center rounded-full shrink-0
                        active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}
             aria-label="목차 닫기">✕</button>
         </div>
-        <div className="overflow-y-auto px-3 pb-6" style={{ maxHeight: 'calc(70vh - 60px)' }}>
+        <div className="overflow-y-auto px-3 pb-4" style={{ maxHeight: 'calc(70vh - 68px)' }}>
           {STEPS.map((s, i) => {
             const label = stepLabel(s, i)
             const isCur = i === stepIdx

@@ -1446,9 +1446,11 @@ function StepTOC({ entries, sections, current, onPick, onFull, onClose }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.4)' }} onClick={onClose}>
+    // 화면 위쪽(머리줄 바로 아래)에 띄움 — 아래에 붙어 있으면 끝 쪽 목차까지 스크롤하기 불편함
+    <div className="fixed inset-0 z-50 flex items-start justify-center px-3"
+      style={{ backgroundColor: 'rgba(0,0,0,0.4)', paddingTop: 'calc(env(safe-area-inset-top, 0px) + 56px)' }} onClick={onClose}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="toc-title"
-        className="w-full max-w-lg rounded-t-3xl overflow-hidden"
+        className="w-full max-w-lg rounded-3xl overflow-hidden animate-fadeIn shadow-lg"
         style={{ backgroundColor: 'var(--color-bg)', maxHeight: '75vh' }}
         onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 pt-4 pb-2">
@@ -1457,7 +1459,7 @@ function StepTOC({ entries, sections, current, onPick, onFull, onClose }: {
             className="w-11 h-11 flex items-center justify-center rounded-full active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}>✕</button>
         </div>
-        <div className="overflow-y-auto px-3" style={{ maxHeight: 'calc(75vh - 64px)', paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)' }}>
+        <div className="overflow-y-auto px-3" style={{ maxHeight: 'calc(75vh - 64px)', paddingBottom: '16px' }}>
           {!grouped && entries.map((_, i) => item(i))}
           {grouped && sections.map((sec, si) => {
             const isOpen = open.has(si)
