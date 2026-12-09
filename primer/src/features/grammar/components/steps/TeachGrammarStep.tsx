@@ -42,13 +42,14 @@ export default function TeachGrammarStep({ step }: TeachGrammarStepProps) {
       >
         {step.explanation.split('\n').map((line, i) => (
           <p key={i} className={`${i > 0 ? 'mt-2' : ''} flex gap-2`}>
-            {line.startsWith('-') || line.startsWith('•') ? (
+            {/* 목록 점: '•' 또는 '- '(뒤에 빈칸)만. '-nta형'처럼 어미로 시작하는 줄은 그대로 보여 준다 */}
+            {line.startsWith('- ') || line.startsWith('•') ? (
               <>
                 <span
                   className="shrink-0 w-1.5 h-1.5 rounded-full mt-2"
                   style={{ backgroundColor: 'var(--color-primary)' }}
                 />
-                <span>{line.replace(/^[-•]\s*/, '')}</span>
+                <span>{line.replace(/^(?:- |•)\s*/, '')}</span>
               </>
             ) : (
               <span>{line}</span>

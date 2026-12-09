@@ -3,10 +3,10 @@ import type { StepWithoutId } from './types'
 
 export const LESSON_20: StepWithoutId[] = [
   // === 도입 ===
-  { type: 'intro', title: '21과: 현재분사 여성형', subtitle: 'Itthiliṅga vattamāna kita', description: '현재분사 여성형:\n-ntī (능동): pacantī = 요리하는 (여자)\n-mānā (중간): pacamānā = 요리하는 (여자)\n\npacantī 격변화표 학습', icon: '👩‍🍳' },
+  { type: 'intro', title: '21과: 현재분사 여성형', subtitle: 'Itthiliṅga vattamāna kita', description: '현재분사 여성형:\n-ntī: pacantī = 요리하는 (여자)\n-mānā: pacamānā = 요리하는 (여자)\n\n능동·수동은 어미가 아니라 동사의 태가 정합니다.\n\npacantī 격변화표 학습', icon: '👩‍🍳' },
 
   // === 현재분사 여성형 문법 ===
-  { type: 'teach-grammar', icon: '👩', title: '현재분사 여성형 -ntī / -mānā', example: 'pac → pacantī / pacamānā (요리하는 여자)\ngam → gacchantī / gacchamānā (가고 있는 여자)\nṭhā → tiṭṭhantī / tiṭṭhamānā (서 있는 여자)', exampleKo: '-ntī = 능동 현재분사 여성\n-mānā = 중간 현재분사 여성', explanation: '남성 현재분사 -nt(a) → 여성 -ntī:\n• pacanto (요리하는 남자) → pacantī (요리하는 여자)\n• gacchanto → gacchantī\n\n남성 -māna → 여성 -mānā:\n• pacamāno → pacamānā\n\n-ntī와 -mānā는 의미 동일,\n형태만 다릅니다.\n\n※ 수동태 동사로 만든 -mānā는 수동 뜻입니다:\n  paccamānā 요리되는 (여성)' },
+  { type: 'teach-grammar', icon: '👩', title: '현재분사 여성형 -ntī / -mānā', example: 'pac → pacantī / pacamānā (요리하는 여자)\ngam → gacchantī / gacchamānā (가고 있는 여자)\nṭhā → tiṭṭhantī / tiṭṭhamānā (서 있는 여자)', exampleKo: '-ntī·-mānā = 현재분사 여성\n(능동·수동은 동사의 태가 정함)', explanation: '남성 현재분사 -nt(a) → 여성 -ntī:\n• pacanto (요리하는 남자) → pacantī (요리하는 여자)\n• gacchanto (가는 남자) → gacchantī (가는 여자)\n\n남성 -māna → 여성 -mānā:\n• pacamāno → pacamānā (요리하는 여자)\n\n두 꼴(-ntī, -mānā)은 형태만 다르고 뜻은 거의 같습니다.\n\n능동·수동은 어미가 아니라 동사의 태가 정합니다.\n• 능동태 동사로 만들면 능동 "~하는": pacantī / pacamānā (요리하는 여자)\n• 수동태 동사(-ya-)로 만들면 수동 "~되는": vuccantī / vuccamānā (불리는 여자), paccamānā (요리되는 여자)\n\n수동태 동사에는 -mānā형이 더 자주 쓰입니다.\n\n※ vuccantī(긴 ī, 분사)와 vuccanti(짧은 i, "불린다" 동사 복수)를 구별하세요.' },
 
   // === pacantī 격변화표 ===
   { type: 'teach-grammar', icon: '🍳', title: 'pacantī 격변화표 (여성 현재분사)', example: '주격: pacantī / pacantiyo\n목적격: pacantiṃ / pacantiyo\n도구격: pacantiyā / pacantīhi\n여격: pacantiyā / pacantīnaṃ\n탈격: pacantiyā / pacantīhi\n소유격: pacantiyā / pacantīnaṃ\n처소격: pacantiyā,pacantiyaṃ / pacantīsu\n호격: pacanti / pacantiyo', exampleKo: '-ī 여성명사와 동일한 격변화 패턴', explanation: '여성 현재분사 -ntī는\n-ī 여성명사(nadī형)와 동일하게 변화합니다.\n\n단수: -iyā (도구격~처소격)\n복수: -iyo(주격/목적격), -īhi, -īnaṃ, -īsu\n\n-mānā는 -ā 여성명사와 동일하게 변화:\n주격: pacamānā / pacamānāyo\n목적격: pacamānaṃ / pacamānāyo' },
@@ -35,7 +35,7 @@ export const LESSON_20: StepWithoutId[] = [
   { type: 'quiz', question: '6. Dhāvantī yuvati aṭaviṃ pavisati.', options: ['달리는 젊은 여자는 숲으로 들어간다', '젊은 여자는 숲에서 달린다', '달리는 젊은 여자들은 숲으로 들어간다', '달리는 젊은 여자는 숲에서 나온다'], answer: 0, hint: 'dhāvantī = 달리는 (단수), pavisati = 들어가다' },
   { type: 'quiz', question: '7. pacantī의 도구격 단수는?', options: ['pacantiyā', 'pacantīhi', 'pacantena', 'pacantāya'], answer: 0, hint: '-ntī 여성 → 단수 도구격~처소격: -iyā' },
   { type: 'quiz', question: '8. Nisīdantī bhikkhunī dhammaṃ suṇāti.', options: ['앉아 있는 비구니는 법을 듣는다', '비구니는 앉아서 법을 설한다', '앉아 있는 비구니들은 법을 듣는다', '비구니는 앉아서 명상한다'], answer: 0, hint: 'nisīdantī = 앉아 있는 (단수)' },
-  { type: 'quiz', question: '9. -ntī와 -mānā의 관계는?', options: ['의미 동일, 형태만 다름', '능동과 수동의 차이', '현재와 과거의 차이', '단수와 복수의 차이'], answer: 0, hint: 'pacantī = pacamānā = 요리하는 (여자)' },
+  { type: 'quiz', question: '9. -ntī와 -mānā의 관계는?', options: ['의미 동일, 형태만 다름', '능동과 수동의 차이', '현재와 과거의 차이', '단수와 복수의 차이'], answer: 0, hint: 'pacantī = pacamānā = 요리하는 (여자)', explain: '-ntī와 -mānā는 형태만 다르고 뜻은 거의 같습니다. 능동·수동은 어미가 아니라 동사의 태가 정합니다 (vuccantī / vuccamānā 모두 "불리는").' },
   { type: 'quiz', question: '10. Hasantiyo kumāriyo uyyāne kīḷanti.', options: ['웃는 소녀들은 공원에서 논다', '웃는 소녀는 공원에서 논다', '소녀들은 공원에서 웃는다', '웃는 소녀들은 숲에서 논다'], answer: 0, hint: 'hasantiyo = 웃는 (복수), kīḷanti = 놀다' },
 
   // === 마무리 ===
