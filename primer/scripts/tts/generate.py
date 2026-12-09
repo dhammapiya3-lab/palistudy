@@ -51,6 +51,12 @@ SAMPLES = [
 
 # 텔루구어 목소리는 글자 하나만 주면 소리를 못 냄 → 낱글자(자모와 발음 2의 41자)는 칸나다어 목소리로
 LETTER_VOICE = 'kn'
+# 텔루구어 목소리가 숨소리처럼만 내는 한 음절 낱말 → 낱글자처럼 칸나다어 목소리로 (운영자 2026-12: ci)
+KN_WORDS = {'ci'}
+
+
+def use_letter_voice(text: str) -> bool:
+    return is_letter(text) or text.strip().lower() in KN_WORDS
 
 
 def is_letter(text: str) -> bool:

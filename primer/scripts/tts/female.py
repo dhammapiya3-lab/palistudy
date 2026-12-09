@@ -8,7 +8,7 @@
 """
 import asyncio, json, re
 from pathlib import Path
-from generate import speak, is_letter
+from generate import speak, is_letter, use_letter_voice
 
 ROOT = Path(__file__).resolve().parents[3]
 APPS = ['primer', 'suttalog']
@@ -41,7 +41,7 @@ async def one_app(app):
         async with sem:
             try:
                 (dst / f).parent.mkdir(parents=True, exist_ok=True)
-                await speak(clean(t), LETTER_VOICE_F if is_letter(t) else VOICE, dst / f, retries=3)
+                await speak(clean(t), LETTER_VOICE_F if use_letter_voice(t) else VOICE, dst / f, retries=3)
             except Exception:
                 failed.append((f, t))
 

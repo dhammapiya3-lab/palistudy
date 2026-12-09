@@ -3,7 +3,7 @@ suttalog/scripts/tts-texts.json (ttsKey로 정리된 문장 목록) → suttalog
 이미 manifest에 있는 문장은 건너뜀 (여러 번 돌려도 안전)"""
 import asyncio, hashlib, json, re
 from pathlib import Path
-from generate import speak, is_letter, LETTER_VOICE
+from generate import speak, is_letter, use_letter_voice, LETTER_VOICE
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 TEXTS = ROOT / 'suttalog' / 'scripts' / 'tts-texts.json'
@@ -36,7 +36,7 @@ async def main():
     async def one(t, f):
         async with sem:
             try:
-                await speak(clean(t), LETTER_VOICE if is_letter(t) else VOICE, AUDIO / f, retries=3)
+                await speak(clean(t), LETTER_VOICE if use_letter_voice(t) else VOICE, AUDIO / f, retries=3)
                 done.append((t, f))
             except Exception:
                 failed.append((t, f))
