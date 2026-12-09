@@ -5,6 +5,7 @@ import { useDragOrder } from './useDragOrder'
 import { useStore } from '../../store/useStore'
 import { completedLessons as getCompletedLessons } from '../../utils/lesson-progress'
 import ReviewTools from './ReviewTools'
+import ReviewLessonCard from './ReviewLessonCard'
 
 export default function Review() {
   const nav = useNavigate()
@@ -99,35 +100,7 @@ export default function Review() {
                   </svg>
                 </div>
 
-                <button
-                  onClick={() => nav(`/learn/${lesson.id}`, { state: { from: '/review' } })}
-                  className="flex-1 min-w-0 flex items-center gap-3 pr-4 py-3.5 text-left active:scale-[0.98] transition-transform"
-                  style={{ minHeight: '48px' }}>
-                  {/* 완료 아이콘 */}
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--color-accent) 10%, transparent)' }}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                      stroke="var(--color-accent)" strokeWidth="2.5"
-                      strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <p className="font-bold text-[13px] truncate">{lesson.title}</p>
-                    <p className="text-[11px] mt-0.5 leading-snug line-clamp-2"
-                      style={{ color: 'var(--color-text-secondary)' }}>
-                      {lesson.subtitle}
-                    </p>
-                  </div>
-
-                  {/* 복습 화살표 */}
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="var(--color-text-tertiary)" strokeWidth="2"
-                    strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
+                <ReviewLessonCard lesson={lesson} />
               </div>
             )
           })}
