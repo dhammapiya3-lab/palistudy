@@ -29,6 +29,7 @@ import {
 } from './learn-extras'
 import { isEasyMode, twoChoices } from '../../utils/easy-mode'
 import { FoldToggle, GrammarChip, LearnCounts, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
+import { revealAboveBar } from './revealAboveBar'
 import { fontPx, paliSizeCss, HEADER_ZOOM_STYLE } from '../../shared/font-scale'
 import { getUiFont, setUiFont, applySavedFonts } from '../../utils/ui-font'
 import { fitWordSize } from '../../shared/fit-word'
@@ -525,6 +526,16 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+
+  // '문법 더 보기'·'뜻 깊이 이해하기'를 펼치면 펼친 상자가 아래 막대에 가리지 않게 올려 줌
+  const foldBoxRef = useRef<HTMLDivElement>(null)
+  const cmtBoxRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (foldOpen) requestAnimationFrame(() => revealAboveBar(foldBoxRef.current, barH))
+  }, [foldOpen]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (cmtOpen) requestAnimationFrame(() => revealAboveBar(cmtBoxRef.current, barH))
+  }, [cmtOpen]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // 퀴즈 보기 섞기 (단계마다 고정)
   const shuffledOpts = useMemo(() => {
@@ -1117,6 +1128,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
                 <FoldToggle open={foldOpen} onToggle={() => setFoldOpen(o => !o)}
                   label={hasGrammarNote && step.buddhism ? '📐 문법·해설 더 보기' : hasGrammarNote ? '📐 문법 더 보기' : '☸️ 해설 더 보기'} />
               )}
+              <div ref={foldBoxRef}>
               {showExtra && hasGrammarNote && (
                 <div className="note-large mt-2 rounded-xl p-3 text-xs" style={{ backgroundColor: C.infoBg, border: `1px solid ${C.infoBorder}` }}>
                   {step.baseForm && <p className="font-bold">📐 원형: {step.baseForm}</p>}
@@ -1124,12 +1136,13 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
                 </div>
               )}
               {showExtra && step.buddhism && <div className="note-large mt-2 rounded-xl p-3 text-xs" style={{ backgroundColor: C.okBg, border: `1px solid ${C.okBorder}` }}>☸️ {step.buddhism}</div>}
+              </div>
               {/* 뜻 깊이 이해하기 — VRI 주석서·복주석서에 근거한 해설 (해설이 있는 낱말에만) */}
               {step.cmt && step.cmt.length > 0 && (
                 <FoldToggle open={cmtOpen} onToggle={() => setCmtOpen(o => !o)} label="📖 뜻 깊이 이해하기" />
               )}
               {cmtOpen && step.cmt && step.cmt.length > 0 && (
-                <div className="note-large mt-2 rounded-xl p-3 text-xs space-y-2" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
+                <div ref={cmtBoxRef} className="note-large mt-2 rounded-xl p-3 text-xs space-y-2" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
                   {step.cmt.map((c, i) => (
                     <div key={i}>
                       <p className="whitespace-pre-line leading-relaxed">{c.text}</p>
