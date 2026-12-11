@@ -113,7 +113,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'vant-participle', title: '-vant·-āvī 꼴 (sutavā, assutavā, vusitavā)', desc: 'sutavā ariyasāvako · SN 22.12' },
       { kind: 'grammar', id: 'prefixes', title: '동사 접두사 (upa-, abhi-, saṃ- …)', desc: 'upasamāya abhiññāya sambodhāya · SN 56.11' },
       { kind: 'grammar', id: 'present-participle', title: '현재분사 (gacchanto)', desc: '~하면서 · 대념처경' },
-      { kind: 'grammar', id: 'middle', title: '중간태 (nikubbetha, vedayamāno)', desc: '-etha · -māna · Khp 9' },
+      { kind: 'grammar', id: 'middle', title: '-etha · -māna 꼴 (nikubbetha, vedayamāno)', desc: '-etha · -māna · Khp 9' },
       { kind: 'grammar', id: 'absolutive', title: '절대분사 (-tvā: ~하고서)', desc: 'upasaṅkamitvā … nisīdi' },
       { kind: 'grammar', id: 'absolutive-ya', title: '절대분사 -ya 꼴 더 보기 (ādāya, upasampajja, abhisamecca)', desc: 'sacchikatvā upasampajja viharati · MN 12' },
       { kind: 'grammar', id: 'causative', title: '사역형 (bhāveti: 닦다)', desc: 'maggaṃ bhāveti · SN 45.2' },

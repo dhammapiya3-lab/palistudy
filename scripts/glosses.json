@@ -4173,11 +4173,11 @@
 },
 "sayāno": {
 "meaning": "누워 있는",
-"grammar": "현재분사 (중간태), 주격 남성 단수",
+"grammar": "현재분사 (-māna형), 주격 남성 단수",
 "baseForm": "seti (눕다)",
 "icon": "🛌",
 "src": "suttalog:mn10",
-"formNote": "√sī(눕다)의 중간태 현재분사 → sayāna → sayāno"
+"formNote": "√sī(눕다)의 현재분사(-māna형, 여기서는 -āna 꼴) → sayāna → sayāno"
 },
 "sayānomhī": {
 "meaning": "\"나는 누워 있다\"",
@@ -5321,11 +5321,11 @@
 },
 "vedayamāno": {
 "meaning": "느끼는 자",
-"grammar": "현재분사 (중간태), 주격 남성 단수",
+"grammar": "현재분사 (-māna형), 주격 남성 단수",
 "baseForm": "vedeti (느끼다)",
 "icon": "🌡️",
 "src": "suttalog:mn10",
-"formNote": "√vid(알다/느끼다) 사역형의 중간태 현재분사\n\"느끼며 있는 자\""
+"formNote": "√vid(알다/느끼다) 사역형의 현재분사(-māna형)\n\"느끼며 있는 자\""
 },
 "vedayāmī": {
 "meaning": "\"나는 느낀다\"",
@@ -6566,15 +6566,15 @@
 "src": "suttalog:mn10"
 },
 "uppajjamānā": {
-"meaning": "일어나며 (현재분사 중간태)",
-"grammar": "현재분사 (중간태), 주격 여성 단수",
+"meaning": "일어나며 (현재분사 -māna형)",
+"grammar": "현재분사 (-māna형), 주격 여성 단수",
 "baseForm": "uppajjati",
 "icon": "🌱",
 "src": "suttalog:mn10"
 },
 "nivisamānā": {
 "meaning": "자리잡으며",
-"grammar": "현재분사 (중간태), 주격 여성 단수",
+"grammar": "현재분사 (-māna형), 주격 여성 단수",
 "baseForm": "nivisati (ni- + √vis)",
 "icon": "🏠",
 "src": "suttalog:mn10"
