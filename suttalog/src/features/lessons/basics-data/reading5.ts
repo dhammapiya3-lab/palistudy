@@ -66,7 +66,7 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
           { word: 'esohamasmi', meaning: '이것이 나다 (eso + ahaṃ + asmi 연성)' },
           { word: 'eso', meaning: '이것은 (남성 주격)' },
           { word: 'me', meaning: '나의 (ahaṃ의 소유격, 짧은 꼴)' },
-          { word: 'attā', meaning: '자아 (-an 어간 atta, 주격 단수)' },
+          { word: 'attā', meaning: '자아 (원형 atta — attan(-an 어간)의 주격 단수)' },
         ],
         translation: '‘이것은 내 것이다, 이것이 나다, 이것이 나의 자아다’라고.”',
       },
