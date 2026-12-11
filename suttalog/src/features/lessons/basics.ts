@@ -40,6 +40,9 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'vocab', id: 'satipatthana', title: '네 가지 마음챙김의 확립 (kāya, vedanā, citta, dhamma)', desc: 'DN 22 kāye kāyānupassī viharati' },
       { kind: 'vocab', id: 'appamanna', title: '네 가지 한량없는 마음 (mettā, karuṇā, muditā, upekkhā)', desc: 'DN 13 mettāsahagatena cetasā' },
       { kind: 'vocab', id: 'mula', title: '해로운 뿌리·유익한 뿌리 (lobha, dosa, moha)', desc: 'AN 3.69 Lobho akusalamūlaṃ' },
+      { kind: 'vocab', id: 'paticca', title: '연기의 열두 고리 (avijjā, saṅkhārā, viññāṇa …)', desc: 'SN 12.1 Avijjāpaccayā saṅkhārā' },
+      { kind: 'vocab', id: 'ariya-puggala', title: '네 부류의 성자 (sotāpanna, sakadāgāmī, anāgāmī, arahā)', desc: 'AN 8.59 aṭṭha puggalā' },
+      { kind: 'vocab', id: 'gati', title: '다섯 갈 곳 (niraya, tiracchānayoni, pettivisaya …)', desc: 'MN 12 Pañca kho imā gatiyo' },
     ],
   },
   {
@@ -139,6 +142,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'reading', id: 'five-reflections', title: 'AN 5.57 자주 되새겨야 할 다섯 가지', desc: 'Jarādhammomhi · Kammassakomhi' },
       { kind: 'reading', id: 'kalama', title: 'AN 3.65 깔라마 사람들에게', desc: 'mā anussavena · attanāva jāneyyātha' },
       { kind: 'reading', id: 'bahiya', title: 'Ud 1.10 바히야에게 주신 짧은 가르침', desc: 'diṭṭhe diṭṭhamattaṃ bhavissati' },
+      { kind: 'reading', id: 'bhaddekaratta', title: 'MN 131 지복한 하룻밤 게송', desc: 'Atītaṃ nānvāgameyya' },
       { kind: 'reading', id: 'dhp1', title: 'Dhp 1–2 마음이 앞서간다', desc: 'Manopubbaṅgamā dhammā' },
       { kind: 'reading', id: 'dhp3', title: 'Dhp 3–4 원한을 품는 이, 품지 않는 이', desc: 'Akkocchi maṃ avadhi maṃ' },
       { kind: 'reading', id: 'dhp5', title: 'Dhp 5 원한은 원한으로 그치지 않는다', desc: 'Na hi verena verāni' },
