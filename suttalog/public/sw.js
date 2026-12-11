@@ -40,6 +40,18 @@ self.addEventListener('fetch', event => {
 
   // 페이지 이동(HTML): 네트워크 우선 → 받으면 앱 셸로 저장, 오프라인이면 저장된 앱 셸
   // (BrowserRouter라 어느 깊은 주소든 같은 index.html로 열림)
+  // 단순 화면(/suttalog/simple/)은 앱 셸과 다른 페이지 — 앱 셸 자리에 저장하지 않고 제 주소로 따로 저장
+  if (request.mode === 'navigate' && url.pathname.startsWith('/suttalog/simple')) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' })
+        .then(response => {
+          if (response.ok) { const clone = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, clone)) }
+          return response
+        })
+        .catch(() => caches.match(request).then(r => r || Response.error()))
+    )
+    return
+  }
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request, { cache: 'no-store' })

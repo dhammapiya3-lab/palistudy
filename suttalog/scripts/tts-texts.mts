@@ -19,6 +19,8 @@ import { ALPHABET_DATA } from '../src/features/lessons/basics-data/alphabet.ts'
 import { VOCAB_DATA } from '../src/features/lessons/basics-data/vocab.ts'
 import { GRAMMAR_DATA } from '../src/features/lessons/basics-data/grammar.ts'
 import { READING_DATA } from '../src/features/lessons/basics-data/reading.ts'
+import { syllableText } from '../src/simple/pron.ts'
+import { PAIRS } from '../src/simple/sounds.ts'
 
 const out = new Set<string>()
 const add = (text: string | undefined | null) => {
@@ -92,6 +94,14 @@ for (const l of Object.values(READING_DATA)) {
     for (const w of seg.wordByWord) add(w.word)
   }
 }
+
+// ── 단순 화면(시각장애인용) ──
+// 음절 나눠 듣기: 단순 화면이 있는 과의 낱말을 음절 사이 쉼표로 (pā, ṇā, ti, pā, tā)
+for (const id of ['pancasila']) {
+  for (const s of await loadLesson(id)) if (s.type === 'teach') add(syllableText(s.word))
+}
+// 짝 소리 구별 연습의 낱말(pati · patti 등)
+for (const set of PAIRS) for (const pair of set.pairs) for (const side of pair) if (side.word) add(side.word)
 
 const list = [...out].sort()
 const file = join(dirname(fileURLToPath(import.meta.url)), 'tts-texts.json')
