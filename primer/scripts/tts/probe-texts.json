@@ -1,57 +1,62 @@
 [
  {
-  "name": "01_남_텔루구_cci",
-  "text": "చ్చి",
+  "name": "남_텔루구_A_대시",
+  "text": "--- చి ... చి ... చి ... ---",
   "voice": "te-IN-MohanNeural"
  },
  {
-  "name": "02_남_텔루구_ci_마침표",
-  "text": "చి.",
+  "name": "남_텔루구_B_마침표",
+  "text": "చి. చి. చి. చి",
   "voice": "te-IN-MohanNeural"
  },
  {
-  "name": "03_남_칸나다_cci",
-  "text": "ಚ್ಚಿ",
-  "voice": "kn-IN-GaganNeural"
+  "name": "남_텔루구_C_단다",
+  "text": "। చి । చి । చి ।",
+  "voice": "te-IN-MohanNeural"
  },
  {
-  "name": "04_남_칸나다_ci_지금",
-  "text": "ಚಿ",
-  "voice": "kn-IN-GaganNeural"
- },
- {
-  "name": "05_남_힌디_ci",
-  "text": "चि",
-  "voice": "hi-IN-MadhurNeural"
- },
- {
-  "name": "06_남_싱할라_ci",
-  "text": "චි",
-  "voice": "si-LK-SameeraNeural"
- },
- {
-  "name": "11_여_텔루구_cci",
-  "text": "చ్చి",
+  "name": "여_텔루구_A_대시",
+  "text": "--- చి ... చి ... చి ... ---",
   "voice": "te-IN-ShrutiNeural"
  },
  {
-  "name": "12_여_칸나다_cci",
-  "text": "ಚ್ಚಿ",
+  "name": "여_텔루구_B_마침표",
+  "text": "చి. చి. చి. చి",
+  "voice": "te-IN-ShrutiNeural"
+ },
+ {
+  "name": "여_텔루구_C_단다",
+  "text": "। చి । చి । చి ।",
+  "voice": "te-IN-ShrutiNeural"
+ },
+ {
+  "name": "남_칸나다_A_대시",
+  "text": "--- ಚಿ ... ಚಿ ... ಚಿ ... ---",
+  "voice": "kn-IN-GaganNeural"
+ },
+ {
+  "name": "남_칸나다_B_마침표",
+  "text": "ಚಿ. ಚಿ. ಚಿ. ಚಿ",
+  "voice": "kn-IN-GaganNeural"
+ },
+ {
+  "name": "남_칸나다_C_단다",
+  "text": "। ಚಿ । ಚಿ । ಚಿ ।",
+  "voice": "kn-IN-GaganNeural"
+ },
+ {
+  "name": "여_칸나다_A_대시",
+  "text": "--- ಚಿ ... ಚಿ ... ಚಿ ... ---",
   "voice": "kn-IN-SapnaNeural"
  },
  {
-  "name": "13_여_칸나다_ci_지금",
-  "text": "ಚಿ",
+  "name": "여_칸나다_B_마침표",
+  "text": "ಚಿ. ಚಿ. ಚಿ. ಚಿ",
   "voice": "kn-IN-SapnaNeural"
  },
  {
-  "name": "14_여_힌디_ci",
-  "text": "चि",
-  "voice": "hi-IN-SwaraNeural"
- },
- {
-  "name": "15_여_싱할라_ci",
-  "text": "චි",
-  "voice": "si-LK-ThiliniNeural"
+  "name": "여_칸나다_C_단다",
+  "text": "। ಚಿ । ಚಿ । ಚಿ ।",
+  "voice": "kn-IN-SapnaNeural"
  }
 ]
