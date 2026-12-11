@@ -1,0 +1,67 @@
+// 낭독기에 읽힐 글 만들기 + 단순 화면 설정
+// - 빠알리 낱말·문장 이름: 설정 '한글 음역 읽기'를 켜면 한글 발음, 끄면 '빠알리 낱말'(소리는 Enter로 앱 녹음)
+// - 설명 글(문법·주석서·소리 내는 법) 속 로마자는 늘 한글 발음으로 — '빠알리 낱말'만 이어지면 뜻을 알 수 없어서
+import { toHangul } from '../shared/pali-hangul'
+import { letterName } from './pron'
+import { esc } from './listbox'
+
+const K_PH = 'suttalog-simple-ph'
+const K_SLOW = 'suttalog-simple-slow'
+const K_SIZE = 'suttalog-simple-size'
+// 녹음 목소리(남/여) — 두 앱과 같은 기록(shared/voice-setting.ts의 'palistudy-voice')을 그대로 씀
+// (그 파일을 직접 가져오면 빌드 도구(rolldown)가 공용 조각을 나누다 멈춰서 같은 규칙으로 따로 읽음)
+const K_VOICE = 'palistudy-voice'
+
+function get(k: string): string | null { try { return localStorage.getItem(k) } catch { return null } }
+function put(k: string, v: string | null): void {
+  try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v) } catch { /* 저장 못 해도 이번에는 씀 */ }
+}
+
+export function readVoiceGender(): 'm' | 'f' { return get(K_VOICE) === 'f' ? 'f' : 'm' }
+export function saveVoiceGender(g: 'm' | 'f'): void { put(K_VOICE, g === 'f' ? 'f' : null) }
+
+/** 한글 음역 읽기 — 기본은 끔(발음은 앱 녹음으로 배움) */
+export function phOn(): boolean { return get(K_PH) === '1' }
+export function setPh(on: boolean): void { put(K_PH, on ? '1' : null) }
+
+/** 천천히 듣기 빠르기 */
+export const SLOW_STEPS = [0.7, 0.6, 0.5]
+export function slowRate(): number {
+  const v = Number(get(K_SLOW))
+  return SLOW_STEPS.includes(v) ? v : 0.7
+}
+export function setSlow(v: number): void { put(K_SLOW, v === 0.7 ? null : String(v)) }
+
+/** 글자 크기 — 단순 화면 본문만 */
+export const SIZES = [{ px: 28, name: '크게' }, { px: 34, name: '더 크게' }, { px: 40, name: '아주 크게' }]
+export function sizeIdx(): number { const n = Number(get(K_SIZE)); return n > 0 && n < SIZES.length ? n : 0 }
+export function setSize(i: number): void {
+  put(K_SIZE, i ? String(i) : null)
+  document.documentElement.style.setProperty('--sz', `${SIZES[i].px}px`)
+}
+
+/** 빠알리 낱말·문장을 낭독기에 부를 이름 */
+export function paliName(pali: string, ko?: string): string {
+  if (!phOn()) return '빠알리 낱말'
+  return (ko || toHangul(pali)).replace(/\./g, '')
+}
+
+const LATIN = /[A-Za-zĀāĪīŪūṄṅÑñṬṭḌḍṆṇḶḷṂṃṀṁ]+/g
+
+/** 섞인 글(한국어 + 로마자) → 낭독기용 글
+ *  explain: 설명 글이면 로마자를 늘 한글 발음으로, 아니면 설정을 따름 */
+export function srText(text: string, explain = true): string {
+  return text.replace(LATIN, tok => {
+    if (/^[A-Z]{2,}$/.test(tok.replace(/[0-9]/g, ''))) return tok // VRI·DPD·KhpA 같은 약자
+    if (/^(Khp|KhpA|MA|DA|SA|PsA|VibhA|Snp|AN|SN|MN|DN|Dhp)$/.test(tok)) return tok
+    const low = tok.toLowerCase()
+    if (low.length <= 2 && letterName(low) !== low && !/[aāiīuūeo]$/.test(low.slice(1))) return letterName(low)
+    if (!explain && !phOn()) return '빠알리 낱말'
+    return toHangul(tok)
+  }).replace(/[√]/g, '어근 ').replace(/\s*\/\s*/g, ', ')
+}
+
+/** 화면에 보일 빠알리(낭독기에는 숨김) + 한국어 */
+export function paliHtml(pali: string, rest = ''): string {
+  return `<span class="pali" lang="pi" aria-hidden="true">${esc(pali)}</span>${rest ? ` <span class="ko">${esc(rest)}</span>` : ''}`
+}

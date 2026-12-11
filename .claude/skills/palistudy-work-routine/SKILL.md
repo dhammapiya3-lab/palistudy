@@ -61,6 +61,15 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
    - 책갈피 등 기록이 필요한 화면은 예시 데이터를 localStorage에 넣고 본다.
    - 끝나면 미리보기를 끈다(`pkill -f "vite preview"`).
 
+## 단순 화면(시각장애인용) — `suttalog/simple/index.html` + `suttalog/src/simple/`
+
+- 주소 `/suttalog/simple/`. 법보시 도서관 단순 화면과 같은 방식(목록 하나 ↑↓·Enter·Backspace, 맨 위 '▲ 위로', 단축키는 Alt+Shift+글자). 계획은 프로젝트 문서 「palistudy 단순 화면(시각장애인용) 계획」.
+- 레슨 자료는 일반 화면과 같은 `lesson-data-*.ts`를 씀(`src/simple/data.ts`). 지금은 오계 과만(시안).
+- 빠알리어 소리는 앱 녹음만 씀(낭독기 목소리로 빠알리를 읽히지 않음). 낭독기 이름은 설정 '한글 음역 읽기'(기본 끔)에 따라 한글 발음 또는 '빠알리 낱말'. 설명 글 속 로마자는 늘 한글 발음.
+- **빌드 도구(rolldown) 주의**: 단순 화면이 앱과 같은 작은 공용 파일(`utils/tts-key.ts`, `shared/voice-setting.ts`)을 가져오면 데바나가리 글이 든 조각을 나누다 빌드가 멈춘다(panic). 그래서 `src/simple/tts-key-copy.ts`에 같은 내용을 두고, 목소리 기록('palistudy-voice')은 `say.ts`에서 직접 읽는다. `tts-key.ts`를 고치면 복사본도 고친다.
+- 서비스워커(`public/sw.js`)는 단순 화면 페이지를 앱 셸 자리에 저장하지 않게 따로 다룬다.
+- 확인: 키보드만으로 걸어 보기(Playwright `keyboard.press`) + axe. 'label-content-name-mismatch'는 화면에 보이는 로마자 빠알리를 낭독기에는 '빠알리 낱말'로 읽히는 줄에서 일부러 남는 것.
+
 ## 4. 올리기
 
 0. **스킬도 같이 고친다.** 작업 방법·규칙·파일 위치·운영자 결정이 바뀌었으면 같은 커밋에서 `.claude/skills/`의 해당 스킬(SKILL.md·scripts)도 고친다. 저장소의 스킬이 원본이다. 목록 `.claude/skills/README.md`는 올리면 자동으로 다시 만들어진다(`scripts/build-skills-index.mjs`). 목록에 '⚠️ 점검 필요'가 붙은 스킬이 있으면 그 스킬을 읽고 바뀐 코드와 맞춘다.

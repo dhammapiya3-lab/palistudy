@@ -1,0 +1,93 @@
+// 단순 화면 확인 문제 — 모두 보기 4개 목록
+// ↑↓(숫자 1~4도)로 고르고 Enter로 정함 → 맞음·틀림과 바른 답을 다음 줄 글로 알림 → Enter로 다음 문제
+// 틀린 문제는 끝에 다시 나옴. 시간 제한 없음.
+import type { Line, Sound, View } from './listbox'
+import { esc, refresh } from './listbox'
+import type { LessonPack } from './data'
+import { isPart, silaName } from './data'
+import { hear } from './hear'
+import { srText } from './say'
+
+type Q = { prompt: string; sound?: Sound; listen?: boolean; options: string[]; answer: number; hint?: string }
+
+/** 섞되 늘 같은 차례(문제마다 정답 자리가 달라지게) */
+function rotate<T>(arr: T[], k: number): T[] {
+  const n = arr.length
+  return arr.map((_, i) => arr[(i + k) % n])
+}
+
+function buildQuestions(p: LessonPack): Q[] {
+  const qs: Q[] = []
+  for (const q of p.quizzes) {
+    const m = q.question.match(/"([^"]*[A-Za-zāīūṃṇṭḍñṅḷ][^"]*)"/)
+    qs.push({ prompt: q.question, sound: m ? { pali: m[1] } : undefined, options: q.options, answer: q.answer, hint: q.hint })
+  }
+  // 듣고 고르기: 낱말 녹음을 듣고 뜻 고르기
+  const main = p.words.filter(w => !isPart(w))
+  const pick = ['Pāṇātipātā', 'Adinnādānā', 'micchācārā', 'Musāvādā', 'samādiyāmi']
+  pick.forEach((word, k) => {
+    const w = main.find(x => x.word === word)
+    if (!w) return
+    const others = main.filter(x => x !== w && x.meaning !== w.meaning).map(x => x.meaning)
+    const wrong = rotate(others, k * 2).slice(0, 3)
+    const opts = rotate([w.meaning, ...wrong], k % 4)
+    qs.push({ prompt: '녹음을 듣고 이 낱말의 뜻을 고르세요.', sound: { pali: w.word, ko: w.pronKo }, listen: true, options: opts, answer: opts.indexOf(w.meaning) })
+  })
+  // 문장을 듣고 몇째 계인지
+  const third = p.parts[2]
+  if (third) {
+    const opts = [1, 2, 3, 4].map(silaName)
+    qs.push({ prompt: '문장 녹음을 듣고 몇째 계인지 고르세요.', sound: { pali: third.verse.pali }, listen: true, options: opts, answer: 2 })
+  }
+  return qs
+}
+
+export function quizView(p: LessonPack): () => View {
+  let queue = buildQuestions(p)
+  const total = queue.length
+  let firstRight = 0, idx = 0, chosen: number | null = null
+  const missed = new Set<Q>()
+  const restart = () => { queue = buildQuestions(p); idx = 0; firstRight = 0; chosen = null; missed.clear(); refresh(false) }
+  return () => {
+    const q = queue[idx]
+    if (!q) return {
+      title: '확인 문제 끝',
+      lines: [
+        { label: `${total}문제 가운데 처음에 ${firstRight}문제를 맞혔습니다. 틀린 문제는 다시 풀어 모두 맞혔습니다.` },
+        { label: '처음부터 다시 풀기', act: restart },
+      ],
+    }
+    const retry = idx >= total
+    const decide = (i: number) => {
+      if (chosen !== null) return
+      chosen = i
+      if (i === q.answer) { if (!retry && !missed.has(q)) firstRight++ }
+      else { missed.add(q); queue.push(q) } // 틀린 문제는 끝에 다시
+      refresh(false)
+    }
+    const next = () => { idx++; chosen = null; refresh(false) }
+    const promptSr = srText(q.prompt, false) + (q.sound ? ' Enter로 듣기' : '')
+    const opts: Line[] = q.options.map((o, i) => {
+      const mark = chosen === null ? '' : i === q.answer ? ', 정답' : i === chosen ? ', 고른 답, 틀림' : ''
+      return { label: `${i + 1}번, ${srText(o, false)}${mark}`, html: `${i + 1}번, ${esc(o)}${esc(mark)}`, act: () => decide(i) }
+    })
+    const fb: Line[] = chosen === null ? [] : [{
+      label: (chosen === q.answer ? '맞았습니다.' : `틀렸습니다. 바른 답은 ${q.answer + 1}번, ${srText(q.options[q.answer], false)}입니다. 이 문제는 끝에 다시 나옵니다.`)
+        + (q.hint ? ` 도움말: ${srText(q.hint)}` : '') + ' 다음 문제로 가려면 Enter',
+      act: next, cls: chosen === q.answer ? 'ok' : 'no',
+    }]
+    return {
+      title: `확인 문제 ${Math.min(idx + 1, total)}, ${total}개 가운데${retry ? ', 다시 푸는 문제' : ''}`,
+      sub: q.listen ? '먼저 Enter로 녹음을 들으세요.' : undefined,
+      item: q.sound,
+      numberFrom: 1,
+      start: chosen === null ? (q.sound ? 0 : 1) : 5,
+      lines: [
+        { label: promptSr, html: q.prompt.replace(/"([^"]*)"/, (_m, w: string) => `"<span class="pali" aria-hidden="true">${esc(w)}</span>"`) + (q.sound ? ' Enter로 듣기' : ''), item: q.sound, act: () => void hear(q.sound) },
+        ...opts,
+        ...fb,
+      ],
+    }
+  }
+}
+
