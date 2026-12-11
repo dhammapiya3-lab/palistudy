@@ -96,7 +96,7 @@ export const READING_DATA4: Record<string, ReadingLessonData> = {
         pali: '‘Sabbe dhammā anattā’ti,',
         wordByWord: [
           { word: 'Sabbe', meaning: '모든 (sabba, 남성 주격 복수)' },
-          { word: 'dhammā', meaning: '법들은 (dhamma, 남성 주격 복수 — 형성된 것과 형성되지 않은 것 모두)' },
+          { word: 'dhammā', meaning: '법들은 (dhamma, 남성 주격 복수 — dhamma는 문맥에 따라 뜻이 여러 가지인데, 이 게송에서는 법구경 주석서가 ‘sabbe dhammāti pañcakkhandhā eva adhippetā(모든 법이란 다섯 무더기만을 뜻한다)’라고 풀이: 『Dhammapada-aṭṭhakathā』 제2권 256쪽)' },
           { word: 'anattā', meaning: '무아다 (anatta, 남성 주격 복수 — dhammā에 맞춘 꼴. 법구경 주석서가 anattā를 복수 attasuññā·assāmikā·anissarā(자아가 빈 것들·주인이 없는 것들·지배자가 없는 것들)로 풀이: 『Dhammapada-aṭṭhakathā』 제2권 256쪽)' },
           { word: 'ti', meaning: '~라고 (iti, 인용 표시)' },
         ],
