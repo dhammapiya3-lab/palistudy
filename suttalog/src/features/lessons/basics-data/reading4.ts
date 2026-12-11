@@ -97,7 +97,7 @@ export const READING_DATA4: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Sabbe', meaning: '모든 (sabba, 남성 주격 복수)' },
           { word: 'dhammā', meaning: '법들은 (dhamma, 남성 주격 복수 — 형성된 것과 형성되지 않은 것 모두)' },
-          { word: 'anattā', meaning: '무아다 (남성명사 anatta의 주격 단수 — 주어가 복수여도 추상명사라 단수)' },
+          { word: 'anattā', meaning: '무아다 (anatta, 남성 주격 복수 — dhammā에 맞춘 꼴. 법구경 주석서가 anattā를 복수 attasuññā·assāmikā·anissarā(자아가 빈 것들·주인이 없는 것들·지배자가 없는 것들)로 풀이: 『Dhammapada-aṭṭhakathā』 제2권 256쪽)' },
           { word: 'ti', meaning: '~라고 (iti, 인용 표시)' },
         ],
         translation: '‘모든 법은 자아가 아니다’라고',
