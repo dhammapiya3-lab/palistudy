@@ -266,7 +266,7 @@ P3 = [
  ('pancasila','sikkhāpadaṃ',[K('sikkhā'),('padaṃ','걸음을, 단계를','중성명사, 목적격 단수 — sikkhāpadaṃ의 끝 낱말','pada (걸음, 단계)')]),
  ('pancasila','Adinnādānā',[K('adinna'),('ādānā','가짐에서','중성명사, 탈격 단수 — Adinnādānā의 끝 낱말','ādāna (가짐)')]),
  ('pancasila','micchācārā',[K('micchā'),('ācārā','행위에서','남성명사, 탈격 단수 — micchācārā의 끝 낱말','ācāra (행위)')]),
- ('pancasila','abrahmacariyā',[('brahmacariyā','청정한 삶','중성명사, 탈격 단수 — abrahmacariyā의 끝 낱말','brahmacariya (청정한 삶)')]),
+ ('atthasila','abrahmacariyā',[('brahmacariyā','청정한 삶','중성명사, 탈격 단수 — abrahmacariyā의 끝 낱말','brahmacariya (청정한 삶)')]),
  ('pancasila','Musāvādā',[K('musā'),('vādā','말에서','남성명사, 탈격 단수 — Musāvādā의 끝 낱말','vāda (말)')]),
  ('pancasila','Surāmerayamajjapamādaṭṭhānā',[K('surā'),K('meraya'),K('majja'),K('pamāda'),('ṭhānā','원인에서, 자리에서','중성명사, 탈격 단수 — Surāmerayamajjapamādaṭṭhānā의 끝 낱말','ṭhāna (원인, 자리)')]),
  # ── ratana

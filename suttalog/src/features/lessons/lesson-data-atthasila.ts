@@ -1,5 +1,5 @@
 // 4과: 팔계 — 전통 독송 계문(Khp 2 십학처·AN 8.41 「간략한 포살경」과 같은 내용) + 모든 단어 형태 학습
-// 1·2·4·5번째 계와 abrahmacariyā는 3과 오계의 카드를 그대로 씀. 7번째 계는 배우기 쉽게 띄어 씀(운영자 결정)
+// 1·2·4·5번째 계는 3과 오계의 카드를 그대로 씀(abrahmacariyā 카드는 이 과에만 있음). 7번째 계는 배우기 쉽게 띄어 씀(운영자 결정)
 import type { StepType } from './lesson-data-sn56-11'
 
 export const LESSON_ATTHASILA: StepType[] = [
