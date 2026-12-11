@@ -62,6 +62,8 @@ jobs:
             python letters.py vowels
           elif [ "$BR" = "tts/probe" ]; then
             python probe.py
+          elif [ "${BR#tts/probe-}" != "$BR" ]; then
+            python probe.py probe-texts.json   # 후보 목록 시험(결과는 그 가지에만)
           else
             python generate.py full "${BR#tts/full-}"
           fi

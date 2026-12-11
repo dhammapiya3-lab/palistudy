@@ -17,6 +17,18 @@ VARIANTS = {
 VOICES = {'te': ('te-IN-MohanNeural', 'telugu'), 'kn': ('kn-IN-GaganNeural', 'kannada')}
 
 
+async def main_list(path):
+    """후보 목록 시험: probe-texts.json = [{"name", "text"(그 나라 글자), "voice"}] → tts-samples/probe/<name>.mp3"""
+    OUT.mkdir(parents=True, exist_ok=True)
+    for row in json.loads(Path(path).read_text(encoding='utf-8')):
+        try:
+            await edge_tts.Communicate(row['text'], row['voice'], rate=row.get('rate', '-30%')).save(str(OUT / (row['name'] + '.mp3')))
+            print('만듦', row['name'], row['text'])
+        except Exception as e:
+            print('실패', row['name'], e)
+        await asyncio.sleep(0.3)
+
+
 async def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -34,4 +46,8 @@ async def main():
                 await asyncio.sleep(0.3)
     (OUT / 'probe.json').write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding='utf-8')
 
-asyncio.run(main())
+import sys
+if len(sys.argv) > 1:
+    asyncio.run(main_list(sys.argv[1]))
+else:
+    asyncio.run(main())
