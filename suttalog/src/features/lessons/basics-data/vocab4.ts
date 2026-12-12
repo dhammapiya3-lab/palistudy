@@ -73,7 +73,7 @@ export const VOCAB_DATA4: Record<string, VocabLessonData> = {
       { pali: 'dāra', ko: '아내', grammar: '남성명사 (뜻은 아내지만 문법은 남성) — puttadārassa 처자의 (단수 소유격)', pronKo: '다-라' },
       { pali: 'bhātā', ko: '형제', grammar: 'bhātar(남성명사, -ar 어간)의 단수 주격 — bhātarā 형제와 (도구격, MN 13)', pronKo: '바-따-' },
       { pali: 'bhaginī', ko: '자매', grammar: '여성명사 (-ī 어간), 단수 주격 — bhaginiyā 자매와 (도구격, MN 13)', pronKo: '바기니-' },
-      { pali: 'ñātaka', ko: '친족', grammar: '남성명사 — ñātakānañca saṅgaho 친족 돌봄 (복수 소유격 + ca, Khp 5)', pronKo: '냐-따까' },
+      { pali: 'ñātaka', ko: '친족', grammar: '남성명사 — ñātakānañca saṅgaho 친족들을 돌봄 (복수 소유격 + ca, Khp 5)', pronKo: '냐-따까' },
       { pali: 'sahāyo', ko: '벗, 동무', grammar: 'sahāya(남성명사)의 단수 주격 — sahāyopi sahāyena vivadati 벗도 벗과 다툰다 (MN 13)', pronKo: '사하-요-' },
       { pali: 'upaṭṭhānaṃ', ko: '봉양, 섬김', grammar: 'upaṭṭhāna(중성명사)의 단수 주격', pronKo: '우빳타-낭' },
       { pali: 'saṅgaho', ko: '돌봄', grammar: 'saṅgaha(남성명사)의 단수 주격', pronKo: '상가호-' },
