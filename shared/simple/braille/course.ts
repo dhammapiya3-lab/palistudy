@@ -10,6 +10,7 @@ import { compareSay, enOn, koOn, setEn, setKo } from './notes'
 import { bquizView } from './bquiz'
 import { isMark, keyBits, keyName, keyShow, wordSay } from './names'
 import { inputMode, keyTestView, setInputMode, writeView } from './write'
+import { allBrf, download, lessonBrf, lessonFile } from './sheet'
 
 // ── 진도 ──
 type Rec = { done: string[]; last?: string }
@@ -99,9 +100,11 @@ function lessonView(l: BLesson): () => View {
       const cells = s.cells?.map(bits) ?? (s.text ? toCells(s.text) : [])
       lines.push({ label: srText(s.say) + (cells.length && !s.cells ? `. ${cellsSay(cells)}` : ''), html: `${esc(s.say)}${cells.length ? `<br>${cellsHtml(cells)}` : ''}` })
     }
+    if (l.words.length && l.no <= 7) lines.push({ label: '아래 예시 낱말은 경전에 자주 나오는 낱말입니다. 아직 배우지 않은 글자가 섞여 있어도 칸마다 점 번호를 읽어 주니 들으며 익히세요.' })
     if (l.words.length) lines.push(...l.words.map(wordLine))
     lines.push({ label: '확인 문제 풀기', act: () => open(bquizView(l, () => done(l.id))) })
     if (l.write.length) lines.push({ label: `점자 써 보기, ${l.write.length}문제. 컴퓨터는 F D S J K L 키, 휴대폰은 화면의 점 줄로 씁니다`, act: () => open(writeView(l.write, `${lessonTitle(l)} 써 보기`)) })
+    lines.push({ label: '이 과 점자 연습지 내려받기, BRF 파일. 점자정보단말기나 점자 프린터로 읽습니다. 빠알리어만 들어 있습니다', act: () => { download(lessonFile(l), lessonBrf(l)); toast('연습지를 내려받았습니다.') } })
     const nx = B_LESSONS[l.no]
     if (nx) lines.push({ label: `다음 과: ${lessonTitle(nx)}`, act: () => open(lessonView(nx)) })
     if (l.id === 'b11') lines.push({ label: '경전으로 배우기 단순 화면에서 삼귀의와 오계의 뜻과 소리 배우기', act: () => { location.href = '/suttalog/simple/' } })
@@ -118,7 +121,7 @@ export function openBrailleLesson(id: string): void {
 function settingsLines(): Line[] {
   return [
     { label: `한글 점자 비교: ${koOn() ? '켬' : '끔'}. 같은 칸을 한글 점자로 읽으면 무엇인지 알려 줍니다. Enter로 바꾸기`, act: () => { setKo(!koOn()); refresh() } },
-    { label: `영어 점자 비교: ${enOn() ? '켬' : '끔'}. Enter로 바꾸기`, act: () => { setEn(!enOn()); refresh() } },
+    { label: `영어 점자 비교: ${enOn() ? '켬' : '끔'}. 영어 점자를 아시는 분은 켜 보세요. Enter로 바꾸기`, act: () => { setEn(!enOn()); refresh() } },
     { label: `쓰기 입력 방식: ${inputMode() === 'brf' ? '점자정보단말기, 컴퓨터 점자' : '키보드 여섯 키, F D S J K L'}. Enter로 바꾸기`, act: () => { setInputMode(inputMode() === 'brf' ? 'six' : 'brf'); refresh() } },
   ]
 }
@@ -134,6 +137,7 @@ export function brailleHome(): View {
       { label: '점자를 쓰고 싶은 분을 위한 선택 과정입니다. 빠알리 프라이머의 자모와 발음 과를 먼저 들으면 글자 소리를 알아 배우기 쉽습니다. 순서는 자유입니다. 진도는 본 공부와 따로, 이 기기에 적습니다.' },
       { label: `이어서 배우기: ${lessonTitle(nx)}${state(nx)}`, act: () => open(lessonView(nx)) },
       ...B_LESSONS.map(l => ({ label: `${lessonTitle(l)}${state(l)}`, act: () => open(lessonView(l)) })),
+      { label: '11개 과 점자 연습지를 한 파일로 내려받기, BRF', act: () => { download('palistudy-braille-all.brf', allBrf()); toast('연습지를 내려받았습니다.') } },
       { label: '키보드 검사: 여섯 키를 한꺼번에 누를 수 있는지 알아보기', act: () => open(keyTestView) },
       ...settingsLines(),
     ],

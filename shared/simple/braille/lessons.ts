@@ -1,6 +1,7 @@
 // 빠알리어 점자 배우기 — 11개 과(선택 과정, 단순 화면에만). 계획: 프로젝트 문서 「palistudy 단순 화면(시각장애인용) 계획」
 // 1~7과 글자 41자(프라이머 '자모와 발음'과 같은 차례) → 8과 부호 → 9과 한국어 사이의 빠알리어 → 10과 낱말 → 11과 게송.
-// 예시 낱말은 그 과까지 배운 글자만으로 된 것(앞 과에서 안 배운 글자가 나오지 않게 — 운영자 확인 전 기본안).
+// 예시 낱말은 경전에 자주 나오는 낱말 가운데 그 과 글자가 든 것(운영자 결정 2026-12-13). 아직 안 배운 글자가 섞일 수 있어
+// 과 소개 끝에 '모르는 글자는 글자 화면에서 점을 들으세요' 안내를 붙임(course.ts). 뜻은 두 앱 낱말 카드와 같게.
 
 export type BWord = { pali: string; meaning: string; note?: string }
 
@@ -38,7 +39,7 @@ export const B_LESSONS: BLesson[] = [
       ['o', 'u', '마지막 점 하나만 다릅니다.'],
     ],
     notes: ['한글 점자를 아시는 분은 특히 u(1점 3점 6점)를 조심하세요. 한글로는 모음 ㅗ라서 소리 오가 떠오르지만, 빠알리어로는 우입니다.'],
-    words: [],
+    words: [{ pali: 'evaṃ', meaning: '이렇게' }, { pali: 'idha', meaning: '여기서' }, { pali: 'upāsaka', meaning: '남자 재가신도' }],
     write: ['a', 'ā', 'i', 'ī', 'u', 'ū', 'e', 'o'],
   },
   {
@@ -49,8 +50,8 @@ export const B_LESSONS: BLesson[] = [
       ['g', 'gh', '숨소리 글자는 따로 외우세요.'],
       ['ṅ', 'ā', '마지막 점 하나만 다릅니다.'],
     ],
-    words: [{ pali: 'gaṅgā', meaning: '강가 강' }, { pali: 'kho', meaning: '참으로 (뜻을 강조하는 말)' }],
-    write: ['k', 'kh', 'g', 'gh', 'ṅ', 'gaṅgā'],
+    words: [{ pali: 'kāya', meaning: '몸' }, { pali: 'magga', meaning: '길, 도' }, { pali: 'saṅgha', meaning: '상가, 승가' }, { pali: 'dukkha', meaning: '괴로움' }],
+    write: ['k', 'kh', 'g', 'gh', 'ṅ', 'kāya', 'saṅgha'],
   },
   {
     id: 'b03', no: 3, title: '입천장소리', letters: ['c', 'ch', 'j', 'jh', 'ñ'],
@@ -61,8 +62,8 @@ export const B_LESSONS: BLesson[] = [
       ['ñ', 'ī', '5점은 같고 왼쪽 점이 2점인지 3점인지만 다릅니다.'],
     ],
     notes: ['jh(3점 5점 6점)는 한국어 문장 속에서 빠알리어가 시작될 때 쓰는 로마자표와 같은 칸입니다. 낱말 가운데 나오면 jh로 읽습니다. 예: majjhimā. 9과에서 다시 다룹니다.'],
-    words: [{ pali: 'ca', meaning: '그리고' }, { pali: 'icchā', meaning: '바람, 원함' }, { pali: 'kiñci', meaning: '어떤 것' }],
-    write: ['c', 'ch', 'j', 'jh', 'ñ', 'icchā'],
+    words: [{ pali: 'citta', meaning: '마음' }, { pali: 'jāti', meaning: '태어남' }, { pali: 'micchā', meaning: '그릇된' }, { pali: 'ñāṇa', meaning: '앎, 지혜' }],
+    write: ['c', 'ch', 'j', 'jh', 'ñ', 'citta', 'micchā'],
   },
   {
     id: 'b04', no: 4, title: '혀말음소리', letters: ['ṭ', 'ṭh', 'ḍ', 'ḍh', 'ṇ'],
@@ -73,8 +74,8 @@ export const B_LESSONS: BLesson[] = [
       ['ṇ', 'ṭ', '2점이 있고 없고의 차이입니다.'],
     ],
     notes: ['ṇ(3점 4점 5점 6점)은 숫자 앞에 쓰는 수표와 같은 칸입니다. 그래서 ṇ 뒤에 a가 오면 숫자 1처럼 보입니다. 예: guṇa, saraṇaṃ. 숫자가 아니라 낱말 속 글자라는 것을 앞뒤로 판단하세요.'],
-    words: [{ pali: 'aṭṭha', meaning: '여덟' }, { pali: 'ñāṇa', meaning: '앎, 지혜' }, { pali: 'guṇa', meaning: '덕, 공덕' }],
-    write: ['ṭ', 'ṭh', 'ḍ', 'ḍh', 'ṇ', 'guṇa'],
+    words: [{ pali: 'paṭicca', meaning: '의지하여' }, { pali: 'aṭṭha', meaning: '여덟' }, { pali: 'piṇḍapāta', meaning: '탁발 음식' }, { pali: 'guṇa', meaning: '덕, 공덕' }],
+    write: ['ṭ', 'ṭh', 'ḍ', 'ḍh', 'ṇ', 'paṭicca', 'guṇa'],
   },
   {
     id: 'b05', no: 5, title: '잇소리', letters: ['t', 'th', 'd', 'dh', 'n'],
@@ -85,8 +86,8 @@ export const B_LESSONS: BLesson[] = [
       ['n', 'ṇ', '1점과 6점이 서로 바뀐 모양입니다.'],
     ],
     notes: ['겹자음은 글자마다 한 칸씩 씁니다. citta는 t를 두 번, buddha처럼 d 뒤에 dh가 오면 d 한 칸과 dh 한 칸을 씁니다.'],
-    words: [{ pali: 'citta', meaning: '마음' }, { pali: 'nadī', meaning: '강' }, { pali: 'ānanda', meaning: '기쁨, 아난다 존자의 이름' }],
-    write: ['t', 'th', 'd', 'dh', 'n', 'citta'],
+    words: [{ pali: 'dhamma', meaning: '담마, 법' }, { pali: 'dāna', meaning: '보시' }, { pali: 'nibbāna', meaning: '열반' }, { pali: 'tathāgata', meaning: '여래' }],
+    write: ['t', 'th', 'd', 'dh', 'n', 'dhamma', 'dāna'],
   },
   {
     id: 'b06', no: 6, title: '입술소리', letters: ['p', 'ph', 'b', 'bh', 'm'],
@@ -96,8 +97,8 @@ export const B_LESSONS: BLesson[] = [
       ['b', 'bh', '왼쪽 줄 위 두 점과 오른쪽 줄 위 두 점입니다.'],
       ['m', 'n', '5점이 있고 없고의 차이입니다.'],
     ],
-    words: [{ pali: 'buddha', meaning: '부처님, 깨달은 분' }, { pali: 'dhamma', meaning: '담마, 법' }, { pali: 'bhikkhu', meaning: '비구' }],
-    write: ['p', 'ph', 'b', 'bh', 'm', 'buddha', 'dhamma'],
+    words: [{ pali: 'buddha', meaning: '부처님, 깨달은 분' }, { pali: 'bhikkhu', meaning: '비구' }, { pali: 'bhāvanā', meaning: '수행, 닦음' }, { pali: 'phala', meaning: '결실, 과' }],
+    write: ['p', 'ph', 'b', 'bh', 'm', 'buddha', 'bhikkhu'],
   },
   {
     id: 'b07', no: 7, title: '나머지 글자', letters: ['y', 'r', 'l', 'v', 's', 'h', 'ḷ', 'ṃ'],
@@ -109,8 +110,8 @@ export const B_LESSONS: BLesson[] = [
       ['ṃ', 'kh', '6점은 같고 위 점이 5점인지 4점인지만 다릅니다.'],
     ],
     notes: ['이 글자는 책에 따라 엠 아래가 아니라 위에 점을 찍어 적기도 합니다. 점자는 어느 쪽이든 5점 6점 한 칸입니다.'],
-    words: [{ pali: 'saṅgha', meaning: '상가, 승가' }, { pali: 'mettā', meaning: '자애' }, { pali: 'sīla', meaning: '계, 계행' }, { pali: 'veḷuvana', meaning: '대나무 숲, 죽림' }],
-    write: ['y', 'r', 'l', 'v', 's', 'h', 'ḷ', 'ṃ', 'saṅgha', 'mettā'],
+    words: [{ pali: 'sīla', meaning: '계, 계행' }, { pali: 'mettā', meaning: '자애' }, { pali: 'saṃsāra', meaning: '윤회' }, { pali: 'vipassanā', meaning: '위빳사나, 통찰' }, { pali: 'veḷuvana', meaning: '대나무 숲, 죽림' }],
+    write: ['y', 'r', 'l', 'v', 's', 'h', 'ḷ', 'ṃ', 'sīla', 'mettā', 'saṃsāra'],
   },
   {
     id: 'b08', no: 8, title: '대문자표와 문장부호', letters: ['cap', '’', ',', ';', '.'],
