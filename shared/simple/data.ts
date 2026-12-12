@@ -154,15 +154,8 @@ export function wordsIn(pali: string, ws: Teach[]): Teach[] {
   return ws.filter(w => !isPart(w) && t.has(norm(w.word)))
 }
 
-/** 문제 글 속 들을 빠알리: 따옴표 안 빠알리, 또는 문제 전체가 빠알리 문장(교재 연습문제)
- *  녹음 목록 만들기(primer/scripts/tts/simple-texts.mts)도 이것을 씀 */
-export function quizPali(question: string): string | null {
-  const m = question.match(/"([^"]*[A-Za-zāīūṃṇṭḍñṅḷ][^"]*)"/)
-  // 연성 문제 'na + atthi'는 두 낱말을 쉬며 읽게, 'ni(r)'의 괄호 글자는 빼고
-  if (m) return m[1].replace(/\([^)]*\)/g, '').replace(/\s*\+\s*/g, ', ')
-  const whole = question.replace(/^\s*\d+\.\s*/, '')
-  return /^[\p{Script=Latin}\p{M}\s.,;:!?'’-]+$/u.test(whole) ? whole : null
-}
+// 문제 글 속 들을 빠알리 — 녹음 목록 만들기 스크립트도 쓰므로 화면 코드가 없는 pron.ts에 둠
+export { quizPali } from './pron'
 
 /** 고른 낱말 뒤에 딸린 이루는 낱말 카드까지 함께(원래 차례대로) */
 function withParts(picked: Teach[], all: Teach[]): Teach[] {

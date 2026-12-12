@@ -27,6 +27,10 @@ export function simpleRedirect(): boolean {
     if (localStorage.getItem(K_UI) !== 'simple') return false
     if (document.referrer.includes('/simple/')) return false
     if (location.hash && location.hash !== '#/') return false
+    // 경전으로 배우기는 주소 경로로 화면을 나눔 — 앱 첫 주소(/suttalog/)일 때만, 새로고침 복원(?p=)은 그대로
+    const base = simpleBase()
+    if (location.pathname !== base && location.pathname !== `${base}index.html`) return false
+    if (new URLSearchParams(location.search).has('p')) return false
     location.replace(`${simpleBase()}simple/`)
     return true
   } catch { return false }

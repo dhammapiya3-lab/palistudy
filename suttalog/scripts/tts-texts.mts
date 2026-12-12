@@ -19,7 +19,7 @@ import { ALPHABET_DATA } from '../src/features/lessons/basics-data/alphabet.ts'
 import { VOCAB_DATA } from '../src/features/lessons/basics-data/vocab.ts'
 import { GRAMMAR_DATA } from '../src/features/lessons/basics-data/grammar.ts'
 import { READING_DATA } from '../src/features/lessons/basics-data/reading.ts'
-import { syllableText } from '../../shared/simple/pron.ts'
+import { quizPali, syllableText } from '../../shared/simple/pron.ts'
 import { PAIRS } from '../../shared/simple/sounds.ts'
 
 const out = new Set<string>()
@@ -96,9 +96,13 @@ for (const l of Object.values(READING_DATA)) {
 }
 
 // ── 단순 화면(시각장애인용) ──
-// 음절 나눠 듣기: 단순 화면이 있는 과의 낱말을 음절 사이 쉼표로 (pā, ṇā, ti, pā, tā)
-for (const id of ['pancasila']) {
-  for (const s of await loadLesson(id)) if (s.type === 'teach') add(syllableText(s.word))
+// 음절 나눠 듣기: 모든 경전 과의 낱말을 음절 사이 쉼표로 (pā, ṇā, ti, pā, tā) — 단순 화면은 13개 과 전부(2026-12-12)
+// 확인 문제 속 빠알리(따옴표 안 낱말·빠알리 문장) — shared/simple/pron.ts의 quizPali와 같음
+for (const id of LESSON_IDS) {
+  for (const s of await loadLesson(id)) {
+    if (s.type === 'teach') add(syllableText(s.word))
+    if (s.type === 'quiz') add(quizPali(s.question))
+  }
 }
 // 짝 소리 구별 연습의 낱말(pati · patti 등)
 for (const set of PAIRS) for (const pair of set.pairs) for (const side of pair) if (side.word) add(side.word)

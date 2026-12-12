@@ -128,3 +128,13 @@ export function misspell(word: string): string[] {
   out.delete(word)
   return [...out].slice(0, 3)
 }
+
+/** 문제 글 속 들을 빠알리: 따옴표 안 빠알리, 또는 문제 전체가 빠알리 문장(교재 연습문제)
+ *  녹음 목록 만들기(primer/scripts/tts/simple-texts.mts, suttalog/scripts/tts-texts.mts)도 이것을 씀 */
+export function quizPali(question: string): string | null {
+  const m = question.match(/"([^"]*[A-Za-zāīūṃṇṭḍñṅḷ][^"]*)"/)
+  // 연성 문제 'na + atthi'는 두 낱말을 쉬며 읽게, 'ni(r)'의 괄호 글자는 빼고
+  if (m) return m[1].replace(/\([^)]*\)/g, '').replace(/\s*\+\s*/g, ', ')
+  const whole = question.replace(/^\s*\d+\.\s*/, '')
+  return /^[\p{Script=Latin}\p{M}\s.,;:!?'’-]+$/u.test(whole) ? whole : null
+}
