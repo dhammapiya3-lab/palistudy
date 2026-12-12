@@ -1,6 +1,6 @@
 // 기초 다지기 '경전 독해' 추가 과 16 — SN 1.1 거센 물을 건넘 경 (reading.ts의 READING_DATA에 합쳐짐)
 // 원문은 VRI 6차 결집본에서 확인: SN 1.1 Oghataraṇasutta (M 1.0001, 단락 1 — VRI 파일의 'nibbuyhāmi .' 앞 빈칸은 뺌)
-// 낱말 풀이는 VRI 주석서를 따름: SN 1.1 주석서 Oghataraṇasuttavaṇṇanā (M 1.0017~1.0018)
+// 낱말 풀이는 VRI 주석서를 따름: SN 1.1 주석서 Oghataraṇasuttavaṇṇanā (M 1.0017~1.0018), 복주석서 (M 1.0046~1.0048)
 import type { ReadingLessonData } from './reading'
 
 export const READING_DATA16: Record<string, ReadingLessonData> = {
@@ -77,13 +77,17 @@ export const READING_DATA16: Record<string, ReadingLessonData> = {
       {
         pali: '‘Appatiṭṭhaṃ khvāhaṃ, āvuso, anāyūhaṃ oghamatari’nti.',
         wordByWord: [
-          { word: 'Appatiṭṭhaṃ', meaning: '멈추어 서지 않으면서 (현재분사 appatiṭṭhant, 남성 단수 주격 — 주석서: appatiṭṭhahanto)' },
+          { word: 'Appatiṭṭhaṃ', meaning: '멈추어 서지 않으면서 (현재분사 appatiṭṭhant, 남성 단수 주격 — 주어 ahaṃ(나)에 맞춤. -nt 현재분사의 단수 주격은 -anto 말고 -aṃ 꼴로도 씀. 주석서: appatiṭṭhahanto)' },
           { word: 'khvāhaṃ', meaning: '참으로 나는 (kho + ahaṃ — 모음 연성으로 o가 v로)' },
           { word: 'āvuso', meaning: '벗이여 (호격)' },
-          { word: 'anāyūhaṃ', meaning: '애쓰지 않으면서 (현재분사 anāyūhant, 남성 단수 주격 — 주석서: avāyamanto 애쓰지 않는)' },
+          { word: 'anāyūhaṃ', meaning: '애쓰지 않으면서 (현재분사 anāyūhant, 남성 단수 주격 — 주석서: anāyūhanto, avāyamanto 애쓰지 않는. 복주석서: 잘못된 애씀(micchāvāyāma)으로 애쓰지 않는다는 뜻)' },
           { word: 'oghamatari’nti', meaning: '거센 물을 건넜다 (oghaṃ + atariṃ + iti — atariṃ은 과거형 1인칭 단수)' },
         ],
         translation: '“벗이여, 나는 멈추어 서지 않고 애쓰지 않으면서 거센 물을 건넜습니다.”',
+        cmt: [
+          { text: "'멈추어 서지 않으면서'는 멈추어 서지 않는 채로, '애쓰지 않으면서'는 애쓰지 않는 채로라는 뜻이다. 세존께서는 이 답을 일부러 감추어 말씀하셨다. 바깥의 물을 건너는 이들은 설 곳에서는 서고 헤엄칠 곳에서는 애써서 건너는데, 세존께서는 무간지옥에서 맨 꼭대기 세상까지 퍼진 번뇌의 거센 물을 서지도 애쓰지도 않고 건넜다고 하시니, 천신은 이것이 무슨 말인지 알지 못했다. 자기가 안다고 여기던 천신의 자만을 먼저 꺾고, 낮은 마음으로 다시 묻게 하려는 것이었다.\n〔원문〕 Tattha appatiṭṭhanti appatiṭṭhahanto. Anāyūhanti anāyūhanto, avāyamantoti attho. Iti bhagavā gūḷhaṃ paṭicchannaṃ katvā pañhaṃ kathesi.", src: 'SA 1.17' },
+          { text: "'멈추어 서지 않음'은 오염원 등에 붙들려 머무르지 않음, 곧 가라앉지 않음이고, '애쓰지 않음'은 업 형성(abhisaṅkhāra) 등으로 애쓰다가 중도를 넘어 휩쓸려 가지 않음이다. 주석서의 '애쓰지 않는(avāyamanto)'은 잘못된 애씀으로 애쓰지 않는다는 뜻이다. 또 여기서 부정의 a-는 단지 '아님'이 아니라 '반대되는 것'을 뜻한다(akusala가 선하지 않은 것을 뜻하듯이). 그래서 '멈추어 서지 않고 애쓰지 않음'은 멈춤과 애씀의 반대인 바른 실천, 곧 위빳사나와 함께하는 성스러운 도를 가리키며, 그것으로써만 거센 물을 건넌다.\n〔원문〕 avāyamanto, micchāvāyāmavasena avāyamantoti adhippāyo. … Na hesa a-kāro kevalaṃ paṭisedhe, atha kho paṭipakkhe … tassa paṭipakkho saha vipassanāya ariyamaggo. Tena hi oghataraṇaṃ hoti, na aññathā.", src: 'SṬ 1.46, 48' },
+        ],
       },
       {
         pali: '‘Yathā kathaṃ pana tvaṃ, mārisa, appatiṭṭhaṃ anāyūhaṃ oghamatarī’ti?',
@@ -96,9 +100,9 @@ export const READING_DATA16: Record<string, ReadingLessonData> = {
       {
         pali: '‘Yadākhvāhaṃ, āvuso, santiṭṭhāmi tadāssu saṃsīdāmi;',
         wordByWord: [
-          { word: 'Yadākhvāhaṃ', meaning: '내가 … 할 때 (yadā + kho + ahaṃ — 주석서: yasmiṃ kāle ahaṃ 내가 어느 때에)' },
+          { word: 'Yadākhvāhaṃ', meaning: '내가 … 할 때 (yadā + kho + ahaṃ — 주석서: yasmiṃ kāle ahaṃ 내가 어느 때에. 주석서는 이 말을 yadā svāhaṃ(yadā + su + ahaṃ)으로 인용함)' },
           { word: 'santiṭṭhāmi', meaning: '멈추어 서면 (santiṭṭhati의 현재 1인칭 단수 — saṃ + √ṭhā)' },
-          { word: 'tadāssu', meaning: '그때에는 (tadā + assu — assu는 강조 불변화사)' },
+          { word: 'tadāssu', meaning: '그때에는 (tadā + su — su는 뜻을 더하지 않는 불변화사, 모음 뒤에서 s가 겹쳐 -ssu. 주석서: sukāro nipātamattaṃ, 복주석서: tadāssu 등 세 곳 모두 같음)' },
           { word: 'saṃsīdāmi', meaning: '가라앉습니다 (saṃsīdati의 현재 1인칭 단수 — 주석서: 건너지 못하고 그 자리에서 가라앉는다)' },
         ],
         translation: '“벗이여, 내가 멈추어 서면 그때에는 가라앉습니다.',
@@ -110,6 +114,9 @@ export const READING_DATA16: Record<string, ReadingLessonData> = {
           { word: 'nibbuyhāmi', meaning: '휩쓸려 갑니다 (nibbuyhati의 현재 1인칭 단수 — 수동의 뜻. 주석서: 서 있지 못하고 떠내려간다)' },
         ],
         translation: '내가 애쓰면 그때에는 휩쓸려 갑니다.',
+        cmt: [
+          { text: "'가라앉습니다'는 건너지 못하고 그 자리에서 가라앉는다는 뜻이고, '휩쓸려 갑니다'는 서 있지 못하고 떠밀려 간다는 뜻이다. 이렇게 머묾과 애씀에서 허물을 보고 머물지 않고 애쓰지 않아 거센 물을 건넜다고 세존께서 답하셨다. 천신은 이 뜻을 꿰뚫었지만 (다른 이들에게는) 뚜렷하지 않으므로, 뚜렷하게 하려고 일곱 짝을 보인다.\n① 오염원으로 머무르면 가라앉고, 업 형성으로 애쓰면 휩쓸려 간다.\n② 갈애와 견해로 머무르면 가라앉고, 나머지 오염원과 업 형성으로 애쓰면 휩쓸려 간다.\n③ 갈애로 머무르면 가라앉고, 견해로 애쓰면 휩쓸려 간다.\n④ 영원하다는 견해로 머무르면 가라앉고, 끊어져 없어진다는 견해로 애쓰면 휩쓸려 간다. 앞의 것은 움츠러드는 집착이고, 뒤의 것은 지나치게 내닫는 집착이다.\n⑤ 해이함으로 머무르면 가라앉고, 들뜸으로 애쓰면 휩쓸려 간다.\n⑥ 감각적 즐거움에 몰두하여 머무르면 가라앉고, 자신을 괴롭히는 고행에 몰두하여 애쓰면 휩쓸려 간다.\n⑦ 모든 불선한 업 형성으로 머무르면 가라앉고, 세간의 모든 선한 업 형성으로 애쓰면 휩쓸려 간다.\n〔원문〕 Saṃsīdāmīti paṭicchannaṃ katvā ataranto tattheva osīdāmi. Nibbuyhāmīti ṭhātuṃ asakkonto ativattāmi. Iti ṭhāne ca vāyāme ca dosaṃ disvā atiṭṭhanto avāyamanto oghamatarinti … Kilesavasena hi santiṭṭhanto saṃsīdati nāma, abhisaṅkhāravasena āyūhanto nibbuyhati nāma. …", src: 'SA 1.18' },
+        ],
       },
       {
         pali: 'Evaṃ khvāhaṃ, āvuso, appatiṭṭhaṃ anāyūhaṃ oghamatari’’’nti.',
@@ -132,13 +139,16 @@ export const READING_DATA16: Record<string, ReadingLessonData> = {
       {
         pali: 'Appatiṭṭhaṃ anāyūhaṃ, tiṇṇaṃ loke visattika’’nti.',
         wordByWord: [
-          { word: 'Appatiṭṭhaṃ', meaning: '멈추어 서지 않으면서 (현재분사 appatiṭṭhant, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈)' },
-          { word: 'anāyūhaṃ', meaning: '애쓰지 않으면서 (현재분사 anāyūhant, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈)' },
+          { word: 'Appatiṭṭhaṃ', meaning: '멈추어 서지 않으면서 (현재분사 appatiṭṭhant, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈. 주석서: appatiṭṭhamānaṃ)' },
+          { word: 'anāyūhaṃ', meaning: '애쓰지 않으면서 (현재분사 anāyūhant, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈. 주석서: anāyūhamānaṃ)' },
           { word: 'tiṇṇaṃ', meaning: '건넌 (과거분사 tiṇṇa, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈. tarati(건너다)는 gacchati처럼 움직임을 나타내는 동사라 과거분사도 능동 ‘건넌’으로 씀. 여기서도 visattikaṃ(집착을)을 목적어로 받음)' },
           { word: 'loke', meaning: '세상에서 (loka, 남성 단수 처소격 — 주석서: sattaloke 중생 세상)' },
           { word: 'visattika’’nti', meaning: '집착을 (visattikā, 여성 단수 목적격 + iti — 주석서: 대상에 들러붙는 갈애)' },
         ],
         translation: '멈추어 서지 않고 애쓰지 않으면서 세상의 집착을 건넌 이를.”',
+        cmt: [
+          { text: "이 답을 듣자마자 천신은 예류과에 들어, 기쁘고 맑은 마음을 드러내며 이 게송을 읊었다. 이 천신은 깟사빠 부처님의 반열반 뒤로 다른 부처님을 뵌 적이 없었기에 '참으로 오랜만에'라고 했다. '바라문'은 악을 내몬, 번뇌가 다한 바라문이고, '완전히 꺼진'은 오염원이 꺼져 고요해진 것이다. '집착(visattikā)'은 형색 등의 대상에 들러붙고 퍼져 나가기에 그렇게 부르는 갈애이니, 멈추어 서지 않고 애쓰지 않으면서 그 갈애를 건넌 이를 오랜만에 본다는 뜻이다.\n〔원문〕 Imaṃ pañhavissajjanaṃ sutvāva devatā sotāpattiphale patiṭṭhāya … Brāhmaṇanti bāhitapāpaṃ khīṇāsavabrāhmaṇaṃ. Parinibbutanti kilesanibbānena nibbutaṃ. … taṃ visattikaṃ appatiṭṭhamānaṃ anāyūhamānaṃ tiṇṇaṃ nittiṇṇaṃ uttiṇṇaṃ cirassaṃ vata khīṇāsavabrāhmaṇaṃ passāmīti attho.", src: 'SA 1.18' },
+        ],
       },
       {
         pali: 'Idamavoca sā devatā. Samanuñño satthā ahosi.',
