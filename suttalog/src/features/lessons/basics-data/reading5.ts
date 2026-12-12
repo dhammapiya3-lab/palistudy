@@ -131,7 +131,7 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
         pali: 'vijjācaraṇasampanno sugato lokavidū',
         wordByWord: [
           { word: 'vijjācaraṇasampanno', meaning: '명지와 실천을 갖추신 분이시고 (vijjā + caraṇa + sampanna)' },
-          { word: 'sugato', meaning: '잘 가신 분이시고 (su + gata, 과거분사)' },
+          { word: 'sugato', meaning: '잘 가신 분이시고 (su + gata, 과거분사 · 움직임 동사라 능동 (목갈라나 문법 5.59))' },
           { word: 'lokavidū', meaning: '세상을 아는 분이시고 (loka + vidū)' },
         ],
         translation: '명지와 실천을 갖추신 분이시고, 잘 가신 분이시고, 세상을 아는 분이시고,',

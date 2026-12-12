@@ -23,7 +23,7 @@ export const READING_DATA12: Record<string, ReadingLessonData> = {
       {
         pali: '‘‘Atītaṃ nānvāgameyya, nappaṭikaṅkhe anāgataṃ;',
         wordByWord: [
-          { word: 'Atītaṃ', meaning: '지나간 것을 (atīta, ati + √i의 과거분사, 중성 단수 목적격 — 주석서: 지나간 다섯 무더기)' },
+          { word: 'Atītaṃ', meaning: '지나간 것을 (atīta, ati + √i의 과거분사, 중성 단수 목적격 — 주석서: 지나간 다섯 무더기 · 움직임 동사라 능동 (목갈라나 문법 5.59))' },
           { word: 'nānvāgameyya', meaning: '뒤따라가지 말아야 한다 (na + anvāgameyya, anvāgacchati의 원망형 3인칭 단수 — 주석서: 갈애와 견해로 뒤쫓지 않아야)' },
           { word: 'nappaṭikaṅkhe', meaning: '바라지 말아야 한다 (na + paṭikaṅkhe, paṭikaṅkhati의 원망형 3인칭 단수 — 주석서: 갈애와 견해로 바라지 않아야)' },
           { word: 'anāgataṃ', meaning: '오지 않은 것을 (an + āgata, 중성 단수 목적격)' },

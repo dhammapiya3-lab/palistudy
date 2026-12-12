@@ -75,9 +75,10 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
 - -tabba/-anīya: '미래수동분사(의무분사)'
 - 원망형의 attanopada 어미(-etha 등: nikubbetha, atimaññetha, labhetha)는 '중간태'가 아니라 **'반조태'**로 쓴다(문법 칸 '원망형 3인칭 단수 (반조태)', 두 앱 모두, 운영자 결정 2026-12-11). -māna·-āna 현재분사(vedayamāno, sayāno 등)는 '중간태'라 하지 않고 **'현재분사 (-māna형)'**으로 쓴다(운영자 결정 2026-12-11). 두 앱 어디에도 '중간태'라는 말은 쓰지 않는다.
 - **분사의 수동·능동(운영자 결정 2026-12-08)**: 뜻 칸에 직역으로 적는다.
-  - 과거분사: 타동사 → 수동 '~된, ~해진'(bhāvitaṃ 닦아졌다, pahīnaṃ 버려졌다, sutaṃ 들려진 것). 자동사(가다·오다·서다·앉다·생기다·죽다 등)만 능동 '~한'(gata 간, nisinna 앉은, uppanna 일어난).
+  - 과거분사: 타동사 → 수동 '~된, ~해진'(bhāvitaṃ 닦아졌다, pahīnaṃ 버려졌다, sutaṃ 들려진 것). 자동사(가다·오다·서다·앉다·생기다·죽다 등)와 움직임 동사만 능동 '~한'(gata 간, nisinna 앉은, uppanna 일어난). 근거는 아래 '능동 과거분사의 근거'.
   - 관례상 능동으로 읽는 예외는 그대로 둔다: buddha·sambuddha 깨달은 (분), sata 마음챙긴, patta 얻은/이른, suppayutta 잘 몰두한.
   - 움직임 동사(gacchati처럼)는 목적어를 받아도 과거분사가 능동이다: tiṇṇa 건넌(tarati), patta 이른, upagata 다가간. 이런 카드에는 까닭을 한 마디 적는다(SN 1.1 tiṇṇaṃ: 'tarati는 gacchati처럼 움직임을 나타내는 동사라 과거분사도 능동 ‘건넌’으로 씀. 여기서도 visattikaṃ(집착을)을 목적어로 받음', 운영자 결정 2026-12-12).
+  - **능동 과거분사의 근거(운영자 결정 2026-12-12)**: 『목갈라나 문법』 5.57~5.59(6차 결집본 e0801n, M 187~188쪽) — 5.58 자세·머묾·생겨남 동사(ṭhā·ās·vas·silis·sī·ruh·jar·jan: ṭhita·jāta), 5.59 움직임 동사(목적어를 받아도 능동: gata·atīta·tiṇṇa·patta)와 자동사(nisinna·sutta·uppanna·mata·khīṇa·āditta·parinibbuta·pabbajita·pasanna·paduṭṭha·vimutta·santa·pamatta·sampanna·paṭipanna), 5.57 일이 시작될 때(pasutta). buddha는 청정도론 대복주(bujjhitā saccānīti buddho suddhakattuvasena), sata·suppayutta는 관례. 능동 과거분사 카드의 문법 칸 끝에는 근거를 붙인다: ' · 자세·생겨남 동사라 능동 (목갈라나 문법 5.58)', ' · 움직임 동사라 능동 (목갈라나 문법 5.59)', ' · 자동사라 능동 (목갈라나 문법 5.59)', ' · 관례상 능동'. 프라이머 19과(lesson-18)의 '능동으로 쓰이는 과거분사 — 문법서의 근거' 카드에 같은 설명이 있다.
   - 미래수동분사: 타동사 → '~되어야 할'(bhāvetabbaṃ 닦여야 할 것, karaṇīyaṃ 행해져야 할 일), 자동사 → '~해야 할'(gantabba 가야 할).
   - 현재분사: 능동태 동사로 만들면 능동 '~하는', 수동태 동사(-ya-)로 만들면 수동 '~되는'(khajjamāna 먹히는, vuccanta·vuccamāna 불리는). 어미(-nta/-māna)가 아니라 동사의 태가 정한다 — 능동태 동사의 -māna형도 능동(pacamāna 요리하는), 수동태 동사의 -nta형도 수동.
   - 중성 과거분사가 행위명사로 쓰인 것(대념처경 asite·pīte·bhāsite 등)은 바탕꼴 풀이를 '먹음·마심·말함'으로 적는다.

@@ -25,7 +25,7 @@ export const READING_DATA13: Record<string, ReadingLessonData> = {
         pali: '‘‘sabbaṃ, bhikkhave, ādittaṃ. Kiñca, bhikkhave, sabbaṃ ādittaṃ?',
         wordByWord: [
           { word: 'sabbaṃ', meaning: '모든 것이 (sabba, 중성 단수 주격)' },
-          { word: 'ādittaṃ', meaning: '불타오르고 있다 (ādippati의 과거분사, 중성 단수 주격 — 주석서: padittaṃ sampajjalitaṃ 활활 타오르는)' },
+          { word: 'ādittaṃ', meaning: '불타오르고 있다 (ādippati의 과거분사, 중성 단수 주격 — 주석서: padittaṃ sampajjalitaṃ 활활 타오르는 · 자동사라 능동 (목갈라나 문법 5.59))' },
           { word: 'Kiñca', meaning: '무엇이 (kiṃ + ca)' },
         ],
         translation: '“비구들이여, 모든 것이 불타오르고 있다. 비구들이여, 무엇이 모두 불타오르고 있는가?',

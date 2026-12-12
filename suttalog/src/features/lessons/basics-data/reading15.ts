@@ -96,7 +96,7 @@ export const READING_DATA15: Record<string, ReadingLessonData> = {
       {
         pali: '‘‘Pabhassaramidaṃ, bhikkhave, cittaṃ. Tañca kho āgantukehi upakkilesehi vippamuttaṃ.',
         wordByWord: [
-          { word: 'vippamuttaṃ', meaning: '벗어났다 (과거분사 vippamutta, 중성 단수 주격 — 서술어. vi + pa + √muc)' },
+          { word: 'vippamuttaṃ', meaning: '벗어났다 (과거분사 vippamutta, 중성 단수 주격 — 서술어. vi + pa + √muc · 자동사라 능동 (목갈라나 문법 5.59))' },
         ],
         translation: '“비구들이여, 이 마음은 빛난다. 그리고 그것은 밖에서 온 오염원들에서 벗어났다.',
       },

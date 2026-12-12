@@ -39,7 +39,7 @@ export const READING_DATA10: Record<string, ReadingLessonData> = {
       {
         pali: 'Parinibbute bhagavati saha parinibbānā sakko devānamindo imaṃ gāthaṃ abhāsi –',
         wordByWord: [
-          { word: 'Parinibbute', meaning: '반열반하셨을 때 (parinibbuta 과거분사, 남성 단수 처소격 — 처소격 절대구)' },
+          { word: 'Parinibbute', meaning: '반열반하셨을 때 (parinibbuta 과거분사, 남성 단수 처소격 — 처소격 절대구 · 자동사라 능동 (목갈라나 문법 5.59))' },
           { word: 'bhagavati', meaning: '세존께서 (bhagavant, 남성 단수 처소격)' },
           { word: 'saha', meaning: '~와 함께, ~와 동시에' },
           { word: 'parinibbānā', meaning: '반열반과 (parinibbāna, 중성 단수 탈격 — saha와 함께 써서 ‘반열반과 동시에’)' },

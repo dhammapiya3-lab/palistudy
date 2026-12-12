@@ -38,7 +38,7 @@ export const READING_DATA3: Record<string, ReadingLessonData> = {
           { word: 'ye', meaning: '~하는 이들은 (관계대명사 ya, 남성 복수 주격)' },
           { word: 'pamattā', meaning: '방일한 (pamatta, 남성 복수 주격)' },
           { word: 'yathā', meaning: '~처럼, ~와 같이' },
-          { word: 'matā', meaning: '죽은 이들 (mata, 과거분사 남성 복수 주격)' },
+          { word: 'matā', meaning: '죽은 이들 (mata, 과거분사 남성 복수 주격 · 자동사라 능동 (목갈라나 문법 5.59))' },
         ],
         translation: '방일한 이들은 죽은 이와 같다.',
       },

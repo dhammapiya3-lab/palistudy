@@ -16,7 +16,7 @@ export const READING_DATA6: Record<string, ReadingLessonData> = {
           { word: 'tvaṃ', meaning: '그대는 (인칭대명사 2인칭 단수 주격)' },
           { word: 'āvuso', meaning: '벗이여 (굳어진 호칭)' },
           { word: 'uddissa', meaning: '~를 의지하여, ~를 향하여 (ud + disati의 절대분사)' },
-          { word: 'pabbajito', meaning: '출가한 (pabbajati의 과거분사, 남성 단수 주격)' },
+          { word: 'pabbajito', meaning: '출가한 (pabbajati의 과거분사, 남성 단수 주격 · 자동사라 능동 (목갈라나 문법 5.59))' },
           { word: 'ko', meaning: '누가 (의문대명사 ka-, 남성 단수 주격)' },
           { word: 'vā', meaning: '또는' },
           { word: 'te', meaning: '그대의 (인칭대명사 2인칭 단수 소유격)' },
