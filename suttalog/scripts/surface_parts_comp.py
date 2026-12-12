@@ -293,7 +293,7 @@ P3 = [
  ('ratana','Vanappagumbe',[K('vana'),('pagumbe','덤불','남성명사, 단수 주격 — Vanappagumbe의 끝 낱말','pagumba (덤불)')]),
  ('ratana','phussitagge',[K('phussita'),('agge','끝, 꼭대기','중성명사, 단수 주격 — phussitagge의 끝 낱말','agga (끝, 꼭대기)')]),
  ('ratana','gimhānamāse',[K('gimhāna'),('māse','달(月)','남성명사, 단수 처소격 — gimhānamāse의 끝 낱말','māsa (달(月))')]),
- ('ratana','dhammavaraṃ',[K('dhamma'),('varaṃ','최고','형용사, 단수 목적격 — dhammavaraṃ의 끝 낱말','vara (최고)')]),
+ ('ratana','dhammavaraṃ',[K('dhamma'),('varaṃ','최고인, 뛰어난','형용사, 단수 목적격 — dhammavaraṃ의 끝 낱말','vara (최고)')]),
  ('ratana','nibbānagāmiṃ',[K('nibbāna'),('gāmiṃ','이르게 하는','형용사, 단수 목적격 — nibbānagāmiṃ의 끝 낱말','gāmin (이르게 하는)')]),
  ('ratana','varāharo',[('āharo','가져오는','형용사, 단수 주격 — varāharo의 끝 낱말','āhara (가져오는)')]),
  ('ratana','anuttaro',[('uttaro','더 높은','형용사, 단수 주격 — anuttaro의 끝 낱말','uttara (더 높은)')]),
