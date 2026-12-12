@@ -22,7 +22,7 @@ import { normPali, splitByRanges, speakableText, teachRanges, verseRanges, type 
 import { lookupGloss } from './word-gloss'
 import type { LessonResult } from '../lesson/LessonComplete'
 import {
-  addStudySeconds, buildCheckStep, buildTeachIndex, checkQuizEnabled, checkWordsAfterVerse, checkWordsMidRun, computeMadis,
+  addStudySeconds, buildCheckStep, buildTeachIndex, checkQuizEnabled, checkWordsAfterVerse, checkWordsMidRun, firstOccurrenceAllow, computeMadis,
   explainDepth, findTeach, learnedFromProgress, learnedFromSeen, lessonStarted, recordSeenWord, recordWrong,
   sectionShortName, skipLearnedEnabled, teachForStep, touchLastStudied,
   type CheckMode, type PracticeRef,
@@ -383,6 +383,8 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
   const [wordNote, setWordNote] = useState<{ text: string; teachRaw: number | null } | null>(null)
   const [seq, setSeq] = useState<{ idx: number; total: number } | null>(null)
   const checkedVerses = useRef(new Set<number>())
+  // 확인 문제는 과 안에서 처음 나온 낱말 카드(화면에 보이는 것)로만 — 반복 낱말을 다시 묻지 않음
+  const checkAllow = useMemo(() => firstOccurrenceAllow(rawSteps, new Set(entries.map(e => e.raw))), [rawSteps, entries])
   const advanced = useRef(0) // 이번에 '다음'으로 실제로 넘긴 단계 수
   const lastActive = useRef(Date.now())
   const pendingMadiDone = useRef<MadiDone | null>(null)
@@ -680,7 +682,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
       checkedVerses.current.add(entry.raw)
       const listenOk = canSpeak && !soundOff()
       const modes: CheckMode[] = listenOk ? ['meaning', 'listen', 'reverse'] : ['meaning', 'reverse', 'meaning']
-      const items: PracticeRef[] = (step.type === 'verse' ? checkWordsAfterVerse(rawSteps, entry.raw) : checkWordsMidRun(rawSteps, entry.raw))
+      const items: PracticeRef[] = (step.type === 'verse' ? checkWordsAfterVerse(rawSteps, entry.raw, checkAllow) : checkWordsMidRun(rawSteps, entry.raw, checkAllow))
         .map((r, i) => ({ kind: 'check' as const, teachRaw: r, mode: modes[i % modes.length] }))
         .filter(it => buildCheckStep(rawSteps, it))
       if (items.length >= 2) {

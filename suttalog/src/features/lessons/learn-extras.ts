@@ -151,7 +151,7 @@ const normMeaning = (m: string) => m.replace(/\s+/g, '').replace(/[.,·]/g, '')
  * 구절(verse) 뒤에 넣을 확인 문제 낱말들. 뒤에 이미 연습 문제가 있으면 빈 목록.
  * 구절 바로 앞 낱말 묶음에서 최대 3개(2개 미만이면 만들지 않음).
  */
-export function checkWordsAfterVerse(steps: Step[], verseRaw: number): number[] {
+export function checkWordsAfterVerse(steps: Step[], verseRaw: number, allow?: CheckAllow): number[] {
   for (let k = 1; k <= 2; k++) {
     const nx = steps[verseRaw + k]
     if (nx && PRACTICE_TYPES.has(nx.type)) return []
@@ -162,18 +162,22 @@ export function checkWordsAfterVerse(steps: Step[], verseRaw: number): number[] 
   while (start > 0 && steps[start - 1].type === 'teach') start--
   const cps = midCheckpoints(steps, start, verseRaw - 1)
   const from = cps.length ? cps[cps.length - 1] + 1 : start
-  return pickCheck(steps, from, verseRaw - 1)
+  return pickCheck(steps, from, verseRaw - 1, allow)
 }
 
 /** 낱말 카드가 이 수만큼 이어지면 중간에 확인 문제 */
 export const CHECK_EVERY = 8
 
-function pickCheck(steps: Step[], from: number, to: number): number[] {
+/** 확인 문제로 물어도 되는 낱말 카드인지(원본 단계 번호) — 없으면 모두 허용 */
+export type CheckAllow = (raw: number) => boolean
+
+function pickCheck(steps: Step[], from: number, to: number, allow?: CheckAllow): number[] {
   const group: number[] = []
   const seen = new Set<string>()
   for (let r = to; r >= from; r--) {
     const s = steps[r]
     if (!s || !eligible(s)) continue
+    if (allow && !allow(r)) continue
     const w = normPali(s.word)
     if (seen.has(w)) continue
     seen.add(w)
@@ -189,7 +193,7 @@ function pickCheck(steps: Step[], from: number, to: number): number[] {
  * 낱말 카드만 길게 이어지는 곳(복합어·구성 낱말 카드가 많은 마디)에서
  * 카드 8장마다, 또는 구절 없이 낱말 카드로 끝나는 곳에서 방금 배운 낱말로 확인 문제.
  */
-export function checkWordsMidRun(steps: Step[], raw: number): number[] {
+export function checkWordsMidRun(steps: Step[], raw: number, allow?: CheckAllow): number[] {
   if (steps[raw]?.type !== 'teach') return []
   let start = raw
   while (start > 0 && steps[start - 1].type === 'teach') start--
@@ -198,12 +202,12 @@ export function checkWordsMidRun(steps: Step[], raw: number): number[] {
   const cps = midCheckpoints(steps, start, end)
   const prev = cps.filter(c => c < raw)
   const from = prev.length ? prev[prev.length - 1] + 1 : start
-  if (raw < end) return cps.includes(raw) ? pickCheck(steps, from, raw) : []
+  if (raw < end) return cps.includes(raw) ? pickCheck(steps, from, raw, allow) : []
   // 낱말 카드 다음이 구절이면 구절 뒤 확인 문제가 맡음, 연습 문제가 바로 오면 생략
   const next = steps[raw + 1]
   if (next && (next.type === 'verse' || PRACTICE_TYPES.has(next.type) || next.type === 'speak')) return []
   if (raw - from + 1 < 3) return []
-  return pickCheck(steps, from, raw)
+  return pickCheck(steps, from, raw, allow)
 }
 
 /** 이루는 낱말(🧩) 카드인지 — 앞 복합어·연성어 카드에 붙어 이어지는 카드 */
@@ -358,4 +362,24 @@ export function learnedFromProgress(lessonId: string, steps: Step[], into: Set<s
 export function lessonStarted(lessonId: string): boolean {
   return localStorage.getItem(`suttalog-done-${lessonId}`) === 'true'
     || (Number(localStorage.getItem(`suttalog-progress-${lessonId}`) || '0') || 0) > 0
+}
+
+/**
+ * 확인 문제 허용 범위 — 같은 낱말을 다시 묻지 않게(운영자 요청 2026-12-12)
+ * · 과 안에서 그 낱말(같은 꼴)이 처음 나온 카드만 물음 — 구절마다 다시 넣은 반복 낱말 카드는 묻지 않음
+ * · '한 번 학습한 단어는 건너뛰기'로 화면에 나오지 않은 카드는 묻지 않음
+ * 기록에 기대지 않으므로 중간부터 이어 공부해도 똑같이 정해짐
+ */
+export function firstOccurrenceAllow(steps: Step[], shownRaws: Set<number>): CheckAllow {
+  const first = new Map<string, number>()
+  steps.forEach((s, raw) => {
+    if (s.type !== 'teach') return
+    const w = normPali(s.word)
+    if (w && !first.has(w)) first.set(w, raw)
+  })
+  return raw => {
+    const s = steps[raw]
+    if (!s || s.type !== 'teach' || !shownRaws.has(raw)) return false
+    return first.get(normPali(s.word)) === raw
+  }
 }
