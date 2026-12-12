@@ -77,7 +77,8 @@ export const LESSON_PREREQ: Record<string, LessonPrereq[]> = {
                     { kind: 'grammar', id: 'question', label: '의문문과 인용' },
                     { kind: 'grammar', id: 'declension-an', label: '-an 어간 (attā)' },
                     { kind: 'grammar', id: 'case-nom-voc', label: '주격·호격의 쓰임 (bhante)' },
-                    { kind: 'reading', id: 'anatta-qa', label: '무아의 문답 독해' }],
+                    { kind: 'reading', id: 'anatta-qa', label: '무아의 문답 독해' },
+                    { kind: 'reading', id: 'aditta', label: '불타오름 경 독해 (nibbindati)' }],
   'mn10':          [{ kind: 'vocab', id: 'satipatthana', label: '네 가지 마음챙김의 확립 낱말' },
                     { kind: 'vocab', id: 'elements', label: '네 가지 요소' },
                     { kind: 'vocab', id: 'nivarana', label: '다섯 장애 낱말' },
@@ -86,7 +87,9 @@ export const LESSON_PREREQ: Record<string, LessonPrereq[]> = {
                     { kind: 'grammar', id: 'declension-neuter-iu', label: '중성 -u·여성 -u 어간 (dhātu)' },
                     { kind: 'grammar', id: 'case-dative', label: '여격의 쓰임 (visuddhiyā)' },
                     { kind: 'grammar', id: 'present-participle', label: '현재분사 (gacchanto)' },
-                    { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' }],
+                    { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
+                    { kind: 'vocab', id: 'vedana-three', label: '세 가지 느낌 (sukhaṃ vedanaṃ)' },
+                    { kind: 'vocab', id: 'ayatana', label: '여섯 감각 장소와 대상 (cakkhuñca pajānāti)' }],
 }
 
 export const LESSON_META: Record<string, LessonMeta> = {
