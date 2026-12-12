@@ -109,7 +109,7 @@ for lid in lids:
     idx=[i for i,x in enumerate(lines) if x.strip().startswith('{"type"')]
     cs=[json.loads(lines[i].strip().rstrip(',')) for i in idx]
     indent=re.match(r'\s*',lines[idx[0]]).group(0)
-    # 옮겨 올 원본: 같은 꼴의 첫 '머리' 카드(+ 뒤따르는 이루는 낱말 카드)
+    # 옮겨 올 원본: 같은 꼴의 첫 '머리' 카드(+ 뒤따르는 이루는 낱말 카드 — 넣을 때는 머리 카드만 씀)
     def source(w,vt=()):
         for j,t in enumerate(cs):
             if t['type']=='teach' and not t.get('label','').startswith('이루는 낱말') and key(t['word'])==w:
@@ -159,6 +159,10 @@ for lid in lids:
                 for x in new:
                     if not x.get('label','').startswith('이루는 낱말'): covered.update(norm(x['word'])); covered.add(key(x['word']))
             if not new: report.append(f'{lid} [{vi}] {w}: 원본 카드 없음'); continue
+            # 반복 낱말에는 이루는 낱말 카드를 붙이지 않는다 — 머리 카드만 옮김(운영자 결정 2026-12-12).
+            # 머리 카드 없이 이루는 낱말 카드만 옮겨 오는 경우(홀로 선 카드로 바뀜)는 그대로 둔다
+            if not new[0].get('label','').startswith('이루는 낱말'):
+                new=[x for x in new if not x.get('label','').startswith('이루는 낱말')]
             new=[copy.deepcopy(x) for x in new]
             # 경전 속 문장: 그 과가 줄 단위로 쓰면 그 낱말이 든 줄, 아니면 구절 전체
             src_full=all(t.get('verseLine')==o['pali'] for _,t in grp)
