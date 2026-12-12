@@ -4,7 +4,7 @@ import type { Sound } from './listbox'
 import { toast } from './listbox'
 import { letterUrl, playText, playUrls, recUrl } from './audio'
 import { hangulSyllables, letters, spelling, syllableText, syllables } from './pron'
-import { phOn, slowRate } from './say'
+import { phOn, slowRate, srLong } from './say'
 
 const NO_REC = '이 글은 아직 앱 녹음이 없습니다.'
 
@@ -24,7 +24,7 @@ export async function hearSyllables(s: Sound | undefined): Promise<void> {
   if (s.pali.trim().includes(' ')) return toast('음절 나눠 듣기는 낱말에서 씁니다. 문장 안의 낱말을 골라 주세요.')
   const n = syllables(s.pali).length
   const ko = hangulSyllables(s.pali, s.ko)
-  toast(`음절 ${n}개${phOn() && ko ? `: ${ko.join(', ')}` : ''}`)
+  toast(`음절 ${n}개${phOn() && ko ? `: ${ko.map(srLong).join(', ')}` : ''}`)
   const u = recUrl(syllableText(s.pali))
   if (u) { await playUrls([u], 1); return }
   if (await playText(s.pali, 0.5)) toast(`음절 녹음은 아직 준비 중이라 아주 천천히(0.5배) 들려 드렸습니다.`)
