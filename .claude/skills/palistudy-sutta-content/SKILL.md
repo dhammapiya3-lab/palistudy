@@ -94,6 +94,7 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
 - 팔정도: 바른 견해·바른 사유·바른 말·바른 행위·바른 생계·바른 정진·바른 마음챙김·바른 삼매
 - sammāsambuddha 완전하게 스스로 깨달은 분(이루는 낱말: sammā 바르게, 완전하게 · sambuddho 스스로 깨달은 분), Bhagavā 세존, 세상에서 가장 존귀하신 분, 복덕을 완전히 구족하신 분, Arahaṃ 아라한, 번뇌가 다한 분, 공양받아 마땅하신 분, vijjā 명지, 밝은 지혜, purisa 남성, 사람, damma 길들여야 하는, 길들일 만한, sārathi 조련사, 마부, Buddho 깨달은 분, 부처님, upekkhā 평온, chanda 열의, saṃyojana 족쇄, virāga 빛바램, nibbidā 염오, virati 삼감
 - Maṅgala Sutta는 '축복경'(행복경 아님)
+- 복합어 종류 이름: bahubbīhi는 '소유 복합어(bahubbīhi)'로 쓴다('유재석' 쓰지 않음 — 사람 이름으로 오해할 수 있음)
 
 ## 4. 한글 발음 표기 (pronKo)
 
