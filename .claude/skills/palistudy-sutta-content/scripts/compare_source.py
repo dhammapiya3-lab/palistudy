@@ -5,6 +5,14 @@
 import json,re,sys,unicodedata,difflib,glob,os
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else 'suttalog')
 M={'namo':'제1과','trisarana':'제2과','pancasila':'제3과','atthasila':'제4과','tisarana-guna':'제5과','sn45-8':'제6과','mangala':'제7과','sn56-11':'제8과','metta':'제9과','sn22-59':'제10과','ratana':'제11과','mn10':'제12과','sn35-28':'제13과'}
+# 목록이 실제 파일과 어긋나면 먼저 알림 (과를 새로 넣어 번호가 밀린 경우 등)
+_files=sorted(glob.glob('text/제*과.*')); _nums={re.match(r'text/(제\d+과)',f).group(1) for f in _files}
+_lids={re.sub(r'.*lesson-data-(.*)\.ts',r'\1',f) for f in glob.glob('src/features/lessons/lesson-data-*.ts')}
+for _n in sorted(_nums-set(M.values()),key=lambda x:int(x[1:-1])): print('!! 목록에 없는 원문 파일:',[f for f in _files if f.startswith(f'text/{_n}.')][0])
+for _l in sorted(_lids-set(M)): print('!! 목록에 없는 과 id:',_l)
+for _l,_n in M.items():
+    if _n not in _nums: print('!! 원문 파일 없음:',_l,_n)
+    if _l not in _lids: print('!! 과 파일 없음:',_l)
 def norm(s):
     s=unicodedata.normalize('NFC',s.lower()).replace('ṁ','ṃ')
     return re.sub(r'[^a-zāīūṃṅñṭḍṇḷ]','',s)
