@@ -348,7 +348,7 @@ export default function SettingsPage() {
       <div className="rounded-2xl p-4" style={card}>
         <p className="text-sm font-semibold mb-1">📖 해설 깊이</p>
         <p className="text-xs mb-3" style={sub}>
-          ‘쉽게’는 낱말·발음·뜻을 먼저 보여 주고, 문법 설명은 눌러서 펼쳐 봐요.
+          ‘쉽게’는 낱말·발음·뜻을 먼저 보여 주고, 문법 설명·뜻 깊이 이해하기는 눌러서 펼쳐 봐요. ‘자세히’는 처음부터 모두 펼쳐 보여요.
         </p>
         <Segmented label="해설 깊이" value={depth} onChange={changeDepth}
           options={[{ value: 'easy', label: '쉽게' }, { value: 'detail', label: '자세히' }]} />

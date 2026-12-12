@@ -9,6 +9,7 @@ import { createPortal } from 'react-dom'
 import { setVoiceGender, stopSpeech } from '../../utils/pali-tts'
 import { readVoiceGender } from '../../shared/voice-setting'
 import type { VoiceGender } from '../../shared/pali-voice'
+import { isEasyMode, setEasyMode } from '../../utils/easy-mode'
 
 type WordMode = 'all' | 'first' | 'limit'
 const get = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
@@ -16,11 +17,10 @@ const set = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch
 
 /** 단계 목록에 영향을 주는 설정 — 창을 열 때와 닫을 때 비교해 바뀌었으면 과를 다시 짬 */
 function structural(): string {
-  return [get('suttalog-skip-learned-words'), get('suttalog-word-mode'), get('suttalog-writing'), get('suttalog-explain-depth')].join('|')
+  return [get('suttalog-easy-mode'), get('suttalog-skip-learned-words'), get('suttalog-word-mode'), get('suttalog-writing'), get('suttalog-explain-depth')].join('|')
 }
 
-export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }: {
-  easy: boolean
+export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
   /** 단계 목록이 바뀌는 설정을 고치고 창을 닫았을 때 — 과를 다시 불러옴 */
   onApply: () => void
   className?: string
@@ -29,6 +29,7 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
   // 넓은 화면(컴퓨터)에서는 두 칸으로 펼쳐 창 아래가 잘리지 않게(2026-12-12 운영자 요청)
   const [wide, setWide] = useState(false)
   const [before, setBefore] = useState('')
+  const [easy, setEasy] = useState(false)
   const [skip, setSkip] = useState(false)
   const [mode, setMode] = useState<WordMode>('all')
   const [checkQuiz, setCheckQuiz] = useState(true)
@@ -41,6 +42,7 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
   // 열 때마다 설정 화면에서 바꾼 값까지 새로 읽음
   const openBox = () => {
     setBefore(structural())
+    setEasy(isEasyMode())
     setSkip(get('suttalog-skip-learned-words') === 'on')
     const m = get('suttalog-word-mode')
     setMode(m === 'first' || m === 'limit' ? m : 'all')
@@ -127,13 +129,16 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
                   onClick={() => { const n = !writing; setWriting(n); set('suttalog-writing', n ? 'on' : 'off') }} />} />
             )}
             <div className="pt-1">
-              <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>📖 해설</p>
-              <Seg label="해설 깊이" value={depth} onChange={v => { setDepth(v); set('suttalog-explain-depth', v) }}
+              <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>📖 해설 <span style={{ fontSize: '12px' }}>· 자세히: 문법·뜻 깊이 이해하기를 펼쳐 보임</span></p>
+              <Seg label="해설 깊이 — 자세히는 문법·뜻 깊이 이해하기를 처음부터 펼쳐 보임" value={depth} onChange={v => { setDepth(v); set('suttalog-explain-depth', v) }}
                 options={[{ value: 'easy', label: '쉽게' }, { value: 'detail', label: '자세히' }]} />
             </div>
           </Group>
 
-          <Group title="소리">
+          <Group title="화면·소리">
+            <Row label="👓 쉬운 화면" desc="해설 글자 크게 · 메모·쓰기 숨김 · 보기 2개"
+              right={<Switch on={easy} label="쉬운 화면"
+                onClick={() => { const n = !easy; setEasy(n); setEasyMode(n) }} />} />
             <Row label="🔊 발음 소리" desc="낱말·구절을 누르면 발음을 들려줌"
               right={<Switch on={sound} label="발음 소리"
                 onClick={() => { const n = !sound; setSound(n); set('suttalog-sound', n ? 'on' : 'off'); if (!n) stopSpeech() }} />} />
@@ -153,7 +158,7 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
           </div>
 
           <p className="mt-2" style={{ fontSize: '12px', color: 'var(--color-text-tertiary)' }}>
-            낱말 카드·쓰기·해설은 창을 닫으면 지금 단계에서 바로 적용돼요. 다른 설정은 설정 화면에 있어요.
+            쉬운 화면·낱말 카드·쓰기·해설은 창을 닫으면 지금 단계에서 바로 적용돼요. 다른 설정은 설정 화면에 있어요.
           </p>
         </div>,
         document.body,

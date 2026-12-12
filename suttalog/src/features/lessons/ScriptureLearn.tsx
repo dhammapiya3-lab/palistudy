@@ -1013,7 +1013,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
                 title: '빠알리 글자 크기', desc: '낱말 카드의 큰 빠알리 낱말과 경전 구절 글자' }} />
           </FontSizeQuick>
           {/* 빠른 설정 — 낱말 카드 건너뛰기·확인 문제·소리 등을 공부하다가 바로 바꿈 */}
-          <QuickSettings easy={easy} className="w-[40px] h-[44px]" onApply={() => { stopSpeech(); onReload() }} />
+          <QuickSettings className="w-[40px] h-[44px]" onApply={() => { stopSpeech(); onReload() }} />
           <LearnCounts learned={(readSession(lid).seen || []).length} toRetry={madiStats.current.madi === curMadi ? madiStats.current.wrongs.length : 0} />
         </div>
         {/* 진도 막대 — 머리줄 아래 전체 폭. 누르거나 끌어서 원하는 단계로 이동 */}
@@ -1154,11 +1154,12 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
               )}
               {showExtra && step.buddhism && <div className="note-large mt-2 rounded-xl p-3 text-xs" style={{ backgroundColor: C.okBg, border: `1px solid ${C.okBorder}` }}>☸️ {step.buddhism}</div>}
               </div>
-              {/* 뜻 깊이 이해하기 — VRI 주석서·복주석서에 근거한 해설 (해설이 있는 낱말에만) */}
-              {step.cmt && step.cmt.length > 0 && (
+              {/* 뜻 깊이 이해하기 — VRI 주석서·복주석서에 근거한 해설 (해설이 있는 낱말에만)
+                  해설 '자세히'면 문법처럼 처음부터 펼쳐 보임(2026-12-12 운영자 요청) */}
+              {depth === 'easy' && step.cmt && step.cmt.length > 0 && (
                 <FoldToggle open={cmtOpen} onToggle={() => setCmtOpen(o => !o)} label="📖 뜻 깊이 이해하기" />
               )}
-              {cmtOpen && step.cmt && step.cmt.length > 0 && (
+              {(cmtOpen || depth === 'detail') && step.cmt && step.cmt.length > 0 && (
                 <div ref={cmtBoxRef} className="note-large mt-2 rounded-xl p-3 text-xs space-y-2" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
                   {step.cmt.map((c, i) => (
                     <div key={i}>
