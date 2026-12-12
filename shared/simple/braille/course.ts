@@ -120,7 +120,7 @@ export function openBrailleLesson(id: string): void {
 
 function settingsLines(): Line[] {
   return [
-    { label: `한글 점자 비교: ${koOn() ? '켬' : '끔'}. 같은 칸을 한글 점자로 읽으면 무엇인지 알려 줍니다. Enter로 바꾸기`, act: () => { setKo(!koOn()); refresh() } },
+    { label: `한글 점자 비교: ${koOn() ? '켬' : '끔'}. 같은 칸을 한글 점자로 읽으면 무엇인지 알려 줍니다. 꺼 두어도 한글 점자의 수표·로마자표·종료표·된소리표와 같은 칸인 네 글자는 늘 알려 줍니다. Enter로 바꾸기`, act: () => { setKo(!koOn()); refresh() } },
     { label: `영어 점자 비교: ${enOn() ? '켬' : '끔'}. 영어 점자를 아시는 분은 켜 보세요. Enter로 바꾸기`, act: () => { setEn(!enOn()); refresh() } },
     { label: `쓰기 입력 방식: ${inputMode() === 'brf' ? '점자정보단말기, 컴퓨터 점자' : '키보드 여섯 키, F D S J K L'}. Enter로 바꾸기`, act: () => { setInputMode(inputMode() === 'brf' ? 'six' : 'brf'); refresh() } },
   ]

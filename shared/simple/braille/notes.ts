@@ -2,7 +2,8 @@
 // 한글 점자: 「한국 점자 규정」(2024). 2026-12-13 41자·부호를 규정 표와 한 칸씩 대조 — 점 모양은 모두 맞음,
 // 첫소리 자음 하나로 쓰는 약자(나·다·마·바·자·타·파·하)를 더함. 영어 점자: 통일영어점자. 빠알리 표와 같은 뜻이면 same: true.
 // 설정에서 한글·영어 비교를 각각 켜고 끔(기록 'palistudy-simple-braille-ko'·'-en').
-// 한글은 기본 켬, 영어는 기본 끔(운영자 결정 2026-12-13 — 영어 점자를 아는 분만 켬, '1'일 때만 켬).
+// 한글·영어 모두 기본 끔, 기록이 '1'일 때만 켬(운영자 결정 2026-12-13 — 필요한 분만 켬. 예전에 끈 '0'은 그대로 끔).
+// 단 한글은 헷갈리기 쉬운 네 글자(KO_ALWAYS)를 꺼도 늘 알려 줌.
 
 export const KO: Record<string, string> = {
   a: '받침 ㄱ', ā: '모음 ㅑ', i: '첫소리 ㄷ, 또는 약자 다', ī: '받침 ㄷ', u: '모음 ㅗ', ū: '약자 열', e: '첫소리 ㅁ, 또는 약자 마', o: '모음 ㅣ',
@@ -33,15 +34,18 @@ const get = (k: string): string | null => { try { return localStorage.getItem(k)
 const put = (k: string, v: string | null) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v) } catch { /* 무시 */ } }
 const K_KO = 'palistudy-simple-braille-ko'
 const K_EN = 'palistudy-simple-braille-en'
-export const koOn = (): boolean => get(K_KO) !== '0'
+export const koOn = (): boolean => get(K_KO) === '1'
 export const enOn = (): boolean => get(K_EN) === '1'
-export const setKo = (on: boolean): void => put(K_KO, on ? null : '0')
+/** 한글 비교를 꺼도 늘 알려 주는 글자 — 한글 점자의 기호(수표·로마자표·종료표·된소리표)와 같은 칸이라 헷갈리기 쉬움(운영자 결정 2026-12-13) */
+const KO_ALWAYS = new Set(['ṇ', 'jh', '.', 'cap'])
+export const koShow = (key: string): boolean => !!KO[key] && (koOn() || KO_ALWAYS.has(key))
+export const setKo = (on: boolean): void => put(K_KO, on ? '1' : null)
 export const setEn = (on: boolean): void => put(K_EN, on ? '1' : null)
 
 /** 글자 하나의 비교 줄 글(켠 것만) — 조사가 어긋나지 않게 '…, 같은 칸'으로 씀 */
 export function compareSay(key: string): string[] {
   const out: string[] = []
-  if (koOn() && KO[key]) out.push(`한글 점자로 읽으면: ${KO[key]}, 같은 칸입니다. 빠알리어에서는 다른 글자이니 헷갈리지 마세요.`)
+  if (koShow(key)) out.push(`한글 점자로 읽으면: ${KO[key]}, 같은 칸입니다. 빠알리어에서는 다른 글자이니 헷갈리지 마세요.`)
   const en = EN[key]
   if (enOn() && en) out.push(en.same ? `영어 점자: ${en.say}. 영어 점자를 아시면 그대로 쓰면 됩니다.` : `영어 점자로 읽으면: ${en.say}, 같은 칸입니다.`)
   return out

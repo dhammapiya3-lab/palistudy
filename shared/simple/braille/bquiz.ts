@@ -6,7 +6,7 @@ import { letterUrl, playUrls } from '../audio'
 import { srText } from '../say'
 import { B_LESSONS, type BLesson } from './lessons'
 import { DOTS, MARKS, cellHtml, cellsHtml, cellsSay, dotsOf, dotsSay, toCells } from './table'
-import { KO } from './notes'
+import { KO, koShow } from './notes'
 import { keyBits, keyName, wordSay } from './names'
 
 type Q = { prompt: string; html?: string; hear?: string; opts: string[]; say: string[]; answer: number; hint?: string }
@@ -29,7 +29,7 @@ function questions(l: BLesson): Q[] {
     const pool = DOTS[k] ? ALL : MARK_KEYS
     const keys = rotate([k, ...near(k, pool)], i % 4)
     const b = keyBits(k)
-    const ko = KO[k] && i % 2 === 0 ? ` 한글 점자로는 ${KO[k]}인 칸입니다.` : ''
+    const ko = koShow(k) && i % 2 === 0 ? ` 한글 점자로는 ${KO[k]}인 칸입니다.` : ''
     qs.push({
       prompt: `점 ${dotsSay(dotsOf(b))}. 이 칸은 빠알리어로 무엇일까요?${ko}`, html: `${cellHtml(b)} 이 칸은 무엇일까요?`,
       opts: keys.map(x => DOTS[x] ? x : MARKS[x].name), say: keys.map(keyName), answer: keys.indexOf(k),
