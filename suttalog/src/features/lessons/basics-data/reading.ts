@@ -11,6 +11,7 @@ import { READING_DATA10 } from './reading10'
 import { READING_DATA11 } from './reading11'
 import { READING_DATA12 } from './reading12'
 import { READING_DATA13 } from './reading13'
+import { READING_DATA14 } from './reading14'
 
 export type ReadingLessonData = {
   title: string; source: string;
@@ -193,4 +194,4 @@ const READING_BASE: Record<string, ReadingLessonData> = {
 }
 
 // 나눠 둔 추가 과를 한데 모음
-export const READING_DATA: Record<string, ReadingLessonData> = { ...READING_BASE, ...READING_DATA2, ...READING_DATA3, ...READING_DATA4, ...READING_DATA5, ...READING_DATA6, ...READING_DATA7, ...READING_DATA8, ...READING_DATA9, ...READING_DATA10, ...READING_DATA11, ...READING_DATA12, ...READING_DATA13 }
+export const READING_DATA: Record<string, ReadingLessonData> = { ...READING_BASE, ...READING_DATA2, ...READING_DATA3, ...READING_DATA4, ...READING_DATA5, ...READING_DATA6, ...READING_DATA7, ...READING_DATA8, ...READING_DATA9, ...READING_DATA10, ...READING_DATA11, ...READING_DATA12, ...READING_DATA13, ...READING_DATA14 }
