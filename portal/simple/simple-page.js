@@ -1,8 +1,20 @@
 // 대문 단순 화면(/simple/) 동작 — 두 앱 단순 화면(shared/simple/listbox.ts·listkeys.ts·look.ts)과 같은 키·기록
 // 목록: ↑↓ · Enter·Space · Home/End · PageUp/Down · 글자 키(초성도), 끝에서 더 누르면 '목록의 끝입니다'
 // 단축키: Alt+Shift+K 지금 위치 · V 화면 색 · H 사용법 · M 첫 줄로 / 가− 가+ 글자 크기(80~200%)
+// 법보시 도서관에서 왔으면 맨 위 '▲ 위로' 줄·Backspace = 도서관 단순 화면(M은 그대로 이 사이트 첫 화면의 첫 줄)
 (function () {
   var ul = document.getElementById('s-list')
+  // 법보시 도서관 단순 화면에서 온 창이면 맨 위에 '▲ 위로' 줄 — Enter·Backspace로 도서관 단순 화면 첫 화면으로 (2026-12-13)
+  var DD = 'https://dhammadana.kr/simple/'
+  var fromDd = false
+  try { fromDd = sessionStorage.getItem('palistudy-from-dd') === '1' } catch (e) { /* 무시 */ }
+  if (fromDd) {
+    var up = document.createElement('li')
+    up.setAttribute('role', 'option'); up.dataset.href = DD; up.dataset.up = '1'
+    up.setAttribute('aria-label', '위로, 한 단계 위: 법보시 도서관')
+    up.textContent = '▲ 위로, 한 단계 위: 법보시 도서관'
+    ul.insertBefore(up, ul.firstChild)
+  }
   var items = [].slice.call(ul.querySelectorAll('li'))
   var toastEl = document.getElementById('s-toast')
   var timer = 0
@@ -88,6 +100,7 @@
     else if (k === 'Home' || k === 'PageUp') pick(0)
     else if (k === 'End' || k === 'PageDown') pick(items.length - 1)
     else if (k === 'Enter' || k === ' ') act()
+    else if (k === 'Backspace' && fromDd) location.href = DD
     else if (k.length === 1 && /\S/.test(k)) {
       for (var d = 1; d <= items.length; d++) {
         var i = (sel + d) % items.length
@@ -103,7 +116,7 @@
     if (c === 'KeyK') say('지금 위치: 빠알리어 공부, 단순 화면, 두 앱 고르기. ' + items.length + '줄 가운데 ' + (sel + 1) + '번째 줄, ' + items[sel].getAttribute('aria-label'))
     else if (c === 'KeyV') nextTheme()
     else if (c === 'KeyH') say(document.querySelector('[data-say]').dataset.say)
-    else if (c === 'KeyM') pick(0)
+    else if (c === 'KeyM') pick(fromDd ? 1 : 0)
     else return
     e.preventDefault()
   })
@@ -111,5 +124,5 @@
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('a[data-ui="normal"]')) normal()
   })
-  pick(0)
+  pick(fromDd ? 1 : 0) // 도서관에서 왔으면 '▲ 위로' 다음 줄(빠알리 프라이머)에서 시작
 })()

@@ -7,8 +7,15 @@
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>빠알리어 공부 — 단순 화면(시각장애인용)</title>
-  <!-- ?ui=simple 주소로 왔으면 이 기기는 단순 화면으로 기억. 화면 색·글자 크기는 두 앱 단순 화면과 같은 기록(그리기 전에 적용) -->
-  <script>try{if(new URLSearchParams(location.search).get('ui')==='simple')localStorage.setItem('palistudy-ui','simple');var t=localStorage.getItem('palistudy-simple-theme');if(t)document.documentElement.dataset.stheme=t}catch(e){}</script>
+  <!-- ?ui=simple 주소로 왔으면 이 기기는 단순 화면으로 기억. 화면 색·글자 크기는 두 앱 단순 화면과 같은 기록(그리기 전에 적용)
+       법보시 도서관 단순 화면에서 오면(?from=dd) 도서관에서 고른 화면 색(&theme=)·글자 크기(&zoom=)를 그대로 적고,
+       이 창에서는 첫 화면 맨 위에 '▲ 위로, 한 단계 위: 법보시 도서관' 줄(sessionStorage palistudy-from-dd) — 2026-12-13 -->
+  <script>try{var q=new URLSearchParams(location.search),L=localStorage;if(q.get('ui')==='simple')L.setItem('palistudy-ui','simple');
+  if(q.get('from')==='dd'){try{sessionStorage.setItem('palistudy-from-dd','1')}catch(e){}
+   var th=q.get('theme');if(['dark','light','mono','hc'].indexOf(th)>=0){if(th==='dark')L.removeItem('palistudy-simple-theme');else L.setItem('palistudy-simple-theme',th)}
+   var zm=Number(q.get('zoom'));if([80,90,100,115,130,150,175,200].indexOf(zm)>=0){if(zm===100)L.removeItem('palistudy-simple-zoom');else L.setItem('palistudy-simple-zoom',String(zm));L.removeItem('palistudy-simple-size')}
+   history.replaceState(null,'',location.pathname)}
+  var t=L.getItem('palistudy-simple-theme');if(t)document.documentElement.dataset.stheme=t}catch(e){}</script>
   <style>
     /* 두 앱 단순 화면(shared/simple/simple.css)과 같은 모양·색 4가지 */
     :root { --sz: 28px; color-scheme: dark; --bg: #000; --fg: #fff; --sub: #d6d6d6; --link: #9fd0ff; --line: #4da3ff; --bd: #333; --selbd: #ffd400; --selbg: #1f1a00; --tbg: #002b55; --tfg: #fff; }
