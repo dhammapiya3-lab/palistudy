@@ -45,7 +45,7 @@ const READING_BASE: Record<string, ReadingLessonData> = {
         pali: 'Bārāṇasiyaṃ viharati Isipatane Migadāye.',
         wordByWord: [
           { word: 'Bārāṇasiyaṃ', meaning: '바라나시에서 (처소격)' },
-          { word: 'viharati', meaning: '머무신다 (=> 머무셨다) — 현재형이지만 지난 일을 말함 (dwells)' },
+          { word: 'viharati', meaning: '머무신다 (=> 머무셨다) — 현재형이지만 과거의 뜻(atītatthe vattamānavacanaṃ). 산스끄리뜨는 sma를 붙여 viharati sma (dwells)' },
           { word: 'Isipatane', meaning: '이시빠따나에 (처소격)' },
           { word: 'Migadāye', meaning: '녹야원에 (처소격, Deer Park)' },
         ],

@@ -14,7 +14,7 @@ export const READING_DATA13: Record<string, ReadingLessonData> = {
           { word: 'Ekaṃ samayaṃ', meaning: '한때 (때를 나타내는 목적격)' },
           { word: 'bhagavā', meaning: '세존께서 (단수 주격)' },
           { word: 'gayāyaṃ', meaning: '가야에 (gayā, 여성 단수 처소격)' },
-          { word: 'viharati', meaning: '머무신다 (=> 머무셨다) (현재 3인칭 단수 — 지난 일도 현재형으로 말함)' },
+          { word: 'viharati', meaning: '머무신다 (=> 머무셨다) (현재 3인칭 단수 — 과거의 뜻으로 쓴 현재형, atītatthe vattamānavacanaṃ. 산스끄리뜨는 sma를 붙여 viharati sma)' },
           { word: 'gayāsīse', meaning: '가야시사(가야의 머리 산)에 (gayāsīsa, 단수 처소격)' },
           { word: 'saddhiṃ', meaning: '~와 함께 (도구격과 함께 씀)' },
           { word: 'bhikkhusahassena', meaning: '천 명의 비구와 (bhikkhu + sahassa 천, 단수 도구격 — 주석서: 불을 섬기던 결발 수행자 천 명이 출가한 이들)' },
