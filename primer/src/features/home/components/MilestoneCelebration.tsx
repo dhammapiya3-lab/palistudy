@@ -1,7 +1,7 @@
 // 이정표 축하 — 묶음을 다 마쳤을 때 한 번 (이제 읽을 수 있는 구절 + 경전 앱으로)
 // + 홈에 쌓이는 이정표 배지
 import { useEffect, useRef } from 'react'
-import type { Milestone } from '../milestones'
+import { MILESTONES, type Milestone } from '../milestones'
 import { speakPali, stopPali } from '../../../utils/pali-tts'
 
 export function MilestoneCelebration({ m, onClose }: { m: Milestone; onClose: () => void }) {
@@ -50,9 +50,14 @@ export function MilestoneCelebration({ m, onClose }: { m: Milestone; onClose: ()
 
 export function MilestoneBadges({ list, onOpen }: { list: Milestone[]; onOpen: (m: Milestone) => void }) {
   if (list.length === 0) return null
+  // 배지가 하나뿐이면 어색하므로, 모은 개수와 다음 이정표를 흐리게 함께 보여 준다
+  const all = Object.values(MILESTONES)
+  const next = all.find(m => !list.some(d => d.key === m.key))
   return (
     <section aria-label="이정표 배지" className="mb-5">
-      <p className="text-xs font-semibold mb-2 px-1" style={{ color: 'var(--color-text-secondary)' }}>내 이정표</p>
+      <p className="text-xs font-semibold mb-2 px-1" style={{ color: 'var(--color-text-secondary)' }}>
+        내 이정표 <span className="font-normal">· {list.length}/{all.length}</span>
+      </p>
       <div className="flex flex-wrap gap-2">
         {list.map(m => (
           <button key={m.key} onClick={() => onOpen(m)}
@@ -61,6 +66,13 @@ export function MilestoneBadges({ list, onOpen }: { list: Milestone[]; onOpen: (
             <span aria-hidden="true">{m.badge}</span>{m.short}
           </button>
         ))}
+        {next && (
+          <span className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs"
+            style={{ border: '1.5px dashed var(--color-border)', color: 'var(--color-text-secondary)', minHeight: 40 }}>
+            <span aria-hidden="true" style={{ opacity: 0.45, filter: 'grayscale(1)' }}>{next.badge}</span>
+            다음: {next.short}
+          </span>
+        )}
       </div>
     </section>
   )
