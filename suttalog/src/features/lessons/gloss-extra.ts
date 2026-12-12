@@ -105,10 +105,10 @@ export const GLOSS_EXTRA: Record<string, { meaning: string; grammar: string }> =
   māsāni: { meaning: '달 (동안)', grammar: '남성명사, 복수 목적격 (기간)' },
   idametaṃ: { meaning: '바로 이것을', grammar: 'idaṃ(이것) + etaṃ(그것) — 연성' },
   // 축복경·무아상경 '낱말 보강' 카드를 정리하면서 색인에서 빠진 본문 낱말
-  puttadārassa: { meaning: '자식과 아내의', grammar: '복합어, 남성 단수 소유격' },
-  ñātakānañca: { meaning: '그리고 친족들의', grammar: 'ñātakānaṃ(남성명사, 복수 소유격) + ca — 연성' },
+  puttadārassa: { meaning: '자식과 아내의 (=> 자식과 아내를)', grammar: '복합어, 남성 단수 소유격' },
+  ñātakānañca: { meaning: '그리고 친족들의 (=> 그리고 친족들을)', grammar: 'ñātakānaṃ(남성명사, 복수 소유격) + ca — 연성' },
   majjapānā: { meaning: '술 마시는 것으로부터', grammar: '복합어, 중성 단수 탈격' },
-  samaṇānañca: { meaning: '그리고 사문들의', grammar: 'samaṇānaṃ(남성명사, 복수 소유격) + ca — 연성' },
+  samaṇānañca: { meaning: '그리고 사문들의 (=> 그리고 사문들을)', grammar: 'samaṇānaṃ(남성명사, 복수 소유격) + ca — 연성' },
   dhammassavanaṃ: { meaning: '법을 들음', grammar: '복합어, 중성 단수 주격' },
   dhammasākacchā: { meaning: '법에 대한 담론', grammar: '복합어, 여성 단수 주격' },
   vimucciṃsūti: { meaning: '해탈하였다(라고)', grammar: 'vimucciṃsu(동사, 아오리스트 3인칭 복수) + iti — 연성' },
