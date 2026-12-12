@@ -33,7 +33,7 @@ export default function MemoListTab({ admin, memos: allMemos, loading, loadMemos
   const location = useLocation()
   const navigate = useNavigate()
   const lessonId = currentLessonId(location.pathname)
-  const [filterMode, setFilterMode] = useState<'lesson' | 'all' | MemoStatus>(lessonId ? 'lesson' : 'all')
+  const [filterMode, setFilterMode] = useState<'lesson' | 'all' | MemoStatus>(admin || !lessonId ? 'all' : 'lesson') // 관리자는 처음에 '전체' (운영자 요청 2026-12-12)
   const [searchText, setSearchText] = useState('')
   const [selectedMemo, setSelectedMemo] = useState<Memo | null>(null)
 

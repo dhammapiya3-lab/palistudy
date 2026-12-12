@@ -64,7 +64,7 @@ async function resolveNavPath(memo: Memo): Promise<string | null> {
 export default function MemoListTab({ admin, memos: allMemos, loading, loadMemos, startEdit, onClose }: Props) {
   const myDevice = getDeviceId()
   const memos = admin ? allMemos : allMemos.filter(m => m.deviceId === myDevice)
-  const [filterMode, setFilterMode] = useState<'lesson' | 'all' | MemoStatus>(admin ? '미승인' : 'all')
+  const [filterMode, setFilterMode] = useState<'lesson' | 'all' | MemoStatus>('all') // 관리자도 처음엔 '전체' (운영자 요청 2026-12-12)
   const [searchText, setSearchText] = useState('')
   const [selectedMemo, setSelectedMemo] = useState<Memo | null>(null)
   const [matchResults, setMatchResults] = useState<{ memoId: string; results: PageSearchResult[] } | null>(null)
