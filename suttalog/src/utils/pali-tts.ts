@@ -138,10 +138,12 @@ function speakOne(text: string, onEnd?: (failed: boolean) => void): number {
   let ended = false
   const fire = (failed: boolean) => { if (!ended && seq === requestSeq) { ended = true; onEnd?.(failed) } }
 
-  const go = () => {
+  // late: 녹음 목록을 기다린 뒤 재생하는 경우 — '누른 순간'이 지나 아이폰 등이 새 재생기를 막으므로
+  //       누른 순간에 깨워 둔 재생기(el)로 틂 (예전엔 앱을 열자마자 낱말을 누르면 가끔 소리가 안 났음)
+  const go = (late = false) => {
     if (seq !== requestSeq) return
     const file = findMp3(text)
-    if (file) { playMp3(seq, `${BASE}${file}`, fire, () => speakSynth(seq, text, fire)); return }
+    if (file) { playMp3(seq, `${BASE}${file}`, fire, () => speakSynth(seq, text, fire), late ? el : undefined); return }
     // 녹음이 없으면 녹음과 같은 목소리를 서버에서 받아 옴 (못 받으면 기기 목소리)
     if (!cloudVoiceUsable(text)) { speakSynth(seq, text, fire); return }
     void cloudVoiceUrl(text, gender).then(url => {
@@ -154,7 +156,7 @@ function speakOne(text: string, onEnd?: (failed: boolean) => void): number {
     if (!findMp3(text) && !synthAvailable() && !cloudVoiceUsable(text)) return -1
     go()
   } else {
-    void Promise.all([manifestLoading, gender === 'f' ? loadFemale() : null]).then(go)
+    void Promise.all([manifestLoading, gender === 'f' ? loadFemale() : null]).then(() => go(true))
   }
   return seq
 }
@@ -181,7 +183,11 @@ function playMp3(seq: number, src: string, fire: (failed: boolean) => void, fall
   if (p && typeof p.catch === 'function') {
     p.catch((e: unknown) => {
       // 다른 소리로 바뀌어 멈춘 경우(AbortError)는 그대로 둠
-      if ((e as { name?: string })?.name === 'AbortError') return
+      const name = (e as { name?: string })?.name
+      if (name === 'AbortError') return
+      // 기기가 새 재생기를 막았으면(NotAllowedError) 미리 깨워 둔 재생기로 한 번 더
+      const warm = name === 'NotAllowedError' && !el ? cloudPlayer() : null
+      if (warm && warm !== audio && currentAudio === audio && seq === requestSeq) { playMp3(seq, src, fire, fallback, warm); return }
       fail()
     })
   }
