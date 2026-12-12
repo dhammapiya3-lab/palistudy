@@ -38,7 +38,7 @@ export const VOCAB_DATA4: Record<string, VocabLessonData> = {
       { pali: 'thinamiddhaṃ', ko: '해태와 혼침', grammar: '중성명사 thinamiddha의 주격 단수 — thina(해태, 마음의 굼뜸) + middha(혼침, 졸음). 중성이라 주격도 -ṃ', pronKo: '티나밋당' },
       { pali: 'uddhaccakukkuccaṃ', ko: '들뜸과 후회', grammar: '중성명사 uddhaccakukkucca의 주격 단수 — uddhacca(들뜸) + kukkucca(후회)', pronKo: '웃닷짜꾹꿋짱' },
       { pali: 'vicikicchā', ko: '의심', grammar: '여성명사 (-ā 어간), 주격 단수 — 목적격은 vicikicchaṃ', pronKo: '위찌낏차-' },
-      { pali: 'santaṃ', ko: '있는', grammar: 'atthi(있다)의 현재분사 santa, 목적격 단수 — 장애를 꾸밈', pronKo: '산땅' },
+      { pali: 'santaṃ', ko: '있는', grammar: 'atthi(있다)의 현재분사 santa, 남성 목적격 단수 — 장애를 꾸밈', pronKo: '산땅' },
       { pali: 'ajjhattaṃ', ko: '안에, 자기 안에', grammar: '부사 (목적격 꼴) — 반대말 bahiddhā 밖에', pronKo: '앗잣땅' },
     ],
   },
@@ -57,7 +57,7 @@ export const VOCAB_DATA4: Record<string, VocabLessonData> = {
       { pali: 'passaddhi', ko: '경안, 몸과 마음의 편안함', grammar: '여성명사 (-i 어간) — passaddhisambojjhaṅgo 경안 각지', pronKo: '빳삿디' },
       { pali: 'samādhi', ko: '삼매', grammar: '남성명사 (-i 어간) — samādhisambojjhaṅgo 삼매 각지', pronKo: '사마-디' },
       { pali: 'upekkhā', ko: '평온', grammar: '여성명사 (-ā 어간) — upekkhāsambojjhaṅgo 평온 각지', pronKo: '우뻭카-' },
-      { pali: 'satta', ko: '일곱', grammar: '수사 — sattasu 일곱에서 (처소격)', pronKo: '삿따' },
+      { pali: 'satta', ko: '일곱', grammar: '수사 — sattasu 일곱에서 (남성 처소격 복수, bojjhaṅgesu를 꾸밈)', pronKo: '삿따' },
     ],
   },
   family: {
