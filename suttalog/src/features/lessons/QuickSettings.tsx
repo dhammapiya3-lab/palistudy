@@ -4,6 +4,7 @@
 // - 소리·속도·목소리·확인 문제: 누르는 즉시 적용
 // - 낱말 카드 건너뛰기·쓰기 문제·해설 깊이: 과의 단계 목록을 다시 짜야 해서 창을 닫을 때 적용(지금 단계에서 이어짐)
 // 창 모양은 FontSizeQuick과 같음(화면 아래쪽에 낮게, 글자 px 고정, 창 밖을 눌러도 닫히지 않음)
+// 2026-12-12 운영자 요청: 글자가 너무 작다 — 제목·항목 18px · 소제목·단추 17px · 설명 16px
 import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { setVoiceGender, stopSpeech } from '../../utils/pali-tts'
@@ -95,10 +96,10 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
           }}>
           {/* 제목 줄은 창을 내려도 위에 붙어 있음 — '닫고 적용' 단추가 늘 보이게 */}
           <div className="sticky -top-3 z-10 -mx-3 -mt-3 px-3 pt-3 pb-1 flex items-center mb-1" style={{ backgroundColor: 'var(--color-surface)' }}>
-            <p className="flex-1 font-semibold" style={{ color: 'var(--color-text-secondary)', fontSize: '15px' }}>빠른 설정</p>
+            <p className="flex-1 font-semibold" style={{ color: 'var(--color-text-secondary)', fontSize: '18px' }}>빠른 설정</p>
             <button type="button" onClick={close} aria-label="빠른 설정 창 닫기"
               className="px-4 h-9 rounded-full font-semibold active:scale-95"
-              style={{ backgroundColor: changed ? 'var(--color-primary)' : 'var(--color-border)', color: changed ? '#fff' : 'var(--color-text)', fontSize: '14px' }}>
+              style={{ backgroundColor: changed ? 'var(--color-primary)' : 'var(--color-border)', color: changed ? '#fff' : 'var(--color-text)', fontSize: '17px' }}>
               {changed ? '닫고 적용' : '닫기'}
             </button>
           </div>
@@ -111,8 +112,8 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
                 onClick={() => { const n = !skip; setSkip(n); set('suttalog-skip-learned-words', n ? 'on' : 'off') }} />} />
             {!skip && (
               <div className="pt-1">
-                <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>같은 과 안에서 겹치는 낱말 카드</p>
-                <Seg label="같은 과 안에서 겹치는 낱말 카드" value={mode}
+                <p style={{ fontSize: '17px', color: 'var(--color-text-secondary)' }}>같은 과 안에서 겹치는 낱말 카드</p>
+                <Seg label="같은 과 안에서 겹치는 낱말 카드" value={mode} column={!wide}
                   onChange={v => { setMode(v); set('suttalog-word-mode', v) }}
                   options={[{ value: 'all', label: '모두 보기' }, { value: 'first', label: '처음 한 번만' }, { value: 'limit', label: '여러 번 본 것 건너뛰기' }]} />
               </div>
@@ -129,7 +130,7 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
                   onClick={() => { const n = !writing; setWriting(n); set('suttalog-writing', n ? 'on' : 'off') }} />} />
             )}
             <div className="pt-1">
-              <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>📖 해설 <span style={{ fontSize: '12px' }}>· 자세히: 문법·뜻 깊이 이해하기를 펼쳐 보임</span></p>
+              <p style={{ fontSize: '17px', color: 'var(--color-text-secondary)' }}>📖 해설 <span style={{ fontSize: '16px' }}>· 자세히: 문법·뜻 깊이 이해하기를 펼쳐 보임</span></p>
               <Seg label="해설 깊이 — 자세히는 문법·뜻 깊이 이해하기를 처음부터 펼쳐 보임" value={depth} onChange={v => { setDepth(v); set('suttalog-explain-depth', v) }}
                 options={[{ value: 'easy', label: '쉽게' }, { value: 'detail', label: '자세히' }]} />
             </div>
@@ -144,12 +145,12 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
                 onClick={() => { const n = !sound; setSound(n); set('suttalog-sound', n ? 'on' : 'off'); if (!n) stopSpeech() }} />} />
             <div className="flex gap-2 pt-1">
               <div className="flex-1">
-                <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>🐢 속도</p>
+                <p style={{ fontSize: '17px', color: 'var(--color-text-secondary)' }}>🐢 속도</p>
                 <Seg label="소리 속도" value={rate} onChange={v => { setRate(v); set('suttalog-audio-rate', v) }}
                   options={[{ value: '0.75', label: '느리게' }, { value: '1', label: '보통' }]} />
               </div>
               <div className="flex-1">
-                <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>🗣️ 목소리</p>
+                <p style={{ fontSize: '17px', color: 'var(--color-text-secondary)' }}>🗣️ 목소리</p>
                 <Seg label="발음 목소리" value={voice} onChange={v => { stopSpeech(); setVoice(v); setVoiceGender(v) }}
                   options={[{ value: 'm' as VoiceGender, label: '남성' }, { value: 'f' as VoiceGender, label: '여성' }]} />
               </div>
@@ -157,7 +158,7 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
           </Group>
           </div>
 
-          <p className="mt-2" style={{ fontSize: '12px', color: 'var(--color-text-tertiary)' }}>
+          <p className="mt-2" style={{ fontSize: '16px', color: 'var(--color-text-tertiary)' }}>
             쉬운 화면·낱말 카드·쓰기·해설은 창을 닫으면 지금 단계에서 바로 적용돼요. 다른 설정은 설정 화면에 있어요.
           </p>
         </div>,
@@ -170,7 +171,7 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
 function Group({ title, span, children }: { title: string; span?: boolean; children: ReactNode }) {
   return (
     <section className="rounded-xl p-2.5 space-y-1.5" style={{ gridColumn: span ? '1 / -1' : undefined, backgroundColor: 'var(--color-bg)', border: '1px solid var(--color-border)' }}>
-      <h3 className="font-bold" style={{ fontSize: '13px', color: 'var(--color-primary)' }}>{title}</h3>
+      <h3 className="font-bold" style={{ fontSize: '17px', color: 'var(--color-primary)' }}>{title}</h3>
       {children}
     </section>
   )
@@ -180,8 +181,8 @@ function Row({ label, desc, right }: { label: string; desc: string; right: React
   return (
     <div className="flex items-center gap-2">
       <div className="flex-1 min-w-0">
-        <p className="font-semibold" style={{ fontSize: '15px' }}>{label}</p>
-        <p style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>{desc}</p>
+        <p className="font-semibold" style={{ fontSize: '18px' }}>{label}</p>
+        <p style={{ fontSize: '16px', color: 'var(--color-text-secondary)' }}>{desc}</p>
       </div>
       {right}
     </div>
@@ -201,16 +202,18 @@ function Switch({ on, onClick, label }: { on: boolean; onClick: () => void; labe
   )
 }
 
-function Seg<T extends string>({ value, options, onChange, label }: {
+function Seg<T extends string>({ value, options, onChange, label, column }: {
   value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string
+  /** 좁은 화면에서 보기 셋을 세로로 — 글자가 여러 줄로 쪼개지지 않게 */
+  column?: boolean
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex gap-1.5 mt-1">
+    <div role="radiogroup" aria-label={label} className={`flex gap-1.5 mt-1 ${column ? 'flex-col' : ''}`}>
       {options.map(o => (
         <button type="button" key={o.value} role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)}
-          className="flex-1 min-h-10 px-1 py-1.5 rounded-lg font-semibold leading-tight"
+          className="flex-1 min-h-11 px-1 py-1.5 rounded-lg font-semibold leading-tight"
           style={{
-            fontSize: '13px',
+            fontSize: '17px',
             backgroundColor: value === o.value ? 'color-mix(in srgb, var(--color-primary) 12%, var(--color-surface))' : 'var(--color-surface)',
             border: value === o.value ? '1.5px solid var(--color-primary)' : '1.5px solid var(--color-border)',
             color: value === o.value ? 'var(--color-primary)' : 'var(--color-text)',
