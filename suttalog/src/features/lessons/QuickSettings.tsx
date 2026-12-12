@@ -26,6 +26,8 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
   className?: string
 }) {
   const [open, setOpen] = useState(false)
+  // 넓은 화면(컴퓨터)에서는 두 칸으로 펼쳐 창 아래가 잘리지 않게(2026-12-12 운영자 요청)
+  const [wide, setWide] = useState(false)
   const [before, setBefore] = useState('')
   const [skip, setSkip] = useState(false)
   const [mode, setMode] = useState<WordMode>('all')
@@ -48,6 +50,7 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
     setSound(get('suttalog-sound') !== 'off')
     setRate(get('suttalog-audio-rate') === '0.75' ? '0.75' : '1')
     setVoice(readVoiceGender())
+    setWide(window.innerWidth >= 700)
     setOpen(true)
   }
   const close = () => {
@@ -82,7 +85,9 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
           className="fixed z-[60] rounded-2xl p-3 shadow-lg"
           style={{
             bottom: 'calc(0.5rem + env(safe-area-inset-bottom))', left: '50%', transform: 'translateX(-50%)',
-            width: 'min(26rem, calc(100vw - 1rem))', maxHeight: '75dvh', overflowY: 'auto',
+            // 크기는 px — 앱 글씨를 키워도 창이 화면보다 커지지 않게. 높이는 화면 안에 들어오게
+            width: wide ? 'min(780px, calc(100vw - 1rem))' : 'min(420px, calc(100vw - 1rem))',
+            maxHeight: 'calc(100dvh - 1rem - env(safe-area-inset-bottom))', overflowY: 'auto',
             backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)',
             boxShadow: '0 -4px 24px rgba(0,0,0,0.18)', color: 'var(--color-text)',
           }}>
@@ -96,7 +101,8 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
             </button>
           </div>
 
-          <Group title="낱말 카드">
+          <div className="mt-2 grid gap-2" style={{ gridTemplateColumns: wide ? '1fr 1fr' : '1fr' }}>
+          <Group title="낱말 카드" span={wide}>
             <Row label="⏭️ 한 번 학습한 단어는 건너뛰기"
               desc={skip ? '이미 배운 낱말 카드는 다른 과에서 배웠어도 건너뜀' : '모든 낱말 카드를 빠짐없이 배움'}
               right={<Switch on={skip} label="한 번 학습한 단어는 건너뛰기"
@@ -144,6 +150,7 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
               </div>
             </div>
           </Group>
+          </div>
 
           <p className="mt-2" style={{ fontSize: '12px', color: 'var(--color-text-tertiary)' }}>
             낱말 카드·쓰기·해설은 창을 닫으면 지금 단계에서 바로 적용돼요. 다른 설정은 설정 화면에 있어요.
@@ -155,9 +162,9 @@ export default function QuickSettings({ easy, onApply, className = 'w-10 h-11' }
   )
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, span, children }: { title: string; span?: boolean; children: ReactNode }) {
   return (
-    <section className="mt-2 rounded-xl p-2.5 space-y-1.5" style={{ backgroundColor: 'var(--color-bg)', border: '1px solid var(--color-border)' }}>
+    <section className="rounded-xl p-2.5 space-y-1.5" style={{ gridColumn: span ? '1 / -1' : undefined, backgroundColor: 'var(--color-bg)', border: '1px solid var(--color-border)' }}>
       <h3 className="font-bold" style={{ fontSize: '13px', color: 'var(--color-primary)' }}>{title}</h3>
       {children}
     </section>
