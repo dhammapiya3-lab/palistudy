@@ -14,6 +14,7 @@ import { voiceView } from './recorder'
 import { SLOW_STEPS, phOn, readVoiceGender, saveVoiceGender, setPh, setSlow, slowRate, srText } from './say'
 import { THEMES, initLook, nextTheme, themeIdx, zoomNow, zoomStep } from './look'
 import { initMine, mineView, toggleMark } from './views-mine'
+import { brailleHome, openBrailleLesson } from './braille/course'
 
 // 첫 화면 '과 목록' 줄 번호(단축키 N이 첫 화면의 그 줄을 엶)
 const HOME_LIST = 1
@@ -101,6 +102,7 @@ function homeView(app: SimpleApp): () => View {
       lines: [
         { label: `이어서 학습하기: ${lessonSr(next)}${stateText(next.id)}`, html: `이어서 학습하기: ${esc(lessonName(next))}`, act: () => openLesson(next) },
         { label: `${app.appName} 과 목록, ${app.lessons.length}개 과`, act: () => open(listView(app)) },
+        { label: '빠알리어 점자 배우기, 선택 과정, 11개 과', act: () => openBraille(app) },
         { label: '내 서재, 책갈피와 로그인', act: () => open(mineView) },
         { label: '단축키 안내', act: () => open(keysView) },
         { label: '설정', act: () => open(settingsView) },
@@ -110,6 +112,12 @@ function homeView(app: SimpleApp): () => View {
       ],
     }
   }
+}
+
+/** 점자 배우기 — 프라이머 단순 화면 안에서 엶(글자 녹음이 프라이머에 있음) */
+function openBraille(app: SimpleApp): void {
+  if (app.brailleHere) open(brailleHome)
+  else location.href = '/primer/simple/?braille'
 }
 
 document.addEventListener('keydown', e => {
@@ -138,5 +146,12 @@ export async function startSimple(app: SimpleApp): Promise<void> {
   await loadRecordings()
   open(homeView(app))
   if (path.length) await replay(path)
+  // 대문·경전 앱에서 '빠알리어 점자 배우기'로 온 경우(?braille) — 첫 화면의 그 줄을 연 것처럼(새로 고침해도 그 자리)
+  else if (app.brailleHere && new URLSearchParams(location.search).has('braille')) {
+    const want = new URLSearchParams(location.search).get('braille')
+    history.replaceState(history.state, '', location.pathname)
+    openLine(HOME_LIST + 1)
+    if (want) openBrailleLesson(want)
+  }
 }
 

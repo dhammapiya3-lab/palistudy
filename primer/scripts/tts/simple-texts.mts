@@ -3,11 +3,13 @@
 // - 낱말의 '음절 나눠 듣기' 글(bud, dho) — shared/simple/pron.ts의 syllableText와 같아야 녹음을 찾음
 // - 확인 문제 속 빠알리(교재 연습문제 문장 등) — shared/simple/pron.ts의 quizPali와 같음
 // - 짝 소리 구별 연습 낱말 — shared/simple/sounds.ts의 PAIRS
+// - 빠알리어 점자 배우기 낱말·게송·쓰기 낱말과 그 음절 글 — shared/simple/braille/lessons.ts
 import { readFileSync, writeFileSync } from 'fs'
 import { LESSON_SOURCES } from '../../src/features/grammar/lesson-sources.ts'
 import { quizPali, syllableText, syllables } from '../../../shared/simple/pron.ts'
 import { PAIRS } from '../../../shared/simple/sounds.ts'
 import { ttsKey } from '../../../shared/simple/tts-key-copy.ts'
+import { B_LESSONS } from '../../../shared/simple/braille/lessons.ts'
 
 const here = new URL('.', import.meta.url).pathname
 const extraPath = `${here}extra-texts.json`
@@ -31,6 +33,13 @@ for (const l of LESSON_SOURCES) {
   }
 }
 for (const set of PAIRS) for (const pair of set.pairs) for (const side of pair) put(side.word)
+for (const b of B_LESSONS) {
+  for (const t of [...b.words.map(w => w.pali), ...(b.quizWords ?? []), ...b.write.filter(w => w.length > 2)]) {
+    put(t)
+    const one = t.replace(/[’.,;]/g, '')
+    if (!one.includes(' ') && syllables(one).length > 1) put(syllableText(one))
+  }
+}
 
 writeFileSync(extraPath, JSON.stringify([...extra, ...add], null, 1) + '\n')
 console.log(`더한 글 ${add.length}개 (목록 모두 ${extra.length + add.length}개)`)

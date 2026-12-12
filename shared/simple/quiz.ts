@@ -11,6 +11,7 @@ import { srText } from './say'
 import { letterName, spelling } from './pron'
 import { ORDER } from './views-practice'
 import { complete, hasProgress } from './progress'
+import { brailleLink } from './braille/link'
 
 type Q = { prompt: string; sound?: Sound; listen?: boolean; spell?: boolean; options: string[]; answer: number; hint?: string }
 
@@ -70,6 +71,7 @@ export function quizView(p: LessonPack): () => View {
       lines: [
         { label: `${total}문제 가운데 처음에 ${firstRight}문제를 맞혔습니다. 틀린 문제는 다시 풀어 모두 맞혔습니다.${hasProgress() ? ' 이 과를 다 배운 것으로 적었습니다.' : ''}` },
         { label: '처음부터 다시 풀기', act: restart },
+        ...brailleLink(p.id),
       ],
     }
     const retry = idx >= total

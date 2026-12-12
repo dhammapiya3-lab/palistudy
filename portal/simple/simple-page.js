@@ -102,7 +102,7 @@
     var c = e.code
     if (c === 'KeyK') say('지금 위치: 빠알리어 공부, 단순 화면, 두 앱 고르기. ' + items.length + '줄 가운데 ' + (sel + 1) + '번째 줄, ' + items[sel].getAttribute('aria-label'))
     else if (c === 'KeyV') nextTheme()
-    else if (c === 'KeyH') say(items[2].dataset.say)
+    else if (c === 'KeyH') say(document.querySelector('[data-say]').dataset.say)
     else if (c === 'KeyM') pick(0)
     else return
     e.preventDefault()

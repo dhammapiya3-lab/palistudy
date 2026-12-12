@@ -14,6 +14,7 @@ import { ORDER, howView, pairsView } from './views-practice'
 import { quizView } from './quiz'
 import { voiceView, voicePickView } from './recorder'
 import { markLine } from './views-mine'
+import { brailleLink } from './braille/link'
 import type { Mark } from './listbox'
 
 export const snd = (pali: string, ko?: string): Sound => ({ pali, ko })
@@ -74,6 +75,7 @@ export function lessonView(p: LessonPack): () => View {
       { label: '짝 소리 구별 연습, 듣고 고르기', act: () => open(pairsView()) },
       { label: '확인 문제, 보기 4개에서 고르기', act: () => open(quizView(p)) },
       { label: '내 발음 비교 듣기, 내 목소리를 녹음해 앱 녹음과 번갈아 듣기', act: () => open(voicePickView(p)) },
+      ...brailleLink(p.id),
     ],
   })
 }
