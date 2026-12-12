@@ -66,7 +66,7 @@ export function lessonView(p: LessonPack): () => View {
       }] : []),
       ...p.grammar.map(g => ({
         label: `${g.more ? '더 알아보기' : '문법'}: ${srText(g.title)}`, html: `${g.more ? '더 알아보기' : '문법'}: ${esc(g.title)}`,
-        act: () => { reach(p.id, g.at); open(textView(g.title, `${g.exampleKo}\n${g.explanation}`, snd(g.example))) },
+        act: () => { reach(p.id, g.at); open(textView(g.title, `${g.exampleKo}\n${g.explanation}${g.detail ? `\n\n자세히 알아보기\n${g.detail}` : ''}`, snd(g.example))) },
       })),
       ...(sp.length ? [{ label: `소리 내어 따라 읽기, ${sp.length}개`, act: () => open(speaksView(p, sp)) }] : []),
       ...(p.words.length ? [{ label: '소리 내는 법, 글자마다 혀 위치와 숨과 길이', act: () => open(howView(p)) }] : []),

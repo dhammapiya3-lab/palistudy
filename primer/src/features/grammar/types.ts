@@ -7,7 +7,7 @@ export type StepExtras = { more?: string; fixedId?: string }
 export type StepWithoutId = StepExtras & (
   | { type: 'intro'; title: string; subtitle: string; description: string; icon: string }
   | { type: 'teach'; word: string; pronKo: string; meaning: string; icon: string; audio?: boolean; grammar?: string; baseForm?: string; formNote?: string; buddhism?: string; verseLine?: string; verseLineKo?: string }
-  | { type: 'teach-grammar'; icon?: string; title: string; example: string; exampleKo: string; explanation: string }
+  | { type: 'teach-grammar'; icon?: string; title: string; example: string; exampleKo: string; explanation: string; detail?: string }
   | { type: 'quiz'; question: string; options: string[]; answer: number; hint?: string; explain?: string }
   | { type: 'match-listen'; instruction: string; word: string; pronKo: string; options: string[]; answer: number }
   | { type: 'match-reverse'; instruction: string; meaning: string; options: string[]; answer: number }

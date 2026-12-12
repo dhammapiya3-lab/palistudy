@@ -16,7 +16,7 @@ export type Quiz = {
   /** 보기를 철자(글자 이름)로 읽힘 — 쓰기 문제 */
   spell?: boolean
 }
-export type Grammar = { type: 'teach-grammar'; at?: number; more?: string; title: string; example: string; exampleKo: string; explanation: string }
+export type Grammar = { type: 'teach-grammar'; at?: number; more?: string; title: string; example: string; exampleKo: string; explanation: string; detail?: string }
 type Intro = { type: 'intro'; subtitle: string; description: string }
 /** 소리 내어 따라 읽기 */
 export type Speak = { type: 'speak'; at?: number; pali: string; pronKo: string; translation?: string }

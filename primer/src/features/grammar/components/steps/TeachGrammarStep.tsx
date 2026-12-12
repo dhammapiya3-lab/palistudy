@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { TeachGrammarStep as TeachGrammarStepType } from '../../types'
 
 interface TeachGrammarStepProps {
@@ -32,31 +33,64 @@ export default function TeachGrammarStep({ step }: TeachGrammarStepProps) {
         </p>
       </div>
 
-      {/* 설명 */}
-      <div
-        className="mt-4 rounded-2xl p-4 text-sm leading-relaxed whitespace-pre-line"
+      {/* 설명 (핵심) */}
+      <ExplanationBox text={step.explanation} />
+
+      {/* 자세히 알아보기 — 긴 전체 설명은 눌러야 펼침 (과마다 새로 접힘) */}
+      {step.detail && <DetailToggle key={step.id} text={step.detail} />}
+    </div>
+  )
+}
+
+/** 설명 상자 — '•' 또는 '- '로 시작하는 줄은 목록 점으로 보여 줌 */
+function ExplanationBox({ text }: { text: string }) {
+  return (
+    <div
+      className="mt-4 rounded-2xl p-4 text-sm leading-relaxed whitespace-pre-line"
+      style={{
+        backgroundColor: 'var(--color-info-bg)',
+        border: '1px solid var(--color-info-border)',
+      }}
+    >
+      {text.split('\n').map((line, i) => (
+        <p key={i} className={`${i > 0 ? 'mt-2' : ''} flex gap-2`}>
+          {/* 목록 점: '•' 또는 '- '(뒤에 빈칸)만. '-nta형'처럼 어미로 시작하는 줄은 그대로 보여 준다 */}
+          {line.startsWith('- ') || line.startsWith('•') ? (
+            <>
+              <span
+                className="shrink-0 w-1.5 h-1.5 rounded-full mt-2"
+                style={{ backgroundColor: 'var(--color-primary)' }}
+              />
+              <span>{line.replace(/^(?:- |•)\s*/, '')}</span>
+            </>
+          ) : (
+            <span>{line}</span>
+          )}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+/** '자세히 알아보기' 단추 — 누르면 전체 설명을 펼침 */
+function DetailToggle({ text }: { text: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="mt-3">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
+        className="w-full py-3 rounded-2xl text-sm font-bold active:scale-[0.98] transition-transform"
         style={{
-          backgroundColor: 'var(--color-info-bg)',
-          border: '1px solid var(--color-info-border)',
+          color: 'var(--color-primary)',
+          border: '1.5px solid color-mix(in srgb, var(--color-primary) 35%, transparent)',
+          backgroundColor: 'var(--color-surface)',
         }}
       >
-        {step.explanation.split('\n').map((line, i) => (
-          <p key={i} className={`${i > 0 ? 'mt-2' : ''} flex gap-2`}>
-            {/* 목록 점: '•' 또는 '- '(뒤에 빈칸)만. '-nta형'처럼 어미로 시작하는 줄은 그대로 보여 준다 */}
-            {line.startsWith('- ') || line.startsWith('•') ? (
-              <>
-                <span
-                  className="shrink-0 w-1.5 h-1.5 rounded-full mt-2"
-                  style={{ backgroundColor: 'var(--color-primary)' }}
-                />
-                <span>{line.replace(/^(?:- |•)\s*/, '')}</span>
-              </>
-            ) : (
-              <span>{line}</span>
-            )}
-          </p>
-        ))}
-      </div>
+        {open ? '자세한 설명 접기 ▲' : '자세히 알아보기 ▼'}
+      </button>
+      {open && <ExplanationBox text={text} />}
     </div>
   )
 }
