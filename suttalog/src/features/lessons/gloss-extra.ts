@@ -51,7 +51,7 @@ export const GLOSS_EXTRA: Record<string, { meaning: string; grammar: string }> =
   // 자애경
   padaṃ: { meaning: '경지를', grammar: '중성명사, 목적격 단수' },
   rassakā: { meaning: '짧은', grammar: '형용사, 남성 주격 복수' },
-  byārosanā: { meaning: '분노로', grammar: '여성명사, 도구격 단수' },
+  byārosanā: { meaning: '화나게 함으로, 화를 자극함으로', grammar: '여성명사, 도구격 단수' },
   paṭighasaññā: { meaning: '적의의 생각으로', grammar: '복합어, 여성 도구격 단수' },
   dukkhamiccheyya: { meaning: '괴로움을 바라기를 (… 하지 않기를)', grammar: 'dukkhaṃ(괴로움을) + iccheyya(바라다, 원망형)' },
   mānasaṃ: { meaning: '마음을', grammar: '중성명사, 목적격 단수' },
