@@ -4,11 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node ../scripts/sync-shared.mjs && npm run gen:meta && vite",
+    "dev": "node ../scripts/sync-shared.mjs && npm run gen:meta && npm run gen:search && vite",
     "gen:meta": "tsx scripts/gen-lesson-meta.mts",
-    "build": "node ../scripts/sync-shared.mjs && npm run gen:meta && tsc -b && vite build",
+    "build": "node ../scripts/sync-shared.mjs && npm run gen:meta && npm run gen:search && tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gen:search": "tsx scripts/gen-search-index.mts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",

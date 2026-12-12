@@ -22,6 +22,7 @@ const WordBook = lazyScreen(() => import('./features/review/WordBook'))
 const Recite = lazyScreen(() => import('./features/review/Recite'))
 const GrammarTables = lazyScreen(() => import('./features/reference/GrammarTables'))
 const LibraryPage = lazyScreen(() => import('./features/library/LibraryPage'))
+const Search = lazyScreen(() => import('./features/search/Search'))
 
 // 과가 바뀌면 화면 상태(단계 위치)를 새로 시작
 function KeyedGrammarLearn() {
@@ -65,6 +66,7 @@ export default function App() {
         <Route path="/review/recite" element={<Recite />} />
         <Route path="/tables" element={<GrammarTables />} />
         <Route path="/library" element={<LibraryPage />} />
+        <Route path="/search" element={<Search />} />
         <Route path="/profile" element={<Settings />} />
         <Route path="/learn/:lessonId" element={<KeyedGrammarLearn />} />
         {/* 기존 경로 호환 */}

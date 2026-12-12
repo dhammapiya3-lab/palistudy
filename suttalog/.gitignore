@@ -27,3 +27,6 @@ dist-ssr
 
 # 공용 코드 복사본 (원본은 /shared)
 src/shared/
+
+# 찾기 자료 — 빌드할 때 scripts/gen-search-index.mts가 만듦
+public/search-index.json

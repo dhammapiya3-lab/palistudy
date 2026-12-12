@@ -38,3 +38,6 @@ src/shared/
 
 # 바탕 교재 PDF는 공개
 !source/*.pdf
+
+# 찾기 자료 — 빌드할 때 scripts/gen-search-index.mts가 만듦
+public/search-index.json

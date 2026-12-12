@@ -1,4 +1,5 @@
 // 홈 화면 — 이어서 학습하기, 오늘 목표, 이번 주 학습
+import SearchButton from '../../shared/search/SearchButton'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LESSON_META, lessonNumber } from '../../utils/lessons-meta'
@@ -68,10 +69,12 @@ export default function Home() {
       <div className="rounded-2xl p-3.5 mb-3  intro-fade-up" style={{ background: g.bg, color: g.tc, boxShadow: 'var(--shadow-md)' }}>
         <div className="flex items-center gap-3">
           <span className="text-2xl" aria-hidden="true">{g.emoji}</span>
-          <div>
+          <div className="flex-1 min-w-0">
             <p className="text-xs opacity-80 font-medium">{g.text}</p>
             <h1 className="text-lg font-bold tracking-tight">경전으로 배우기</h1>
           </div>
+          {/* 찾기 — 낱말 카드·경전 구절 (두 앱 모두) */}
+          <SearchButton onClick={() => nav('/search')} />
         </div>
       </div>
 

@@ -1,0 +1,64 @@
+// 찾기 자료 만들기 — 빌드할 때 각 앱의 scripts/gen-search-index.mts가 부름
+// 결과는 앱의 public/search-index.json → 사이트 /primer/search-index.json, /suttalog/search-index.json
+// 두 앱이 서로의 파일도 받아 '두 앱 모두' 찾기를 함 (과 내용 전체를 받지 않아도 됨)
+
+/** 낱말: [낱말, 뜻, 한글 발음, 문법(짧게), 원형, 과 id, 단계 번호] */
+export type IdxWord = [string, string, string, string, string, string, number]
+/** 구절: [빠알리, 번역, 과 id, 단계 번호, 이름('구절 3')] */
+export type IdxLine = [string, string, string, number, string]
+/** 문법 설명: [제목, 예문, 과 id, 단계 번호] */
+export type IdxGram = [string, string, string, number]
+
+export interface SearchIndex {
+  app: 'primer' | 'sutta'
+  /** 과 id → 과 이름 */
+  lessons: Record<string, string>
+  words: IdxWord[]
+  lines: IdxLine[]
+  grammar: IdxGram[]
+}
+
+type LooseStep = { type: string } & Record<string, unknown>
+export interface IndexSource { id: string; title: string; steps: LooseStep[] }
+
+const str = (v: unknown) => (typeof v === 'string' ? v : '')
+
+/** 문법 설명은 결과 줄에 보일 첫 부분만 (긴 설명은 카드에서 봄) */
+function shortGrammar(g: string): string {
+  const first = g.split('\n')[0].trim()
+  return first.length > 70 ? first.slice(0, 68) + '…' : first
+}
+
+/**
+ * 과 목록 → 찾기 자료
+ * @param lineKinds 구절로 칠 단계 종류 (경전 앱: verse, 프라이머: verse·speak)
+ * @param lineName 구절 이름 앞말 ('구절' / '문장')
+ */
+export function buildSearchIndex(app: SearchIndex['app'], sources: IndexSource[], lineKinds: string[], lineName: string): SearchIndex {
+  const idx: SearchIndex = { app, lessons: {}, words: [], lines: [], grammar: [] }
+  for (const src of sources) {
+    idx.lessons[src.id] = src.title
+    const seen = new Set<string>()
+    let lineNo = 0
+    src.steps.forEach((s, raw) => {
+      if (s.type === 'teach') {
+        const w = str(s.word).trim(), m = str(s.meaning).trim()
+        if (!w) return
+        // 같은 과에서 같은 낱말·같은 뜻은 한 번만 (구절마다 되풀이한 카드)
+        const key = `${w}\u0000${m}`
+        if (seen.has(key)) return
+        seen.add(key)
+        idx.words.push([w, m, str(s.pronKo), shortGrammar(str(s.grammar)), str(s.baseForm).trim(), src.id, raw])
+      } else if (lineKinds.includes(s.type)) {
+        const pali = str(s.pali).trim()
+        if (!pali) return
+        lineNo++
+        idx.lines.push([pali, str(s.translation).trim(), src.id, raw, `${lineName} ${lineNo}`])
+      } else if (s.type === 'teach-grammar') {
+        const t = str(s.title).trim()
+        if (t) idx.grammar.push([t, str(s.example).trim(), src.id, raw])
+      }
+    })
+  }
+  return idx
+}

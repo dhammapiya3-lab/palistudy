@@ -71,6 +71,7 @@ export default function Home() {
         greeting={greeting}
         appName={APP_NAME}
         onProfileClick={() => nav('/profile')}
+        onSearchClick={() => nav('/search')}
       />
 
       {isReturning && (
