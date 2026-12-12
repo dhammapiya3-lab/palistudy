@@ -4,7 +4,8 @@
 import type { Line, Sound, View } from './listbox'
 import { esc, refresh } from './listbox'
 import type { LessonPack } from './data'
-import { isPart, silaName } from './data'
+import { isPart } from './data'
+import { recUrl } from './audio'
 import { hear } from './hear'
 import { srText } from './say'
 
@@ -20,24 +21,29 @@ function buildQuestions(p: LessonPack): Q[] {
   const qs: Q[] = []
   for (const q of p.quizzes) {
     const m = q.question.match(/"([^"]*[A-Za-zāīūṃṇṭḍñṅḷ][^"]*)"/)
-    qs.push({ prompt: q.question, sound: m ? { pali: m[1] } : undefined, options: q.options, answer: q.answer, hint: q.hint })
+    const whole = q.question.replace(/^\s*\d+\.\s*/, '')
+    const allPali = /^[\p{Script=Latin}\p{M}\s.,;:!?'’-]+$/u.test(whole)
+    const sound = m ? { pali: m[1] } : allPali ? { pali: whole } : undefined
+    qs.push({ prompt: q.question, sound, options: q.options, answer: q.answer, hint: q.hint })
   }
-  // 듣고 고르기: 낱말 녹음을 듣고 뜻 고르기
-  const main = p.words.filter(w => !isPart(w))
-  const pick = ['Pāṇātipātā', 'Adinnādānā', 'micchācārā', 'Musāvādā', 'samādiyāmi']
-  pick.forEach((word, k) => {
-    const w = main.find(x => x.word === word)
-    if (!w) return
-    const others = main.filter(x => x !== w && x.meaning !== w.meaning).map(x => x.meaning)
+  // 듣고 고르기: 낱말 녹음을 듣고 뜻 고르기 — 녹음 있는 주요 낱말 가운데 고루 5개
+  const main = p.words.filter(w => !isPart(w) && recUrl(w.word))
+  const step = Math.max(1, Math.floor(main.length / 5))
+  const pick = main.filter((_, i) => i % step === 0).slice(0, 5)
+  pick.forEach((w, k) => {
+    const others = [...new Set(main.filter(x => x !== w && x.meaning !== w.meaning).map(x => x.meaning))]
+    if (others.length < 3) return
     const wrong = rotate(others, k * 2).slice(0, 3)
     const opts = rotate([w.meaning, ...wrong], k % 4)
     qs.push({ prompt: '녹음을 듣고 이 낱말의 뜻을 고르세요.', sound: { pali: w.word, ko: w.pronKo }, listen: true, options: opts, answer: opts.indexOf(w.meaning) })
   })
-  // 문장을 듣고 몇째 계인지
-  const third = p.parts[2]
-  if (third) {
-    const opts = [1, 2, 3, 4].map(silaName)
-    qs.push({ prompt: '문장 녹음을 듣고 몇째 계인지 고르세요.', sound: { pali: third.verse.pali }, listen: true, options: opts, answer: 2 })
+  // 문장을 듣고 뜻 고르기 (구절이 4개 이상일 때)
+  const ps = p.parts.filter(x => recUrl(x.verse.pali))
+  if (ps.length >= 4) {
+    const k = Math.min(2, ps.length - 1)
+    const four = rotate(ps, Math.max(0, k - 2)).slice(0, 4)
+    const opts = four.map(x => x.verse.translation)
+    qs.push({ prompt: '문장 녹음을 듣고 뜻을 고르세요.', sound: { pali: ps[k].verse.pali }, listen: true, options: opts, answer: opts.indexOf(ps[k].verse.translation) })
   }
   return qs
 }

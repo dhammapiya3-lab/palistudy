@@ -3,7 +3,7 @@
 import type { Line, Sound, View } from './listbox'
 import { open, refresh, toast } from './listbox'
 import type { LessonPack } from './data'
-import { isPart, silaName } from './data'
+import { isPart, partName } from './data'
 import { beep, playUrls, recUrl, stopSound, wait } from './audio'
 import { paliHtml, paliName, slowRate } from './say'
 
@@ -67,15 +67,15 @@ export function voiceView(s: Sound, what: string): () => View {
   }
 }
 
-/** 과에서 고르기 — 다섯 계 문장과 주요 낱말 */
+/** 과에서 고르기 — 구절(문장)과 주요 낱말 */
 export function voicePickView(p: LessonPack): () => View {
   return () => ({
     title: '내 발음 비교 듣기',
     sub: '연습할 문장이나 낱말을 고르세요.',
     lines: [
       ...p.parts.map(x => ({
-        label: `${silaName(x.no)} 문장`, html: paliHtml(x.verse.pali, silaName(x.no)), item: { pali: x.verse.pali, ko: x.verse.pronKo },
-        act: () => open(voiceView({ pali: x.verse.pali, ko: x.verse.pronKo }, `${silaName(x.no)} 문장`)),
+        label: `${partName(p, x.no)} 문장`, html: paliHtml(x.verse.pali, partName(p, x.no)), item: { pali: x.verse.pali, ko: x.verse.pronKo },
+        act: () => open(voiceView({ pali: x.verse.pali, ko: x.verse.pronKo }, `${partName(p, x.no)} 문장`)),
       })),
       ...p.words.filter(w => !isPart(w)).map(w => ({
         label: `낱말, ${paliName(w.word, w.pronKo)}, ${w.meaning}`, html: paliHtml(w.word, w.meaning), item: { pali: w.word, ko: w.pronKo },

@@ -83,6 +83,19 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
+  // 단순 화면(/primer/simple/)은 앱 화면과 다른 페이지 — 앱 화면 자리에 저장하지 않고 제 주소로 따로 저장
+  if (req.mode === 'navigate' && new URL(req.url).pathname.startsWith('/primer/simple')) {
+    event.respondWith(
+      fetch(req)
+        .then((response) => {
+          if (response.ok) { const clone = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)) }
+          return response
+        })
+        .catch(() => caches.match(req).then((r) => r || Response.error()))
+    )
+    return
+  }
+
   // 화면(HTML): 네트워크 우선, 끊겼으면 저장해 둔 앱 화면
   if (req.mode === 'navigate') {
     event.respondWith(

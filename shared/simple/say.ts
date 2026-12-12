@@ -1,13 +1,13 @@
 // 낭독기에 읽힐 글 만들기 + 단순 화면 설정
 // - 빠알리 낱말·문장 이름: 설정 '한글 음역 읽기'를 켜면 한글 발음, 끄면 '빠알리 낱말'(소리는 Enter로 앱 녹음)
 // - 설명 글(문법·주석서·소리 내는 법) 속 로마자는 늘 한글 발음으로 — '빠알리 낱말'만 이어지면 뜻을 알 수 없어서
-import { toHangul } from '../shared/pali-hangul'
+import { toHangul } from '../pali-hangul'
 import { letterName } from './pron'
 import { esc } from './listbox'
 
-const K_PH = 'suttalog-simple-ph'
-const K_SLOW = 'suttalog-simple-slow'
-const K_SIZE = 'suttalog-simple-size'
+const K_PH = 'palistudy-simple-ph'
+const K_SLOW = 'palistudy-simple-slow'
+const K_SIZE = 'palistudy-simple-size'
 // 녹음 목소리(남/여) — 두 앱과 같은 기록(shared/voice-setting.ts의 'palistudy-voice')을 그대로 씀
 // (그 파일을 직접 가져오면 빌드 도구(rolldown)가 공용 조각을 나누다 멈춰서 같은 규칙으로 따로 읽음)
 const K_VOICE = 'palistudy-voice'
@@ -74,7 +74,7 @@ export function srText(text: string, explain = true): string {
     if (low.length <= 2 && letterName(low) !== low && !/[aāiīuūeo]$/.test(low.slice(1))) return letterName(low)
     if (!explain && !phOn()) return '빠알리 낱말'
     return srLong(toHangul(tok))
-  }).replace(/[가-힣]-(?!\d)/g, m => srLong(m)).replace(/[√]/g, '어근 ').replace(/\s*\/\s*/g, ', ')
+  }).replace(/빠알리 낱말(?:[\s.,!?]+빠알리 낱말)+/g, '빠알리 문장').replace(/[가-힣]-(?!\d)/g, m => srLong(m)).replace(/[√]/g, '어근 ').replace(/\s*\/\s*/g, ', ')
 }
 
 /** 화면에 보일 빠알리(낭독기에는 숨김) + 한국어 */

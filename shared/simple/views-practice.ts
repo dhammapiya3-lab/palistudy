@@ -34,7 +34,7 @@ export function howView(p: LessonPack | null, w?: Teach): () => View {
     ]
     return {
       title: w ? '이 낱말 소리 내는 법' : '소리 내는 법',
-      sub: w ? `${w.word} — 나오는 차례대로 글자 ${list.length}개` : `오계에 나오는 글자 ${list.length}개`,
+      sub: w ? `${w.word} — 나오는 차례대로 글자 ${list.length}개` : `이 과에 나오는 글자 ${list.length}개`,
       lines,
     }
   }
