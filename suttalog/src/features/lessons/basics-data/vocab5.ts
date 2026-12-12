@@ -23,7 +23,7 @@ export const VOCAB_DATA5: Record<string, VocabLessonData> = {
       { pali: 'sampajāno', ko: '분명히 알아차리는', grammar: '형용사 sampajāna, 남성 단수 주격', pronKo: '삼빠자-노-', root: 'saṃ + pa + √ñā (알다)' },
       { pali: 'satimā', ko: '마음챙기는', grammar: '형용사 satimant(마음챙김을 지닌), -mant 어간 남성 단수 주격', pronKo: '사띠마-' },
       { pali: 'vineyya', ko: '제거하면서, 제거하고서', grammar: 'vineti(제거하다)의 절대분사 (-ya 꼴)', pronKo: '위네이야' },
-      { pali: 'abhijjhādomanassaṃ', ko: '탐욕과 근심을', grammar: '복합어 abhijjhā(탐욕) + domanassa(근심), 중성 단수 목적격', pronKo: '아빗자-도-마낫상' },
+      { pali: 'abhijjhādomanassaṃ', ko: '탐욕과 근심을', grammar: '병렬 복합어(집합) abhijjhā(탐욕) + domanassa(근심), 중성 단수 목적격 — 둘을 한 덩어리로 묶어 중성 단수 (목갈라나 문법 3.20 Samāhāre napuṃsakaṃ)', pronKo: '아빗자-도-마낫상' },
     ],
   },
   appamanna: {
