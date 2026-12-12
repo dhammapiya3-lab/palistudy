@@ -49,30 +49,30 @@ export function MilestoneCelebration({ m, onClose }: { m: Milestone; onClose: ()
 }
 
 export function MilestoneBadges({ list, onOpen }: { list: Milestone[]; onOpen: (m: Milestone) => void }) {
-  if (list.length === 0) return null
-  // 배지가 하나뿐이면 어색하므로, 모은 개수와 다음 이정표를 흐리게 함께 보여 준다
+  // 숫자 칸 아래 한 줄 칸: 이정표 7개를 동그라미로 늘 보여 주고, 받은 것만 색을 넣어 누를 수 있게 한다
+  // 넓으면 글자와 동그라미가 한 줄, 좁으면 글자가 윗줄로 올라가 동그라미 7개가 한 줄을 다 쓴다
   const all = Object.values(MILESTONES)
-  const next = all.find(m => !list.some(d => d.key === m.key))
+  const circle = 'rounded-full flex items-center justify-center'
+  const size = { flex: '1 1 0', minWidth: 0, maxWidth: '2.6rem', aspectRatio: '1', fontSize: 'min(1.1rem, 4.6vw)' }
   return (
-    <section aria-label="이정표 배지" className="mb-5">
-      <p className="text-xs font-semibold mb-2 px-1" style={{ color: 'var(--color-text-secondary)' }}>
-        내 이정표 <span className="font-normal">· {list.length}/{all.length}</span>
+    <section aria-label="내 이정표" className="mb-5 -mt-2 rounded-xl px-3 py-2.5 flex flex-wrap items-center gap-2"
+      style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', boxShadow: 'var(--shadow-sm)' }}>
+      <p className="text-xs font-semibold whitespace-nowrap" style={{ color: 'var(--color-text-secondary)' }}>
+        <span aria-hidden="true">🏅 </span>이정표 {list.length}/{all.length}
       </p>
-      <div className="flex flex-wrap gap-2">
-        {list.map(m => (
-          <button key={m.key} onClick={() => onOpen(m)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold active:scale-95 transition-transform"
-            style={{ backgroundColor: 'color-mix(in srgb, var(--color-accent) 10%, var(--color-surface))', border: '1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-border))', minHeight: 40 }}>
-            <span aria-hidden="true">{m.badge}</span>{m.short}
+      <div className="flex justify-between gap-1 min-w-0" style={{ flex: '1 1 12rem' }}>
+        {all.map(m => list.some(d => d.key === m.key) ? (
+          <button key={m.key} onClick={() => onOpen(m)} title={m.short} aria-label={`${m.short} 이정표 보기`}
+            className={`${circle} active:scale-95 transition-transform`}
+            style={{ ...size, background: 'color-mix(in srgb, var(--color-accent) 14%, var(--color-surface))', border: '1.5px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border))' }}>
+            <span aria-hidden="true">{m.badge}</span>
           </button>
-        ))}
-        {next && (
-          <span className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs"
-            style={{ border: '1.5px dashed var(--color-border)', color: 'var(--color-text-secondary)', minHeight: 40 }}>
-            <span aria-hidden="true" style={{ opacity: 0.45, filter: 'grayscale(1)' }}>{next.badge}</span>
-            다음: {next.short}
+        ) : (
+          <span key={m.key} title={`${m.short} (아직 받지 않음)`} role="img" aria-label={`${m.short} (아직 받지 않음)`}
+            className={circle} style={{ ...size, border: '1.5px dashed var(--color-border)' }}>
+            <span aria-hidden="true" style={{ filter: 'grayscale(1)', opacity: 0.35 }}>{m.badge}</span>
           </span>
-        )}
+        ))}
       </div>
     </section>
   )
