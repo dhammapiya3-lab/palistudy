@@ -7,7 +7,7 @@ import MemoModal from '../../components/memo/MemoModal'
 import { setMemoContext } from '../../utils/memo-cloud'
 import { getUiFont, setUiFont } from '../../utils/ui-font'
 import { getNoteSize, setNoteSize, getPaliSize, setPaliSize, PALI_MIN, PALI_MAX } from '../../utils/display-prefs'
-import { isEasyMode } from '../../utils/easy-mode'
+import { isMarkHidden, isMemoHidden } from '../../utils/easy-mode'
 
 type Props = {
   /** 책갈피 단추(가운데) */
@@ -20,7 +20,9 @@ type Props = {
 
 export default function ReciteTools({ mark, memoPage, memoStepId, pali }: Props) {
   const [showMemo, setShowMemo] = useState(false)
-  const [easy] = useState(isEasyMode) // 쉬운 화면에서는 경전 공부 화면처럼 메모 단추를 숨김
+  // 쉬운 화면(또는 설정의 '책갈피 숨기기'·'메모 숨기기')이면 단추를 숨김
+  const [hideMark] = useState(isMarkHidden)
+  const [hideMemo] = useState(isMemoHidden)
 
   useEffect(() => { setMemoContext({ stepId: memoStepId, page: memoPage, pali }) }, [memoStepId, memoPage, pali])
   useEffect(() => () => setMemoContext(null), [])
@@ -33,8 +35,8 @@ export default function ReciteTools({ mark, memoPage, memoStepId, pali }: Props)
           pali={{ get: getPaliSize, set: setPaliSize, min: PALI_MIN, max: PALI_MAX,
             title: '빠알리 글자 크기', desc: '외우는 줄의 빠알리 글자' }} />
       </FontSizeQuick>
-      {mark}
-      {!easy && (
+      {!hideMark && mark}
+      {!hideMemo && (
         <button onClick={() => setShowMemo(true)} aria-label="메모 남기기"
           className="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold"
           style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', backgroundColor: 'var(--color-surface)' }}>

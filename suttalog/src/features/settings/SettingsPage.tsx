@@ -14,7 +14,7 @@ import { getUiFont, setUiFont } from '../../utils/ui-font'
 import { paliSizeCss, type FontSizeKey } from '../../shared/font-scale'
 import FontSizeButtons from '../../shared/FontSizeButtons'
 import { getSavedTheme, isDarkTheme, setTheme, type ThemeSetting } from '../../utils/theme'
-import { isEasyMode, setEasyMode } from '../../utils/easy-mode'
+import { isEasyMode, setEasyMode, isMarkHidden, isMemoHidden, setMarkHidden, setMemoHidden } from '../../utils/easy-mode'
 import { isPrefetchEnabled, setPrefetchEnabled } from './offline-prefetch'
 import LibraryLogin from '../../shared/LibraryLogin'
 import InstallApp from '../../shared/InstallApp'
@@ -139,10 +139,17 @@ export default function SettingsPage() {
   const [voice, setVoice] = useState<VoiceGender>(readVoiceGender)
   const changeVoice = (g: VoiceGender) => { stopSpeech(); setVoice(g); setVoiceGender(g) }
   // 쉬운 화면 — 켜면 해설 글자도 16px 이상으로(끄면 전에 쓰던 크기로)
+  // 책갈피·메모 단추 숨기기 — 따로 고르지 않으면 쉬운 화면을 따름(쉬운 화면을 켜고 끄면 다시 따름)
+  const [hideMark, setHideMarkState] = useState(isMarkHidden())
+  const [hideMemo, setHideMemoState] = useState(isMemoHidden())
+  const toggleHideMark = () => { setMarkHidden(!hideMark); setHideMarkState(!hideMark) }
+  const toggleHideMemo = () => { setMemoHidden(!hideMemo); setHideMemoState(!hideMemo) }
   const toggleEasy = () => {
     const next = !easy
     setEasyMode(next)
     setEasy(next)
+    setHideMarkState(isMarkHidden())
+    setHideMemoState(isMemoHidden())
     setNoteSizeState(getNoteSize())
   }
   const changeNoteSize = (n: number) => setNoteSizeState(setNoteSize(n))
@@ -287,8 +294,20 @@ export default function SettingsPage() {
       <section>
         <h2 className={sectionTitle} style={sectionTitleStyle}>학습 및 화면</h2>
         <div className="space-y-3">
-          <SettingRow icon="👓" title="쉬운 화면" desc="해설 글자 크게 · 메모·쓰기 숨김 · 보기 2개"
+          <SettingRow icon="👓" title="쉬운 화면" desc="해설 글자 크게 · 책갈피·메모·쓰기 숨김 · 보기 2개"
             right={<Toggle on={easy} onClick={toggleEasy} label="쉬운 화면" />} />
+          {/* 세부 설정 — 책갈피·메모 단추를 각각 숨길지(쉬운 화면과 따로 고를 수 있음) */}
+          <div className="rounded-2xl p-4 space-y-2" style={card}>
+            <p className="text-xs" style={sub}>공부 화면의 단추를 하나씩 숨길 수 있어요. 쉬운 화면을 켜면 둘 다 숨고, 끄면 둘 다 보여요.</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-semibold"><span aria-hidden="true">🔖 </span>책갈피 단추 숨기기</p>
+              <Toggle on={hideMark} onClick={toggleHideMark} label="책갈피 단추 숨기기" />
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-semibold"><span aria-hidden="true">📝 </span>메모 단추 숨기기</p>
+              <Toggle on={hideMemo} onClick={toggleHideMemo} label="메모 단추 숨기기" />
+            </div>
+          </div>
           <SettingRow icon="⏭️" title="한 번 학습한 단어는 건너뛰기"
             desc={skipLearned
               ? '켜짐 · 이미 배운 낱말 카드는 다른 과에서 배웠어도 건너뜀'

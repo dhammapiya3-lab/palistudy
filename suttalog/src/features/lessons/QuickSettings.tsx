@@ -10,7 +10,7 @@ import { createPortal } from 'react-dom'
 import { setVoiceGender, stopSpeech } from '../../utils/pali-tts'
 import { readVoiceGender } from '../../shared/voice-setting'
 import type { VoiceGender } from '../../shared/pali-voice'
-import { isEasyMode, setEasyMode } from '../../utils/easy-mode'
+import { isEasyMode, setEasyMode, isMarkHidden, isMemoHidden, setMarkHidden, setMemoHidden } from '../../utils/easy-mode'
 
 type WordMode = 'all' | 'first' | 'limit'
 const get = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
@@ -18,7 +18,7 @@ const set = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch
 
 /** 단계 목록에 영향을 주는 설정 — 창을 열 때와 닫을 때 비교해 바뀌었으면 과를 다시 짬 */
 function structural(): string {
-  return [get('suttalog-easy-mode'), get('suttalog-skip-learned-words'), get('suttalog-word-mode'), get('suttalog-writing'), get('suttalog-explain-depth')].join('|')
+  return [get('suttalog-easy-mode'), get('suttalog-hide-mark'), get('suttalog-hide-memo'), get('suttalog-skip-learned-words'), get('suttalog-word-mode'), get('suttalog-writing'), get('suttalog-explain-depth')].join('|')
 }
 
 export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
@@ -31,6 +31,8 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
   const [wide, setWide] = useState(false)
   const [before, setBefore] = useState('')
   const [easy, setEasy] = useState(false)
+  const [hideMark, setHideMark] = useState(false)
+  const [hideMemo, setHideMemo] = useState(false)
   const [skip, setSkip] = useState(false)
   const [mode, setMode] = useState<WordMode>('all')
   const [checkQuiz, setCheckQuiz] = useState(true)
@@ -44,6 +46,8 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
   const openBox = () => {
     setBefore(structural())
     setEasy(isEasyMode())
+    setHideMark(isMarkHidden())
+    setHideMemo(isMemoHidden())
     setSkip(get('suttalog-skip-learned-words') === 'on')
     const m = get('suttalog-word-mode')
     setMode(m === 'first' || m === 'limit' ? m : 'all')
@@ -137,9 +141,16 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
           </Group>
 
           <Group title="화면·소리">
-            <Row label="👓 쉬운 화면" desc="해설 글자 크게 · 메모·쓰기 숨김 · 보기 2개"
+            <Row label="👓 쉬운 화면" desc="해설 글자 크게 · 책갈피·메모·쓰기 숨김 · 보기 2개"
               right={<Switch on={easy} label="쉬운 화면"
-                onClick={() => { const n = !easy; setEasy(n); setEasyMode(n) }} />} />
+                onClick={() => { const n = !easy; setEasy(n); setEasyMode(n); setHideMark(isMarkHidden()); setHideMemo(isMemoHidden()) }} />} />
+            {/* 세부: 책갈피·메모 단추를 각각 숨김(쉬운 화면을 켜고 끄면 다시 쉬운 화면을 따름) */}
+            <Row label="🔖 책갈피 단추 숨기기" desc="공부 화면의 책갈피 단추"
+              right={<Switch on={hideMark} label="책갈피 단추 숨기기"
+                onClick={() => { setMarkHidden(!hideMark); setHideMark(!hideMark) }} />} />
+            <Row label="📝 메모 단추 숨기기" desc="공부 화면의 메모 단추"
+              right={<Switch on={hideMemo} label="메모 단추 숨기기"
+                onClick={() => { setMemoHidden(!hideMemo); setHideMemo(!hideMemo) }} />} />
             <Row label="🔊 발음 소리" desc="낱말·구절을 누르면 발음을 들려줌"
               right={<Switch on={sound} label="발음 소리"
                 onClick={() => { const n = !sound; setSound(n); set('suttalog-sound', n ? 'on' : 'off'); if (!n) stopSpeech() }} />} />
@@ -159,7 +170,7 @@ export default function QuickSettings({ onApply, className = 'w-10 h-11' }: {
           </div>
 
           <p className="mt-2" style={{ fontSize: '16px', color: 'var(--color-text-tertiary)' }}>
-            쉬운 화면·낱말 카드·쓰기·해설은 창을 닫으면 지금 단계에서 바로 적용돼요. 다른 설정은 설정 화면에 있어요.
+            쉬운 화면·책갈피·메모·낱말 카드·쓰기·해설은 창을 닫으면 지금 단계에서 바로 적용돼요. 다른 설정은 설정 화면에 있어요.
           </p>
         </div>,
         document.body,

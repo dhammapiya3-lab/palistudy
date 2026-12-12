@@ -27,7 +27,7 @@ import {
   sectionShortName, skipLearnedEnabled, teachForStep, touchLastStudied,
   type CheckMode, type PracticeRef,
 } from './learn-extras'
-import { isEasyMode, twoChoices } from '../../utils/easy-mode'
+import { isEasyMode, twoChoices, isMarkHidden, isMemoHidden } from '../../utils/easy-mode'
 import { FoldToggle, GrammarChip, LearnCounts, MadiDoneScreen, WordNote, WrongExplain } from './LearnWidgets'
 import { revealAboveBar } from './revealAboveBar'
 import { fontPx, paliSizeCss, HEADER_ZOOM_STYLE } from '../../shared/font-scale'
@@ -414,7 +414,10 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
     const on = library.toggleLesson({ lessonId: lid, raw: curRaw, ...m })
     setToast(on ? '🔖 내 서재에 저장했어요' : '책갈피를 뺐어요')
   }
-  const markBtn = (
+  // 책갈피·메모 단추 — 쉬운 화면이나 설정의 '책갈피 숨기기'·'메모 숨기기'면 숨김(과에 들어올 때 한 번 읽음)
+  const [hideMark] = useState(isMarkHidden)
+  const [hideMemo] = useState(isMemoHidden)
+  const markBtn = hideMark ? null : (
     <button onClick={toggleMark} aria-pressed={marked} aria-label={marked ? '책갈피 빼기' : '내 서재에 책갈피'}
       className="px-3 py-1.5 rounded-full text-xs font-semibold"
       style={marked
@@ -425,7 +428,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
   )
 
   // 메모 단추 — 책갈피 바로 오른쪽에 고정 (학습 메모·피드백 메모를 고르는 창을 엶)
-  const memoBtn = easy ? null : (
+  const memoBtn = hideMemo ? null : (
     <button onClick={() => { setEditMemo(null); setShowMemo(true) }} aria-label="메모 남기기"
       className="px-3 py-1.5 rounded-full text-xs font-semibold"
       style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', backgroundColor: 'var(--color-surface)' }}>
@@ -949,7 +952,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
   const showSkip = (isQuizType || isArrange) ? !showResult : isWriting ? !writingChecked : false
   // 책갈피가 있는 단계(낱말 카드·구절·따라 읽기)는 책갈피 옆에, 그 밖의 단계는 머리줄에 메모 단추
   const hasMark = (step.type === 'teach' && !vItem) || step.type === 'verse' || step.type === 'speak'
-  const memoInHeader = !easy && !hasMark
+  const memoInHeader = !hideMemo && !hasMark
   const disabledHint =
     !hintOn ? ''
     : primaryAction.disabled && isQuizType ? '보기를 하나 고른 뒤 확인을 눌러 주세요'
@@ -1112,7 +1115,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
                 <hr className="my-3" style={{ borderColor: 'var(--color-border)' }} />
                 <p className="text-lg font-bold whitespace-pre-line">{step.meaning}</p>
                 {step.grammar && <GrammarChip grammar={step.grammar} />}
-                {!vItem && <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>}
+                {!vItem && (markBtn || memoBtn) && <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>}
               </div>
               {step.parts && step.parts.length > 1 && (
                 <div className="rounded-xl p-3 mt-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
@@ -1231,7 +1234,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
               {!wordNote && verseRanges(step.pali, step.highlight).length > 0 && (
                 <p className="text-[11px] mt-2" style={{ color: 'var(--color-text-tertiary)' }}>💡 색칠된 낱말을 누르면 뜻을 다시 볼 수 있어요</p>
               )}
-              <div className="flex justify-end gap-2 mt-2">{markBtn}{memoBtn}</div>
+              {(markBtn || memoBtn) && <div className="flex justify-end gap-2 mt-2">{markBtn}{memoBtn}</div>}
             </div>
             {wordNote && (() => {
               const t = wordNote.teachRaw !== null ? rawSteps[wordNote.teachRaw] : lookupGloss(wordNote.text)
@@ -1252,7 +1255,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
               <p className="pali-font font-semibold whitespace-pre-line" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.pali, 'calc(var(--pali-fontsize, 18px) * 0.95)') }}>{step.pali}</p>
               <p className="text-sm mt-2 font-medium">{step.pronKo}</p>
               {step.translation && <p className="text-sm mt-1.5" style={{ color: 'var(--color-text-secondary)' }}>{step.translation}</p>}
-              <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>
+              {(markBtn || memoBtn) && <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>}
             </div>
             <div className="mt-5 flex gap-3 w-full">
               {canSpeak && (
