@@ -11,11 +11,11 @@ export const READING_DATA12: Record<string, ReadingLessonData> = {
       {
         pali: '‘‘bhaddekarattassa vo, bhikkhave, uddesañca vibhaṅgañca desessāmi.',
         wordByWord: [
-          { word: 'bhaddekarattassa', meaning: '지복한 하룻밤의 (bhaddekaratta, 단수 소유격 — 주석서: 위빳사나 수행을 갖추어 훌륭한(bhaddaka) 하룻밤)' },
+          { word: 'bhaddekarattassa', meaning: '지복한 하룻밤의 (bhaddekaratta, 남성 단수 소유격 — 주석서: 위빳사나 수행을 갖추어 훌륭한(bhaddaka) 하룻밤)' },
           { word: 'vo', meaning: '그대들에게 (tumha의 짧은 꼴, 복수 여격)' },
-          { word: 'bhikkhave', meaning: '비구들이여 (복수 호격)' },
-          { word: 'uddesañca', meaning: '요약과 (uddesa, 단수 목적격 + ca — 주석서: 줄거리, 마띠까)' },
-          { word: 'vibhaṅgañca', meaning: '분석을 (vibhaṅga, 단수 목적격 + ca — 주석서: 자세한 풀이)' },
+          { word: 'bhikkhave', meaning: '비구들이여 (남성 복수 호격)' },
+          { word: 'uddesañca', meaning: '요약과 (uddesa, 남성 단수 목적격 + ca — 주석서: 줄거리, 마띠까)' },
+          { word: 'vibhaṅgañca', meaning: '분석을 (vibhaṅga, 남성 단수 목적격 + ca — 주석서: 자세한 풀이)' },
           { word: 'desessāmi', meaning: '설하겠다 (deseti의 미래형 1인칭 단수)' },
         ],
         translation: '“비구들이여, 그대들에게 지복한 하룻밤의 요약과 분석을 설하겠다.',
@@ -46,7 +46,7 @@ export const READING_DATA12: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Paccuppannañca', meaning: '지금 일어난 (paccuppanna, 남성 단수 목적격 + ca — dhammaṃ을 꾸밈)' },
           { word: 'yo', meaning: '~하는 이는 (관계대명사 ya, 남성 단수 주격)' },
-          { word: 'dhammaṃ', meaning: '법을 (dhamma, 단수 목적격)' },
+          { word: 'dhammaṃ', meaning: '법을 (dhamma, 남성 단수 목적격)' },
           { word: 'tattha tattha', meaning: '바로 그곳 그곳에서 (주석서: 그 법이 일어난 바로 그 자리에서)' },
           { word: 'vipassati', meaning: '꿰뚫어 본다 (vi + √dis, 현재 3인칭 단수 — 주석서: 무상의 관찰 등 일곱 가지 관찰로)' },
         ],
@@ -55,10 +55,10 @@ export const READING_DATA12: Record<string, ReadingLessonData> = {
       {
         pali: 'Asaṃhīraṃ asaṃkuppaṃ, taṃ vidvā manubrūhaye.',
         wordByWord: [
-          { word: 'Asaṃhīraṃ', meaning: '끌려가지 않는 (a + saṃhīra, 단수 목적격 — 주석서: 탐욕 등에 끌려가지 않는 위빳사나)' },
-          { word: 'asaṃkuppaṃ', meaning: '흔들리지 않는 (a + saṃkuppa, 단수 목적격 — 주석서: 탐욕 등에 흔들리지 않는)' },
-          { word: 'taṃ', meaning: '그것을 (ta, 단수 목적격)' },
-          { word: 'vidvā', meaning: '지혜로운 이는 (vidvant, 단수 주격 — 주석서: 현명한 비구)' },
+          { word: 'Asaṃhīraṃ', meaning: '끌려가지 않는 (a + saṃhīra, 중성 단수 목적격 — 주석서: 탐욕 등에 끌려가지 않는 위빳사나)' },
+          { word: 'asaṃkuppaṃ', meaning: '흔들리지 않는 (a + saṃkuppa, 중성 단수 목적격 — 주석서: 탐욕 등에 흔들리지 않는)' },
+          { word: 'taṃ', meaning: '그것을 (ta, 중성 단수 목적격)' },
+          { word: 'vidvā', meaning: '지혜로운 이는 (vidvant, 남성 단수 주격 — 주석서: 현명한 비구)' },
           { word: 'manubrūhaye', meaning: '키워 가야 한다 (m + anubrūhaye, 연성으로 m이 끼어듦. anubrūheti의 원망형 3인칭 단수 — 주석서: vaḍḍheyya 늘려야 한다)' },
         ],
         translation: '끌려가지 않고 흔들리지 않는 그것을 지혜로운 이는 키워 가야 한다.',
@@ -70,7 +70,7 @@ export const READING_DATA12: Record<string, ReadingLessonData> = {
           { word: 'kiccamātappaṃ', meaning: '열성이 해야 할 일이다 (kiccaṃ 해야 할 일 + ātappaṃ 열성, 연성으로 m이 이어짐. 둘 다 중성 단수 주격 — 주석서: 번뇌를 태우는 정진을 바로 오늘 해야 한다)' },
           { word: 'ko', meaning: '누가 (의문대명사 ka, 남성 단수 주격)' },
           { word: 'jaññā', meaning: '알겠는가 (jānāti의 원망형 3인칭 단수)' },
-          { word: 'maraṇaṃ', meaning: '죽음을 (maraṇa, 단수 목적격)' },
+          { word: 'maraṇaṃ', meaning: '죽음을 (maraṇa, 중성 단수 목적격)' },
           { word: 'suve', meaning: '내일 (부사 — 주석서는 sve)' },
         ],
         translation: '바로 오늘 열성을 다해야 하리. 내일 죽을지 누가 알겠는가?',
@@ -80,7 +80,7 @@ export const READING_DATA12: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Na hi', meaning: '~이 없기 때문이다 (na 아님 + hi 왜냐하면)' },
           { word: 'no', meaning: '우리에게 (amha의 짧은 꼴, 복수 여격)' },
-          { word: 'saṅgaraṃ', meaning: '미루자는 약속 (saṅgara, 단수 주격 — 주석서가 saṅgaro natthi로 풀어, atthi가 빠진 문장의 주어로 봄. 친분·뇌물·군대로 죽음을 미루는 약속)' },
+          { word: 'saṅgaraṃ', meaning: '미루자는 약속 (saṅgara, 남성 단수 주격 — 주석서가 saṅgaro natthi로 풀어, atthi가 빠진 문장의 주어로 봄. 친분·뇌물·군대로 죽음을 미루는 약속)' },
           { word: 'tena', meaning: '그 (ta, 남성 단수 도구격 — maccunā를 꾸밈)' },
           { word: 'mahāsenena', meaning: '큰 군대를 거느린 (mahā 큰 + senā 군대, 소유 복합어, 남성 단수 도구격 — 주석서: 불·독·칼 등 많은 죽음의 원인이 그의 군대)' },
           { word: 'maccunā', meaning: '죽음의 신과 (maccu, -u 어간 남성 단수 도구격 — ‘~와 함께’)' },

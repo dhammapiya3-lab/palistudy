@@ -10,8 +10,8 @@ export const READING_DATA4: Record<string, ReadingLessonData> = {
         pali: 'Iti imasmiṃ sati idaṃ hoti,',
         wordByWord: [
           { word: 'Iti', meaning: '이와 같이 (불변화사)' },
-          { word: 'imasmiṃ', meaning: '이것이 (지시대명사 ayaṃ/idaṃ, 단수 처소격)' },
-          { word: 'sati', meaning: '있을 때 (atthi의 현재분사 처소격 — imasmiṃ sati: 처소격 절대구)' },
+          { word: 'imasmiṃ', meaning: '이것이 (지시대명사 ayaṃ/idaṃ, 중성 단수 처소격)' },
+          { word: 'sati', meaning: '있을 때 (atthi의 현재분사 중성 단수 처소격 — imasmiṃ sati: 처소격 절대구)' },
           { word: 'idaṃ', meaning: '이것이 (지시대명사, 중성 단수 주격)' },
           { word: 'hoti', meaning: '있다 (3인칭 단수 현재)' },
         ],
@@ -21,7 +21,7 @@ export const READING_DATA4: Record<string, ReadingLessonData> = {
         pali: 'imassuppādā idaṃ uppajjati.',
         wordByWord: [
           { word: 'imassuppādā', meaning: '이것이 일어나기 때문에 (imassa + uppādā)' },
-          { word: 'imassa', meaning: '이것의 (지시대명사, 단수 소유격)' },
+          { word: 'imassa', meaning: '이것의 (지시대명사, 중성 단수 소유격)' },
           { word: 'uppādā', meaning: '일어남으로부터 (uppāda, 남성 단수 탈격 — 까닭을 나타냄)' },
           { word: 'idaṃ', meaning: '이것이 (중성 단수 주격)' },
           { word: 'uppajjati', meaning: '일어난다 (ud + pajjati, 3인칭 단수 현재)' },
@@ -31,8 +31,8 @@ export const READING_DATA4: Record<string, ReadingLessonData> = {
       {
         pali: 'Imasmiṃ asati idaṃ na hoti,',
         wordByWord: [
-          { word: 'Imasmiṃ', meaning: '이것이 (단수 처소격)' },
-          { word: 'asati', meaning: '없을 때 (a + sati, 현재분사 처소격 — 처소격 절대구)' },
+          { word: 'Imasmiṃ', meaning: '이것이 (중성 단수 처소격)' },
+          { word: 'asati', meaning: '없을 때 (a + sati, 현재분사 중성 단수 처소격 — 처소격 절대구)' },
           { word: 'idaṃ', meaning: '이것이 (중성 단수 주격)' },
           { word: 'na', meaning: '않다 (부정)' },
           { word: 'hoti', meaning: '있다 (3인칭 단수 현재)' },
@@ -42,7 +42,7 @@ export const READING_DATA4: Record<string, ReadingLessonData> = {
       {
         pali: 'imassa nirodhā idaṃ nirujjhati.',
         wordByWord: [
-          { word: 'imassa', meaning: '이것의 (단수 소유격)' },
+          { word: 'imassa', meaning: '이것의 (중성 단수 소유격)' },
           { word: 'nirodhā', meaning: '소멸로부터 (nirodha, 남성 단수 탈격 — 까닭을 나타냄)' },
           { word: 'idaṃ', meaning: '이것이 (중성 단수 주격)' },
           { word: 'nirujjhati', meaning: '소멸한다 (3인칭 단수 현재)' },
@@ -60,7 +60,7 @@ export const READING_DATA4: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Sabbe', meaning: '모든 (sabba, 남성 복수 주격)' },
           { word: 'saṅkhārā', meaning: '형성된 것들은 (saṅkhāra, 남성 복수 주격)' },
-          { word: 'dukkhā', meaning: '괴로움이다 (dukkha, 형용사 복수 주격 — 동사 없는 ‘~이다’ 문장)' },
+          { word: 'dukkhā', meaning: '괴로움이다 (dukkha, 형용사 남성 복수 주격 — 동사 없는 ‘~이다’ 문장)' },
           { word: 'ti', meaning: '~라고 (iti, 인용 표시)' },
         ],
         translation: '‘모든 형성된 것은 괴로움이다’라고',
@@ -79,14 +79,14 @@ export const READING_DATA4: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Atha', meaning: '그때, 그러면 (yadā와 짝)' },
           { word: 'nibbindati', meaning: '염오한다 (3인칭 단수 현재)' },
-          { word: 'dukkhe', meaning: '괴로움에 대해 (dukkha, 단수 처소격)' },
+          { word: 'dukkhe', meaning: '괴로움에 대해 (dukkha, 중성 단수 처소격)' },
         ],
         translation: '그때 괴로움에 대해 염오한다.',
       },
       {
         pali: 'esa maggo visuddhiyā.',
         wordByWord: [
-          { word: 'esa', meaning: '이것이 (지시대명사 남성 주격)' },
+          { word: 'esa', meaning: '이것이 (지시대명사 남성 단수 주격)' },
           { word: 'maggo', meaning: '길 (남성 단수 주격)' },
           { word: 'visuddhiyā', meaning: '청정을 위한 (visuddhi, 여성 단수 여격 -iyā)' },
         ],

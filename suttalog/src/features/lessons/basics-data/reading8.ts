@@ -25,7 +25,7 @@ export const READING_DATA8: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Ye', meaning: '~하는 이들 (관계대명사 ya, 남성 복수 주격)' },
           { word: 'ca', meaning: '그리고' },
-          { word: 'taṃ', meaning: '그것을 (ta, 단수 목적격 — 주석서: 그런 일로 생긴 분노)' },
+          { word: 'taṃ', meaning: '그것을 (ta, 중성 단수 목적격 — 주석서: 그런 일로 생긴 분노)' },
           { word: 'upanayhanti', meaning: '품는다, 거듭 동여매 둔다 (upa + nayhati, 3인칭 복수 현재)' },
           { word: 'veraṃ', meaning: '원한이 (vera, 중성 단수 주격)' },
           { word: 'tesaṃ', meaning: '그들에게, 그들의 (ta, 남성 복수 소유격)' },
@@ -51,7 +51,7 @@ export const READING_DATA8: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Ye', meaning: '~하는 이들 (남성 복수 주격)' },
           { word: 'ca', meaning: '그리고' },
-          { word: 'taṃ', meaning: '그것을 (단수 목적격)' },
+          { word: 'taṃ', meaning: '그것을 (중성 단수 목적격)' },
           { word: 'nupanayhanti', meaning: '품지 않는다 (na + upanayhanti 연성)' },
           { word: 'na', meaning: '~않다' },
           { word: 'upanayhanti', meaning: '품는다 (3인칭 복수 현재)' },

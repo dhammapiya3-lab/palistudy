@@ -9,7 +9,7 @@ export const LESSON_CASE_USES: StepWithoutId[] = [
   {"type": "teach", "word": "samayaṃ", "pronKo": "사마양", "meaning": "때 (한때)", "icon": "⏰", "grammar": "남성명사, 단수 목적격 (때)", "baseForm": "samaya (때)", "formNote": "ekaṃ samayaṃ = 한때"},
   {"type": "teach", "word": "kālena", "pronKo": "깔-레-나", "meaning": "알맞은 때에", "icon": "🕰️", "grammar": "남성명사, 단수 도구격 (때)", "baseForm": "kāla (때)"},
   {"type": "teach", "word": "nibbānāya", "pronKo": "닙바-나-야", "meaning": "열반으로, 열반을 위해", "icon": "🪷", "grammar": "중성명사, 단수 여격 (목적)", "baseForm": "nibbāna"},
-  {"type": "teach", "word": "jātipaccayā", "pronKo": "자-띠빳짜야-", "meaning": "태어남을 조건으로", "icon": "🌱", "grammar": "복합어, 단수 탈격 (원인)", "baseForm": "jāti (태어남) + paccaya (조건)"},
+  {"type": "teach", "word": "jātipaccayā", "pronKo": "자-띠빳짜야-", "meaning": "태어남을 조건으로", "icon": "🌱", "grammar": "복합어, 남성 단수 탈격 (원인)", "baseForm": "jāti (태어남) + paccaya (조건)"},
   {"type": "verse", "pali": "Evaṃ me sutaṃ — ekaṃ samayaṃ bhagavā sāvatthiyaṃ viharati jetavane anāthapiṇḍikassa ārāme.", "pronKo": "에-왕 메- 수땅 — 에-깡 사마양 바가와- 사-왓티양 위하라띠 제-따와네- 아나-타삔디깟사 아-라-메-.", "translation": "이와 같이 나는 들었다. 한때 세존께서는 사왓티의 제따 숲, 아나타삔디까의 동산에 머무셨다.", "highlight": ["samayaṃ"], "note": "ekaṃ samayaṃ = 때를 나타내는 목적격"},
   {"type": "verse", "pali": "Upasamāya abhiññāya sambodhāya nibbānāya saṃvattati.", "pronKo": "우빠사마-야 아빈냐-야 삼보-다-야 닙바-나-야 상왓따띠.", "translation": "고요함으로, 최상의 앎으로, 바른 깨달음으로, 열반으로 이끈다.", "highlight": ["Upasamāya", "abhiññāya", "sambodhāya", "nibbānāya"], "note": "초전법륜경(SN 56.11)의 중도 설명\n-āya 넷 모두 목적의 여격"},
   {"type": "quiz", "question": "\"ekaṃ samayaṃ\"의 samayaṃ은 어떤 용법?", "options": ["때를 나타내는 목적격", "동사의 목적어", "목적의 여격", "처소격"], "answer": 0, "hint": "\"한때\"", "explain": "목적격이 때·기간을 나타냅니다."},

@@ -23,7 +23,7 @@ const VOCAB_BASE: Record<string, VocabLessonData> = {
       { pali: 'Buddha', ko: '깨달은 자, 부처', grammar: '남성명사', pronKo: '붓다', root: '√budh (깨닫다)' },
       { pali: 'Dhamma', ko: '법, 가르침, 진리', grammar: '남성명사', pronKo: '담마', root: '√dhar (지탱하다)' },
       { pali: 'Saṅgha', ko: '승가, 공동체', grammar: '남성명사', pronKo: '상가', root: 'saṃ + √han (함께 모이다)' },
-      { pali: 'saraṇaṃ', ko: '귀의처, 보호처', grammar: '중성명사 목적격', pronKo: '사라낭', root: '√sar (보호하다; 주석서: hiṃsā "부수다")' },
+      { pali: 'saraṇaṃ', ko: '귀의처, 보호처', grammar: '중성명사 단수 목적격', pronKo: '사라낭', root: '√sar (보호하다; 주석서: hiṃsā "부수다")' },
       { pali: 'gacchāmi', ko: '(나는) 갑니다', grammar: '동사 1인칭 단수 현재', pronKo: '갓차-미', root: '√gam (가다)' },
     ],
   },
@@ -85,7 +85,7 @@ const VOCAB_BASE: Record<string, VocabLessonData> = {
     words: [
       { pali: 'bhagavā', ko: '세존, 복되신 분', grammar: '남성명사 bhagavant의 단수 주격', pronKo: '바가와-', root: 'bhaga(복) + -vant(~을 지닌)' },
       { pali: 'bhikkhu', ko: '비구, 출가 수행승', grammar: '남성명사 (-u 어간)', pronKo: '빅쿠', root: '√bhikkh (빌다, 탁발하다)' },
-      { pali: 'bhikkhave', ko: '비구들이여!', grammar: 'bhikkhu의 복수 호격 (경전에서 쓰는 꼴, bhikkhavo도 씀)', pronKo: '빅카웨-' },
+      { pali: 'bhikkhave', ko: '비구들이여!', grammar: 'bhikkhu(남성)의 복수 호격 (경전에서 쓰는 꼴, bhikkhavo도 씀)', pronKo: '빅카웨-' },
       { pali: 'bhikkhunī', ko: '비구니', grammar: '여성명사 (-ī 어간)', pronKo: '빅쿠니-' },
       { pali: 'upāsaka', ko: '남자 재가신도', grammar: '남성명사', pronKo: '우빠-사까', root: 'upa + √ās (가까이 앉다)' },
       { pali: 'upāsikā', ko: '여자 재가신도', grammar: '여성명사', pronKo: '우빠-시까-' },

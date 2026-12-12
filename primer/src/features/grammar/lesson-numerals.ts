@@ -9,7 +9,7 @@ export const LESSON_NUMERALS: StepWithoutId[] = [
   {"type": "teach", "word": "dve", "pronKo": "드웨-", "meaning": "둘, 두 가지", "icon": "✌️", "grammar": "수사, 복수 주격 (남성·여성·중성 꼴이 같음)", "formNote": "dveme = dve + ime (이 두 가지)"},
   {"type": "teach", "word": "cattāro", "pronKo": "짯따-로-", "meaning": "넷, 네 가지", "icon": "4️⃣", "grammar": "수사, 남성 복수 주격", "baseForm": "catu", "formNote": "여성 catasso, 중성 cattāri"},
   {"type": "teach", "word": "dvinnaṃ", "pronKo": "드윈낭", "meaning": "둘의, 두 가지 중", "icon": "⚖️", "grammar": "수사, 복수 소유격 (남성·여성·중성 꼴이 같음)", "baseForm": "dve"},
-  {"type": "teach", "word": "dutiyampi", "pronKo": "두띠얌삐", "meaning": "두 번째에도", "icon": "🔁", "grammar": "서수 dutiya의 중성 목적격(부사적) dutiyaṃ + pi", "baseForm": "dutiya (둘째)"},
+  {"type": "teach", "word": "dutiyampi", "pronKo": "두띠얌삐", "meaning": "두 번째에도", "icon": "🔁", "grammar": "서수 dutiya의 중성 단수 목적격(부사적) dutiyaṃ + pi", "baseForm": "dutiya (둘째)"},
   {"type": "verse", "pali": "Dveme, bhikkhave, antā pabbajitena na sevitabbā.", "pronKo": "드웨-메-, 빅카웨-, 안따- 빱바지떼-나 나 세-위땁바-.", "translation": "비구들이여, 출가자가 따르지 말아야 할 이 두 가지 극단이 있다.", "highlight": ["Dveme"], "note": "초전법륜경(SN 56.11)\ndveme = dve(둘) + ime(이것들)"},
   {"type": "verse", "pali": "Ekāyano ayaṃ, bhikkhave, maggo … yadidaṃ cattāro satipaṭṭhānā.", "pronKo": "에-까-야노- 아양, 빅카웨-, 막고-, 야디당 짯따-로- 사띠빳타-나-.", "translation": "비구들이여, 이것은 하나로 가는 길이니, 곧 네 가지 마음챙김의 확립이다.", "highlight": ["Ekāyano", "cattāro"], "note": "대념처경(DN 22)\nekāyano = eka(하나) + ayana(길)\ncattāro: 남성 satipaṭṭhānā와 짝"},
   {"type": "verse", "pali": "Dutiyampi buddhaṃ saraṇaṃ gacchāmi.", "pronKo": "두띠얌삐 붓당 사라낭 갓차-미.", "translation": "두 번째에도 붓다께 귀의합니다.", "highlight": ["Dutiyampi"], "note": "삼귀의"},

@@ -37,7 +37,7 @@ export const READING_DATA16: Record<string, ReadingLessonData> = {
           { word: 'kevalakappaṃ', meaning: '온 (kevalakappa, 중성 단수 목적격 — jetavanaṃ을 꾸밈)' },
           { word: 'jetavanaṃ', meaning: '제따 숲을 (jetavana, 중성 단수 목적격)' },
           { word: 'obhāsetvā', meaning: '환히 밝히고서 (obhāseti의 절대분사)' },
-          { word: 'yena', meaning: '어디에 (관계대명사, 단수 도구격 — yena … tena 어디에 … 그곳으로)' },
+          { word: 'yena', meaning: '어디에 (관계대명사, 중성 단수 도구격 — yena … tena 어디에 … 그곳으로)' },
           { word: 'bhagavā', meaning: '세존께서 (남성 단수 주격)' },
           { word: 'tenupasaṅkami', meaning: '그곳으로 다가갔다 (tena + upasaṅkami — upasaṅkamati의 과거형 3인칭 단수)' },
         ],
@@ -134,7 +134,7 @@ export const READING_DATA16: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Appatiṭṭhaṃ', meaning: '멈추어 서지 않으면서 (현재분사 appatiṭṭhant, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈)' },
           { word: 'anāyūhaṃ', meaning: '애쓰지 않으면서 (현재분사 anāyūhant, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈)' },
-          { word: 'tiṇṇaṃ', meaning: '건넌 (과거분사 tiṇṇa, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈. patta처럼 능동 ‘건넌’)' },
+          { word: 'tiṇṇaṃ', meaning: '건넌 (과거분사 tiṇṇa, 남성 단수 목적격 — brāhmaṇaṃ을 꾸밈. tarati(건너다)는 gacchati처럼 움직임을 나타내는 동사라 과거분사도 능동 ‘건넌’으로 씀. 여기서도 visattikaṃ(집착을)을 목적어로 받음)' },
           { word: 'loke', meaning: '세상에서 (loka, 남성 단수 처소격 — 주석서: sattaloke 중생 세상)' },
           { word: 'visattika’’nti', meaning: '집착을 (visattikā, 여성 단수 목적격 + iti — 주석서: 대상에 들러붙는 갈애)' },
         ],

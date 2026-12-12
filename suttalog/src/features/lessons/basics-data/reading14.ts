@@ -16,7 +16,7 @@ export const READING_DATA14: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Attā', meaning: '자기 자신이 (atta, 남성 단수 주격 — attan(-an 어간))' },
           { word: 'hi', meaning: '참으로 (불변화사)' },
-          { word: 'attano', meaning: '자기 자신의 (단수 소유격)' },
+          { word: 'attano', meaning: '자기 자신의 (남성 단수 소유격)' },
           { word: 'nātho', meaning: '의지처, 보호자 (nātha, 남성 단수 주격 — 주석서: nāthoti patiṭṭhā 의지처)' },
         ],
         translation: '자기 자신이야말로 자신의 의지처이다.',
@@ -34,7 +34,7 @@ export const READING_DATA14: Record<string, ReadingLessonData> = {
       {
         pali: 'Attanā hi sudantena,',
         wordByWord: [
-          { word: 'Attanā', meaning: '자기 자신에 의해 (atta, 단수 도구격)' },
+          { word: 'Attanā', meaning: '자기 자신에 의해 (atta, 남성 단수 도구격)' },
           { word: 'sudantena', meaning: '잘 길들여진 (su + danta(√dam 길들이다의 과거분사), 남성 단수 도구격 — attanā를 꾸밈. 주석서: nibbisevanena 거친 버릇이 없어진)' },
         ],
         translation: '잘 길들여진 자기 자신에 의해',

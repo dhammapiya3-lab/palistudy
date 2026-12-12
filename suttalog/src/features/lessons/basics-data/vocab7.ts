@@ -13,7 +13,7 @@ export const VOCAB_DATA7: Record<string, VocabLessonData> = {
     sourceVerse: 'Tisso imā, bhikkhave, vedanā. Katamā tisso? Sukhā vedanā, dukkhā vedanā, adukkhamasukhā vedanā – imā kho, bhikkhave, tisso vedanāti.',
     sourceKo: '비구들이여, 이 세 가지 느낌이 있다. 무엇이 셋인가? 즐거운 느낌, 괴로운 느낌, 괴롭지도 즐겁지도 않은 느낌이다. 비구들이여, 이것이 세 가지 느낌이다.',
     words: [
-      { pali: 'tisso', ko: '세 가지', grammar: '수사 ti(3)의 여성 주격 — vedanā(여성)에 맞춘 꼴 (남성 tayo, 중성 tīṇi)', pronKo: '띳소-' },
+      { pali: 'tisso', ko: '세 가지', grammar: '수사 ti(3)의 여성 복수 주격 — vedanā(여성)에 맞춘 꼴 (남성 tayo, 중성 tīṇi)', pronKo: '띳소-' },
       { pali: 'vedanā', ko: '느낌들', grammar: 'vedanā(여성명사, -ā 어간)의 복수 주격 — 단수와 꼴이 같음', pronKo: '웨-다나-', root: '√vid (느끼다)' },
       { pali: 'sukhā', ko: '즐거운', grammar: '형용사 sukha의 여성 단수 주격 — vedanā를 꾸밈. SN 36.3: 즐거운 느낌에서는 탐욕의 잠재성향을 버려야 함', pronKo: '수카-' },
       { pali: 'dukkhā', ko: '괴로운', grammar: '형용사 dukkha의 여성 단수 주격 — SN 36.3: 괴로운 느낌에서는 적의의 잠재성향을 버려야 함', pronKo: '둑카-' },
@@ -27,7 +27,7 @@ export const VOCAB_DATA7: Record<string, VocabLessonData> = {
     sourceVerse: 'Kiñca, bhikkhave, sabbaṃ? Cakkhuñceva rūpā ca, sotañca saddā ca, ghānañca gandhā ca, jivhā ca rasā ca, kāyo ca phoṭṭhabbā ca, mano ca dhammā ca – idaṃ vuccati, bhikkhave, sabbaṃ.',
     sourceKo: '비구들이여, 무엇이 모든 것인가? 눈과 형색들, 귀와 소리들, 코와 냄새들, 혀와 맛들, 몸과 감촉들, 마노와 법들 — 비구들이여, 이것을 모든 것이라 한다.',
     words: [
-      { pali: 'kiñca', ko: '무엇이', grammar: 'kiṃ(의문대명사 중성 주격) + ca — 연성으로 ṃ이 ñ으로 바뀜', pronKo: '낀짜' },
+      { pali: 'kiñca', ko: '무엇이', grammar: 'kiṃ(의문대명사 중성 단수 주격) + ca — 연성으로 ṃ이 ñ으로 바뀜', pronKo: '낀짜' },
       { pali: 'sabbaṃ', ko: '모든 것', grammar: 'sabba(모든)의 중성 단수 주격 — 명사처럼 쓰임', pronKo: '삽방' },
       { pali: 'āyatanāni', ko: '장소들, 감각 장소들', grammar: 'āyatana(중성명사)의 복수 주격 — DN 28: Chayimāni ajjhattikabāhirāni āyatanāni 여섯 쌍의 안팎의 장소', pronKo: '아-야따나-니' },
       { pali: 'cakkhu', ko: '눈', grammar: 'cakkhu(중성명사, -u 어간)의 단수 주격 (cakkhuṃ으로도 씀) — cakkhuñceva = cakkhuṃ + ca + eva', pronKo: '짝쿠' },

@@ -29,7 +29,7 @@ export const READING_DATA2: Record<string, ReadingLessonData> = {
       {
         pali: 'Averena ca sammanti,',
         wordByWord: [
-          { word: 'Averena', meaning: '원한 없음으로 (a + vera, 단수 도구격)' },
+          { word: 'Averena', meaning: '원한 없음으로 (a + vera, 중성 단수 도구격)' },
           { word: 'ca', meaning: '그리고, 그러나' },
           { word: 'sammanti', meaning: '그친다 (3인칭 복수)' },
         ],
@@ -38,9 +38,9 @@ export const READING_DATA2: Record<string, ReadingLessonData> = {
       {
         pali: 'esa dhammo sanantano.',
         wordByWord: [
-          { word: 'esa', meaning: '이것은 (eso의 짧은 꼴, 지시대명사 남성 주격)' },
+          { word: 'esa', meaning: '이것은 (eso의 짧은 꼴, 지시대명사 남성 단수 주격)' },
           { word: 'dhammo', meaning: '법, 법칙 (남성 단수 주격)' },
-          { word: 'sanantano', meaning: '오래된, 영원한 (형용사 남성 주격)' },
+          { word: 'sanantano', meaning: '오래된, 영원한 (형용사 남성 단수 주격)' },
         ],
         translation: '이것은 오래된 법칙이다.',
       },
@@ -55,7 +55,7 @@ export const READING_DATA2: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Sabbe', meaning: '모든 (sabba, 남성 복수 주격)' },
           { word: 'saṅkhārā', meaning: '형성된 것들은 (saṅkhāra, 남성 복수 주격)' },
-          { word: 'aniccā', meaning: '무상하다 (a + nicca, 형용사 복수 주격 — 동사 없는 ‘~이다’ 문장)' },
+          { word: 'aniccā', meaning: '무상하다 (a + nicca, 형용사 남성 복수 주격 — 동사 없는 ‘~이다’ 문장)' },
           { word: 'ti', meaning: '~라고 (iti, 인용 표시)' },
         ],
         translation: '‘모든 형성된 것은 무상하다’라고',
@@ -74,14 +74,14 @@ export const READING_DATA2: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Atha', meaning: '그때, 그러면 (yadā와 짝)' },
           { word: 'nibbindati', meaning: '염오한다 (3인칭 단수 현재)' },
-          { word: 'dukkhe', meaning: '괴로움에 대해 (dukkha, 단수 처소격)' },
+          { word: 'dukkhe', meaning: '괴로움에 대해 (dukkha, 중성 단수 처소격)' },
         ],
         translation: '그때 괴로움에 대해 염오한다.',
       },
       {
         pali: 'esa maggo visuddhiyā.',
         wordByWord: [
-          { word: 'esa', meaning: '이것이 (지시대명사 남성 주격)' },
+          { word: 'esa', meaning: '이것이 (지시대명사 남성 단수 주격)' },
           { word: 'maggo', meaning: '길 (남성 단수 주격)' },
           { word: 'visuddhiyā', meaning: '청정을 위한 (visuddhi, 여성 단수 여격 -iyā)' },
         ],

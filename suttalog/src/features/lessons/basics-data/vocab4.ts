@@ -68,9 +68,9 @@ export const VOCAB_DATA4: Record<string, VocabLessonData> = {
     words: [
       { pali: 'mātā', ko: '어머니', grammar: 'mātar(여성명사, -ar 어간)의 단수 주격 — mātarā 어머니와 (도구격). Mātā yathā niyaṃ puttamāyusā 어머니가 자기 아들을 목숨 다해 (Khp 9)', pronKo: '마-따-' },
       { pali: 'pitā', ko: '아버지', grammar: 'pitar(남성명사, -ar 어간)의 단수 주격 — pitarā 아버지와 (도구격)', pronKo: '삐따-' },
-      { pali: 'mātāpitu', ko: '부모', grammar: '복합어 앞부분의 꼴 — mātā + pitu. 문장에서는 mātāpitaro 부모님들 (복수 주격)', pronKo: '마-따-삐뚜' },
-      { pali: 'putta', ko: '아들, 자식', grammar: '남성명사 — mātāpi puttena vivadati 어머니도 아들과 다툰다 (MN 13, 도구격)', pronKo: '뿟따' },
-      { pali: 'dāra', ko: '아내', grammar: '남성명사 (뜻은 아내지만 문법은 남성) — puttadārassa 처자의 (소유격)', pronKo: '다-라' },
+      { pali: 'mātāpitu', ko: '부모', grammar: '복합어 앞부분의 꼴 — mātā + pitu. 문장에서는 mātāpitaro 부모님들 (남성 복수 주격)', pronKo: '마-따-삐뚜' },
+      { pali: 'putta', ko: '아들, 자식', grammar: '남성명사 — mātāpi puttena vivadati 어머니도 아들과 다툰다 (MN 13, 단수 도구격)', pronKo: '뿟따' },
+      { pali: 'dāra', ko: '아내', grammar: '남성명사 (뜻은 아내지만 문법은 남성) — puttadārassa 처자의 (단수 소유격)', pronKo: '다-라' },
       { pali: 'bhātā', ko: '형제', grammar: 'bhātar(남성명사, -ar 어간)의 단수 주격 — bhātarā 형제와 (도구격, MN 13)', pronKo: '바-따-' },
       { pali: 'bhaginī', ko: '자매', grammar: '여성명사 (-ī 어간), 단수 주격 — bhaginiyā 자매와 (도구격, MN 13)', pronKo: '바기니-' },
       { pali: 'ñātaka', ko: '친족', grammar: '남성명사 — ñātakānañca saṅgaho 친족 돌봄 (복수 소유격 + ca, Khp 5)', pronKo: '냐-따까' },

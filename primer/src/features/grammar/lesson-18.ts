@@ -32,7 +32,7 @@ export const LESSON_18: StepWithoutId[] = [
   { type: 'verse', pali: 'Gato so puriso nagaraṃ.', pronKo: '가또- 소- 뿌리소- 나가랑', translation: '그 사람은 도시로 갔다.', highlight: ['Gato'], note: 'gato = 간 (자동사 → 능동 의미)' },
   { type: 'verse', pali: 'Nisinnā bhikkhū dhammaṃ suṇanti.', pronKo: '니신나- 빅쿠- 담망 수난띠', translation: '앉은 비구들은 법을 듣는다.', highlight: ['Nisinnā'], note: 'nisinnā = 앉은 (복수 주격)' },
   { type: 'verse', pali: 'Hatā pāpakā dhammā.', pronKo: '하따- 빠-빠까- 담마-', translation: '악한 법들은 죽임 당했다(제거되었다).', highlight: ['Hatā'], note: 'hatā = 죽은/제거된 (han → hata)' },
-  { type: 'verse', pali: 'Tiṇṇo samuddaṃ paṇḍito.', pronKo: '띤노- 사뭇당 빤디또-', translation: '현자는 바다를 건넜다.', highlight: ['Tiṇṇo'], note: 'tiṇṇo = 건넌 (tar → tiṇṇa, 남성 주격)' },
+  { type: 'verse', pali: 'Tiṇṇo samuddaṃ paṇḍito.', pronKo: '띤노- 사뭇당 빤디또-', translation: '현자는 바다를 건넜다.', highlight: ['Tiṇṇo'], note: 'tiṇṇo = 건넌 (tar → tiṇṇa, 남성 단수 주격)' },
 
   // === 연습문제 10개 ===
   { type: 'quiz', question: '1. Buddhena desitaṃ dhammaṃ suṇāmi.', options: ['나는 붓다에 의해 설해진 법을 듣는다', '나는 붓다에게 법을 설한다', '나는 붓다의 법을 읽는다', '나는 붓다와 함께 법을 듣는다'], answer: 0, hint: 'desitaṃ = 설해진 (과거분사, 수동)' },

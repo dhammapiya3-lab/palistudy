@@ -13,7 +13,7 @@ export const VOCAB_DATA5: Record<string, VocabLessonData> = {
     sourceVerse: 'Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ',
     sourceKo: '비구들이여, 여기 비구는 몸에서 몸을 관찰하며 머문다. 열성적이고, 분명히 알아차리고, 마음챙기며, 세상에 대한 탐욕과 근심을 제거하면서.',
     words: [
-      { pali: 'satipaṭṭhānā', ko: '마음챙김의 확립들', grammar: 'satipaṭṭhāna의 복수 주격 — sati(마음챙김) + paṭṭhāna(확립). cattāro satipaṭṭhānā 네 가지 마음챙김의 확립', pronKo: '사띠빳타-나-' },
+      { pali: 'satipaṭṭhānā', ko: '마음챙김의 확립들', grammar: 'satipaṭṭhāna의 남성 복수 주격(cattāro에 맞춤) — sati(마음챙김) + paṭṭhāna(확립). cattāro satipaṭṭhānā 네 가지 마음챙김의 확립', pronKo: '사띠빳타-나-' },
       { pali: 'kāye', ko: '몸에서', grammar: 'kāya(남성명사)의 단수 처소격', pronKo: '까-예-' },
       { pali: 'kāyānupassī', ko: '몸을 관찰하는 자', grammar: '형용사 kāyānupassin (kāya 몸 + anupassin 따라가며 보는), -in 어간 남성 단수 주격', pronKo: '까-야-누빳시-', root: 'anu + √dis (거듭 보다)' },
       { pali: 'vedanāsu', ko: '느낌들에서', grammar: 'vedanā(여성명사)의 복수 처소격 — vedanānupassī 느낌을 관찰하는 자', pronKo: '웨-다나-수' },
@@ -50,7 +50,7 @@ export const VOCAB_DATA5: Record<string, VocabLessonData> = {
     sourceVerse: 'Tīṇimāni, bhikkhave, akusalamūlāni. Katamāni tīṇi? Lobho akusalamūlaṃ, doso akusalamūlaṃ, moho akusalamūlaṃ.',
     sourceKo: '비구들이여, 해로운 뿌리는 이 셋이다. 무엇이 셋인가? 탐욕이 해로운 뿌리이고, 성냄이 해로운 뿌리이고, 어리석음이 해로운 뿌리이다.',
     words: [
-      { pali: 'tīṇi', ko: '셋', grammar: '수사 ti(3)의 중성 주격 — 중성명사 mūla에 맞춘 꼴 (남성은 tayo)', pronKo: '띠-니' },
+      { pali: 'tīṇi', ko: '셋', grammar: '수사 ti(3)의 중성 복수 주격 — 중성명사 mūla에 맞춘 꼴 (남성은 tayo)', pronKo: '띠-니' },
       { pali: 'imāni', ko: '이것들은', grammar: '지시대명사 ayaṃ/idaṃ의 중성 복수 주격 — Tīṇimāni = tīṇi + imāni', pronKo: '이마-니' },
       { pali: 'katamāni', ko: '어떤 것들이', grammar: '의문대명사 katama의 중성 복수 주격', pronKo: '까따마-니' },
       { pali: 'akusalamūlaṃ', ko: '해로운 뿌리', grammar: '복합어 akusala(해로운) + mūla(뿌리), 중성 단수 주격 — 복수는 akusalamūlāni', pronKo: '아꾸살라물-랑' },
