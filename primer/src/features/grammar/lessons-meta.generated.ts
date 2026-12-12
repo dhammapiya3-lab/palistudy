@@ -44,7 +44,7 @@ export const LESSON_META: Record<string, GeneratedLessonMeta> = {
   "lesson-numerals": { stepCount: 15, search: "dve\n둘, 두 가지\ncattaro\n넷, 네 가지\ndvinnam\n둘의, 두 가지 중\ndutiyampi\n두 번째에도" },
   "lesson-prefix": { stepCount: 13, search: "anupassi\n따라 관찰하는 이\nviharati\n머문다, 지낸다\nnisidati\n앉는다\nsampajano\n분명히 알아차리는" },
   "lesson-comparison": { stepCount: 13, search: "seyyo\n더 나은\nsettha\n가장 뛰어난, 으뜸인\nuttama\n최상의, 최상인" },
-  "lesson-taddhita": { stepCount: 12, search: "kayika\n몸에 속한, 몸과 관계된, 육체적인\ncetasika\n마음에 속한, 마음과 관계된, 정신적인\nkatannuta\n은혜를 앎, 감사함" },
+  "lesson-taddhita": { stepCount: 12, search: "kayika\n몸에 속한, 몸과 관계된, 육체적인\ncetasika\n마음에 속한, 마음과 관계된, 정신적인\nkatannuta\n은혜를 앎, 감사함 (직역: 행해진 것을 앎)" },
   "lesson-correlative": { stepCount: 12, search: "yatha\n~하는 대로, ~처럼\ntatha\n그렇게, 그와 같이\nyasma\n~이기 때문에\ntasma\n그러므로" },
   "lesson-case-uses": { stepCount: 14, search: "samayam\n때 (한때)\nkalena\n알맞은 때에\nnibbanaya\n열반으로, 열반을 위해\njatipaccaya\n태어남을 조건으로" },
   "lesson-irregular": { stepCount: 14, search: "avoca\n말했다\nsiya\n~이리라, ~일 것이다\nbhavantu\n~이 되기를, ~이어라\naddasa\n보았다" },
