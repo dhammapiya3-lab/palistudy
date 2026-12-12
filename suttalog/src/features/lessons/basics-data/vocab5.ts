@@ -15,7 +15,7 @@ export const VOCAB_DATA5: Record<string, VocabLessonData> = {
     words: [
       { pali: 'satipaṭṭhānā', ko: '마음챙김의 확립들', grammar: 'satipaṭṭhāna의 남성 복수 주격(cattāro에 맞춤) — sati(마음챙김) + paṭṭhāna(확립). cattāro satipaṭṭhānā 네 가지 마음챙김의 확립', pronKo: '사띠빳타-나-' },
       { pali: 'kāye', ko: '몸에서', grammar: 'kāya(남성명사)의 단수 처소격', pronKo: '까-예-' },
-      { pali: 'kāyānupassī', ko: '몸을 관찰하는 자', grammar: '형용사 kāyānupassin (kāya 몸 + anupassin 따라가며 보는), -in 어간 남성 단수 주격', pronKo: '까-야-누빳시-', root: 'anu + √dis (거듭 보다)' },
+      { pali: 'kāyānupassī', ko: '몸을 관찰하는, 몸을 관찰하는 자', grammar: '형용사 kāyānupassin (kāya 몸 + anupassin 따라가며 보는), -in 어간 남성 단수 주격', pronKo: '까-야-누빳시-', root: 'anu + √dis (거듭 보다)' },
       { pali: 'vedanāsu', ko: '느낌들에서', grammar: 'vedanā(여성명사)의 복수 처소격 — vedanānupassī 느낌을 관찰하는 자', pronKo: '웨-다나-수' },
       { pali: 'citte', ko: '마음에서', grammar: 'citta(중성명사)의 단수 처소격 — cittānupassī 마음을 관찰하는 자', pronKo: '찟떼-' },
       { pali: 'dhammesu', ko: '법들에서', grammar: 'dhamma(남성명사)의 복수 처소격 — dhammānupassī 법을 관찰하는 자', pronKo: '담메-수' },

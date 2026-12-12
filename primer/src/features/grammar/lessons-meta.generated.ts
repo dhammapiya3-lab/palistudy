@@ -42,7 +42,7 @@ export const LESSON_META: Record<string, GeneratedLessonMeta> = {
   "lesson-consonant-stem": { stepCount: 14, search: "atta\n자아, 자기\nattano\n자기의, 자신에게\nranno\n왕의, 왕에게\nmanasa\n마음으로\ncetasa\n마음으로" },
   "lesson-conditional": { stepCount: 11, search: "abhavissa\n~였더라면\nsamvatteyya\n이끌 것이다\nabadhaya\n병으로, 괴로움으로" },
   "lesson-numerals": { stepCount: 15, search: "dve\n둘, 두 가지\ncattaro\n넷, 네 가지\ndvinnam\n둘의, 두 가지 중\ndutiyampi\n두 번째에도" },
-  "lesson-prefix": { stepCount: 13, search: "anupassi\n따라 관찰하는 이\nviharati\n머문다, 지낸다\nnisidati\n앉는다\nsampajano\n분명히 알아차리는" },
+  "lesson-prefix": { stepCount: 13, search: "anupassi\n따라 관찰하는, 따라 관찰하는 이\nviharati\n머문다, 지낸다\nnisidati\n앉는다\nsampajano\n분명히 알아차리는" },
   "lesson-comparison": { stepCount: 13, search: "seyyo\n더 나은\nsettha\n가장 뛰어난, 으뜸인\nuttama\n최상의, 최상인" },
   "lesson-taddhita": { stepCount: 12, search: "kayika\n몸에 속한, 몸과 관계된, 육체적인\ncetasika\n마음에 속한, 마음과 관계된, 정신적인\nkatannuta\n은혜를 앎, 감사함 (직역: 행해진 것을 앎)" },
   "lesson-correlative": { stepCount: 12, search: "yatha\n~하는 대로, ~처럼\ntatha\n그렇게, 그와 같이\nyasma\n~이기 때문에\ntasma\n그러므로" },

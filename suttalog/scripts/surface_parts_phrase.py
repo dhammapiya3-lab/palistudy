@@ -37,7 +37,7 @@ P2 = [
  ('mangala','sotthiṃ gacchanti',[('sotthiṃ','안녕으로, 행복으로','여성명사, 단수 목적격','sotthi (안녕, 행복)'),('gacchanti','간다','동사, 현재 3인칭 복수','gacchati (가다)')]),
  # ── 자애경
  ('metta','santaṃ padaṃ',[('santaṃ','고요한','과거분사, 중성 단수 목적격','santa (고요한)'),('padaṃ','경지를','중성명사, 단수 목적격','pada (경지, 자리)')]),
- ('metta','viññū pare upavadeyyuṃ',[('viññū','지혜로운 이들이','형용사(명사처럼 쓰임), 남성 복수 주격',None),('pare','다른 (이들이)','형용사, 남성 복수 주격','para (다른, 남)'),('upavadeyyuṃ','비난할 것이다','동사, 원망형 3인칭 복수','upavadati (비난하다)')]),
+ ('metta','viññū pare upavadeyyuṃ',[('viññū','지혜로운, 지혜로운 이들이','형용사(명사처럼 쓰임), 남성 복수 주격',None),('pare','다른 (이들이)','형용사, 남성 복수 주격','para (다른, 남)'),('upavadeyyuṃ','비난할 것이다','동사, 원망형 3인칭 복수','upavadati (비난하다)')]),
  ('metta','na paro paraṃ nikubbetha',[('nikubbetha','속이기를 (na와 함께: 속이지 말기를)','동사, 원망형 3인칭 단수 (중간태)','nikubbeti (속이다)')]),
  ('metta','byārosanā paṭighasaññā',[('byārosanā','화나게 함으로, 화를 자극함으로','여성명사, 단수 도구격 — 운율 때문에 byārosanāya가 줄어든 꼴','byārosanā (화나게 함, 화를 자극함)'),('paṭighasaññā','적의의 인식으로','여성명사(복합어), 단수 도구격 — 운율 때문에 줄어든 꼴',None)]),
  ('metta','nāññamaññassa dukkhamiccheyya',[NA,('aññamaññassa','서로에게','대명사(복합어), 단수 여격','aññamañña (서로)'),('dukkhaṃ','괴로움을','중성명사, 단수 목적격','dukkha (괴로움)'),('iccheyya','바라기를','동사, 원망형 3인칭 단수','icchati (바라다)')]),
@@ -48,7 +48,7 @@ P2 = [
  ('metta','sīlavā dassanena sampanno',[('sīlavā','계를 지닌','형용사, 남성 단수 주격','sīlavant (계를 지닌)'),('dassanena','봄을 (갖춘)','중성명사, 단수 도구격','dassana (봄)'),('sampanno','갖춘','과거분사, 남성 단수 주격','sampanna (갖춘)')]),
  ('metta','kāmesu vinaya gedhaṃ',[('kāmesu','감각 욕망들에 대한','남성명사, 복수 처소격','kāma (감각적 욕망)'),('vinaya','다스리고','절대분사 (vineyya가 줄어든 꼴)','vineti (제거하다, 다스리다)'),('gedhaṃ','탐착을','남성명사, 단수 목적격','gedha (탐착)')]),
  # ── 대념처경
- ('mn10','appiyehi sampayogo',[('appiyehi','사랑하지 않는 이들과','형용사(명사처럼 쓰임), 복수 도구격','piya (사랑하는) 앞에 a(아님)')]),
+ ('mn10','appiyehi sampayogo',[('appiyehi','사랑하지 않는, 사랑하지 않는 이들과','형용사(명사처럼 쓰임), 복수 도구격','piya (사랑하는) 앞에 a(아님)')]),
  ('mn10','piyehi vippayogo',[('vippayogo','헤어짐','남성명사, 단수 주격','vippayoga (이별) = vi(떨어져) + payoga(결합)')]),
  ('mn10','yampicchaṃ na labhati',[('yaṃ','~인 것을','관계대명사, 중성 단수 목적격','ya (~인 것)'),('pi','~도','불변화사 (api의 줄임꼴)','api (~도)'),('icchaṃ','원하면서','현재분사, 남성 단수 주격','icchati (원하다)'),NA,('labhati','얻는다','동사, 현재 3인칭 단수',None)]),
  ('mn10','samphassajā vedanā',[('samphassajā','감각접촉에서 생긴','형용사(복합어), 여성 단수 주격','samphassaja (접촉에서 생긴)'),('vedanā','느낌','여성명사, 단수 주격',None)]),

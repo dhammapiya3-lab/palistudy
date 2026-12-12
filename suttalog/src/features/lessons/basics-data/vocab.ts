@@ -37,8 +37,8 @@ const VOCAB_BASE: Record<string, VocabLessonData> = {
       { pali: 'citta', ko: '마음, 심(心)', grammar: '중성명사', pronKo: '찟따', root: '√cit (알다)' },
       { pali: 'vedanā', ko: '느낌, 수(受)', grammar: '여성명사', pronKo: '웨-다나-', root: '√vid (알다)' },
       { pali: 'saññā', ko: '인식, 상(想)', grammar: '여성명사', pronKo: '산냐-', root: 'saṃ+√ñā (알다)' },
-      { pali: 'dukkha', ko: '괴로움, 고(苦)', grammar: '중성명사/형용사', pronKo: '둑카', root: 'du(나쁜) + kha(공간) — 전통적 어원 풀이(Vism)' },
-      { pali: 'sukha', ko: '행복, 즐거움', grammar: '중성명사/형용사', pronKo: '수카', root: 'su(좋은) + kha(공간) — 전통적 어원 풀이(Vism)' },
+      { pali: 'dukkha', ko: '괴로움, 고(苦), 괴로운', grammar: '중성명사/형용사', pronKo: '둑카', root: 'du(나쁜) + kha(공간) — 전통적 어원 풀이(Vism)' },
+      { pali: 'sukha', ko: '행복, 즐거움, 즐거운, 행복한', grammar: '중성명사/형용사', pronKo: '수카', root: 'su(좋은) + kha(공간) — 전통적 어원 풀이(Vism)' },
     ],
   },
   numbers: {

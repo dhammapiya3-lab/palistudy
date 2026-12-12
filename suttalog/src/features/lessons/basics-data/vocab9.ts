@@ -52,7 +52,7 @@ export const VOCAB_DATA9: Record<string, VocabLessonData> = {
       { pali: 'piṇḍapātaṃ', ko: '탁발 음식을', grammar: '남성명사 piṇḍapāta, 단수 목적격 — piṇḍa(덩이, 음식) + pāta(떨어짐): 발우에 떨어진 음식', pronKo: '삔다빠-땅' },
       { pali: 'senāsanaṃ', ko: '거처를', grammar: '중성명사 senāsana, 단수 목적격 — sena(눕는 곳) + āsana(앉는 곳)', pronKo: '세-나-사낭' },
       { pali: 'gilānappaccayabhesajjaparikkhāraṃ', ko: '병자를 위한 약품을', grammar: '남성명사 gilānappaccayabhesajjaparikkhāra, 단수 목적격 — 아래 네 낱말이 묶인 복합어', pronKo: '길라-납빳짜야베-삿자빠릭카-랑' },
-      { pali: 'gilāna', ko: '병든 이, 병자', grammar: '형용사·명사 (줄기 꼴) — 뒤의 paccaya와 이어지며 p가 겹침(gilānappaccaya)', pronKo: '길라-나' },
+      { pali: 'gilāna', ko: '병든, 병든 이, 병자', grammar: '형용사·명사 (줄기 꼴) — 뒤의 paccaya와 이어지며 p가 겹침(gilānappaccaya)', pronKo: '길라-나' },
       { pali: 'paccaya', ko: '조건, 필요한 것', grammar: '남성명사 (줄기 꼴)', pronKo: '빳짜야', root: 'paṭi + √i' },
       { pali: 'bhesajja', ko: '약', grammar: '중성명사 (줄기 꼴)', pronKo: '베-삿자' },
       { pali: 'parikkhāra', ko: '필수품, 살림 도구', grammar: '남성명사 (줄기 꼴)', pronKo: '빠릭카-라' },
