@@ -1,4 +1,4 @@
-// 12개 경전 과(課)의 메타 정보 — 이름·순서·아이콘의 단일 출처(SSOT).
+// 13개 경전 과(課)의 메타 정보 — 이름·순서·아이콘의 단일 출처(SSOT).
 // 홈, 온보딩, 학습맵, 복습, 메모, ScriptureLearn 등 경전 이름이 필요한 곳은 모두 여기서 가져온다.
 
 export type LessonMeta = {
@@ -8,11 +8,11 @@ export type LessonMeta = {
   icon: string
 }
 
-// 학습맵 순서(제1과 → 제12과) — 과 ID는 그대로 두고 보여 주는 순서·번호만 정함.
-// 귀에 익은 독송문을 먼저(제1~8과), 이어서 경전 읽기(제9~12과).
+// 학습맵 순서(제1과 → 제13과) — 과 ID는 그대로 두고 보여 주는 순서·번호만 정함.
+// 귀에 익은 독송문을 먼저(제1~8과), 이어서 경전 읽기(제9~13과).
 export const LESSON_ORDER = [
   'namo', 'trisarana', 'pancasila', 'atthasila', 'tisarana-guna', 'metta', 'mangala', 'ratana',
-  'sn45-8', 'sn56-11', 'sn22-59', 'mn10',
+  'sn45-8', 'sn56-11', 'sn22-59', 'mn10', 'sn35-28',
 ] as const
 
 /** 학습맵의 두 갈래 묶음 */
@@ -20,7 +20,7 @@ export const LESSON_GROUPS: { key: string; title: string; desc: string; icon: st
   { key: 'chant', title: '독송문 먼저', icon: '🙏', desc: '예불 때 귀에 익은 글부터 — 뜻을 알고 외워요',
     ids: ['namo', 'trisarana', 'pancasila', 'atthasila', 'tisarana-guna', 'metta', 'mangala', 'ratana'] },
   { key: 'sutta', title: '경전 읽기', icon: '📜', desc: '부처님 말씀을 처음부터 끝까지 빠짐없이',
-    ids: ['sn45-8', 'sn56-11', 'sn22-59', 'mn10'] },
+    ids: ['sn45-8', 'sn56-11', 'sn22-59', 'mn10', 'sn35-28'] },
 ]
 
 /** 독송문 과 — '외우기' 모드가 있는 과 */
@@ -90,6 +90,9 @@ export const LESSON_PREREQ: Record<string, LessonPrereq[]> = {
                     { kind: 'reading', id: 'evam', label: 'Evaṃ me sutaṃ 정형구' },
                     { kind: 'vocab', id: 'vedana-three', label: '세 가지 느낌 (sukhaṃ vedanaṃ)' },
                     { kind: 'vocab', id: 'ayatana', label: '여섯 감각 장소와 대상 (cakkhuñca pajānāti)' }],
+  'sn35-28':       [{ kind: 'reading', id: 'aditta', label: '불타오름 경 독해 (Sabbaṃ ādittaṃ)' },
+                    { kind: 'vocab', id: 'ayatana', label: '여섯 감각 장소와 대상 (cakkhu·rūpā)' },
+                    { kind: 'vocab', id: 'vedana-three', label: '세 가지 느낌 (sukhaṃ vā dukkhaṃ vā)' }],
 }
 
 export const LESSON_META: Record<string, LessonMeta> = {
@@ -105,6 +108,7 @@ export const LESSON_META: Record<string, LessonMeta> = {
   'sn22-59':       { title: '무아의 특징경', subtitle: '오온과 무아',                   source: 'SN 22.59',   icon: '🔍' },
   'ratana':        { title: '보배경',       subtitle: '삼보의 공덕과 가피',             source: 'Khp 6',    icon: '💎' },
   'mn10':          { title: '대념처경',     subtitle: '마음챙김 확립의 큰 경 · 사념처 전문(全文)', source: 'DN 22', icon: '🧘' },
+  'sn35-28':       { title: '불타오름 경', subtitle: '여섯 감각 장소가 불타오름 · 천 비구의 해탈', source: 'SN 35.28', icon: '🔥' },
 }
 
 // 예전 ID → 현재 ID (같은 경전을 가리키던 별칭)

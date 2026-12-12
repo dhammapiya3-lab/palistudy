@@ -48,7 +48,7 @@ async function walk(app, path, tag, max=70) {
   }
   await p.close();
 }
-const sut = ['namo','trisarana','pancasila','tisarana-guna','sn45-8','mangala','sn56-11','metta','sn22-59','ratana','mn10'];
+const sut = ['namo','trisarana','pancasila','tisarana-guna','sn45-8','mangala','sn56-11','metta','sn22-59','ratana','mn10','sn35-28'];
 const which = process.env.WHICH || 'all';
 if (which!=='primer') {
   for (const pth of ['/','/map','/review','/library','/settings','/words']) await walk('suttalog', pth, 'S'+pth, 1);

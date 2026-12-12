@@ -4,7 +4,7 @@
 # 새 과를 넣으면 아래 M(과 id → 원문 파일 번호)에 한 줄 추가
 import json,re,sys,unicodedata,difflib,glob,os
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else 'suttalog')
-M={'namo':'제1과','trisarana':'제2과','pancasila':'제3과','atthasila':'제4과','tisarana-guna':'제5과','sn45-8':'제6과','mangala':'제7과','sn56-11':'제8과','metta':'제9과','sn22-59':'제10과','ratana':'제11과','mn10':'제12과'}
+M={'namo':'제1과','trisarana':'제2과','pancasila':'제3과','atthasila':'제4과','tisarana-guna':'제5과','sn45-8':'제6과','mangala':'제7과','sn56-11':'제8과','metta':'제9과','sn22-59':'제10과','ratana':'제11과','mn10':'제12과','sn35-28':'제13과'}
 def norm(s):
     s=unicodedata.normalize('NFC',s.lower()).replace('ṁ','ṃ')
     return re.sub(r'[^a-zāīūṃṅñṭḍṇḷ]','',s)

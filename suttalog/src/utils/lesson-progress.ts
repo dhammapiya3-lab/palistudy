@@ -23,12 +23,13 @@ export const RAW_TOTALS: Record<string, number> = {
   'sn22-59': 291,
   'ratana': 357,
   'mn10': 1653,
+  'sn35-28': 338,
 }
 
 /** 과마다 낱말 카드(teach) 수 — '배운 낱말 n / 약 m' 표시용 */
 export const TEACH_TOTALS: Record<string, number> = {
   'namo': 7, 'trisarana': 19, 'pancasila': 24, 'atthasila': 44, 'tisarana-guna': 85, 'sn45-8': 262, 'mangala': 179,
-  'sn56-11': 420, 'metta': 200, 'sn22-59': 249, 'ratana': 322, 'mn10': 1453,
+  'sn56-11': 420, 'metta': 200, 'sn22-59': 249, 'ratana': 322, 'mn10': 1453, 'sn35-28': 282,
 }
 
 /** 한 단계에 드는 평균 시간(초) — 분량 표시용 어림값 */

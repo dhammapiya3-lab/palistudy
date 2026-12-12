@@ -17,6 +17,7 @@ const LOADERS: Record<string, Loader> = {
   'sn22-59': () => import('./lesson-data-sn22-59').then(m => m.LESSON_SN22_59),
   'ratana': () => import('./lesson-data-ratana').then(m => m.LESSON_RATANA),
   'mn10': () => import('./lesson-data-mn10').then(m => m.LESSON_MN10),
+  'sn35-28': () => import('./lesson-data-sn35-28').then(m => m.LESSON_SN35_28),
 }
 
 export function hasLessonData(id: string): boolean {
