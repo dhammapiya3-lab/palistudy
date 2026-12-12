@@ -1,15 +1,20 @@
 // 경전 독해 학습
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { speakPali } from '../../utils/pali-tts'
 import { closeBasicLesson, finishBasicLesson } from './basics'
 import BasicHeader from './BasicTools'
 import BasicLessonMissing from './BasicLessonMissing'
 import { READING_DATA } from './basics-data/reading'
+import { FoldToggle } from './LearnWidgets'
+import { commentarySource } from './commentary-src'
 
 export default function ReadingLesson() {
   const nav = useNavigate()
   const { lessonId } = useParams<{ lessonId: string }>()
   const lesson = lessonId ? READING_DATA[lessonId] : null
+  // 펼친 '뜻 깊이 이해하기' (구절 번호)
+  const [openCmt, setOpenCmt] = useState<Record<number, boolean>>({})
 
   if (!lesson || !lessonId) return <BasicLessonMissing />
 
@@ -62,6 +67,24 @@ export default function ReadingLesson() {
               <p className="text-xs mb-1" style={{ color: '#F57F17' }}>📖 해석</p>
               <p className="text-sm font-medium">{seg.translation}</p>
             </div>
+
+            {/* 뜻 깊이 이해하기 — 경전 학습 화면과 같은 모양 (해설이 있는 구절에만) */}
+            {seg.cmt && seg.cmt.length > 0 && (
+              <div>
+                <FoldToggle open={!!openCmt[i]} onToggle={() => setOpenCmt(o => ({ ...o, [i]: !o[i] }))} label="📖 뜻 깊이 이해하기" />
+                {openCmt[i] && (
+                  <div className="note-large mt-2 rounded-xl p-3 text-xs space-y-2" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
+                    {seg.cmt.map((c, k) => (
+                      <div key={k}>
+                        <p className="whitespace-pre-line leading-relaxed">{c.text}</p>
+                        <p className="mt-0.5 text-[10px]" style={{ color: 'var(--color-text-tertiary)' }}>— {commentarySource(c.src)}</p>
+                      </div>
+                    ))}
+                    <p className="text-[10px] pt-1" style={{ color: 'var(--color-text-tertiary)', borderTop: '1px solid var(--color-border)' }}>VRI 6차 결집본 주석서·복주석서 근거 (쪽수: 미얀마본)</p>
+                  </div>
+                )}
+              </div>
+            )}
 
             {i < lesson.segments.length - 1 && (
               <hr style={{ borderColor: 'var(--color-border)' }} />
