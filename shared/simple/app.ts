@@ -2,7 +2,7 @@
 // 법보시 도서관 단순 화면과 같은 방식(목록 하나 · ↑↓ · Enter · Backspace · Alt+Shift 단축키)
 import './simple.css'
 import type { View } from './listbox'
-import { currentSound, initListbox, open, refresh, toast } from './listbox'
+import { currentSound, initListbox, open, refresh, setSpaceSound, toast } from './listbox'
 import { loadRecordings, stopSound } from './audio'
 import { loadPack, type LessonPack, type SimpleApp } from './data'
 import { hear, hearSlow, hearSyllables, spell } from './hear'
@@ -23,7 +23,7 @@ function keysView(): View {
   return {
     title: '단축키 안내',
     lines: [
-      { label: '목록: 위아래 화살표로 고르기, Enter로 열기나 듣기, 백스페이스로 위로, Home과 End로 처음과 끝, 글자 키로 그 글자로 시작하는 줄 찾기.' },
+      { label: '목록: 위아래 화살표로 고르기, Enter로 열기나 듣기, 스페이스로 고른 낱말이나 문장의 녹음 듣기, 백스페이스로 위로, Home과 End로 처음과 끝, 글자 키로 그 글자로 시작하는 줄 찾기.' },
       { label: '확인 문제: 숫자 1부터 4로 보기 고르기, Enter로 정하기.' },
       { label: 'Esc: 나오는 소리 멈추기.' },
       ...KEYS.map(([k, what]) => ({ label: `Alt 시프트 ${k}: ${what}` })),
@@ -38,7 +38,7 @@ function settingsView(): View {
   return {
     title: '설정',
     lines: [
-      { label: `한글 음역 읽기: ${phOn() ? '켬. 빠알리 낱말을 한글 발음으로 읽습니다' : '끔. 빠알리 낱말은 빠알리 낱말이라고만 알리고 소리는 Enter로 앱 녹음을 듣습니다'}. Enter로 바꾸기`, act: () => { setPh(!phOn()); refresh() } },
+      { label: `한글 음역 읽기: ${phOn() ? '켬. 빠알리 낱말을 한글 발음으로 읽습니다. 한글 발음은 대강의 소리이니 바른 소리는 앱 녹음으로 들으세요' : '끔. 빠알리 낱말은 빠알리 낱말이라고만 알리고 소리는 Space나 Enter로 앱 녹음을 듣습니다'}. Enter로 바꾸기`, act: () => { setPh(!phOn()); refresh() } },
       { label: `녹음 목소리: ${g === 'f' ? '여성' : '남성'}. Enter로 바꾸기`, act: () => { saveVoiceGender(g === 'f' ? 'm' : 'f'); refresh() } },
       { label: `천천히 듣기 빠르기: ${slowRate()}배. Enter로 바꾸기`, act: () => { const i = SLOW_STEPS.indexOf(slowRate()); setSlow(SLOW_STEPS[(i + 1) % SLOW_STEPS.length]); refresh() } },
       { label: `글자 크기: ${SIZES[si].name}. Enter로 바꾸기`, act: () => { setSize((si + 1) % SIZES.length); refresh() } },
@@ -72,6 +72,7 @@ document.addEventListener('keydown', e => {
 export async function startSimple(app: SimpleApp): Promise<void> {
   setSize(sizeIdx())
   initListbox()
+  setSpaceSound(s => void hear(s))
   const [packs] = await Promise.all([Promise.all(app.lessons.map(loadPack)), loadRecordings()])
   open(homeView(app, packs))
 }

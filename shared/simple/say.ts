@@ -1,5 +1,5 @@
 // 낭독기에 읽힐 글 만들기 + 단순 화면 설정
-// - 빠알리 낱말·문장 이름: 설정 '한글 음역 읽기'를 켜면 한글 발음, 끄면 '빠알리 낱말'(소리는 Enter로 앱 녹음)
+// - 빠알리 낱말·문장 이름: 설정 '한글 음역 읽기'(기본 켬)를 켜면 한글 발음, 끄면 '빠알리 낱말'(바른 소리는 늘 앱 녹음)
 // - 설명 글(문법·주석서·소리 내는 법) 속 로마자는 늘 한글 발음으로 — '빠알리 낱말'만 이어지면 뜻을 알 수 없어서
 import { toHangul } from '../pali-hangul'
 import { letterName } from './pron'
@@ -20,9 +20,10 @@ function put(k: string, v: string | null): void {
 export function readVoiceGender(): 'm' | 'f' { return get(K_VOICE) === 'f' ? 'f' : 'm' }
 export function saveVoiceGender(g: 'm' | 'f'): void { put(K_VOICE, g === 'f' ? 'f' : null) }
 
-/** 한글 음역 읽기 — 기본은 끔(발음은 앱 녹음으로 배움) */
-export function phOn(): boolean { return get(K_PH) === '1' }
-export function setPh(on: boolean): void { put(K_PH, on ? '1' : null) }
+/** 한글 음역 읽기 — 기본은 켬(운영자 결정 2026-12-12: 낱말을 구별하고 뜻과 함께 듣게). 바른 소리는 앱 녹음.
+ *  기록: '0'이면 끔, 그 밖(없음·예전 '1')은 켬 */
+export function phOn(): boolean { return get(K_PH) !== '0' }
+export function setPh(on: boolean): void { put(K_PH, on ? null : '0') }
 
 /** 천천히 듣기 빠르기 */
 export const SLOW_STEPS = [0.7, 0.6, 0.5]

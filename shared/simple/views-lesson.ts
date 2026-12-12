@@ -1,11 +1,12 @@
 // 단순 화면 — 과 폴더 · 계(구절) 폴더 · 낱말 폴더 · 읽기 화면
 import type { Line, Sound, View } from './listbox'
-import { open } from './listbox'
+import { open, toast } from './listbox'
 import type { LessonPack, Part, Teach } from './data'
 import { isPart, partName } from './data'
 import { hear, hearLetters, hearSlow, hearSyllables, spell } from './hear'
 import { paliHtml, paliName, phOn, srLong, srText } from './say'
 import { hangulSyllables, syllables } from './pron'
+import { toHangul } from '../pali-hangul'
 import { playUrls, recUrl } from './audio'
 import { howView, pairsView } from './views-practice'
 import { quizView } from './quiz'
@@ -70,7 +71,9 @@ function partView(p: LessonPack, x: Part): () => View {
       { label: `문장 듣기, ${paliName(v.pali, v.pronKo)}. Enter로 듣기`, html: paliHtml(v.pali, '— Enter로 듣기'), item: s, act: () => void hear(s) },
       { label: '문장 천천히 듣기', item: s, act: () => void hearSlow(s) },
       { label: `뜻: ${v.translation}`, item: s },
-      { label: '낱말 하나씩 이어 듣기', act: () => void playUrls(main.map(w => recUrl(w.word)).filter((u): u is string => !!u), 1, 900) },
+      // 낱말과 뜻: 한글 발음과 뜻을 한 번에 낭독기에 넘김 — 낭독기 빠르기와 관계없이 녹음과 겹치지 않음(운영자 결정 2026-12-12)
+      { label: '낱말과 뜻 이어 듣기, 한글 발음과 뜻을 낭독기로', act: () => toast(main.map(w => `${srLong((w.pronKo || toHangul(w.word)).replace(/\./g, ''))}, ${srText(w.meaning)}`).join('. ') + '.') },
+      { label: '낱말 녹음만 이어 듣기', act: () => void playUrls(main.map(w => recUrl(w.word)).filter((u): u is string => !!u), 1, 900) },
       ...x.words.map((w, i) => wordLine(w, i)),
       { label: '이 문장 내 발음 비교하기', act: () => open(voiceView(s, partName(p, x.no))) },
     ],
