@@ -39,7 +39,7 @@ P2 = [
  ('metta','santaṃ padaṃ',[('santaṃ','고요한','과거분사, 중성 목적격 단수','santa (고요한)'),('padaṃ','경지를','중성명사, 목적격 단수','pada (경지, 자리)')]),
  ('metta','viññū pare upavadeyyuṃ',[('viññū','지혜로운 이들이','형용사(명사처럼 쓰임), 남성 주격 복수',None),('pare','다른 (이들이)','형용사, 남성 주격 복수','para (다른, 남)'),('upavadeyyuṃ','비난할 것이다','동사, 원망형 3인칭 복수','upavadati (비난하다)')]),
  ('metta','na paro paraṃ nikubbetha',[('nikubbetha','속이기를 (na와 함께: 속이지 말기를)','동사, 원망형 3인칭 단수 (중간태)','nikubbeti (속이다)')]),
- ('metta','byārosanā paṭighasaññā',[('byārosanā','분노로','여성명사, 도구격 단수 — 운율 때문에 byārosanāya가 줄어든 꼴','byārosana (분노)'),('paṭighasaññā','적의의 인식으로','여성명사(복합어), 도구격 단수 — 운율 때문에 줄어든 꼴',None)]),
+ ('metta','byārosanā paṭighasaññā',[('byārosanā','화나게 함으로, 화를 자극함으로','여성명사, 도구격 단수 — 운율 때문에 byārosanāya가 줄어든 꼴','byārosanā (화나게 함, 화를 자극함)'),('paṭighasaññā','적의의 인식으로','여성명사(복합어), 도구격 단수 — 운율 때문에 줄어든 꼴',None)]),
  ('metta','nāññamaññassa dukkhamiccheyya',[NA,('aññamaññassa','서로에게','대명사(복합어), 여격 단수','aññamañña (서로)'),('dukkhaṃ','괴로움을','중성명사, 목적격 단수','dukkha (괴로움)'),('iccheyya','바라기를','동사, 원망형 3인칭 단수','icchati (바라다)')]),
  ('metta','mānasaṃ bhāvaye',[('mānasaṃ','마음을','중성명사, 목적격 단수','mānasa (마음)'),('bhāvaye','닦아야 한다, 닦기를','동사, 원망형 3인칭 단수','bhāveti (닦다, 계발하다)')]),
  ('metta','yāvatāssa vitamiddho',[('yāvatā','~하는 한','부사',None),('assa','~일 것이다','동사, 원망형 3인칭 단수','atthi (있다, √as)'),('vitamiddho','혼침이 없는','형용사(복합어), 남성 주격 단수','vitamiddha (혼침이 없는) = vīta(떠난) + middha(혼침)')]),

@@ -5,6 +5,7 @@ import { VOCAB_DATA4 } from './vocab4'
 import { VOCAB_DATA5 } from './vocab5'
 import { VOCAB_DATA6 } from './vocab6'
 import { VOCAB_DATA7 } from './vocab7'
+import { VOCAB_DATA8 } from './vocab8'
 
 export type VocabLessonData = {
   title: string; source: string; sourceVerse: string; sourceKo: string;
@@ -169,7 +170,7 @@ const VOCAB_BASE: Record<string, VocabLessonData> = {
       { pali: 'tejo', ko: '불, 열', grammar: '중성명사 (-as 어간) — tejodhātu: 불의 요소 (뜨거움·차가움)', pronKo: '떼-조-' },
       { pali: 'vāyo', ko: '바람', grammar: '중성명사 (-as 어간) — vāyodhātu: 바람의 요소 (움직임)', pronKo: '와-요-' },
       { pali: 'atthi', ko: '있다', grammar: '동사 3인칭 단수 현재 (√as)', pronKo: '앗티' },
-      { pali: 'imasmiṃ', ko: '이 ~에', grammar: '지시대명사 ayaṃ의 처소격 단수', pronKo: '이마스밍' },
+      { pali: 'imasmiṃ', ko: '이 ~에', grammar: '지시대명사 ayaṃ의 처소격 단수 (남성·중성 꼴이 같음)', pronKo: '이마스밍' },
       { pali: 'kāye', ko: '몸에', grammar: '남성명사 kāya의 처소격 단수', pronKo: '까-예-' },
       { pali: 'udaka', ko: '물 (일상에서 쓰는 말)', grammar: '중성명사', pronKo: '우다까' },
       { pali: 'aggi', ko: '불 (일상에서 쓰는 말)', grammar: '남성명사 (-i 어간)', pronKo: '악기' },
@@ -180,4 +181,4 @@ const VOCAB_BASE: Record<string, VocabLessonData> = {
 }
 
 // 나눠 둔 추가 과를 한데 모음
-export const VOCAB_DATA: Record<string, VocabLessonData> = { ...VOCAB_BASE, ...VOCAB_DATA2, ...VOCAB_DATA3, ...VOCAB_DATA4, ...VOCAB_DATA5, ...VOCAB_DATA6, ...VOCAB_DATA7 }
+export const VOCAB_DATA: Record<string, VocabLessonData> = { ...VOCAB_BASE, ...VOCAB_DATA2, ...VOCAB_DATA3, ...VOCAB_DATA4, ...VOCAB_DATA5, ...VOCAB_DATA6, ...VOCAB_DATA7, ...VOCAB_DATA8 }

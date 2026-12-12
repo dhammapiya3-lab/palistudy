@@ -41,16 +41,17 @@ export default function ReadingLesson() {
             {/* 단어별 분석 */}
             <div className="rounded-2xl p-4" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
               <p className="text-xs font-semibold mb-2" style={{ color: 'var(--color-text-secondary)' }}>📝 단어별 분석</p>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {seg.wordByWord.map((w, j) => (
-                  <button key={j} onClick={() => speak(w.word)}
-                    className="flex items-center gap-3 w-full text-left">
-                    <span lang="pi" className="pali-text font-bold text-sm min-w-[100px]" style={{ color: 'var(--color-primary)' }}>
-                      {w.word}
+                  <button key={j} onClick={() => speak(w.word)} className="block w-full text-left">
+                    {/* 좁은 휴대폰에서도 넘치지 않게: 낱말·🔊 한 줄, 뜻은 그 아래 전체 너비 */}
+                    <span className="flex items-baseline gap-2">
+                      <span lang="pi" className="pali-text font-bold text-sm min-w-0 break-words" style={{ color: 'var(--color-primary)' }}>
+                        {w.word}
+                      </span>
+                      <span className="text-xs shrink-0" style={{ color: 'var(--color-accent)' }}>🔊</span>
                     </span>
-                    <span className="text-xs">→</span>
-                    <span className="text-sm flex-1">{w.meaning}</span>
-                    <span className="text-xs" style={{ color: 'var(--color-accent)' }}>🔊</span>
+                    <span className="block text-sm break-words">{w.meaning}</span>
                   </button>
                 ))}
               </div>

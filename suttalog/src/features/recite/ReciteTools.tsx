@@ -26,7 +26,8 @@ export default function ReciteTools({ mark, memoPage, memoStepId, pali }: Props)
   useEffect(() => () => setMemoContext(null), [])
 
   return (
-    <div className="flex items-center gap-1.5 shrink-0">
+    // 좁은 휴대폰·큰 글씨에서 단추가 화면 밖으로 나가지 않게 줄을 바꿔 오른쪽 정렬
+    <div className="flex flex-wrap items-center justify-end gap-1.5 min-w-0">
       <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-10 h-11">
         <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }}
           pali={{ get: getPaliSize, set: setPaliSize, min: PALI_MIN, max: PALI_MAX,

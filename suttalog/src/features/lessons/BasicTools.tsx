@@ -25,9 +25,10 @@ export default function BasicHeader({ kind, id, title, onClose, mark, raw = 0 }:
     <div className="max-w-lg mx-auto px-2 pt-3 pb-1">
       <div className="flex items-center gap-1">
         <button onClick={onClose} aria-label="레슨 닫기" className="text-xl w-11 h-11 flex items-center justify-center rounded-full shrink-0">✕</button>
-        <span className="flex-1" />
-        <ReciteTools memoPage={`기초 다지기 · ${title}`} memoStepId={`${kind}/${id}/${raw}`} pali={mark?.pali ?? ''}
-          mark={mark ? <MarkButton marked={marked} onClick={() => toggle(mark)} /> : null} />
+        <div className="flex-1 min-w-0 flex justify-end">
+          <ReciteTools memoPage={`기초 다지기 · ${title}`} memoStepId={`${kind}/${id}/${raw}`} pali={mark?.pali ?? ''}
+            mark={mark ? <MarkButton marked={marked} onClick={() => toggle(mark)} /> : null} />
+        </div>
       </div>
       {/* 과 이름은 단추 아래 줄에(좁은 휴대폰에서도 잘리지 않게) */}
       <h1 className="text-sm font-semibold px-2 pb-1">{title}</h1>

@@ -54,6 +54,7 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 2. 고친 파일만 `npx eslint <파일>`. 예전부터 있던 경고는 내 변경과 구분해서 본다(`git stash`로 비교).
 3. **화면 확인**: `npx vite preview`로 띄우고 Playwright로 캡처해 직접 본다.
    - 주소는 `/primer/`, `/suttalog/`
+   - 화면 너비는 412px와 **좁은 휴대폰 360px** 둘 다 본다. 오른쪽 밖으로 나간 요소가 없는지 `getBoundingClientRect().right > innerWidth`로 검사한다(기본 글씨가 '매우 크게'라 좁은 화면에서 잘 넘친다).
    - 경전 앱은 `localStorage.setItem('suttalog-onboarded','true')`를 먼저 넣는다.
    - 책갈피 등 기록이 필요한 화면은 예시 데이터를 localStorage에 넣고 본다.
    - 끝나면 미리보기를 끈다(`pkill -f "vite preview"`).

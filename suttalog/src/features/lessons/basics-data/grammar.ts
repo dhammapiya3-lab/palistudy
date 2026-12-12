@@ -28,6 +28,7 @@ import { GRAMMAR_SENTENCE9 } from './grammar-sentence9'
 import { GRAMMAR_VERB9 } from './grammar-verb9'
 import { GRAMMAR_VERB10 } from './grammar-verb10'
 import { GRAMMAR_VERB11 } from './grammar-verb11'
+import { GRAMMAR_VERB12 } from './grammar-verb12'
 import { GRAMMAR_SENTENCE10 } from './grammar-sentence10'
 import { GRAMMAR_SENTENCE11 } from './grammar-sentence11'
 import { GRAMMAR_SENTENCE12 } from './grammar-sentence12'
@@ -157,6 +158,6 @@ export const GRAMMAR_DATA: Record<string, GrammarLessonData> = {
   ...GRAMMAR_CASE, ...GRAMMAR_SENTENCE5, ...GRAMMAR_VERB6,
   ...GRAMMAR_DECL5, ...GRAMMAR_SENTENCE6, ...GRAMMAR_DECL6, ...GRAMMAR_SENTENCE7,
   ...GRAMMAR_DECL7, ...GRAMMAR_VERB7, ...GRAMMAR_DECL8, ...GRAMMAR_VERB8, ...GRAMMAR_SENTENCE8,
-  ...GRAMMAR_SENTENCE9, ...GRAMMAR_VERB9, ...GRAMMAR_VERB10, ...GRAMMAR_VERB11,
+  ...GRAMMAR_SENTENCE9, ...GRAMMAR_VERB9, ...GRAMMAR_VERB10, ...GRAMMAR_VERB11, ...GRAMMAR_VERB12,
   ...GRAMMAR_SENTENCE10, ...GRAMMAR_SENTENCE11, ...GRAMMAR_SENTENCE12,
 }

@@ -46,6 +46,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'vocab', id: 'vedana-three', title: '세 가지 느낌 (sukhā, dukkhā, adukkhamasukhā)', desc: 'SN 36.1 Tisso imā vedanā' },
       { kind: 'vocab', id: 'ayatana', title: '여섯 감각 장소와 대상 (cakkhu·rūpa … mano·dhamma)', desc: 'SN 35.23 Cakkhuñceva rūpā ca' },
       { kind: 'vocab', id: 'kamma', title: '몸·말·마음의 행위 (kāya, vācā, mano)', desc: 'AN 6.63 kāyena vācāya manasā' },
+      { kind: 'vocab', id: 'parami', title: '열 가지 바라밀 (dāna, sīla, nekkhamma …)', desc: 'Bv 2 pūraya dasa pāramī' },
     ],
   },
   {
@@ -107,6 +108,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
     id: '5', title: '동사 활용', icon: '🏃', desc: '시제·분사·명령', source: '빠알리 문법',
     lessons: [
       { kind: 'grammar', id: 'present', title: '현재시제 활용', desc: 'gacchati, passati, karoti' },
+      { kind: 'grammar', id: 'verb-class', title: '동사의 일곱 갈래 (bhavati, suṇāti, jānāti, karoti …)', desc: 'Taṃ suṇātha, sādhukaṃ manasi karotha · MN 1' },
       { kind: 'grammar', id: 'person-more', title: '1·2인칭 동사 더 보기 (gacchāma, maññasi, ehi)', desc: 'saraṇaṃ gacchāmi · Taṃ kiṃ maññasi · DN 2·MN 61' },
       { kind: 'grammar', id: 'atthi-hoti', title: '있다·이다 (atthi, hoti)', desc: 'Atthi, bhikkhave, ajātaṃ · Ud 8.3' },
       { kind: 'grammar', id: 'imperative', title: '명령형·원망형 (bhavantu, hontu)', desc: '자애경 Khp 9' },
@@ -151,7 +153,9 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'reading', id: 'dhp3', title: 'Dhp 3–4 원한을 품는 이, 품지 않는 이', desc: 'Akkocchi maṃ avadhi maṃ' },
       { kind: 'reading', id: 'dhp5', title: 'Dhp 5 원한은 원한으로 그치지 않는다', desc: 'Na hi verena verāni' },
       { kind: 'reading', id: 'dhp21', title: 'Dhp 21 불방일은 불사의 길', desc: 'Appamādo amatapadaṃ' },
+      { kind: 'reading', id: 'dhp160', title: 'Dhp 160 자기 자신이 자신의 의지처', desc: 'Attā hi attano nātho' },
       { kind: 'reading', id: 'dhp183', title: 'Dhp 183 모든 부처님의 가르침', desc: 'Sabbapāpassa akaraṇaṃ' },
+      { kind: 'reading', id: 'dhp204', title: 'Dhp 204 건강은 으뜸가는 이익', desc: 'Ārogyaparamā lābhā' },
       { kind: 'reading', id: 'dhp277', title: 'Dhp 277 모든 형성된 것은 무상하다', desc: 'Sabbe saṅkhārā aniccā' },
       { kind: 'reading', id: 'dhp278', title: 'Dhp 278–279 괴로움과 무아', desc: 'Sabbe saṅkhārā dukkhā · Sabbe dhammā anattā' },
       { kind: 'reading', id: 'dhp354', title: 'Dhp 354 법의 보시는 모든 보시를 이긴다', desc: 'Sabbadānaṃ dhammadānaṃ jināti' },
