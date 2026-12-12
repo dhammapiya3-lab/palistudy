@@ -218,13 +218,16 @@ const isPartCard = (s: Step | undefined) =>
  * 이어지는 낱말 카드 [start, end]에서 중간 확인 문제를 넣을 자리(그 카드 뒤에 문제).
  * 카드 8장마다 넣되, 다음 카드가 이루는 낱말 카드면 그 묶음이 끝날 때까지 미룸
  * (예: Bhagavāti → bhagavā → ti 사이에 문제가 끼지 않게).
+ * 뒤에 남은 카드가 MIN_TAIL장보다 적으면 중간 문제를 넣지 않고 끝에서 함께 물음
+ * (예: 오계 다섯째 계 sikkhāpadaṃ 뒤에 samādiyāmi 한 장만 남는 경우 — 운영자 요청 2026-12-12).
  */
+const MIN_TAIL = 3
 function midCheckpoints(steps: Step[], start: number, end: number): number[] {
   const out: number[] = []
   let count = 0
   for (let i = start; i < end; i++) {
     count++
-    if (count >= CHECK_EVERY && !isPartCard(steps[i + 1])) { out.push(i); count = 0 }
+    if (count >= CHECK_EVERY && !isPartCard(steps[i + 1]) && end - i >= MIN_TAIL) { out.push(i); count = 0 }
   }
   return out
 }
