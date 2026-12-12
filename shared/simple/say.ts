@@ -51,7 +51,7 @@ export function srLong(ko: string): string {
 /** 빠알리 낱말·문장을 낭독기에 부를 이름 */
 export function paliName(pali: string, ko?: string): string {
   if (!phOn()) return '빠알리 낱말'
-  return srLong((ko || toHangul(pali)).replace(/\./g, '')).replace(/\s*—\s*/g, ', ')
+  return srLong((ko || toHangul(pali)).replace(/\./g, '')).replace(/\s*[—·]\s*/g, ', ')
 }
 
 const LATIN = /[A-Za-zĀāĪīŪūṄṅÑñṬṭḌḍṆṇḶḷṂṃṀṁ]+/g

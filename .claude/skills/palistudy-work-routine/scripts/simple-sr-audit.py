@@ -163,7 +163,8 @@ def check(rows):
             opts = [re.sub(r'^\d번, ', '', l) for l in ls if re.match(r'^\d번, ', l)]
             if len(set(opts)) < len(opts):
                 found['보기가 똑같이 들림'].append({**r, 'label': q + ' | ' + ' / '.join(opts)})
-            for t in re.findall(r'"([^"]+)"', q):
+            # '"bhagavā"의 원형은?'처럼 물은 꼴이 틀린 보기로 들어가는 문제는 답을 알려 주지 않음(경전 앱 초전법륜경)
+            for t in ([] if '원형' in q else re.findall(r'"([^"]+)"', q)):
                 if any(t.strip() == re.sub(r'"', '', o).strip() for o in opts):
                     found['문제 글이 답을 알려 줌'].append({**r, 'label': q + ' | ' + ' / '.join(opts)})
             lines = ls
