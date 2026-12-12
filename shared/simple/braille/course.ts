@@ -135,6 +135,7 @@ export function brailleHome(): View {
     sub: `선택 과정, 11개 과${n ? `, ${n}개 다 배움` : ''}`,
     lines: [
       { label: '점자를 쓰고 싶은 분을 위한 선택 과정입니다. 빠알리 프라이머의 자모와 발음 과를 먼저 들으면 글자 소리를 알아 배우기 쉽습니다. 순서는 자유입니다. 진도는 본 공부와 따로, 이 기기에 적습니다.' },
+      { label: '빠알리어 점자는 영어 점자 알파벳을 바탕으로 합니다. 영어에도 있는 21자는 영어 점자와 같은 칸이고, 긴 모음·점이 붙은 글자·숨소리 글자 20자만 빠알리어에만 있는 칸입니다. 영어 점자를 아시면 이 20자만 새로 익히면 됩니다.' },
       { label: `이어서 배우기: ${lessonTitle(nx)}${state(nx)}`, act: () => open(lessonView(nx)) },
       ...B_LESSONS.map(l => ({ label: `${lessonTitle(l)}${state(l)}`, act: () => open(lessonView(l)) })),
       { label: '11개 과 점자 연습지를 한 파일로 내려받기, BRF', act: () => { download('palistudy-braille-all.brf', allBrf()); toast('연습지를 내려받았습니다.') } },
