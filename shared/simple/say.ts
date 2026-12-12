@@ -67,8 +67,15 @@ const LATIN = /[A-Za-zĀāĪīŪūṄṅÑñṬṭḌḍṆṇḶḷṂṃṀṁ
 
 /** 섞인 글(한국어 + 로마자) → 낭독기용 글
  *  explain: 설명 글이면 로마자를 늘 한글 발음으로, 아니면 설정을 따름 */
+// 설명 글 속 모음 하나(어미 -a → -ā 등)는 글자 이름('에이 위 줄')이 아니라 소리로 — 짧고 긴 것이 들리게
+const VOWEL_SOUND: Record<string, string> = {
+  a: '짧은 아', ā: '긴 아아', i: '짧은 이', ī: '긴 이이', u: '짧은 우', ū: '긴 우우', e: '에', o: '오',
+}
+
 export function srText(text: string, explain = true): string {
-  return text.replace(LATIN, tok => {
+  return text.replace(/(^|[\s(/·,])-(?=[A-Za-zĀāĪīŪū])/g, '$1').replace(LATIN, tok => {
+    const v = VOWEL_SOUND[tok.toLowerCase()]
+    if (v) return v
     if (/^[A-Z]{2,}$/.test(tok.replace(/[0-9]/g, ''))) return tok // VRI·DPD·KhpA 같은 약자
     if (/^(Khp|KhpA|MA|DA|SA|PsA|VibhA|Snp|AN|SN|MN|DN|Dhp)$/.test(tok)) return tok
     const low = tok.toLowerCase()
