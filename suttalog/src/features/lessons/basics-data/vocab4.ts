@@ -64,7 +64,7 @@ export const VOCAB_DATA4: Record<string, VocabLessonData> = {
     title: '가족 (mātā, pitā, putta, dāra, ñātaka …)',
     source: 'Khuddakapāṭha 5 축복경 (Khp 5) · MN 13 괴로움 무더기의 큰 경',
     sourceVerse: 'Mātāpitu upaṭṭhānaṃ, puttadārassa saṅgaho;\nAnākulā ca kammantā, etaṃ maṅgalamuttamaṃ.',
-    sourceKo: '부모님을 봉양함, 아내와 자식을 돌봄,\n혼란 없는 일 — 이것이 최상의 축복이다.',
+    sourceKo: '부모님을 봉양하고, 아내와 자식을 돌보며,\n혼란 없이 일함 — 이것이 최상의 축복이다.',
     words: [
       { pali: 'mātā', ko: '어머니', grammar: 'mātar(여성명사, -ar 어간)의 단수 주격 — mātarā 어머니와 (도구격). Mātā yathā niyaṃ puttamāyusā 어머니가 자기 아들을 목숨 다해 (Khp 9)', pronKo: '마-따-' },
       { pali: 'pitā', ko: '아버지', grammar: 'pitar(남성명사, -ar 어간)의 단수 주격 — pitarā 아버지와 (도구격)', pronKo: '삐따-' },
