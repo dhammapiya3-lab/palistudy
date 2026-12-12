@@ -4,6 +4,17 @@ const K_UI = 'palistudy-ui'
 
 export const simpleBase = (): string => import.meta.env.BASE_URL || '/'
 
+const K_ASKED = 'palistudy-ui-asked'
+
+/** 처음 온 기기에 단순 화면을 한 번 알릴지 — 화면 방식을 고른 적도, 알린 적도 없을 때만. 부르면 '알림'으로 적음 */
+export function shouldAskSimple(): boolean {
+  try {
+    if (localStorage.getItem(K_UI) || localStorage.getItem(K_ASKED)) return false
+    localStorage.setItem(K_ASKED, '1')
+    return true
+  } catch { return false }
+}
+
 /** '단순'을 누름 → 다음에도 단순 화면 */
 export function goSimple(): void {
   try { localStorage.setItem(K_UI, 'simple') } catch { /* 기억 못 해도 이동은 함 */ }

@@ -84,6 +84,8 @@ function homeView(app: SimpleApp): () => View {
         { label: `${app.appName} 과 목록, ${app.lessons.length}개 과`, act: () => open(listView(app)) },
         { label: '단축키 안내', act: () => open(keysView) },
         { label: '설정', act: () => open(settingsView) },
+        // 대문 단순 화면(/simple/ — 두 앱 고르기)으로. 기록은 그대로(단순 화면)
+        { label: '빠알리어 공부 첫 화면으로, 두 앱 고르기', act: () => { location.href = '/simple/' } },
         { label: '일반 화면으로', act: () => { chooseGeneral(); location.href = `${import.meta.env.BASE_URL}` } },
       ],
     }

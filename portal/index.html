@@ -30,6 +30,9 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <!-- 안드로이드 앱(구글 플레이)과 홈 화면 추가에 쓰는 앱 정보 -->
   <link rel="manifest" href="/manifest.webmanifest" />
+  <!-- 화면 방식: ?ui=simple·?ui=normal 주소로 정하고, 단순 화면을 고른 기기는 단순 화면(/simple/)으로.
+       단, 이 사이트의 일반 화면(두 앱 등)에서 눌러 온 경우는 보내지 않음 — 두 모드가 섞이지 않게 (법보시 도서관과 같은 규칙) -->
+  <script>try{var u=new URLSearchParams(location.search).get('ui');if(u==='simple')localStorage.setItem('palistudy-ui','simple');else if(u==='normal')localStorage.removeItem('palistudy-ui');else if(localStorage.getItem('palistudy-ui')==='simple'&&!(function(){try{var r=new URL(document.referrer);return r.origin===location.origin&&!/\/simple\//.test(r.pathname)}catch(e){return false}})())location.replace('/simple/')}catch(e){}</script>
 
   <style>
     /* 색은 두 앱(index.css)의 변수와 같은 값 */
@@ -110,6 +113,14 @@
       background: var(--accent); color: var(--card); border-radius: 999px; padding: 1px 9px;
     }
     a.app { position: relative; }
+    /* 단순 화면(시각장애인용)으로 가는 길 — 숨은 링크(Tab을 누르면 보임)와 '단순 | 일반' */
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--bg); padding: 8px 14px; z-index: 100; border-radius: 8px; }
+    .skip:focus { left: 8px; top: 8px; }
+    .skip.quiet:focus { left: -9999px; } /* 처음 온 기기에 커서만 두는 안내 — 화면에는 보이지 않음 */
+    .ui-mode { display: flex; justify-content: flex-end; gap: 6px; font-size: 13px; color: var(--muted); margin: -32px 0 20px; }
+    .ui-mode a { color: var(--ink); text-underline-offset: 3px; }
+    .ui-mode [aria-current] { color: var(--ink); font-weight: 700; }
+    h1:focus { outline: none; }
     footer { margin-top: 40px; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; }
     @media (prefers-reduced-motion: reduce) {
       a.app { transition: none; }
@@ -119,6 +130,12 @@
 </head>
 <body>
   <main>
+    <a class="skip" id="uiSimple" href="/simple/?ui=simple" data-ui="simple">시각장애인용 단순 모드로 보기</a>
+    <nav class="ui-mode" aria-label="화면 방식">
+      <a href="/simple/?ui=simple" data-ui="simple" aria-label="단순 모드 (시각장애인용)">단순</a>
+      <span aria-hidden="true">|</span>
+      <span aria-current="page">일반</span>
+    </nav>
     <header>
       <img class="logo" src="./favicon.svg" alt="" aria-hidden="true" width="64" height="64" />
       <h1>빠알리어 공부</h1>
@@ -206,6 +223,7 @@
       if (primer && sutta) document.getElementById('start').style.display = 'none'
     })()
   </script>
+  <script src="/ui-mode.js"></script>
   <script src="https://dhammadana.kr/assets/sbhit.js" defer></script>
 </body>
 </html>
