@@ -50,7 +50,7 @@ const GRAMMAR_BASE: Record<string, GrammarLessonData> = {
     verseKo: '비구가 승원으로 간다',
     explanation: [
       { title: '문장 구조 분석', content: 'Bhikkhu (비구가, 주격) + vihāraṃ (승원으로, 목적격) + gacchati (간다, 동사)\n\n빠알리어는 한국어처럼 SOV(주어-목적어-동사) 어순이 기본입니다. (격어미가 역할을 나타내므로 어순은 비교적 자유롭습니다)' },
-      { title: '참고: 동사 없는 문장 (Dhp 1)', content: 'Manopubbaṅgamā dhammā\n= manopubbaṅgamā (소유복합어 bahubbīhi, 주격 복수: "마음을 앞세운") + dhammā (법들은, 주격 복수)\n\n"법들은 마음을 앞세운다" — 동사도 목적어도 없는 명사문이라 SOV 예시는 아닙니다. mano는 독립된 주어가 아니라 복합어의 앞부분입니다.' },
+      { title: '참고: 동사 없는 문장 (Dhp 1)', content: 'Manopubbaṅgamā dhammā\n= manopubbaṅgamā (소유복합어 bahubbīhi, 복수 주격: "마음을 앞세운") + dhammā (법들은, 복수 주격)\n\n"법들은 마음을 앞세운다" — 동사도 목적어도 없는 명사문이라 SOV 예시는 아닙니다. mano는 독립된 주어가 아니라 복합어의 앞부분입니다.' },
       { title: '한국어와의 유사성', content: '한국어: "나는 법을 배운다"\n빠알리어: "Ahaṃ dhammaṃ sikkhāmi"\n(나는) (법을) (배운다)\n\n어순이 같습니다!' },
     ],
     check: [
@@ -81,11 +81,11 @@ const GRAMMAR_BASE: Record<string, GrammarLessonData> = {
     },
     check: [
       { q: 'Buddho deseti(부처님이 설하신다)에서 Buddho는 몇 격?', options: ['주격', '목적격', '소유격'], answer: 0,
-        explain: '-o는 남성 -a 어간의 주격 단수 어미 — ‘~이/가’, 문장의 주어입니다.' },
+        explain: '-o는 남성 -a 어간의 단수 주격 어미 — ‘~이/가’, 문장의 주어입니다.' },
       { q: 'Dhammaṃ saraṇaṃ gacchāmi 에서 Dhammaṃ은 몇 격?', options: ['주격', '목적격', '호격'], answer: 1,
-        explain: 'dhamma(남성 -a 어간)의 목적격 단수 -aṃ. ‘담마를 (귀의처로 하여) 갑니다’ — 가는 대상이에요.' },
-      { q: '남성 -a 어간의 주격 복수 어미는?', options: ['-ā (buddhā)', '-aṃ (buddhaṃ)', '-assa (buddhassa)'], answer: 0,
-        explain: '주격 복수는 -ā: buddhā(부처님들이). -aṃ은 목적격 단수, -assa는 여격·소유격 단수입니다.' },
+        explain: 'dhamma(남성 -a 어간)의 단수 목적격 -aṃ. ‘담마를 (귀의처로 하여) 갑니다’ — 가는 대상이에요.' },
+      { q: '남성 -a 어간의 복수 주격 어미는?', options: ['-ā (buddhā)', '-aṃ (buddhaṃ)', '-assa (buddhassa)'], answer: 0,
+        explain: '주격 복수는 -ā: buddhā(부처님들이). -aṃ은 단수 목적격, -assa는 여격·소유격 단수입니다.' },
     ],
   },
   'declension-a': {
@@ -112,13 +112,13 @@ const GRAMMAR_BASE: Record<string, GrammarLessonData> = {
     },
     check: [
       { q: 'buddhena 는 몇 격?', options: ['주격', '도구격', '처소격', '여격'], answer: 1,
-        explain: '-ena는 도구격 단수 어미 — ‘부처님에 의해, 부처님과 함께’.' },
+        explain: '-ena는 단수 도구격 어미 — ‘부처님에 의해, 부처님과 함께’.' },
       { q: 'buddhassa 가 될 수 있는 격 두 가지는?', options: ['주격·목적격', '여격·소유격', '탈격·처소격', '도구격·탈격'], answer: 1,
         explain: '-assa는 여격(~에게)과 소유격(~의) 단수가 모양이 같아요. 나모땃사의 Sammāsambuddhassa는 Namo와 함께 ‘~께’(여격)로 읽습니다.' },
       { q: 'buddhesu 의 뜻으로 알맞은 것은?', options: ['부처님들을', '부처님들의', '부처님들 가운데(에서)', '부처님들에 의해'], answer: 2,
-        explain: '-esu는 처소격 복수 — ‘~들 안에서, ~들 가운데’.' },
-      { q: 'buddhehi 가 나타낼 수 있는 것은?', options: ['도구격·탈격 복수', '주격 복수', '목적격 복수', '처소격 복수'], answer: 0,
-        explain: '-ehi는 도구격 복수(~들에 의해)와 탈격 복수(~들로부터)가 같은 모양입니다.' },
+        explain: '-esu는 복수 처소격 — ‘~들 안에서, ~들 가운데’.' },
+      { q: 'buddhehi 가 나타낼 수 있는 것은?', options: ['복수 도구격·탈격', '복수 주격', '복수 목적격', '복수 처소격'], answer: 0,
+        explain: '-ehi는 복수 도구격(~들에 의해)와 복수 탈격(~들로부터)가 같은 모양입니다.' },
     ],
   },
   present: {

@@ -55,7 +55,7 @@ export const GRAMMAR_VERB2: Record<string, GrammarLessonData> = {
     },
     check: [
       { q: 'Svākkhāto bhagavatā dhammo 에서 ‘세존에 의해’는?', options: ['dhammo', 'bhagavatā', 'svākkhāto'], answer: 1,
-        explain: 'bhagavatā는 bhagavant의 도구격 단수 — 과거분사 문장에서 행한 이를 나타냅니다.' },
+        explain: 'bhagavatā는 bhagavant의 단수 도구격 — 과거분사 문장에서 행한 이를 나타냅니다.' },
       { q: 'kata 의 뜻은?', options: ['한, 지은', '할 것이다', '하고서'], answer: 0,
         explain: 'karoti(하다)의 과거분사. katvā(하고서)와 헷갈리지 마세요.' },
       { q: 'diṭṭha(보여진)는 어느 동사의 과거분사?', options: ['deseti', 'dadāti', 'passati'], answer: 2,
@@ -68,12 +68,12 @@ export const GRAMMAR_VERB2: Record<string, GrammarLessonData> = {
     verse: 'bhikkhu gacchanto vā ‘gacchāmī’ti pajānāti',
     verseKo: '비구는 걸어가면서 ‘나는 걷는다’라고 꿰뚫어 안다',
     explanation: [
-      { title: '현재분사란?', content: '"~하고 있는, ~하면서"를 뜻하는 형용사 꼴입니다.\n주어와 성·수·격을 맞춥니다: bhikkhu(남성 주격 단수) → gacchanto' },
-      { title: '-nta 와 -māna', content: 'gacchati → gacchanta (gacchanto 남성 주격 단수)\npassati → passanta (passanto)\nbhāsati → bhāsamāna (bhāsamāno)\n뜻은 같고, 동사에 따라 주로 쓰는 꼴이 다릅니다.' },
+      { title: '현재분사란?', content: '"~하고 있는, ~하면서"를 뜻하는 형용사 꼴입니다.\n주어와 성·수·격을 맞춥니다: bhikkhu(남성 단수 주격) → gacchanto' },
+      { title: '-nta 와 -māna', content: 'gacchati → gacchanta (gacchanto 남성 단수 주격)\npassati → passanta (passanto)\nbhāsati → bhāsamāna (bhāsamāno)\n뜻은 같고, 동사에 따라 주로 쓰는 꼴이 다릅니다.' },
       { title: '대념처경에서 견주어 보기', content: 'gacchanto 걸어가면서 (현재분사)\nṭhito 서 있는 / nisinno 앉아 있는 (과거분사)\n‘gacchāmī’ti = gacchāmi + iti (나는 걷는다 라고)' },
     ],
     table: {
-      headers: ['동사', '남성 주격 단수', '뜻'],
+      headers: ['동사', '남성 단수 주격', '뜻'],
       rows: [
         ['gacchati 가다', 'gacchanto', '가면서'],
         ['passati 보다', 'passanto', '보면서'],
@@ -98,7 +98,7 @@ export const GRAMMAR_VERB2: Record<string, GrammarLessonData> = {
     verse: 'dveme, bhikkhave, antā pabbajitena na sevitabbā',
     verseKo: '비구들이여, 출가자가 따르지 말아야 할 이 두 극단이 있다',
     explanation: [
-      { title: '-tabba / -anīya: "~해야 할"', content: '미래수동분사(의무분사)라고 하며, 꾸미는 명사에 맞춰 격·성·수가 바뀝니다.\nsevitabbā = sevati(따르다) + -itabba → 남성 주격 복수 (antā에 맞춤)\n해야 하는 이는 도구격: pabbajitena (출가자에 의해)' },
+      { title: '-tabba / -anīya: "~해야 할"', content: '미래수동분사(의무분사)라고 하며, 꾸미는 명사에 맞춰 격·성·수가 바뀝니다.\nsevitabbā = sevati(따르다) + -itabba → 남성 복수 주격 (antā에 맞춤)\n해야 하는 이는 도구격: pabbajitena (출가자에 의해)' },
       { title: '초전법륜경의 네 가지', content: 'pariññeyyaṃ 완전히 알아야 할\npahātabbaṃ 버려야 할\nsacchikātabbaṃ 실현해야 할\nbhāvetabbaṃ 닦아야 할\n자애경의 karaṇīyaṃ(해야 할 일)은 -anīya 꼴입니다.' },
       { title: '부정사 -tuṃ: "~하려고, ~하기"', content: '모양이 바뀌지 않습니다.\nkātuṃ 하려고, gantuṃ 가려고, sotuṃ 들으려고, dātuṃ 주려고\n예: Dhammaṃ sotuṃ, bhante (법을 들으려고요, 존자시여 — Vism)' },
     ],

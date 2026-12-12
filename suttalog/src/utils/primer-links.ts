@@ -1,5 +1,5 @@
 // 문법 칩 → 빠알리 프라이머 과 연결표 + 한 줄 설명
-// - 낱말 카드의 문법 표시(예: '남성명사, 여격/소유격 단수')에서 문법 용어를 찾아
+// - 낱말 카드의 문법 표시(예: '남성명사, 단수 여격/소유격')에서 문법 용어를 찾아
 //   쉬운 한 줄 설명, 격 번호를 함께 적은 이름('목적격(2격)'), 프라이머 과 주소를 돌려줍니다.
 // - 프라이머 과 id·제목은 primer/src/features/grammar/lesson-sources.ts 기준입니다.
 //   (프라이머 과 번호는 교재 번호를 따르므로 id 숫자와 'n과'가 다를 수 있음: lesson-11 = 12과)
@@ -76,7 +76,7 @@ function linkOf(l: PrimerLesson | undefined): { label: string; url: string } | n
 
 /**
  * 문법 표시에 나오는 용어를 나온 순서대로 돌려줍니다(같은 용어는 한 번).
- * 예: '대명사, 여격/소유격 남성 단수' → [여격(4격), 소유격(6격)]
+ * 예: '대명사, 남성 단수 여격/소유격' → [여격(4격), 소유격(6격)]
  */
 export function grammarTermsIn(grammar: string | undefined | null): GrammarTerm[] {
   if (!grammar) return []

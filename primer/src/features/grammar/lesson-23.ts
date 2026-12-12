@@ -19,7 +19,7 @@ export const LESSON_23: StepWithoutId[] = [
   { type: 'teach', word: 'vadhū', pronKo: '와두-', meaning: '며느리', icon: '👰', grammar: '-ū 여성명사', formNote: '주격: vadhū / vadhuyo' },
 
   // === -i 남성명사 격변화 (aggi) ===
-  { type: 'teach-grammar', icon: '🔥', title: '-i 남성명사 격변화 (aggi 불)', example: '주격: aggi / aggī,aggayo\n목적격: aggiṃ / aggī,aggayo\n도구격: agginā / aggīhi\n여격: aggino,aggissa / aggīnaṃ\n탈격: agginā,aggimhā / aggīhi\n소유격: aggino,aggissa / aggīnaṃ\n처소격: aggimhi,aggismiṃ / aggīsu\n호격: aggi / aggī,aggayo', exampleKo: '단수: -inā(도구격), -ino/-issa(여/소유)\n복수: -ī/-īhi/-īnaṃ/-īsu', explanation: '-i 남성명사 핵심:\n• 도구격 단수: -inā (narena와 대응)\n• 여격/소유격 단수: -ino 또는 -issa\n• 탈격: -inā 또는 -imhā\n• 처소격: -imhi 또는 -ismiṃ\n• 복수: -ī/-īhi/-īnaṃ/-īsu\n• 복수 주격/목적격/호격 이형: -ayo (aggayo)\n  (-iyo는 -i/-ī 여성명사 어미)' },
+  { type: 'teach-grammar', icon: '🔥', title: '-i 남성명사 격변화 (aggi 불)', example: '주격: aggi / aggī,aggayo\n목적격: aggiṃ / aggī,aggayo\n도구격: agginā / aggīhi\n여격: aggino,aggissa / aggīnaṃ\n탈격: agginā,aggimhā / aggīhi\n소유격: aggino,aggissa / aggīnaṃ\n처소격: aggimhi,aggismiṃ / aggīsu\n호격: aggi / aggī,aggayo', exampleKo: '단수: -inā(도구격), -ino/-issa(여/소유)\n복수: -ī/-īhi/-īnaṃ/-īsu', explanation: '-i 남성명사 핵심:\n• 단수 도구격: -inā (narena와 대응)\n• 단수 여격/소유격: -ino 또는 -issa\n• 탈격: -inā 또는 -imhā\n• 처소격: -imhi 또는 -ismiṃ\n• 복수: -ī/-īhi/-īnaṃ/-īsu\n• 복수 주격/목적격/호격 이형: -ayo (aggayo)\n  (-iyo는 -i/-ī 여성명사 어미)' },
 
   // === -i 남성명사 단어 ===
   { type: 'teach', word: 'aggi', pronKo: '악기', meaning: '불', icon: '🔥', grammar: '-i 남성명사', formNote: '주격: aggi / aggī' },
@@ -32,7 +32,7 @@ export const LESSON_23: StepWithoutId[] = [
   { type: 'teach', word: 'asi', pronKo: '아시', meaning: '칼', icon: '🗡️', grammar: '-i 남성명사', formNote: '주격: asi / asī' },
 
   // === -ī 남성명사 격변화 (pakkhī) ===
-  { type: 'teach-grammar', icon: '🐦', title: '-ī 남성명사 격변화 (pakkhī 새)', example: '주격: pakkhī / pakkhī,pakkhino\n목적격: pakkhiṃ,pakkhinaṃ / pakkhī,pakkhino\n도구격: pakkhinā / pakkhīhi\n여격: pakkhino,pakkhissa / pakkhīnaṃ\n탈격: pakkhinā,pakkhimhā / pakkhīhi\n소유격: pakkhino,pakkhissa / pakkhīnaṃ\n처소격: pakkhini,pakkhimhi,pakkhismiṃ / pakkhīsu\n호격: pakkhi / pakkhī,pakkhino', exampleKo: '-i 남성과 유사, 주격이 -ī(장음)', explanation: '-ī(-in) 남성명사는 -i 남성과 비슷하지만\n다음 형태가 다릅니다:\n• 주격 단수: -ī (장음)\n• 복수 주격/목적격/호격: -ino (pakkhino)\n• 목적격 단수 이형: -inaṃ (pakkhinaṃ)\n• 처소격 단수 이형: -ini (pakkhini)\n나머지는 -i 남성과 같은 패턴\n\n주요 차이:\n• -i형: aggi (주격 -i 단음)\n• -ī형: pakkhī (주격 -ī 장음)' },
+  { type: 'teach-grammar', icon: '🐦', title: '-ī 남성명사 격변화 (pakkhī 새)', example: '주격: pakkhī / pakkhī,pakkhino\n목적격: pakkhiṃ,pakkhinaṃ / pakkhī,pakkhino\n도구격: pakkhinā / pakkhīhi\n여격: pakkhino,pakkhissa / pakkhīnaṃ\n탈격: pakkhinā,pakkhimhā / pakkhīhi\n소유격: pakkhino,pakkhissa / pakkhīnaṃ\n처소격: pakkhini,pakkhimhi,pakkhismiṃ / pakkhīsu\n호격: pakkhi / pakkhī,pakkhino', exampleKo: '-i 남성과 유사, 주격이 -ī(장음)', explanation: '-ī(-in) 남성명사는 -i 남성과 비슷하지만\n다음 형태가 다릅니다:\n• 단수 주격: -ī (장음)\n• 복수 주격/목적격/호격: -ino (pakkhino)\n• 단수 목적격 이형: -inaṃ (pakkhinaṃ)\n• 단수 처소격 이형: -ini (pakkhini)\n나머지는 -i 남성과 같은 패턴\n\n주요 차이:\n• -i형: aggi (주격 -i 단음)\n• -ī형: pakkhī (주격 -ī 장음)' },
 
   // === -ī 남성명사 단어 ===
   { type: 'teach', word: 'pakkhī', pronKo: '빡키-', meaning: '새', icon: '🐦', grammar: '-ī 남성명사', formNote: '주격: pakkhī / pakkhī,pakkhino' },
@@ -45,7 +45,7 @@ export const LESSON_23: StepWithoutId[] = [
   { type: 'quiz', question: '1. Dhenuyo khette tiṇaṃ khādanti.', options: ['소들은 들에서 풀을 먹는다', '소는 들에서 풀을 먹는다', '소들은 숲에서 풀을 먹는다', '소들은 들에서 물을 마신다'], answer: 0, hint: 'dhenuyo = 소들(복수), khādanti = 먹다' },
   { type: 'quiz', question: '2. dhenu의 소유격 단수는?', options: ['dhenuyā', 'dhenussa', 'dhenūnaṃ', 'dhenuno'], answer: 0, hint: '-u 여성명사 단수 도구격~처소격 = -uyā' },
   { type: 'quiz', question: '3. Muni araññe viharati.', options: ['성자는 숲에서 머문다', '성자들은 숲에서 머문다', '성자는 숲으로 간다', '성자는 마을에서 머문다'], answer: 0, hint: 'muni = 성자(단수), araññe = 숲에서' },
-  { type: 'quiz', question: '4. aggi의 도구격 단수는?', options: ['agginā', 'aggena', 'aggissa', 'aggīhi'], answer: 0, hint: '-i 남성명사 도구격 단수 = -inā' },
+  { type: 'quiz', question: '4. aggi의 도구격 단수는?', options: ['agginā', 'aggena', 'aggissa', 'aggīhi'], answer: 0, hint: '-i 남성명사 단수 도구격 = -inā' },
   { type: 'quiz', question: '5. Hatthī nagaraṃ gacchati.', options: ['코끼리는 도시로 간다', '코끼리들은 도시로 간다', '코끼리는 도시에서 온다', '코끼리는 숲으로 간다'], answer: 0, hint: 'hatthī = 코끼리(단수), nagaraṃ = 도시로' },
   { type: 'quiz', question: '6. Vadhū sassuyā saha vasati.', options: ['며느리는 시어머니와 함께 산다', '시어머니는 며느리와 함께 산다', '며느리들은 시어머니와 함께 산다', '며느리는 시어머니의 집에 산다'], answer: 0, hint: 'sassuyā = 시어머니와(도구격), saha = 함께' },
   { type: 'quiz', question: '7. Kavī gītaṃ likhanti.', options: ['시인들은 노래를 쓴다', '시인은 노래를 쓴다', '시인들은 책을 쓴다', '시인들은 노래를 부른다'], answer: 0, hint: 'kavī = 시인들(복수), gītaṃ = 노래를' },
@@ -56,7 +56,7 @@ export const LESSON_23: StepWithoutId[] = [
   { type: 'quiz', question: '12. aggi의 처소격 단수는?', options: ['aggimhi 또는 aggismiṃ', 'agge', 'aggiyā', 'aggīsu'], answer: 0, hint: '-i 남성명사 처소격 = -imhi/-ismiṃ' },
   { type: 'quiz', question: '13. Vaḍḍhakī gehaṃ karoti.', options: ['목수는 집을 짓는다', '목수들은 집을 짓는다', '목수는 집에서 일한다', '목수는 집을 수리한다'], answer: 0, hint: 'vaḍḍhakī = 목수(단수), karoti = 만들다/짓다' },
   { type: 'quiz', question: '14. Yāguṃ pacanti dāsiyo.', options: ['하녀들은 죽을 끓인다', '하녀는 죽을 끓인다', '하녀들은 밥을 짓는다', '하녀들은 죽을 먹는다'], answer: 0, hint: 'yāguṃ = 죽을(목적격), dāsiyo = 하녀들' },
-  { type: 'quiz', question: '15. Sukhī puriso dhammaṃ suṇāti.', options: ['행복한 사람은 법을 듣는다', '행복한 사람들은 법을 듣는다', '사람은 행복한 법을 듣는다', '행복한 사람은 법을 설한다'], answer: 0, hint: 'sukhī = 행복한 (puriso 수식, 남성 주격 단수)' },
+  { type: 'quiz', question: '15. Sukhī puriso dhammaṃ suṇāti.', options: ['행복한 사람은 법을 듣는다', '행복한 사람들은 법을 듣는다', '사람은 행복한 법을 듣는다', '행복한 사람은 법을 설한다'], answer: 0, hint: 'sukhī = 행복한 (puriso 수식, 남성 단수 주격)' },
 
   // === 마무리 ===
   { type: 'speak', pali: 'Muni araññe viharati', pronKo: '무니 아란녜- 위하라띠', translation: '성자는 숲에서 머문다.' },

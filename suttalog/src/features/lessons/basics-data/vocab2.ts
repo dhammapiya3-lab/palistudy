@@ -31,7 +31,7 @@ export const VOCAB_DATA2: Record<string, VocabLessonData> = {
       { pali: 'saññā', ko: '인식, 상(想)', grammar: '여성명사 — saññāya 인식에 대해 (처소격)', pronKo: '산냐-', root: 'saṃ + √ñā (알다)' },
       { pali: 'saṅkhāra', ko: '형성, 행(行)', grammar: '남성명사 — 오온에서는 보통 복수 saṅkhārā; saṅkhāresu 형성들에 대해', pronKo: '상카-라', root: 'saṃ + √kar (함께 만들다)' },
       { pali: 'viññāṇa', ko: '의식, 식(識)', grammar: '중성명사 — viññāṇasmiṃ 의식에 대해 (처소격)', pronKo: '윈냐-나', root: 'vi + √ñā (알다)' },
-      { pali: 'anatta', ko: '무아, 자아 아님', grammar: '남성명사 (an- 부정 + attā) — 주격 anattā: Rūpaṃ anattā 물질은 무아다. ‘무아’라는 추상명사라 주어가 여성·복수여도 늘 남성 주격 단수 anattā (Saṅkhārā anattā). 형용사 anicca는 주어에 맞춰 꼴이 바뀜 (rūpaṃ aniccaṃ)', pronKo: '아낫따' },
+      { pali: 'anatta', ko: '무아, 자아 아님', grammar: '남성명사 (an- 부정 + attā) — 주격 anattā: Rūpaṃ anattā 물질은 무아다. ‘무아’라는 추상명사라 주어가 여성·복수여도 늘 남성 단수 주격 anattā (Saṅkhārā anattā). 형용사 anicca는 주어에 맞춰 꼴이 바뀜 (rūpaṃ aniccaṃ)', pronKo: '아낫따' },
     ],
   },
   'time-place': {

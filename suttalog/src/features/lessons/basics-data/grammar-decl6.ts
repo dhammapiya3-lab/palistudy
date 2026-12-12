@@ -50,12 +50,12 @@ export const GRAMMAR_DECL6: Record<string, GrammarLessonData> = {
     table: {
       headers: ['', '남성', '중성', '여성'],
       rows: [
-        ['주격 단수', 'sabbo', 'sabbaṃ', 'sabbā'],
-        ['목적격 단수', 'sabbaṃ', 'sabbaṃ', 'sabbaṃ'],
-        ['여격·소유격 단수', 'sabbassa', 'sabbassa', 'sabbassā'],
-        ['처소격 단수', 'sabbasmiṃ', 'sabbasmiṃ', 'sabbassaṃ'],
-        ['주격 복수', 'sabbe', 'sabbāni', 'sabbā'],
-        ['여격·소유격 복수', 'sabbesaṃ', 'sabbesaṃ', 'sabbāsaṃ'],
+        ['단수 주격', 'sabbo', 'sabbaṃ', 'sabbā'],
+        ['단수 목적격', 'sabbaṃ', 'sabbaṃ', 'sabbaṃ'],
+        ['단수 여격·소유격', 'sabbassa', 'sabbassa', 'sabbassā'],
+        ['단수 처소격', 'sabbasmiṃ', 'sabbasmiṃ', 'sabbassaṃ'],
+        ['복수 주격', 'sabbe', 'sabbāni', 'sabbā'],
+        ['복수 여격·소유격', 'sabbesaṃ', 'sabbesaṃ', 'sabbāsaṃ'],
       ],
       paliCols: [1, 2, 3],
     },
@@ -76,7 +76,7 @@ export const GRAMMAR_DECL6: Record<string, GrammarLessonData> = {
     explanation: [
       { title: '하나는 단수, 둘부터는 복수', content: 'eka(하나)는 단수로, dvi(둘)부터는 복수로 변해요.\n수사는 꾸미는 이름씨와 격을 맞춥니다.\n\nDveme … antā (SN 56.11)\ndveme = dve + ime: 이 두 (극단들이)\nantā = 극단들이 (남성 복수 주격)\nKatame dve? = 무엇이 둘인가?' },
       { title: '셋·넷은 성(性)에 따라 꼴이 달라요', content: 'ti(셋): 남성 tayo · 중성 tīṇi · 여성 tisso\ncatu(넷): 남성 cattāro · 중성 cattāri · 여성 catasso\n\ncattāro satipaṭṭhānā (DN 22)\n= 네 가지 마음챙김의 확립 (남성 복수 주격)\n\n다섯(pañca)부터는 성에 따라 바뀌지 않아요.\npañca → pañcahi (도구격·탈격) · pañcannaṃ (여격·소유격) · pañcasu (처소격)' },
-      { title: '다른 격의 꼴', content: 'imesu catūsu ariyasaccesu (SN 56.11)\ncatūsu = 네 가지 (처소격 복수): 이 네 가지 성스러운 진리에 대해\n\nCatūhapāyehi ca vippamutto (Khp 6)\ncatūhapāyehi = catūhi + apāyehi\n= 네 가지 악처로부터 (벗어난) (탈격 복수)' },
+      { title: '다른 격의 꼴', content: 'imesu catūsu ariyasaccesu (SN 56.11)\ncatūsu = 네 가지 (복수 처소격): 이 네 가지 성스러운 진리에 대해\n\nCatūhapāyehi ca vippamutto (Khp 6)\ncatūhapāyehi = catūhi + apāyehi\n= 네 가지 악처로부터 (벗어난) (복수 탈격)' },
       { title: '복합어 앞의 수사', content: '복합어 앞자리에서는 줄기 꼴이 쓰여요.\n\ntiparivaṭṭaṃ dvādasākāraṃ (SN 56.11)\nti + parivaṭṭa = 세 번 굴린\ndvādasa + ākāra = 열두 가지 모습인\n\naṭṭhaṅgiko maggo (SN 56.11)\naṭṭha + aṅga + -ika = 여덟 요소를 갖춘 길\n\npañcavaggiye bhikkhū (SN 56.11) = 다섯 무리인 비구들을' },
     ],
     table: {
@@ -92,8 +92,8 @@ export const GRAMMAR_DECL6: Record<string, GrammarLessonData> = {
     check: [
       { q: 'dveme 를 나누면?', options: ['dve + ime', 'dvi + me', 'dve + me'], answer: 0,
         explain: 'dve(둘) + ime(이것들): 이 두 (극단들).' },
-      { q: 'imesu catūsu ariyasaccesu 의 catūsu 는 무슨 격?', options: ['처소격 복수', '주격 복수', '도구격 복수'], answer: 0,
-        explain: '-su는 처소격 복수: 이 네 가지 성스러운 진리에 대해.' },
+      { q: 'imesu catūsu ariyasaccesu 의 catūsu 는 무슨 격?', options: ['복수 처소격', '복수 주격', '복수 도구격'], answer: 0,
+        explain: '-su는 복수 처소격: 이 네 가지 성스러운 진리에 대해.' },
       { q: '‘네 가지 마음챙김의 확립’(남성 복수 주격)은?', options: ['cattāri satipaṭṭhānā', 'cattāro satipaṭṭhānā', 'catasso satipaṭṭhānā'], answer: 1,
         explain: 'satipaṭṭhāna가 남성 복수(-ā)이므로 수사도 남성 cattāro (DN 22).' },
     ],

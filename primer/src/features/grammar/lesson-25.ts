@@ -6,7 +6,7 @@ export const LESSON_25: StepWithoutId[] = [
   { type: 'intro', title: '28과: -u/-ar 남성 + 친족명사', subtitle: 'Puliṅga -u/-ar nāma + ñātināma', description: 'satthu/satthar(스승) 격변화\npitu/pitar(아버지) 격변화\nbhātu/bhātar(형제) 격변화\nmātu/mātar(어머니) 여성 격변화\ndhītu(딸) 격변화', icon: '👨‍👩‍👧‍👦' },
 
   // === satthu/satthar 격변화표 ===
-  { type: 'teach-grammar', icon: '🧑‍🏫', title: '-u/-ar 남성명사 격변화 (satthu 스승)', example: '주격: satthā / satthāro\n목적격: satthāraṃ / satthāro,satthāre\n도구격: satthārā / satthārehi\n여격: satthu,satthuno,satthussa / satthārānaṃ,satthānaṃ\n탈격: satthārā / satthārehi\n소유격: satthu,satthuno,satthussa / satthārānaṃ,satthānaṃ\n처소격: satthari / satthāresu\n호격: sattha / satthāro', exampleKo: '단수: satthā(주)/satthāraṃ(목)/satthārā(도구·탈)\n복수: satthāro(주·목)/satthārehi(도구·탈)', explanation: '-u/-ar 명사 핵심:\n• 주격 단수: -ā (장음화)\n• 목적격: -āraṃ\n• 도구격/탈격: -ārā\n• 여격/소유격: -u/-uno/-ussa\n• 처소격: -ari\n• 복수: -āro/-āre/-ārehi/-ānaṃ/-āresu' },
+  { type: 'teach-grammar', icon: '🧑‍🏫', title: '-u/-ar 남성명사 격변화 (satthu 스승)', example: '주격: satthā / satthāro\n목적격: satthāraṃ / satthāro,satthāre\n도구격: satthārā / satthārehi\n여격: satthu,satthuno,satthussa / satthārānaṃ,satthānaṃ\n탈격: satthārā / satthārehi\n소유격: satthu,satthuno,satthussa / satthārānaṃ,satthānaṃ\n처소격: satthari / satthāresu\n호격: sattha / satthāro', exampleKo: '단수: satthā(주)/satthāraṃ(목)/satthārā(도구·탈)\n복수: satthāro(주·목)/satthārehi(도구·탈)', explanation: '-u/-ar 명사 핵심:\n• 단수 주격: -ā (장음화)\n• 목적격: -āraṃ\n• 도구격/탈격: -ārā\n• 여격/소유격: -u/-uno/-ussa\n• 처소격: -ari\n• 복수: -āro/-āre/-ārehi/-ānaṃ/-āresu' },
 
   // === -u/-ar 명사 단어 ===
   { type: 'teach', word: 'satthu', pronKo: '삿투', meaning: '스승', icon: '🧑‍🏫', grammar: '-u/-ar 남성명사', baseForm: 'satthar', formNote: '주격: satthā / satthāro', buddhism: '붓다를 가리키는 칭호로 자주 사용' },
@@ -21,7 +21,7 @@ export const LESSON_25: StepWithoutId[] = [
   { type: 'teach', word: 'nattu', pronKo: '낫뚜', meaning: '손자', icon: '👶', grammar: '-u/-ar 남성명사', baseForm: 'nattar', formNote: '주격: nattā / nattāro' },
 
   // === pitu/pitar 격변화표 (아버지) ===
-  { type: 'teach-grammar', icon: '👨', title: '친족명사: pitu/pitar (아버지)', example: '주격: pitā / pitaro\n목적격: pitaraṃ / pitaro,pitare\n도구격: pitarā,pitunā / pitarehi,pitūhi\n여격: pitu,pituno,pitussa / pitarānaṃ,pitānaṃ,pitūnaṃ\n탈격: pitarā / pitarehi,pitūhi\n소유격: pitu,pituno,pitussa / pitarānaṃ,pitānaṃ,pitūnaṃ\n처소격: pitari / pitaresu,pitūsu\n호격: pita / pitaro', exampleKo: '단수: pitā(주)/pitaraṃ(목)/pitarā(도구·탈)\n복수: pitaro(주·목)/pitarehi(도구·탈)', explanation: 'pitu는 satthu와 유사하지만, 사격 어간이 단모음 -ar-입니다:\n• satthāraṃ/satthāro/satthārā ↔ pitaraṃ/pitaro/pitarā\n• 주격 단수는 둘 다 -ā (satthā, pitā)\n• 처소격 단수: pitari (satthari와 동일 패턴)\n• 복수에 -ūhi/-ūnaṃ/-ūsu 형태도 가능' },
+  { type: 'teach-grammar', icon: '👨', title: '친족명사: pitu/pitar (아버지)', example: '주격: pitā / pitaro\n목적격: pitaraṃ / pitaro,pitare\n도구격: pitarā,pitunā / pitarehi,pitūhi\n여격: pitu,pituno,pitussa / pitarānaṃ,pitānaṃ,pitūnaṃ\n탈격: pitarā / pitarehi,pitūhi\n소유격: pitu,pituno,pitussa / pitarānaṃ,pitānaṃ,pitūnaṃ\n처소격: pitari / pitaresu,pitūsu\n호격: pita / pitaro', exampleKo: '단수: pitā(주)/pitaraṃ(목)/pitarā(도구·탈)\n복수: pitaro(주·목)/pitarehi(도구·탈)', explanation: 'pitu는 satthu와 유사하지만, 사격 어간이 단모음 -ar-입니다:\n• satthāraṃ/satthāro/satthārā ↔ pitaraṃ/pitaro/pitarā\n• 주격 단수는 둘 다 -ā (satthā, pitā)\n• 단수 처소격: pitari (satthari와 동일 패턴)\n• 복수에 -ūhi/-ūnaṃ/-ūsu 형태도 가능' },
 
   // === bhātu/bhātar 격변화표 (형제) ===
   { type: 'teach-grammar', icon: '👬', title: '친족명사: bhātu/bhātar (형제)', example: '주격: bhātā / bhātaro\n목적격: bhātaraṃ / bhātaro,bhātare\n도구격: bhātarā,bhātunā / bhātarehi,bhātūhi\n여격: bhātu,bhātuno,bhātussa / bhātarānaṃ,bhātānaṃ,bhātūnaṃ\n탈격: bhātarā / bhātarehi,bhātūhi\n소유격: bhātu,bhātuno,bhātussa / bhātarānaṃ,bhātānaṃ,bhātūnaṃ\n처소격: bhātari / bhātaresu,bhātūsu\n호격: bhāta / bhātaro', exampleKo: 'pitu와 완전히 동일한 패턴', explanation: 'bhātu는 pitu와 동일한 격변화:\n• 주격: bhātā / bhātaro\n• 어간 bhātar-에 격어미 부착\n• 복수 여격/소유격에 3가지 형태 가능' },
@@ -40,19 +40,19 @@ export const LESSON_25: StepWithoutId[] = [
   { type: 'teach', word: 'nattā', pronKo: '낫따-', meaning: '손자', icon: '👶', grammar: '-u/-ar 남성명사 (nattu)', formNote: '주격: nattā / nattāro' },
 
   // === 연습문제 10개 ===
-  { type: 'quiz', question: '1. Satthā bhikkhūnaṃ dhammaṃ desesi.', options: ['스승(붓다)은 비구들에게 법을 설했다', '스승들은 비구들에게 법을 설했다', '비구들은 스승에게 법을 물었다', '스승은 비구에게 법을 설했다'], answer: 0, hint: 'satthā = 스승(주격 단수), desesi = 설했다' },
+  { type: 'quiz', question: '1. Satthā bhikkhūnaṃ dhammaṃ desesi.', options: ['스승(붓다)은 비구들에게 법을 설했다', '스승들은 비구들에게 법을 설했다', '비구들은 스승에게 법을 물었다', '스승은 비구에게 법을 설했다'], answer: 0, hint: 'satthā = 스승(단수 주격), desesi = 설했다' },
   { type: 'quiz', question: '2. Pitā puttassa dhammaṃ ācikkhi.', options: ['아버지는 아들에게 법을 가르쳤다', '아들은 아버지에게 법을 가르쳤다', '아버지들은 아들들에게 법을 가르쳤다', '아버지는 아들에게 이야기를 들려주었다'], answer: 0, hint: 'pitā = 아버지(주격), puttassa = 아들에게(여격)' },
-  { type: 'quiz', question: '3. Bhātā bhātuno gehaṃ gacchi.', options: ['형제는 형제의 집에 갔다', '형제들은 형제의 집에 갔다', '형제는 형제와 함께 갔다', '형제는 형제의 집에서 왔다'], answer: 0, hint: 'bhātuno = 형제의(소유격 단수)' },
+  { type: 'quiz', question: '3. Bhātā bhātuno gehaṃ gacchi.', options: ['형제는 형제의 집에 갔다', '형제들은 형제의 집에 갔다', '형제는 형제와 함께 갔다', '형제는 형제의 집에서 왔다'], answer: 0, hint: 'bhātuno = 형제의(단수 소유격)' },
   { type: 'quiz', question: '4. Mātā dhītaraṃ ovadi.', options: ['어머니는 딸을 훈계했다', '어머니는 아들을 훈계했다', '딸은 어머니를 훈계했다', '어머니들은 딸들을 훈계했다'], answer: 0, hint: 'dhītaraṃ = 딸을(목적격), ovadi = 훈계했다' },
-  { type: 'quiz', question: '5. satthu의 처소격 단수는?', options: ['satthari', 'satthāre', 'satthāsu', 'satthāresu'], answer: 0, hint: '-u/-ar 명사 처소격 단수 = -ari' },
+  { type: 'quiz', question: '5. satthu의 처소격 단수는?', options: ['satthari', 'satthāre', 'satthāsu', 'satthāresu'], answer: 0, hint: '-u/-ar 명사 단수 처소격 = -ari' },
   { type: 'quiz', question: '6. Bhattā bhariyāya saddhiṃ nagaraṃ agami.', options: ['남편은 아내와 함께 도시에 갔다', '아내는 남편과 함께 도시에 갔다', '남편들은 아내들과 함께 도시에 갔다', '남편은 아내와 함께 마을에 갔다'], answer: 0, hint: 'bhattā = 남편(주격), bhariyāya saddhiṃ = 아내와 함께' },
   { type: 'quiz', question: '7. Nattā pitāmahassa santike nisīdi.', options: ['손자는 할아버지의 곁에 앉았다', '손자들은 할아버지의 곁에 앉았다', '손자는 할아버지의 집에 갔다', '할아버지는 손자의 곁에 앉았다'], answer: 0, hint: 'nattā = 손자(주격), santike = 곁에' },
   { type: 'quiz', question: '8. Sotāro satthu dhammaṃ suṇiṃsu.', options: ['듣는 자들은 스승의 법을 들었다', '듣는 자는 스승의 법을 들었다', '듣는 자들은 스승에게 법을 물었다', '스승은 듣는 자들에게 법을 설했다'], answer: 0, hint: 'sotāro = 듣는 자들(복수), satthu = 스승의(소유격)' },
-  { type: 'quiz', question: '9. mātu의 도구격 단수 2가지는?', options: ['mātarā, mātuyā', 'mātāya, mātuyā', 'mātarā, mātunā', 'mātussa, mātuyā'], answer: 0, hint: '여성 친족명사: -arā(공통) + -uyā(여성 특유)' },
-  { type: 'quiz', question: '10. Jetā sattūnaṃ balaṃ jini.', options: ['승리자는 적들의 군대를 이겼다', '승리자들은 적들의 군대를 이겼다', '적들은 승리자의 군대를 이겼다', '승리자는 적의 군대를 이겼다'], answer: 0, hint: 'jetā = 승리자(주격 단수), sattūnaṃ = 적들의' },
+  { type: 'quiz', question: '9. mātu의 단수 도구격 2가지는?', options: ['mātarā, mātuyā', 'mātāya, mātuyā', 'mātarā, mātunā', 'mātussa, mātuyā'], answer: 0, hint: '여성 친족명사: -arā(공통) + -uyā(여성 특유)' },
+  { type: 'quiz', question: '10. Jetā sattūnaṃ balaṃ jini.', options: ['승리자는 적들의 군대를 이겼다', '승리자들은 적들의 군대를 이겼다', '적들은 승리자의 군대를 이겼다', '승리자는 적의 군대를 이겼다'], answer: 0, hint: 'jetā = 승리자(단수 주격), sattūnaṃ = 적들의' },
 
   // === 경전 구절 ===
-  { type: 'verse', pali: 'Satthā bhikkhūnaṃ dhammaṃ desento anukampaṃ upādāya', pronKo: '삿타- 빅쿠-낭 담망 데-센또- 아누깜빵 우빠-다-야', translation: '스승은 비구들에게 법을 설하시면서 연민을 지니시고', highlight: ['Satthā', 'bhikkhūnaṃ'], note: 'satthā = satthu의 주격 단수. 붓다가 자비심으로 가르치심을 표현' },
+  { type: 'verse', pali: 'Satthā bhikkhūnaṃ dhammaṃ desento anukampaṃ upādāya', pronKo: '삿타- 빅쿠-낭 담망 데-센또- 아누깜빵 우빠-다-야', translation: '스승은 비구들에게 법을 설하시면서 연민을 지니시고', highlight: ['Satthā', 'bhikkhūnaṃ'], note: 'satthā = satthu의 단수 주격. 붓다가 자비심으로 가르치심을 표현' },
 
   // === 마무리 ===
   { type: 'speak', pali: 'Satthā bhikkhūnaṃ dhammaṃ desesi', pronKo: '삿타- 빅쿠-낭 담망 데-세-시', translation: '스승께서는 비구들에게 법을 설하셨다.' },

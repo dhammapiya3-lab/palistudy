@@ -15,40 +15,40 @@ SPEC = [
  ('metta', 'Karaṇīyamatthakusalena', 'karaṇīyaṃ', [
    dict(word='attha', meaning='이익, 이로움', grammar='남성명사', baseForm='√ar(움직이다, 이르다) + tha',
         formNote='· 복합어 atthakusala(이익에 능숙한)의 앞 낱말이라 어간 꼴 그대로\n' + IN('Karaṇīyamatthakusalena')),
-   dict(word='kusalena', meaning='능숙한 이에 의해', grammar='형용사(명사처럼 쓰임), 남성 도구격 단수', baseForm='kusala (능숙한, 유익한)',
-        formNote='· kusala → kusalena (-a → -ena): 도구격 단수 — 미래수동분사(의무분사)의 행위자 "~에 의해"\n· 복합어는 맨 끝 낱말만 꼴이 바뀌어요: atthakusalena = attha + kusalena\n' + IN('Karaṇīyamatthakusalena'))]),
+   dict(word='kusalena', meaning='능숙한 이에 의해', grammar='형용사(명사처럼 쓰임), 남성 단수 도구격', baseForm='kusala (능숙한, 유익한)',
+        formNote='· kusala → kusalena (-a → -ena): 단수 도구격 — 미래수동분사(의무분사)의 행위자 "~에 의해"\n· 복합어는 맨 끝 낱말만 꼴이 바뀌어요: atthakusalena = attha + kusalena\n' + IN('Karaṇīyamatthakusalena'))]),
  ('metta', 'cassa', None, [
    dict(word='assa', meaning='~이어야 한다, ~일 것이다', grammar='동사, 원망형 3인칭 단수', baseForm='√as(있다) + a',
         formNote='· atthi(있다)의 원망형 3인칭 단수\n· ca + assa → cassa (a + a가 하나로)\n' + IN('cassa'))]),
  ('ratana', 'samādhimānantarikaññamāhu', 'ānantarika', [
-   dict(word='yaṃ', meaning='~인 것을', grammar='관계대명사, 남성 목적격 단수 (samādhiṃ을 가리킴)', baseForm='ya + aṃ',
+   dict(word='yaṃ', meaning='~인 것을', grammar='관계대명사, 남성 단수 목적격 (samādhiṃ을 가리킴)', baseForm='ya + aṃ',
         formNote='· ānantarikaṃ + yaṃ → ānantarikaññaṃ (ṃ + y → ññ)\n' + IN('samādhimānantarikaññamāhu'))]),
  ('ratana', 'sīlabbataṃ', 'sīla', [
-   dict(word='vataṃ', meaning='의례, 서계(誓戒)', grammar='중성명사, 주격 단수', baseForm='vata (의례, 맹세하고 지키는 행)',
-        formNote='· 복합어 안에서는 v가 bb로 바뀌어 -bbata (sīla + vata → sīlabbata)\n· 끝 낱말이라 꼴이 바뀜: vataṃ, 주격 단수\n' + IN('sīlabbataṃ'))]),
+   dict(word='vataṃ', meaning='의례, 서계(誓戒)', grammar='중성명사, 단수 주격', baseForm='vata (의례, 맹세하고 지키는 행)',
+        formNote='· 복합어 안에서는 v가 bb로 바뀌어 -bbata (sīla + vata → sīlabbata)\n· 끝 낱말이라 꼴이 바뀜: vataṃ, 단수 주격\n' + IN('sīlabbataṃ'))]),
  ('mn10', 'tamenaṃ', 'taṃ', [
-   dict(word='enaṃ', meaning='그것을 (앞에서 말한)', grammar='지시대명사, 목적격 단수', baseForm='ena (그, 앞에서 말한 것)',
+   dict(word='enaṃ', meaning='그것을 (앞에서 말한)', grammar='지시대명사, 단수 목적격', baseForm='ena (그, 앞에서 말한 것)',
         formNote='· taṃ + enaṃ → tamenaṃ (모음 앞의 ṃ은 m)\n' + IN('tamenaṃ'))]),
  ('mn10', 'pātubhāvo', None, [
    dict(word='pātu', meaning='드러나게, 밖으로', grammar='부사(불변화사)', baseForm='pātu',
         formNote='· 복합어 pātubhāva(나타남)의 앞 낱말\n' + IN('pātubhāvo')),
-   dict(word='bhāvo', meaning='됨, 생겨남', grammar='남성명사, 주격 단수', baseForm='√bhū(있다, 되다) + a',
-        formNote='· bhāva → bhāvo (-a → -o): 주격 단수\n· 복합어는 맨 끝 낱말만 꼴이 바뀌어요: pātubhāvo = pātu + bhāvo\n' + IN('pātubhāvo'))]),
+   dict(word='bhāvo', meaning='됨, 생겨남', grammar='남성명사, 단수 주격', baseForm='√bhū(있다, 되다) + a',
+        formNote='· bhāva → bhāvo (-a → -o): 단수 주격\n· 복합어는 맨 끝 낱말만 꼴이 바뀌어요: pātubhāvo = pātu + bhāvo\n' + IN('pātubhāvo'))]),
  ('mn10', 'upādisese', None, [
    dict(word='upādi', meaning='취착 (다시 태어남의 연료)', grammar='남성명사', baseForm='upa + ā + √dā(잡다) + i',
         formNote='· 복합어 upādisesa(취착의 잔여)의 앞 낱말\n' + IN('upādisese')),
-   dict(word='sese', meaning='남은 것이 (있을 때)', grammar='남성명사, 처소격 단수', baseForm='sesa (남은 것, 잔여)',
-        formNote='· sesa → sese (-a → -e): 처소격 단수 — sati와 함께 절대 처소격\n· 복합어는 맨 끝 낱말만 꼴이 바뀌어요: upādisese = upādi + sese\n' + IN('upādisese'))]),
+   dict(word='sese', meaning='남은 것이 (있을 때)', grammar='남성명사, 단수 처소격', baseForm='sesa (남은 것, 잔여)',
+        formNote='· sesa → sese (-a → -e): 단수 처소격 — sati와 함께 절대 처소격\n· 복합어는 맨 끝 낱말만 꼴이 바뀌어요: upādisese = upādi + sese\n' + IN('upādisese'))]),
  ('sn22-59', 'pañcavaggiye', None, [
    dict(word='pañca', meaning='다섯', grammar='수사', baseForm='pañca', formNote='· 복합어 pañcavaggiya(다섯 무리인)의 앞 낱말\n' + IN('pañcavaggiye')),
-   dict(word='vaggiye', meaning='무리에 속한 이들을', grammar='형용사, 남성 목적격 복수', baseForm='vaggiya (무리에 속한: vagga 무리 + -iya)',
-        formNote='· vaggiya → vaggiye (-a → -e): 목적격 복수\n' + IN('pañcavaggiye'))]),
+   dict(word='vaggiye', meaning='무리에 속한 이들을', grammar='형용사, 남성 복수 목적격', baseForm='vaggiya (무리에 속한: vagga 무리 + -iya)',
+        formNote='· vaggiya → vaggiye (-a → -e): 복수 목적격\n' + IN('pañcavaggiye'))]),
  ('sn56-11', 'pañcavaggiye', None, [
    dict(word='pañca', meaning='다섯', grammar='수사', baseForm='pañca', formNote='· 복합어 pañcavaggiya(다섯 무리인)의 앞 낱말\n' + IN('pañcavaggiye')),
-   dict(word='vaggiye', meaning='무리에 속한 이들을', grammar='형용사, 남성 목적격 복수', baseForm='vaggiya (무리에 속한: vagga 무리 + -iya)',
-        formNote='· vaggiya → vaggiye (-a → -e): 목적격 복수\n' + IN('pañcavaggiye'))]),
+   dict(word='vaggiye', meaning='무리에 속한 이들을', grammar='형용사, 남성 복수 목적격', baseForm='vaggiya (무리에 속한: vagga 무리 + -iya)',
+        formNote='· vaggiya → vaggiye (-a → -e): 복수 목적격\n' + IN('pañcavaggiye'))]),
  ('sn56-11', 'appaṭivattiyaṃ', None, [
-   dict(word='paṭivattiyaṃ', meaning='되돌릴 수 있는', grammar='미래수동분사(의무분사), 중성 주격 단수', baseForm='paṭi(거슬러) + √vatt(구르다) + iya',
+   dict(word='paṭivattiyaṃ', meaning='되돌릴 수 있는', grammar='미래수동분사(의무분사), 중성 단수 주격', baseForm='paṭi(거슬러) + √vatt(구르다) + iya',
         formNote='· a(아님) + paṭivattiya → appaṭivattiya (자음이 겹침)\n' + IN('appaṭivattiyaṃ'))]),
  ('mangala', 'bāhusaccaṃ', None, [
    dict(word='bahu', meaning='많은', grammar='형용사', baseForm='bahu',
@@ -105,7 +105,7 @@ for lid in sorted({s[0] for s in SPEC}):
     if lid == 'mn10':
         for i, l in enumerate(lines):
             if '"word": "taṃ"' in l and '이루는 낱말 · tamenaṃ' in l:
-                lines[i] = l.replace('"grammar": "대명사, 중성 주격 단수"', '"grammar": "대명사, 목적격 단수"').replace('"formNote": "· ta(그(것))의 중성 주격 단수"', '"formNote": "· ta(그(것))의 목적격 단수\\n· 경전 속에서는 tamenaṃ 안에 들어 있어요"')
+                lines[i] = l.replace('"grammar": "대명사, 중성 단수 주격"', '"grammar": "대명사, 단수 목적격"').replace('"formNote": "· ta(그(것))의 중성 단수 주격"', '"formNote": "· ta(그(것))의 단수 목적격\\n· 경전 속에서는 tamenaṃ 안에 들어 있어요"')
     f.write_text('\n'.join(lines), encoding='utf-8')
     # 뜻 깊이 이해하기 raw 번호 고치기 (원래 순서 기준으로 넣은 위치 뒤는 밀림)
     cf = HERE / 'commentary' / f'{lid}.json'

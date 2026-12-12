@@ -5,7 +5,7 @@ export const LESSON_COMPARISON: StepWithoutId[] = [
   {"type": "intro", "title": "비교급·최상급", "subtitle": "더 ~한 / 가장 ~한", "description": "형용사에 어미를 붙여 \"더 ~한\", \"가장 ~한\"을 만듭니다.\n\n축복경 후렴 maṅgalamuttamaṃ(최상의 축복)의\nuttama도 최상급입니다.", "icon": "📈"},
   {"type": "teach-grammar", "title": "두 가지 방법", "example": "-tara / -tama:\n  pāpa → pāpatara → pāpatama\n-iya(-yya) / -iṭṭha:\n  pāpa → pāpiya → pāpiṭṭha", "exampleKo": "나쁜 → 더 나쁜 → 가장 나쁜\n\n나쁜 → 더 나쁜 → 가장 나쁜", "explanation": "두 방법 모두 쓰입니다.\n\n특별한 꼴 (꼭 외우기):\n• seyyo (더 나은) ↔ seṭṭha (가장 뛰어난)\n• uttama (최상의)\n• jeṭṭha (가장 나이 많은, 맏이)"},
   {"type": "teach-grammar", "title": "비교 대상은 탈격", "example": "Sīlaṃ dhanato seyyo.", "exampleKo": "계는 재물보다 낫다.", "explanation": "\"~보다\"는 탈격(-to, -ā, -mhā, -smā)으로 나타냅니다.\n  dhanato = 재물보다\n\n최상급은 소유격·처소격과 함께\n\"~ 가운데 가장\"을 나타냅니다."},
-  {"type": "teach", "word": "seyyo", "pronKo": "세이요-", "meaning": "더 나은", "icon": "👍", "grammar": "형용사 비교급, 중성 주격 단수", "formNote": "최상급: seṭṭha (가장 뛰어난)"},
+  {"type": "teach", "word": "seyyo", "pronKo": "세이요-", "meaning": "더 나은", "icon": "👍", "grammar": "형용사 비교급, 중성 단수 주격", "formNote": "최상급: seṭṭha (가장 뛰어난)"},
   {"type": "teach", "word": "seṭṭha", "pronKo": "셋타", "meaning": "가장 뛰어난, 으뜸인", "icon": "🥇", "grammar": "형용사 최상급", "formNote": "manoseṭṭhā = 마음이 으뜸인"},
   {"type": "teach", "word": "uttama", "pronKo": "웃따마", "meaning": "최상의, 최상인", "icon": "🏆", "grammar": "형용사 최상급", "baseForm": "ud (위) + tama", "formNote": "maṅgalamuttamaṃ = maṅgalaṃ + uttamaṃ (최상의 축복)"},
   {"type": "verse", "pali": "Ekaṃ atthapadaṃ seyyo, yaṃ sutvā upasammati.", "pronKo": "에-깡 앗타빠당 세이요-, 양 수뜨와- 우빠삼마띠.", "translation": "들으면 고요해지는 이로운 한 구절이 (뜻 없는 천 마디보다) 더 낫다.", "highlight": ["seyyo"], "note": "법구경 100게의 뒷부분\nseyyo = 더 나은 (비교급)"},

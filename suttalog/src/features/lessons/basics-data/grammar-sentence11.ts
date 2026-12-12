@@ -41,7 +41,7 @@ export const GRAMMAR_SENTENCE11: Record<string, GrammarLessonData> = {
     verseKo: '부모님이 원하지 않으시고 눈물 젖은 얼굴로 우시는데도, 나는 머리카락과 수염을 깎고 가사를 입고 집에서 집 없는 곳으로 출가하였다',
     explanation: [
       { title: '소유격 절대구란', content: '명사와 분사를 둘 다 소유격으로 두어\n‘~하는데도, ~하는 것을 아랑곳하지 않고’를 나타냅니다.\n빠알리 문법에서는 ‘무시함(anādara)의 소유격’이라고 불러요.\n\n처소격 절대구(evaṃ vutte ‘이렇게 말하자’)의 짝이에요.\n처소격은 때·형편을, 소유격은 ‘그런데도’를 나타내는 일이 많아요.' },
-      { title: '낱말 나누기', content: 'akāmakānaṃ = 원하지 않는 (akāmaka, 소유격 복수)\nmātāpitūnaṃ = 부모님이 (mātā + pitar, 소유격 복수)\nassumukhānaṃ = 눈물 젖은 얼굴인 (assu 눈물 + mukha 얼굴, 소유격 복수)\nrudantānaṃ = 우시는 (rodati의 현재분사, 소유격 복수)\n\n넷이 모두 -ānaṃ / -ūnaṃ으로 끝나는 소유격 복수예요.\n이 묶음이 뒤의 큰 문장(나는 출가하였다)과 따로 떨어져 있어요.' },
+      { title: '낱말 나누기', content: 'akāmakānaṃ = 원하지 않는 (akāmaka, 복수 소유격)\nmātāpitūnaṃ = 부모님이 (mātā + pitar, 복수 소유격)\nassumukhānaṃ = 눈물 젖은 얼굴인 (assu 눈물 + mukha 얼굴, 복수 소유격)\nrudantānaṃ = 우시는 (rodati의 현재분사, 복수 소유격)\n\n넷이 모두 -ānaṃ / -ūnaṃ으로 끝나는 소유격 복수예요.\n이 묶음이 뒤의 큰 문장(나는 출가하였다)과 따로 떨어져 있어요.' },
       { title: '큰 문장', content: 'kesamassuṃ ohāretvā = 머리카락과 수염을 깎고 (절대분사 -tvā)\nkāsāyāni vatthāni acchādetvā = 가사를 입고\nagārasmā anagāriyaṃ pabbajiṃ = 집에서 집 없는 곳으로 출가하였다 (pabbajati의 과거형 1인칭 단수)\n\n부처님이 출가하시던 날을 직접 말씀하시는 대목이에요.' },
     ],
     table: {
@@ -55,7 +55,7 @@ export const GRAMMAR_SENTENCE11: Record<string, GrammarLessonData> = {
     },
     check: [
       { q: 'rudantānaṃ 의 격은?', options: ['처소격', '소유격', '주격'], answer: 1,
-        explain: '-ānaṃ은 소유격 복수. rodati(울다)의 현재분사 rudant의 소유격 복수예요.' },
+        explain: '-ānaṃ은 복수 소유격. rodati(울다)의 현재분사 rudant의 소유격 복수예요.' },
       { q: '소유격 절대구가 자주 나타내는 뜻은?', options: ['~하는데도 (아랑곳하지 않고)', '~을 위하여', '~보다 더'], answer: 0,
         explain: '부모님이 우시는데도 출가했다 — ‘무시함의 소유격’이라고 불러요.' },
       { q: 'evaṃ vutte 와 다른 점은?', options: ['evaṃ vutte는 처소격 절대구다', '둘은 완전히 같은 꼴이다', 'evaṃ vutte는 소유격이다'], answer: 0,

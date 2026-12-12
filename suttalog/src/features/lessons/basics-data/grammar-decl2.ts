@@ -9,7 +9,7 @@ export const GRAMMAR_DECL2: Record<string, GrammarLessonData> = {
     verseKo: '탐욕만 한 불은 없다',
     explanation: [
       { title: '-i 어간과 -u 어간', content: 'aggi(불), muni(성자), samādhi(삼매) — 남성 -i 어간\nbhikkhu(비구), setu(다리), hetu(원인) — 남성 -u 어간\n두 어간은 모음만 다르고 어미가 거의 같습니다.' },
-      { title: '알아 두면 좋은 꼴', content: '여격·소유격 단수: -no (aggino, bhikkhuno)\n주격 복수: 긴 모음 (aggī, bhikkhū) 또는 -ayo / -avo (aggayo, bhikkhavo)\n호격 복수 bhikkhave — 경전에서 "비구들이여!"로 늘 나오는 꼴' },
+      { title: '알아 두면 좋은 꼴', content: '단수 여격·소유격: -no (aggino, bhikkhuno)\n복수 주격: 긴 모음 (aggī, bhikkhū) 또는 -ayo / -avo (aggayo, bhikkhavo)\n복수 호격 bhikkhave — 경전에서 "비구들이여!"로 늘 나오는 꼴' },
     ],
     table: {
       headers: ['격', 'aggi 단수', 'aggi 복수', 'bhikkhu 단수', 'bhikkhu 복수'],
@@ -26,10 +26,10 @@ export const GRAMMAR_DECL2: Record<string, GrammarLessonData> = {
       paliCols: [1, 2, 3, 4],
     },
     check: [
-      { q: 'bhikkhū āmantesi 에서 bhikkhū 는?', options: ['주격 단수', '여격 단수', '목적격 복수'], answer: 2,
-        explain: '세존께서 ‘비구들을’ 부르셨다 — 목적격 복수(주격 복수와 모양이 같음).' },
-      { q: 'bhikkhuno 가 될 수 있는 격은?', options: ['여격·소유격 단수', '주격 복수', '처소격 단수'], answer: 0,
-        explain: '-no는 -i·-u 어간의 여격·소유격 단수 어미입니다.' },
+      { q: 'bhikkhū āmantesi 에서 bhikkhū 는?', options: ['단수 주격', '단수 여격', '복수 목적격'], answer: 2,
+        explain: '세존께서 ‘비구들을’ 부르셨다 — 복수 목적격(주격 복수와 모양이 같음).' },
+      { q: 'bhikkhuno 가 될 수 있는 격은?', options: ['단수 여격·소유격', '복수 주격', '단수 처소격'], answer: 0,
+        explain: '-no는 -i·-u 어간의 단수 여격·소유격 어미입니다.' },
       { q: '‘비구들이여!’로 경전에 늘 나오는 꼴은?', options: ['bhikkhuṃ', 'bhikkhave', 'bhikkhūsu'], answer: 1,
         explain: 'bhikkhave는 호격 복수입니다.' },
     ],
@@ -63,7 +63,7 @@ export const GRAMMAR_DECL2: Record<string, GrammarLessonData> = {
       { q: 'jātiyā 가 될 수 없는 격은?', options: ['도구격', '소유격', '목적격'], answer: 2,
         explain: '목적격 단수는 jātiṃ. jātiyā는 도구격·여격·탈격·소유격·처소격.' },
       { q: 'sati(마음챙김)의 처소격 복수는?', options: ['satiyā', 'satīsu', 'satiṃ'], answer: 1,
-        explain: '여성 -i 어간 처소격 복수 -īsu.' },
+        explain: '여성 -i 어간 복수 처소격 -īsu.' },
     ],
   },
 }

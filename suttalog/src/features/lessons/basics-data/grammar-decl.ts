@@ -27,12 +27,12 @@ export const GRAMMAR_DECL: Record<string, GrammarLessonData> = {
       paliCols: [3, 4],
     },
     check: [
-      { q: 'cittāni 가 될 수 있는 격은?', options: ['주격 단수', '주격·목적격 복수', '소유격 복수'], answer: 1,
-        explain: '중성 -a 어간의 주격·목적격 복수 어미는 -āni입니다.' },
+      { q: 'cittāni 가 될 수 있는 격은?', options: ['단수 주격', '복수 주격·목적격', '복수 소유격'], answer: 1,
+        explain: '중성 -a 어간의 복수 주격·목적격 어미는 -āni입니다.' },
       { q: '중성 -a 어간에서 주격과 모양이 같은 격은?', options: ['도구격', '처소격', '목적격'], answer: 2,
         explain: '중성명사는 주격과 목적격이 같은 모양(cittaṃ / cittāni)이에요.' },
       { q: 'Cittassa damatho sādhu(Dhp 35)에서 cittassa의 뜻은?', options: ['마음의', '마음을', '마음에서'], answer: 0,
-        explain: '-assa는 소유격 단수 — ‘마음의 길들임(damatho)이 좋다’.' },
+        explain: '-assa는 단수 소유격 — ‘마음의 길들임(damatho)이 좋다’.' },
     ],
   },
   'declension-fem-aa': {
@@ -43,7 +43,7 @@ export const GRAMMAR_DECL: Record<string, GrammarLessonData> = {
     explanation: [
       { title: '여성 -ā 어간이란?', content: 'vedanā(느낌), saññā(인식), paññā(통찰지), mettā(자애)처럼 -ā로 끝나는 여성명사입니다.' },
       { title: '-āya 하나가 다섯 격', content: '단수에서 도구격·여격·탈격·소유격·처소격이 모두 vedanāya로 같습니다.\n(처소격은 vedanāyaṃ도 씀)\n뜻은 문장 속 역할로 판단합니다.' },
-      { title: '대념처경의 vedanāsu', content: 'vedanāsu = 처소격 복수 -āsu "느낌들에서"\nvedanānupassī = vedanā + anupassī "느낌을 관찰하는 이" (복합어)' },
+      { title: '대념처경의 vedanāsu', content: 'vedanāsu = 복수 처소격 -āsu "느낌들에서"\nvedanānupassī = vedanā + anupassī "느낌을 관찰하는 이" (복합어)' },
     ],
     table: {
       headers: ['격', '명칭', '기능', '단수', '복수'],
@@ -61,11 +61,11 @@ export const GRAMMAR_DECL: Record<string, GrammarLessonData> = {
     },
     check: [
       { q: 'vedanāsu 의 뜻은?', options: ['느낌을', '느낌들에서', '느낌의'], answer: 1,
-        explain: '-āsu는 여성 -ā 어간의 처소격 복수 어미입니다.' },
+        explain: '-āsu는 여성 -ā 어간의 복수 처소격 어미입니다.' },
       { q: 'paññā(통찰지)의 목적격 단수는?', options: ['paññāya', 'paññāsu', 'paññaṃ'], answer: 2,
         explain: '여성 -ā 어간 목적격 단수는 -aṃ: vedanaṃ, paññaṃ.' },
       { q: 'vedanāya 가 될 수 없는 격은?', options: ['주격', '도구격', '소유격'], answer: 0,
-        explain: 'vedanāya는 도구격·여격·탈격·소유격·처소격 단수. 주격은 vedanā예요.' },
+        explain: 'vedanāya는 단수 도구격·여격·탈격·소유격·처소격. 주격은 vedanā예요.' },
     ],
   },
   pronouns: {
@@ -95,7 +95,7 @@ export const GRAMMAR_DECL: Record<string, GrammarLessonData> = {
         explain: '‘이와 같이 나에 의해 들렸다’ — 우리말로는 ‘나는 들었다’로 옮깁니다.' },
       { q: 'mama 의 뜻은?', options: ['너의', '우리를', '나의, 나에게'], answer: 2,
         explain: 'mama는 ahaṃ의 여격·소유격 단수입니다.' },
-      { q: '‘너희가’(주격 복수)는?', options: ['tumhe', 'tvaṃ', 'mayaṃ'], answer: 0,
+      { q: '‘너희가’(복수 주격)는?', options: ['tumhe', 'tvaṃ', 'mayaṃ'], answer: 0,
         explain: 'tvaṃ = 너(단수), mayaṃ = 우리, tumhe = 너희.' },
     ],
   },

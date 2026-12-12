@@ -37,7 +37,7 @@ export const LESSON_12: StepWithoutId[] = [
   { type: 'teach-grammar', icon: '🔨', title: 'karoti (하다) 전체 활용 복습', example: '         단수        복수\n3인칭: karoti       karonti\n2인칭: karosi       karotha\n1인칭: karomi       karoma\n\n명령형: karohi (하라!) / karotha (하라!)', exampleKo: 'karoti는 -o어간 특수 동사', explanation: 'karoti는 어간이 karo-로\n일반 -ati/-eti와 다른 패턴입니다.\n\n자주 쓰이는 표현:\n• kammaṃ karoti = 업을 짓다\n• puññaṃ karoti = 공덕을 짓다\n• pāpaṃ karoti = 악을 짓다\n• vandanaṃ karoti = 예배하다\n\n절대분사: katvā (하고서; 드물게 karitvā)\n부정사: kātuṃ (하기 위해)' },
 
   // === 예문 ===
-  { type: 'verse', pali: 'Upāsakā pupphehi Buddhaṃ pūjenti.', pronKo: '우빠-사까- 뿝페-히 붓당 뿌-젠띠', translation: '우바새들은 꽃들로 부처님을 공양한다.', highlight: ['pūjenti', 'pupphehi', 'Buddhaṃ'], note: 'pūjenti = pūjeti의 3인칭 복수\npupphehi = 꽃들로 (도구격 복수)' },
+  { type: 'verse', pali: 'Upāsakā pupphehi Buddhaṃ pūjenti.', pronKo: '우빠-사까- 뿝페-히 붓당 뿌-젠띠', translation: '우바새들은 꽃들로 부처님을 공양한다.', highlight: ['pūjenti', 'pupphehi', 'Buddhaṃ'], note: 'pūjenti = pūjeti의 3인칭 복수\npupphehi = 꽃들로 (복수 도구격)' },
   { type: 'verse', pali: 'Ahaṃ dhammaṃ jānāmi.\nTvaṃ dhammaṃ jānāsi.', pronKo: '아항 담망 자-나-미\n뜨왕 담망 자-나-시', translation: '나는 법을 안다.\n너는 법을 안다.', highlight: ['jānāmi', 'jānāsi'], note: 'jānāmi = jānāti의 1인칭 단수\njānāsi = jānāti의 2인칭 단수' },
   { type: 'verse', pali: 'Manusso kusalañ ca pāpañ ca jānāti.', pronKo: '마눗소- 꾸살란 짜 빠-빤 짜 자-나-띠', translation: '사람은 선과 악을 안다.', highlight: ['kusalañ', 'pāpañ', 'jānāti'], note: 'ca...ca = ~과 ~\nkusalañ = kusalaṃ의 연음\npāpañ = pāpaṃ의 연음 (ṃ + ca → ñ ca)' },
 

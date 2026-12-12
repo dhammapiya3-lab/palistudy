@@ -9,7 +9,7 @@ export const GRAMMAR_SENTENCE2: Record<string, GrammarLessonData> = {
     verseKo: '왁깔리여, 법을 보는 자는 나를 보고, 나를 보는 자는 법을 본다.',
     explanation: [
       { title: 'yo … so 짝', content: '빠알리어는 ‘~하는 사람’을 yo(관계대명사)로 시작하고, 뒤에서 so(그는)로 다시 받습니다.\nYo dhammaṃ passati (법을 보는 자는) + so maṃ passati (그는 나를 본다)\n한국어로는 so를 따로 옮기지 않고 ‘법을 보는 자는 나를 본다’로 읽으면 자연스러워요.' },
-      { title: '문장 나누어 보기', content: 'Yo (~하는 자는, 관계대명사 남성 주격 단수)\nkho (참으로, 강조 불변화사)\nvakkali (왁깔리여, 호격)\ndhammaṃ (법을, 목적격) passati (본다)\nso (그는, 주격) maṃ (나를, 목적격) passati (본다)' },
+      { title: '문장 나누어 보기', content: 'Yo (~하는 자는, 관계대명사 남성 단수 주격)\nkho (참으로, 강조 불변화사)\nvakkali (왁깔리여, 호격)\ndhammaṃ (법을, 목적격) passati (본다)\nso (그는, 주격) maṃ (나를, 목적격) passati (본다)' },
       { title: '성과 격에 따라 바뀜', content: 'ya-(관계)와 ta-(그것)는 모양이 나란히 바뀝니다.\n남성 yo … so / 여성 yā … sā / 중성 yaṃ … taṃ\n초전법륜경: yaṃ kiñci samudayadhammaṃ, sabbaṃ taṃ nirodhadhammaṃ\n(일어나는 성질을 가진 것은 무엇이든, 그 모두는 소멸하는 성질을 가진 것이다)' },
     ],
     table: {
@@ -30,7 +30,7 @@ export const GRAMMAR_SENTENCE2: Record<string, GrammarLessonData> = {
       { q: 'yo 와 짝을 이루어 다시 받는 말은?', options: ['ca', 'so', 'kho'], answer: 1,
         explain: 'yo … so. 중성이면 yaṃ … taṃ이 짝이에요.' },
       { q: 'tasmā 는 ta-의 어떤 격?', options: ['처소격', '탈격 (그러므로)', '도구격'], answer: 1,
-        explain: '탈격 단수 tasmā는 ‘그것 때문에 → 그러므로’로 경전에 자주 나와요.' },
+        explain: '단수 탈격 tasmā는 ‘그것 때문에 → 그러므로’로 경전에 자주 나와요.' },
     ],
   },
   question: {

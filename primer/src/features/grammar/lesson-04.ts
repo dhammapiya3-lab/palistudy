@@ -10,26 +10,26 @@ export const LESSON_04: StepWithoutId[] = [
   { type: 'intro', title: '4과: 남성명사 탈격 (Ablative)', subtitle: 'Pañcamī vibhatti (Ablative)', description: '탈격은 분리·출발·원인을 나타냅니다.\n~로부터, ~에게서, ~때문에\n\n경전: "pāṇātipātā veramaṇī"\n(살생으로부터 멀어짐)', icon: '🔙' },
 
   // === 경전 구절 ===
-  { type: 'verse', pali: V_MAJJHIMA, pronKo: '빠-나-띠빠-따- 웨-라마니- 식카-빠당 사마-디야-미\n아딘나-다-나- 웨-라마니- 식카-빠당 사마-디야-미\n까-메-수밋차-짜-라- 웨-라마니- 식카-빠당 사마-디야-미', translation: V_MAJJHIMA_K, highlight: ['pāṇātipātā', 'adinnādānā', 'kāmesumicchācārā', 'veramaṇī'], note: 'pāṇātipātā = 살생(pāṇa+atipāta)으로부터(탈격)\nadinnādānā = 도둑질(adinna+ādāna)로부터(탈격)\nkāmesumicchācārā = kāmesu(욕망들에 대해, 처소격 복수) + micchācārā(삿된 행위로부터, 탈격)\n  ※ 앞부분의 처소격 어미가 그대로 남은 복합어(aluttasamāsa)\nveramaṇī = 멀어짐, 삼감\n※ 오계(Pañca Sīla) 중 처음 세 가지' },
+  { type: 'verse', pali: V_MAJJHIMA, pronKo: '빠-나-띠빠-따- 웨-라마니- 식카-빠당 사마-디야-미\n아딘나-다-나- 웨-라마니- 식카-빠당 사마-디야-미\n까-메-수밋차-짜-라- 웨-라마니- 식카-빠당 사마-디야-미', translation: V_MAJJHIMA_K, highlight: ['pāṇātipātā', 'adinnādānā', 'kāmesumicchācārā', 'veramaṇī'], note: 'pāṇātipātā = 살생(pāṇa+atipāta)으로부터(탈격)\nadinnādānā = 도둑질(adinna+ādāna)로부터(탈격)\nkāmesumicchācārā = kāmesu(욕망들에 대해, 복수 처소격) + micchācārā(삿된 행위로부터, 탈격)\n  ※ 앞부분의 처소격 어미가 그대로 남은 복합어(aluttasamāsa)\nveramaṇī = 멀어짐, 삼감\n※ 오계(Pañca Sīla) 중 처음 세 가지' },
 
   // === 탈격 문법 ===
-  { type: 'teach-grammar', icon: '↩️', title: '탈격 (Ablative) — ~로부터/때문에/에게서', example: 'nara + mhā = naramhā (사람으로부터)\nnara + ehi = narehi (사람들로부터)', exampleKo: '단수: -ā / -mhā / -smā\n복수: -ehi / -ebhi', explanation: '탈격의 주요 의미:\n• 분리/출발: gāmamhā nikkhamati (마을로부터 떠나다)\n• 원인/이유: bhayā palāyati (두려움 때문에 도망치다)\n• 출처: naramhā yācati (사람에게서 구하다)\n\n-a 남성명사:\n• 단수: -ā (narā), -mhā (naramhā), -smā (narasmā)\n• 복수: -ehi/-ebhi (narehi)\n※ 도구격 복수와 탈격 복수 형태 동일!' },
+  { type: 'teach-grammar', icon: '↩️', title: '탈격 (Ablative) — ~로부터/때문에/에게서', example: 'nara + mhā = naramhā (사람으로부터)\nnara + ehi = narehi (사람들로부터)', exampleKo: '단수: -ā / -mhā / -smā\n복수: -ehi / -ebhi', explanation: '탈격의 주요 의미:\n• 분리/출발: gāmamhā nikkhamati (마을로부터 떠나다)\n• 원인/이유: bhayā palāyati (두려움 때문에 도망치다)\n• 출처: naramhā yācati (사람에게서 구하다)\n\n-a 남성명사:\n• 단수: -ā (narā), -mhā (naramhā), -smā (narasmā)\n• 복수: -ehi/-ebhi (narehi)\n※ 도구격 복수와 복수 탈격 형태 동일!' },
 
   // === 명사 14개 (교재 전체) ===
-  { type: 'teach', word: 'dhīvara', pronKo: '디-와라', meaning: '어부', icon: '🎣', grammar: '남성명사', baseForm: 'dhīvara', formNote: '탈격 단수: dhīvaramhā / dhīvarasmā\n탈격 복수: dhīvarehi' },
-  { type: 'teach', word: 'maccha', pronKo: '맛차', meaning: '물고기', icon: '🐟', grammar: '남성명사', baseForm: 'maccha', formNote: '탈격 단수: macchamhā\n탈격 복수: macchehi' },
-  { type: 'teach', word: 'piṭaka', pronKo: '삐따까', meaning: '바구니, 장(藏)', icon: '🧺', grammar: '남성명사', baseForm: 'piṭaka', formNote: '탈격 단수: piṭakamhā\n탈격 복수: piṭakehi', buddhism: '삼장(Tipiṭaka)의 piṭaka — 경장·율장·논장' },
-  { type: 'teach', word: 'amacca', pronKo: '아맛짜', meaning: '신하, 장관', icon: '🏛️', grammar: '남성명사', baseForm: 'amacca', formNote: '탈격 단수: amaccamhā\n탈격 복수: amaccehi' },
-  { type: 'teach', word: 'upāsaka', pronKo: '우빠-사까', meaning: '우바새 (재가남신도)', icon: '🙏', grammar: '남성명사', baseForm: 'upāsaka', formNote: '탈격 단수: upāsakamhā\n탈격 복수: upāsakehi', buddhism: '삼보에 귀의한 재가 남성 신도' },
-  { type: 'teach', word: 'pāsāda', pronKo: '빠-사-다', meaning: '궁전, 누각', icon: '🏰', grammar: '남성명사', baseForm: 'pāsāda', formNote: '탈격 단수: pāsādamhā\n탈격 복수: pāsādehi' },
-  { type: 'teach', word: 'dāraka', pronKo: '다-라까', meaning: '아이', icon: '👦', grammar: '남성명사', baseForm: 'dāraka', formNote: '탈격 단수: dārakamhā\n탈격 복수: dārakehi' },
-  { type: 'teach', word: 'sāṭaka', pronKo: '사-따까', meaning: '옷', icon: '👕', grammar: '남성명사', baseForm: 'sāṭaka', formNote: '탈격 단수: sāṭakamhā\n탈격 복수: sāṭakehi' },
-  { type: 'teach', word: 'rajaka', pronKo: '라자까', meaning: '세탁부', icon: '🧺', grammar: '남성명사', baseForm: 'rajaka', formNote: '탈격 단수: rajakamhā\n탈격 복수: rajakehi' },
-  { type: 'teach', word: 'sappa', pronKo: '삽빠', meaning: '뱀', icon: '🐍', grammar: '남성명사', baseForm: 'sappa', formNote: '탈격 단수: sappamhā\n탈격 복수: sappehi' },
-  { type: 'teach', word: 'pañha', pronKo: '빤하', meaning: '질문', icon: '❓', grammar: '남성명사', baseForm: 'pañha', formNote: '탈격 단수: pañhamhā\n탈격 복수: pañhehi' },
-  { type: 'teach', word: 'suka', pronKo: '수까', meaning: '앵무새 (= suva)', icon: '🦜', grammar: '남성명사', baseForm: 'suka / suva', formNote: '탈격 단수: sukamhā\n탈격 복수: sukehi' },
-  { type: 'teach', word: 'sopāna', pronKo: '소-빠-나', meaning: '층계, 계단', icon: '🪜', grammar: '남성명사', baseForm: 'sopāna', formNote: '탈격 단수: sopānamhā\n탈격 복수: sopānehi' },
-  { type: 'teach', word: 'sūkara', pronKo: '수-까라', meaning: '돼지 (= varāha)', icon: '🐖', grammar: '남성명사', baseForm: 'sūkara / varāha', formNote: '탈격 단수: sūkaramhā\n탈격 복수: sūkarehi' },
+  { type: 'teach', word: 'dhīvara', pronKo: '디-와라', meaning: '어부', icon: '🎣', grammar: '남성명사', baseForm: 'dhīvara', formNote: '단수 탈격: dhīvaramhā / dhīvarasmā\n복수 탈격: dhīvarehi' },
+  { type: 'teach', word: 'maccha', pronKo: '맛차', meaning: '물고기', icon: '🐟', grammar: '남성명사', baseForm: 'maccha', formNote: '단수 탈격: macchamhā\n복수 탈격: macchehi' },
+  { type: 'teach', word: 'piṭaka', pronKo: '삐따까', meaning: '바구니, 장(藏)', icon: '🧺', grammar: '남성명사', baseForm: 'piṭaka', formNote: '단수 탈격: piṭakamhā\n복수 탈격: piṭakehi', buddhism: '삼장(Tipiṭaka)의 piṭaka — 경장·율장·논장' },
+  { type: 'teach', word: 'amacca', pronKo: '아맛짜', meaning: '신하, 장관', icon: '🏛️', grammar: '남성명사', baseForm: 'amacca', formNote: '단수 탈격: amaccamhā\n복수 탈격: amaccehi' },
+  { type: 'teach', word: 'upāsaka', pronKo: '우빠-사까', meaning: '우바새 (재가남신도)', icon: '🙏', grammar: '남성명사', baseForm: 'upāsaka', formNote: '단수 탈격: upāsakamhā\n복수 탈격: upāsakehi', buddhism: '삼보에 귀의한 재가 남성 신도' },
+  { type: 'teach', word: 'pāsāda', pronKo: '빠-사-다', meaning: '궁전, 누각', icon: '🏰', grammar: '남성명사', baseForm: 'pāsāda', formNote: '단수 탈격: pāsādamhā\n복수 탈격: pāsādehi' },
+  { type: 'teach', word: 'dāraka', pronKo: '다-라까', meaning: '아이', icon: '👦', grammar: '남성명사', baseForm: 'dāraka', formNote: '단수 탈격: dārakamhā\n복수 탈격: dārakehi' },
+  { type: 'teach', word: 'sāṭaka', pronKo: '사-따까', meaning: '옷', icon: '👕', grammar: '남성명사', baseForm: 'sāṭaka', formNote: '단수 탈격: sāṭakamhā\n복수 탈격: sāṭakehi' },
+  { type: 'teach', word: 'rajaka', pronKo: '라자까', meaning: '세탁부', icon: '🧺', grammar: '남성명사', baseForm: 'rajaka', formNote: '단수 탈격: rajakamhā\n복수 탈격: rajakehi' },
+  { type: 'teach', word: 'sappa', pronKo: '삽빠', meaning: '뱀', icon: '🐍', grammar: '남성명사', baseForm: 'sappa', formNote: '단수 탈격: sappamhā\n복수 탈격: sappehi' },
+  { type: 'teach', word: 'pañha', pronKo: '빤하', meaning: '질문', icon: '❓', grammar: '남성명사', baseForm: 'pañha', formNote: '단수 탈격: pañhamhā\n복수 탈격: pañhehi' },
+  { type: 'teach', word: 'suka', pronKo: '수까', meaning: '앵무새 (= suva)', icon: '🦜', grammar: '남성명사', baseForm: 'suka / suva', formNote: '단수 탈격: sukamhā\n복수 탈격: sukehi' },
+  { type: 'teach', word: 'sopāna', pronKo: '소-빠-나', meaning: '층계, 계단', icon: '🪜', grammar: '남성명사', baseForm: 'sopāna', formNote: '단수 탈격: sopānamhā\n복수 탈격: sopānehi' },
+  { type: 'teach', word: 'sūkara', pronKo: '수-까라', meaning: '돼지 (= varāha)', icon: '🐖', grammar: '남성명사', baseForm: 'sūkara / varāha', formNote: '단수 탈격: sūkaramhā\n복수 탈격: sūkarehi' },
 
   // === 동사 10개 (교재 전체) ===
   { type: 'teach', word: 'patati', pronKo: '빠따띠', meaning: '떨어지다', icon: '⬇️', grammar: '동사 · 현재 3인칭 단수', baseForm: 'patati', formNote: '복수: patanti\n예: rukkhasmā patati (나무에서 떨어지다)' },
@@ -53,7 +53,7 @@ export const LESSON_04: StepWithoutId[] = [
   { type: 'quiz', question: '2. Dārako mātulasmā odanaṃ yācati.', options: ['아이는 삼촌에게 밥을 준다', '아이는 삼촌에게서 밥을 구한다', '아이들은 삼촌에게서 밥을 구한다', '아이는 삼촌과 함께 밥을 먹는다'], answer: 1, hint: 'mātulasmā=삼촌에게서(탈격), yācati=구하다' },
   { type: 'quiz', question: '3. Kumāro sopānamhā patati.', options: ['소년은 나무에서 떨어진다', '소년은 계단에서 떨어진다', '소년들은 계단에서 떨어진다', '소년은 계단으로 올라간다'], answer: 1, hint: 'sopānamhā=계단으로부터(탈격), patati=떨어지다' },
   { type: 'quiz', question: '4. Mātulā sāṭake dhovanti.', options: ['삼촌은 옷을 씻는다', '삼촌들은 옷들을 씻는다', '삼촌들은 옷으로부터 떠난다', '세탁부들은 옷들을 씻는다'], answer: 1, hint: 'Mātulā=삼촌들은(복수), sāṭake=옷들을, dhovanti=씻다' },
-  { type: 'quiz', question: '5. Dhīvarā piṭakehi macche āharanti.', options: ['어부들은 바구니들로 물고기들을 가져온다', '어부는 바구니로 물고기를 가져온다', '어부는 바구니들에서 물고기들을 가져온다', '어부는 바구니들로부터 물고기들을 가져온다'], answer: 0, hint: 'piṭakehi=바구니들로(도구격/탈격 복수), macche=물고기들을' },
+  { type: 'quiz', question: '5. Dhīvarā piṭakehi macche āharanti.', options: ['어부들은 바구니들로 물고기들을 가져온다', '어부는 바구니로 물고기를 가져온다', '어부는 바구니들에서 물고기들을 가져온다', '어부는 바구니들로부터 물고기들을 가져온다'], answer: 0, hint: 'piṭakehi=바구니들로(복수 도구격/탈격), macche=물고기들을' },
   { type: 'quiz', question: '6. Upāsakā samaṇehi saddhiṃ vihārasmā nikkhamanti.', options: ['우바새들은 사문들과 함께 정사로 간다', '우바새들은 사문들과 함께 정사로부터 떠난다', '우바새는 사문과 함께 정사로부터 떠난다', '우바새들은 사문들에게서 정사로 간다'], answer: 1, hint: 'vihārasmā=정사로부터(탈격), nikkhamanti=떠나다' },
   { type: 'quiz', question: '7. Brāhmaṇo kakacena rukkhaṃ chindati.', options: ['바라문은 톱으로 나무를 자른다', '바라문은 칼로 나무를 자른다', '바라문들은 톱으로 나무를 자른다', '농부는 톱으로 나무를 자른다'], answer: 0, hint: 'kakacena=톱으로(도구격), rukkhaṃ=나무를' },
   { type: 'quiz', question: '8. Kumārā mittehi saha bhūpālaṃ passanti.', options: ['소년들은 친구들과 함께 왕을 본다', '소년은 친구와 함께 왕을 본다', '소년들은 친구들에게서 왕을 본다', '소년들은 친구들과 함께 현자를 본다'], answer: 0, hint: 'mittehi saha=친구들과 함께(도구격), bhūpālaṃ=왕을' },

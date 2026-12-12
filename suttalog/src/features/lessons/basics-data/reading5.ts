@@ -13,8 +13,8 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
           { word: 'Taṃ', meaning: '그것을 (지시대명사 중성 목적격 — 묻는 말 앞에 붙는 관용 표현)' },
           { word: 'kiṃ', meaning: '어떻게 (의문대명사 중성)' },
           { word: 'maññatha', meaning: '(너희는) 생각하는가 (maññati, 2인칭 복수 현재)' },
-          { word: 'bhikkhave', meaning: '비구들이여 (bhikkhu, 호격 복수)' },
-          { word: 'rūpaṃ', meaning: '물질은 (rūpa, 중성 주격 단수)' },
+          { word: 'bhikkhave', meaning: '비구들이여 (bhikkhu, 복수 호격)' },
+          { word: 'rūpaṃ', meaning: '물질은 (rūpa, 중성 단수 주격)' },
           { word: 'niccaṃ vā aniccaṃ vā', meaning: '항상한가, 무상한가 (… vā … vā: 둘 중 하나를 묻는 말)' },
           { word: 'ti', meaning: '~라고 (iti, 인용 표시)' },
         ],
@@ -23,7 +23,7 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
       {
         pali: '‘Aniccaṃ, bhante’.',
         wordByWord: [
-          { word: 'Aniccaṃ', meaning: '무상합니다 (a- + nicca, 중성 주격 단수 — 물음의 낱말을 그대로 되풀이해 대답)' },
+          { word: 'Aniccaṃ', meaning: '무상합니다 (a- + nicca, 중성 단수 주격 — 물음의 낱말을 그대로 되풀이해 대답)' },
           { word: 'bhante', meaning: '세존이시여, 존자시여 (높여 부르는 호격)' },
         ],
         translation: '“무상합니다, 세존이시여.”',
@@ -42,7 +42,7 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
       {
         pali: '‘Dukkhaṃ, bhante’.',
         wordByWord: [
-          { word: 'Dukkhaṃ', meaning: '괴로운 것입니다 (중성 주격 단수)' },
+          { word: 'Dukkhaṃ', meaning: '괴로운 것입니다 (중성 단수 주격)' },
           { word: 'bhante', meaning: '세존이시여 (호격)' },
         ],
         translation: '“괴로운 것입니다, 세존이시여.”',
@@ -66,7 +66,7 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
           { word: 'esohamasmi', meaning: '이것이 나다 (eso + ahaṃ + asmi 연성)' },
           { word: 'eso', meaning: '이것은 (남성 주격)' },
           { word: 'me', meaning: '나의 (ahaṃ의 소유격, 짧은 꼴)' },
-          { word: 'attā', meaning: '자아 (원형 atta — attan(-an 어간)의 주격 단수)' },
+          { word: 'attā', meaning: '자아 (원형 atta — attan(-an 어간)의 단수 주격)' },
         ],
         translation: '‘이것은 내 것이다, 이것이 나다, 이것이 나의 자아다’라고.”',
       },
@@ -82,7 +82,7 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
       {
         pali: 'sabbaṃ rūpaṃ – ‘netaṃ mama, nesohamasmi, na meso attā’ti',
         wordByWord: [
-          { word: 'sabbaṃ rūpaṃ', meaning: '모든 물질을 (중성 목적격 단수)' },
+          { word: 'sabbaṃ rūpaṃ', meaning: '모든 물질을 (중성 단수 목적격)' },
           { word: 'netaṃ', meaning: '이것은 ~아니다 (na + etaṃ)' },
           { word: 'nesohamasmi', meaning: '이것은 내가 아니다 (na + eso + ahaṃ + asmi)' },
           { word: 'na meso attā', meaning: '이것은 나의 자아가 아니다 (me + eso)' },
@@ -94,7 +94,7 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'evametaṃ', meaning: '이와 같이 이것은 (evaṃ + etaṃ 연성)' },
           { word: 'yathābhūtaṃ', meaning: '있는 그대로 (중성 목적격 — 부사로 쓰임)' },
-          { word: 'sammappaññāya', meaning: '바른 지혜로 (여성 도구격 단수)' },
+          { word: 'sammappaññāya', meaning: '바른 지혜로 (여성 단수 도구격)' },
           { word: 'daṭṭhabbaṃ', meaning: '보아야 한다 (미래수동분사(의무분사), 중성 주격)' },
         ],
         translation: '이와 같이 있는 그대로 바른 지혜로 보아야 한다.',
@@ -111,7 +111,7 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
           { word: 'Idha', meaning: '여기서, 이 가르침에서 (부사)' },
           { word: 'tvaṃ', meaning: '그대는 (2인칭 대명사 주격)' },
           { word: 'mahānāma', meaning: '마하나마여 (호격)' },
-          { word: 'tathāgataṃ', meaning: '여래를 (tathāgata, 남성 목적격 단수)' },
+          { word: 'tathāgataṃ', meaning: '여래를 (tathāgata, 남성 단수 목적격)' },
           { word: 'anussareyyāsi', meaning: '거듭 새겨야 한다 (anussarati, 원망형 2인칭 단수 -eyyāsi)' },
         ],
         translation: '마하나마여, 여기서 그대는 여래를 거듭 새겨야 한다.',
@@ -121,8 +121,8 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'itipi', meaning: '이러하므로 또한 (iti + pi)' },
           { word: 'so', meaning: '그분 (지시대명사 남성 주격)' },
-          { word: 'bhagavā', meaning: '세존께서는 (-ant 어간, 주격 단수)' },
-          { word: 'arahaṃ', meaning: '아라한이시고 (주격 단수)' },
+          { word: 'bhagavā', meaning: '세존께서는 (-ant 어간, 단수 주격)' },
+          { word: 'arahaṃ', meaning: '아라한이시고 (단수 주격)' },
           { word: 'sammāsambuddho', meaning: '완전하게 스스로 깨달으신 분이시고 (복합어, 남성 주격)' },
         ],
         translation: '‘이러하므로 그 세존께서는 아라한이시고, 완전하게 스스로 깨달으신 분이시고,',
@@ -141,15 +141,15 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'anuttaro', meaning: '위가 없는 (an + uttara, 형용사 남성 주격)' },
           { word: 'purisadammasārathi', meaning: '길들여야 할 사람을 길들이는 분 (purisa + damma + sārathi)' },
-          { word: 'satthā', meaning: '스승 (-ar 어간 satthar, 주격 단수)' },
-          { word: 'devamanussānaṃ', meaning: '신과 인간들의 (deva + manussa, 소유격 복수)' },
+          { word: 'satthā', meaning: '스승 (-ar 어간 satthar, 단수 주격)' },
+          { word: 'devamanussānaṃ', meaning: '신과 인간들의 (deva + manussa, 복수 소유격)' },
         ],
         translation: '위없는 분, 길들여야 할 사람을 길들이는 분이시고, 신과 인간들의 스승이시고,',
       },
       {
         pali: 'buddho bhagavā’ti.',
         wordByWord: [
-          { word: 'buddho', meaning: '깨달은 분이시고 (남성 주격 단수)' },
+          { word: 'buddho', meaning: '깨달은 분이시고 (남성 단수 주격)' },
           { word: 'bhagavā', meaning: '세존이시다' },
           { word: 'ti', meaning: '~라고 (iti, 인용 끝)' },
         ],
@@ -168,10 +168,10 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
         pali: 'nevassa tasmiṃ samaye rāgapariyuṭṭhitaṃ cittaṃ hoti,',
         wordByWord: [
           { word: 'nevassa', meaning: '그에게는 결코 ~않다 (na + eva + assa)' },
-          { word: 'assa', meaning: '그의 (지시대명사 소유격 단수)' },
+          { word: 'assa', meaning: '그의 (지시대명사 단수 소유격)' },
           { word: 'tasmiṃ samaye', meaning: '그때에 (yasmiṃ samaye와 짝, 처소격)' },
           { word: 'rāgapariyuṭṭhitaṃ', meaning: '탐욕에 사로잡힌 (rāga + pariyuṭṭhita, 중성 주격)' },
-          { word: 'cittaṃ', meaning: '마음이 (중성 주격 단수)' },
+          { word: 'cittaṃ', meaning: '마음이 (중성 단수 주격)' },
           { word: 'hoti', meaning: '있다, ~이다' },
         ],
         translation: '그때 그의 마음은 결코 탐욕에 사로잡히지 않는다.',

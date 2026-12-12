@@ -9,15 +9,15 @@ export const LESSON_28: StepWithoutId[] = [
   { type: 'teach-grammar', icon: '🙋', title: '1인칭 대명사 격변화 (ahaṃ 나)', example: '주격: ahaṃ / mayaṃ\n목적격: maṃ, mamaṃ / amhe, no\n도구격: mayā, me / amhehi, no\n여격: mayhaṃ, mamaṃ, me / amhākaṃ, no\n탈격: mayā / amhehi, no\n소유격: mama, mayhaṃ, me / amhākaṃ, no\n처소격: mayi / amhesu\n호격: — / —', exampleKo: '단수 어간: ma-, 복수 어간: amh-\nme = 단축형 (도구·여·소유격) / no = 목·도구·여·(탈)·소유격', explanation: '1인칭 핵심 패턴:\n• 주격: ahaṃ(나) / mayaṃ(우리)\n• me = 단수 도구·여·소유격 단축형\n• no = 복수 목·도구·여·탈·소유격 단축형\n  (탈격 용법 포함 여부는 문법서마다 다름)\n• mayā = 도구격·탈격 겸용\n• 처소격: mayi(단수), amhesu(복수)' },
 
   // === 1인칭 단어 ===
-  { type: 'teach', word: 'ahaṃ', pronKo: '아항', meaning: '나', icon: '👤', grammar: '1인칭 대명사, 주격 단수', formNote: '주격: ahaṃ, 목적격: maṃ' },
-  { type: 'teach', word: 'mayaṃ', pronKo: '마양', meaning: '우리', icon: '👥', grammar: '1인칭 대명사, 주격 복수', formNote: '주격: mayaṃ, 목적격: amhe' },
+  { type: 'teach', word: 'ahaṃ', pronKo: '아항', meaning: '나', icon: '👤', grammar: '1인칭 대명사, 단수 주격', formNote: '주격: ahaṃ, 목적격: maṃ' },
+  { type: 'teach', word: 'mayaṃ', pronKo: '마양', meaning: '우리', icon: '👥', grammar: '1인칭 대명사, 복수 주격', formNote: '주격: mayaṃ, 목적격: amhe' },
 
   // === 2인칭 대명사 격변화 (tvaṃ) ===
   { type: 'teach-grammar', icon: '👉', title: '2인칭 대명사 격변화 (tvaṃ 너)', example: '주격: tvaṃ, tuvaṃ / tumhe\n목적격: taṃ, tavaṃ, tuvaṃ / tumhe, vo\n도구격: tvayā, tayā, te / tumhehi, vo\n여격: tuyhaṃ, te / tumhākaṃ, vo\n탈격: tvayā, tayā / tumhehi, vo\n소유격: tava, tuyhaṃ, te / tumhākaṃ, vo\n처소격: tvayi, tayi / tumhesu\n호격: tvaṃ, tuvaṃ / tumhe', exampleKo: '단수 어간: tva-/ta-, 복수 어간: tumh-\nte = 단축형 (도구·여·소유격) / vo = 목·도구·여·(탈)·소유격', explanation: '2인칭 핵심 패턴:\n• 주격: tvaṃ(너) / tumhe(너희)\n• te = 단수 도구·여·소유격 단축형\n• vo = 복수 목·도구·여·탈·소유격 단축형\n• tvayā/tayā = 도구격·탈격 겸용\n• 1인칭과 구조 동일 (me↔te, no↔vo)\n• 호격: 대명사의 호격은 문법서마다 처리가 다름\n  (여기서는 주격형 tvaṃ/tumhe를 부르는 말로 제시)' },
 
   // === 2인칭 단어 ===
-  { type: 'teach', word: 'tvaṃ', pronKo: '뜨왕', meaning: '너', icon: '👤', grammar: '2인칭 대명사, 주격 단수', formNote: '주격: tvaṃ/tuvaṃ, 목적격: taṃ/tavaṃ' },
-  { type: 'teach', word: 'tumhe', pronKo: '뚬헤-', meaning: '너희', icon: '👥', grammar: '2인칭 대명사, 주격 복수', formNote: '주격: tumhe, 목적격: tumhe' },
+  { type: 'teach', word: 'tvaṃ', pronKo: '뜨왕', meaning: '너', icon: '👤', grammar: '2인칭 대명사, 단수 주격', formNote: '주격: tvaṃ/tuvaṃ, 목적격: taṃ/tavaṃ' },
+  { type: 'teach', word: 'tumhe', pronKo: '뚬헤-', meaning: '너희', icon: '👥', grammar: '2인칭 대명사, 복수 주격', formNote: '주격: tumhe, 목적격: tumhe' },
 
   // === 1인칭 vs 2인칭 대조 ===
   { type: 'teach-grammar', icon: '🔀', title: '1인칭 / 2인칭 단축형 대조', example: '       1인칭    2인칭\n단축(단수): me       te\n단축(복수): no       vo\n주격(단수): ahaṃ     tvaṃ\n주격(복수): mayaṃ    tumhe\n처소(단수): mayi     tvayi\n처소(복수): amhesu   tumhesu', exampleKo: 'me/te = 단수 단축, no/vo = 복수 단축', explanation: '단축형 규칙:\n• me (나에 의해/나에게/나의) — 문맥으로 격 판단\n• te (너에 의해/너에게/너의) — 문맥으로 격 판단\n  (목적격 "나를/너를"은 보통 maṃ/taṃ을 씀)\n• no (우리를/우리에게/우리의)\n• vo (너희를/너희에게/너희의)\n\n단축형은 문장 첫 자리에 올 수 없음!' },
@@ -28,10 +28,10 @@ export const LESSON_28: StepWithoutId[] = [
   { type: 'quiz', question: '3. Dātāro bhikkhūnaṃ dānaṃ dentā amhe pi bhojāpesuṃ.', options: ['보시자들은 비구들에게 보시를 하면서 우리도 먹였다', '보시자들은 비구들에게 음식을 주면서 우리를 불렀다', '우리는 비구들에게 보시를 했다', '비구들은 우리에게 보시를 행했다'], answer: 0, hint: 'amhe = 우리를, pi = ~도, bhojāpesuṃ = 먹였다' },
   { type: 'quiz', question: '4. Tvaṃ mayā saha āgaccha.', options: ['너는 나와 함께 오너라', '나는 너와 함께 간다', '너는 나에게 오너라', '우리는 함께 가자'], answer: 0, hint: 'tvaṃ = 너, mayā saha = 나와 함께, āgaccha = 오라' },
   { type: 'quiz', question: '5. Tumhākaṃ puttā tumhe upaṭṭhahanti.', options: ['너희의 아들들이 너희를 시중든다', '나의 아들들이 우리를 시중든다', '너의 아들이 너를 시중든다', '너희 아들들이 나를 시중든다'], answer: 0, hint: 'tumhākaṃ = 너희의, puttā = 아들들, tumhe = 너희를' },
-  { type: 'quiz', question: '6. "나를"의 빠알리어는?', options: ['maṃ', 'mayā', 'mama', 'mayi'], answer: 0, hint: '목적격 단수 = maṃ, mamaṃ' },
+  { type: 'quiz', question: '6. "나를"의 빠알리어는?', options: ['maṃ', 'mayā', 'mama', 'mayi'], answer: 0, hint: '단수 목적격 = maṃ, mamaṃ' },
   { type: 'quiz', question: '7. "너희에게"의 빠알리어 단축형은?', options: ['vo', 'te', 'no', 'me'], answer: 0, hint: '2인칭 복수 단축형 = vo' },
   { type: 'quiz', question: '8. Mayaṃ Bhagavato sāvakā.', options: ['우리는 세존의 제자들이다', '나는 세존의 제자이다', '너희는 세존의 제자들이다', '그들은 세존의 제자들이다'], answer: 0, hint: 'mayaṃ = 우리, Bhagavato = 세존의' },
-  { type: 'quiz', question: '9. mayi의 격은?', options: ['처소격 (나에게서, 내 안에)', '소유격 (나의)', '여격 (나에게)', '도구격 (나에 의해)'], answer: 0, hint: '처소격 단수: mayi, 복수: amhesu' },
+  { type: 'quiz', question: '9. mayi의 격은?', options: ['처소격 (나에게서, 내 안에)', '소유격 (나의)', '여격 (나에게)', '도구격 (나에 의해)'], answer: 0, hint: '단수 처소격: mayi, 복수: amhesu' },
   { type: 'quiz', question: '10. Te bhikkhū amhākaṃ ovādaṃ karonti.', options: ['그 비구들은 우리의 훈계를 따른다', '그 비구들은 너희의 훈계를 따른다', '우리 비구들은 그들에게 훈계를 한다', '나의 비구들은 그들을 훈계한다'], answer: 0, hint: 'te = 그(지시대명사 복수), amhākaṃ = 우리의(소유격), ovādaṃ karoti = 훈계를 따르다' },
 
   // === 경전 구절 ===

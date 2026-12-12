@@ -20,7 +20,7 @@ export const LESSON_19: StepWithoutId[] = [
   { type: 'teach', word: 'iddhi', pronKo: '잇디', meaning: '신통력', icon: '✨', grammar: '-i 여성명사', formNote: '주격: iddhi / iddhiyo', buddhism: 'iddhipāda = 신족(神足), 사여의족' },
 
   // === nadī 격변화표 ===
-  { type: 'teach-grammar', icon: '🏞️', title: '-ī 여성명사 격변화 (nadī)', example: '주격: nadī / nadiyo,najjo\n목적격: nadiṃ / nadiyo,najjo\n도구격: nadiyā / nadīhi\n여격: nadiyā / nadīnaṃ\n탈격: nadiyā / nadīhi\n소유격: nadiyā / nadīnaṃ\n처소격: nadiyā,nadiyaṃ / nadīsu\n호격: nadi / nadiyo', exampleKo: '단수: -iyā 형태 / 복수: -iyo,-īhi,-īnaṃ,-īsu', explanation: '-ī 여성명사는 -i형과 유사하나\n주격 단수가 -ī (장음)입니다.\n\n핵심 차이:\n• -i형: bhūmi (주격 단수 -i)\n• -ī형: nadī (주격 단수 -ī)\n• 격변화 패턴은 거의 동일' },
+  { type: 'teach-grammar', icon: '🏞️', title: '-ī 여성명사 격변화 (nadī)', example: '주격: nadī / nadiyo,najjo\n목적격: nadiṃ / nadiyo,najjo\n도구격: nadiyā / nadīhi\n여격: nadiyā / nadīnaṃ\n탈격: nadiyā / nadīhi\n소유격: nadiyā / nadīnaṃ\n처소격: nadiyā,nadiyaṃ / nadīsu\n호격: nadi / nadiyo', exampleKo: '단수: -iyā 형태 / 복수: -iyo,-īhi,-īnaṃ,-īsu', explanation: '-ī 여성명사는 -i형과 유사하나\n주격 단수가 -ī (장음)입니다.\n\n핵심 차이:\n• -i형: bhūmi (단수 주격 -i)\n• -ī형: nadī (단수 주격 -ī)\n• 격변화 패턴은 거의 동일' },
 
   // === -ī 여성명사 단어 ===
   { type: 'teach', word: 'nadī', pronKo: '나디-', meaning: '강', icon: '🏞️', grammar: '-ī 여성명사', formNote: '주격: nadī / nadiyo' },

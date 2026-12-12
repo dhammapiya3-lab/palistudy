@@ -47,6 +47,7 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 - **경전으로 배우기 해설 칸**: '문법 더 보기'·'뜻 깊이 이해하기' 칸은 `note-large` 클래스로 한글 글자 크기를 따르되 16px(예전 큰 글씨)보다 작아지지 않음(운영자 결정 2026-12).
 - **방문 통계 한 줄은 지우지 않는다** (운영자 요청, 2026-12-07): `portal/index.html`·`portal/404.html`·`primer/index.html`·`suttalog/index.html` 의 `</body>` 앞 `<script src="https://dhammadana.kr/assets/sbhit.js" defer></script>` — 법보시 도서관 통계 화면 '빠알리어 공부' 칸이 이것으로 셈. 새 HTML 쪽을 만들면 같은 줄을 넣는다. 관리자 기기 빼기는 그 기기에서 `/?dd-notrack=1` 을 한 번 연다.
 - 경전 글·낱말 카드·한글 발음을 고칠 때는 `palistudy-sutta-content` 스킬을 따른다.
+- **단순 화면(시각장애인용)도 두 앱의 기본 지침을 그대로 따른다.** 일반 화면의 카드·용어·문법 표기를 고치면 단순 화면에도 그대로 나와야 하고(같은 데이터를 읽음), 단순 화면에만 쓰는 글도 `palistudy-sutta-content` 원칙을 지킨다.
 
 ## 3. 검사
 

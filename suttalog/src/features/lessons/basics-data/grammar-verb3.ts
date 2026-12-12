@@ -39,7 +39,7 @@ export const GRAMMAR_VERB3: Record<string, GrammarLessonData> = {
     verseKo: '비구들이여, 태어나지 않고, 생겨나지 않고, 만들어지지 않고, 형성되지 않은 것이 있다.',
     explanation: [
       { title: 'atthi와 hoti', content: 'atthi — 있다, 존재한다 (√as)\nhoti — 있다, 되다, ~이다 (√bhū, bhavati의 짧은 꼴)\nnatthi = na + atthi (없다): Natthi rāgasamo aggi (탐욕만 한 불은 없다)\n동사 없이도 ‘~이다’ 문장이 됩니다: Sabbe saṅkhārā aniccā (모든 형성된 것은 무상하다)' },
-      { title: '문장 나누어 보기', content: 'Atthi (있다, 3인칭 단수 현재)\nbhikkhave (비구들이여, 호격)\najātaṃ = a(않은) + jāta(태어난) — 중성 주격 단수\nabhūtaṃ = a + bhūta(생겨난)\nakataṃ = a + kata(만들어진)\nasaṅkhataṃ = a + saṅkhata(형성된)\n→ 넷 모두 ‘~것’(중성)으로 주어 역할을 합니다.' },
+      { title: '문장 나누어 보기', content: 'Atthi (있다, 3인칭 단수 현재)\nbhikkhave (비구들이여, 호격)\najātaṃ = a(않은) + jāta(태어난) — 중성 단수 주격\nabhūtaṃ = a + bhūta(생겨난)\nakataṃ = a + kata(만들어진)\nasaṅkhataṃ = a + saṅkhata(형성된)\n→ 넷 모두 ‘~것’(중성)으로 주어 역할을 합니다.' },
       { title: '미래와 과거', content: 'hoti의 미래: bhavissati, hessati (있을 것이다)\nhoti의 과거: ahosi (있었다), ahesuṃ (그들이 있었다)\natthi의 원망형: siyā (있을지도 모른다)\n명령형: hotu, hontu (있기를) — 자애경의 sukhino hontu' },
     ],
     table: {
