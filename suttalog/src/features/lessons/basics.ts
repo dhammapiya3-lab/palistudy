@@ -43,6 +43,9 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'vocab', id: 'paticca', title: '연기의 열두 고리 (avijjā, saṅkhārā, viññāṇa …)', desc: 'SN 12.1 Avijjāpaccayā saṅkhārā' },
       { kind: 'vocab', id: 'ariya-puggala', title: '네 부류의 성자 (sotāpanna, sakadāgāmī, anāgāmī, arahā)', desc: 'AN 8.59 aṭṭha puggalā' },
       { kind: 'vocab', id: 'gati', title: '다섯 갈 곳 (niraya, tiracchānayoni, pettivisaya …)', desc: 'MN 12 Pañca kho imā gatiyo' },
+      { kind: 'vocab', id: 'vedana-three', title: '세 가지 느낌 (sukhā, dukkhā, adukkhamasukhā)', desc: 'SN 36.1 Tisso imā vedanā' },
+      { kind: 'vocab', id: 'ayatana', title: '여섯 감각 장소와 대상 (cakkhu·rūpa … mano·dhamma)', desc: 'SN 35.23 Cakkhuñceva rūpā ca' },
+      { kind: 'vocab', id: 'kamma', title: '몸·말·마음의 행위 (kāya, vācā, mano)', desc: 'AN 6.63 kāyena vācāya manasā' },
     ],
   },
   {
@@ -143,6 +146,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'reading', id: 'kalama', title: 'AN 3.65 깔라마 사람들에게', desc: 'mā anussavena · attanāva jāneyyātha' },
       { kind: 'reading', id: 'bahiya', title: 'Ud 1.10 바히야에게 주신 짧은 가르침', desc: 'diṭṭhe diṭṭhamattaṃ bhavissati' },
       { kind: 'reading', id: 'bhaddekaratta', title: 'MN 131 지복한 하룻밤 게송', desc: 'Atītaṃ nānvāgameyya' },
+      { kind: 'reading', id: 'aditta', title: 'SN 35.28 불타오름 경 첫 부분', desc: 'Sabbaṃ, bhikkhave, ādittaṃ' },
       { kind: 'reading', id: 'dhp1', title: 'Dhp 1–2 마음이 앞서간다', desc: 'Manopubbaṅgamā dhammā' },
       { kind: 'reading', id: 'dhp3', title: 'Dhp 3–4 원한을 품는 이, 품지 않는 이', desc: 'Akkocchi maṃ avadhi maṃ' },
       { kind: 'reading', id: 'dhp5', title: 'Dhp 5 원한은 원한으로 그치지 않는다', desc: 'Na hi verena verāni' },
