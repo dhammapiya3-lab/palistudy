@@ -130,7 +130,11 @@ function onKey(e: KeyboardEvent): void {
   else if (k === 'ArrowUp') pick(sel - 1, true)
   else if (k === 'Home') pick(0, true)
   else if (k === 'End') pick(n - 1, true)
-  else if (k === 'Enter' || k === ' ') activate()
+  else if (k === ' ') {
+    // Space: 소리가 있는 줄(낱말·문장)은 앱 녹음 듣기, 없는 줄은 Enter와 같음 — ↓로 뜻 듣고 Space로 소리 듣기
+    const it = cur?.lines[sel]?.item
+    if (it && onSpaceSound) onSpaceSound(it); else activate()
+  } else if (k === 'Enter') activate()
   else if (k === 'Backspace') up()
   else if (/^[1-9]$/.test(k) && cur?.numberFrom !== undefined) {
     const at = cur.numberFrom + (stack.length > 1 ? 1 : 0) + Number(k) - 1
@@ -145,6 +149,10 @@ function onKey(e: KeyboardEvent): void {
   } else return
   e.preventDefault()
 }
+
+let onSpaceSound: ((s: Sound) => void) | null = null
+/** Space로 소리 듣기 — app.ts가 녹음 재생을 넘김(listbox가 소리 코드를 직접 가져오지 않게) */
+export function setSpaceSound(fn: (s: Sound) => void): void { onSpaceSound = fn }
 
 export function initListbox(): void {
   document.getElementById('s-list')!.addEventListener('keydown', onKey)

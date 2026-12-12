@@ -20,6 +20,8 @@ function letterLine(l: string): Line {
   }
 }
 
+const HANGUL_NOTE = '한글 발음은 대강의 소리입니다. t와 ṭ, n과 ṇ처럼 한글로는 같게 적히는 소리가 있으니, 바른 소리는 앱 녹음으로 들으세요.'
+
 /** 과 전체(p) 또는 낱말 하나(w)에 나오는 글자의 소리 내는 법 */
 export function howView(p: LessonPack | null, w?: Teach): () => View {
   return () => {
@@ -28,6 +30,7 @@ export function howView(p: LessonPack | null, w?: Teach): () => View {
     const list = w ? uniqueLetters(w.word) : ORDER.filter(l => set.has(l))
     const dbl = [...new Set(src.flatMap(doubles))]
     const lines: Line[] = [
+      { label: srText(HANGUL_NOTE), html: esc(HANGUL_NOTE) },
       { label: srText(LENGTH_HOW), html: esc(LENGTH_HOW) },
       ...(dbl.length ? [{ label: `${srText(DOUBLE_HOW)} 이 ${w ? '낱말' : '과'}의 겹자음: ${dbl.map(letterName).join(', ')}`, html: `${esc(DOUBLE_HOW)} <span class="pali">${esc(dbl.join(' · '))}</span>` }] : []),
       ...list.map(letterLine),
