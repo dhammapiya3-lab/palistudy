@@ -7,3 +7,6 @@ site
 .devbrowser/
 *.pdf
 __pycache__/
+
+# 바탕 교재 PDF는 저장소에 공개 (primer/source/README.md)
+!primer/source/*.pdf
