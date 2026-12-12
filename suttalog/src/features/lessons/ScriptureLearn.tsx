@@ -514,17 +514,22 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   const speak = (text: string) => speakPali(speakableText(text) || text)
 
   // 아래 막대 높이를 재서 본문 여백과 메모 버튼 위치를 맞춤
-  const barRef = useRef<HTMLDivElement>(null)
+  // 마디 끝 화면 등을 거쳐 막대가 새로 그려지면 새 막대를 다시 잼
+  // (예전엔 처음 막대만 재서, 마디를 넘긴 뒤 높이가 0으로 남아 맨 아래 단추가 막대에 가려졌음)
   const [barH, setBarH] = useState(88)
-  useEffect(() => {
-    const el = barRef.current
+  const barRo = useRef<ResizeObserver | null>(null)
+  const barRef = useCallback((el: HTMLDivElement | null) => {
+    barRo.current?.disconnect()
+    barRo.current = null
     if (!el) return
-    const update = () => setBarH(Math.ceil(el.getBoundingClientRect().height))
+    const update = () => {
+      const h = Math.ceil(el.getBoundingClientRect().height)
+      if (h > 0) setBarH(h) // 화면에서 빠진 막대(높이 0)는 무시
+    }
     update()
     if (typeof ResizeObserver === 'undefined') return
-    const ro = new ResizeObserver(update)
-    ro.observe(el)
-    return () => ro.disconnect()
+    barRo.current = new ResizeObserver(update)
+    barRo.current.observe(el)
   }, [])
 
   // '문법 더 보기'·'뜻 깊이 이해하기'를 펼치면 펼친 상자가 아래 막대에 가리지 않게 올려 줌
