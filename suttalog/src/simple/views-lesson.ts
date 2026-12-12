@@ -4,7 +4,7 @@ import { open } from './listbox'
 import type { LessonPack, Part, Teach } from './data'
 import { isPart, silaName } from './data'
 import { hear, hearLetters, hearSlow, hearSyllables, spell } from './hear'
-import { paliHtml, paliName, phOn, srText } from './say'
+import { paliHtml, paliName, phOn, srLong, srText } from './say'
 import { hangulSyllables, syllables } from './pron'
 import { playUrls, recUrl } from './audio'
 import { howView, pairsView } from './views-practice'
@@ -107,7 +107,7 @@ export function wordView(w: Teach): () => View {
     lines: [
       { label: '녹음 듣기, Enter로 듣기', html: paliHtml(w.word, '녹음 듣기, Enter로 듣기'), item: s, act: () => void hear(s) },
       { label: '천천히 듣기', item: s, act: () => void hearSlow(s) },
-      { label: `음절 나눠 듣기, 음절 ${n}개${phOn() && ko ? `: ${ko.join(', ')}` : ''}`, item: s, act: () => void hearSyllables(s) },
+      { label: `음절 나눠 듣기, 음절 ${n}개${phOn() && ko ? `: ${ko.map(srLong).join(', ')}` : ''}`, item: s, act: () => void hearSyllables(s) },
       { label: '철자 듣기', item: s, act: () => spell(s) },
       { label: '글자 소리 차례로 듣기', item: s, act: () => void hearLetters(s) },
       { label: `뜻: ${w.meaning}`, item: s },

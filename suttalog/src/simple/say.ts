@@ -40,10 +40,26 @@ export function setSize(i: number): void {
   document.documentElement.style.setProperty('--sz', `${SIZES[i].px}px`)
 }
 
+// 한글 모음 자리(중성) → 길게 끌 때 덧붙일 홑모음 (ㅑ→ㅏ, ㅞ→ㅔ, ㅘ→ㅏ …)
+const TAIL_VOWEL: Record<number, number> = { 2: 0, 3: 1, 6: 4, 7: 5, 9: 0, 10: 1, 11: 5, 12: 8, 14: 4, 15: 5, 16: 20, 17: 13, 19: 20 }
+
+/** 장음 표시 '-'를 낭독기가 길게 읽도록 모음을 한 번 더: 빠-나- → 빠아나아, 웨- → 웨에, 고- → 고오
+ *  단순 화면에서 낭독기에 넘기는 글에만 씀(화면에 보이는 글과 일반 화면의 '-' 표기는 그대로).
+ *  받침 있는 음절 뒤 '-'는 모음을 덧붙이면 어색해서 그냥 뺌. */
+export function srLong(ko: string): string {
+  return ko.replace(/([가-힣])-/g, (_m, ch: string) => {
+    const code = ch.charCodeAt(0) - 0xac00
+    if (code % 28) return ch // 받침 있음
+    const jung = Math.floor((code % 588) / 28)
+    const v = TAIL_VOWEL[jung] ?? jung
+    return ch + String.fromCharCode(0xac00 + 11 * 588 + v * 28) // ㅇ + 홑모음
+  }).replace(/-/g, '')
+}
+
 /** 빠알리 낱말·문장을 낭독기에 부를 이름 */
 export function paliName(pali: string, ko?: string): string {
   if (!phOn()) return '빠알리 낱말'
-  return (ko || toHangul(pali)).replace(/\./g, '')
+  return srLong((ko || toHangul(pali)).replace(/\./g, ''))
 }
 
 const LATIN = /[A-Za-zĀāĪīŪūṄṅÑñṬṭḌḍṆṇḶḷṂṃṀṁ]+/g
@@ -57,8 +73,8 @@ export function srText(text: string, explain = true): string {
     const low = tok.toLowerCase()
     if (low.length <= 2 && letterName(low) !== low && !/[aāiīuūeo]$/.test(low.slice(1))) return letterName(low)
     if (!explain && !phOn()) return '빠알리 낱말'
-    return toHangul(tok)
-  }).replace(/[√]/g, '어근 ').replace(/\s*\/\s*/g, ', ')
+    return srLong(toHangul(tok))
+  }).replace(/[가-힣]-(?!\d)/g, m => srLong(m)).replace(/[√]/g, '어근 ').replace(/\s*\/\s*/g, ', ')
 }
 
 /** 화면에 보일 빠알리(낭독기에는 숨김) + 한국어 */
