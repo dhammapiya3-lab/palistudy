@@ -22,7 +22,7 @@ export const LESSON_18: StepWithoutId[] = [
   // === 단어 학습 ===
   { type: 'teach', word: 'pacita', pronKo: '빠찌따', meaning: '요리된', icon: '🍳', grammar: '과거분사 (pac)', formNote: '타동사 → 수동: 요리된 밥' },
   { type: 'teach', word: 'bhāsita', pronKo: '바-시따', meaning: '말해진', icon: '🗣️', grammar: '과거분사 (bhās)', formNote: '타동사 → 수동: 말해진 법' },
-  { type: 'teach', word: 'gata', pronKo: '가따', meaning: '간', icon: '🚶', grammar: '과거분사 (gam) · 움직임 동사라 능동 (목갈라나 문법 5.59)', formNote: '자동사 → 능동: 간 사람', buddhism: 'sugata = 잘 가신 분 (붓다)' },
+  { type: 'teach', word: 'gata', pronKo: '가따', meaning: '간', icon: '🚶', grammar: '과거분사 (gam)', formNote: '자동사 → 능동: 간 사람\n· 움직임 동사라 능동 뜻으로 읽어요 (근거: 목갈라나 문법 5.59)', buddhism: 'sugata = 잘 가신 분 (붓다)' },
   { type: 'teach', word: 'diṭṭha', pronKo: '딧타', meaning: '보여진', icon: '👁️', grammar: '불규칙 과거분사 (dis)', formNote: 'dis → diṭṭha (불규칙)', buddhism: 'diṭṭhi = 견해(見)' },
   { type: 'teach', word: 'dinna', pronKo: '딘나', meaning: '주어진', icon: '🎁', grammar: '불규칙 과거분사 (dā)', formNote: 'dā → dinna (불규칙)', buddhism: 'dinna = 보시된' },
   { type: 'teach', word: 'kata', pronKo: '까따', meaning: '행해진, 만들어진', icon: '✅', grammar: '불규칙 과거분사 (kar)', formNote: 'kar → kata (불규칙)', buddhism: 'kataṃ = 행해진 것, karaṇīya = 할 일' },
