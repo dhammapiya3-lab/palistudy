@@ -127,16 +127,27 @@ body {
   /* 한글은 낱말 단위로 줄바꿈(‘외우\n기’처럼 낱말 중간에서 끊기지 않게), 아주 긴 낱말만 중간에서 끊음 */
   word-break: keep-all;
   overflow-wrap: break-word;
-  /* 텍스트 선택 방지 */
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+  /* 낱말·풀이·설명을 끌어서 복사할 수 있게 글자 선택 허용 (아래 메뉴 줄만 선택 막음) */
+  -webkit-user-select: text;
+  user-select: text;
   /* iOS 안전 영역 지원 */
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+}
+
+/* 메뉴 줄(아래 탭·옆 메뉴)은 길게 눌러도 글자가 선택되지 않게 */
+nav {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 누르면 소리 나는 큰 빠알리 낱말(단추)도 두 번 누르기·길게 누르기로 선택·복사되게 */
+button[lang="pi"],
+button.pali-font {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 /* 선택 색상 — 테마 일치 */
