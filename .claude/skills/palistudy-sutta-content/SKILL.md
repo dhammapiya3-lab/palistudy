@@ -40,7 +40,9 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
   - 점검: `python3 <이 스킬>/scripts/missing_check.py <저장소>/suttalog [과 id]` → 구절마다 빠진 낱말. 채우기: `python3 <이 스킬>/scripts/fill_missing.py <저장소>/suttalog 과id …` (같은 과의 같은 꼴 카드와 그 이루는 낱말 카드를 옮겨 와 낱말 순서 자리에 끼우고, 해설 json 단계 번호를 밀어 맞춤). 돌린 뒤 옮겨 온 카드의 뜻·격이 그 구절 문맥에 맞는지 눈으로 보고, 맞지 않는 낱말은 스크립트의 `SPECIAL`에 그 과용 카드를 따로 적는다.
   - 예: 축복경 후렴 maṅgalamuttamaṃ은 첫 질문 게송(brūhi …)에서만 목적격이고, 1~10게송의 'etaṃ maṅgalamuttamaṃ'에서는 etaṃ의 서술어라 **주격**으로 따로 씀(2026-12-12)
   - 예: 불타오름 경 ādittaṃ·ādittā·āditto는 주어 성·수에 따라 꼴이 바뀌므로, 옮겨 온 카드의 설명 줄(누구의 서술어인지)과 ādittā의 성(saddā·gandhā·dhammā 남성 복수, rūpā·phoṭṭhabbā 중성 복수, jivhā 여성 단수)을 구절마다 고쳐 씀(2026-12-12)
-  - 진행: 2026-12-12 짧은 과(삼귀의·오계·팔계·삼보 공덕·축복경·자애경) 135장, 불타오름 경 125장 채움. 남은 긴 경(구절별 빠진 낱말 수): 도 분별경 약 135 → 무아상경 약 150 → 초전법륜경 약 390 → 대념처경 약 1,540 — 운영자가 한 과씩 다음 대화에서 하기로 함
+  - 예(2026-12-12 긴 경): 옮겨 온 카드는 '구절마다 맞는지' 꼭 본다 — ayaṃ vuccati … X의 ayaṃ은 X의 성(sammādiṭṭhi·sammāvācā·jāti·jarā 여성, 나머지 남성), katamo/katamā 설명의 묻는 명사, santaṃ·asantaṃ·anuppannassa·uppannassa·pahīnassa는 뒤 명사의 성(thinamiddha·uddhaccakukkucca·saṃyojana 중성, vicikicchā 여성), ime cattāro satipaṭṭhāne … bhāveyya는 목적격, 'Tiṭṭhantu, bhikkhave, X'의 X는 주어(주격)이고 뒤 bhāveyya X는 '동안'(목적격), 끝맺음 bhikkhū … abhinanduṃ은 주격, bhagavato bhāsitaṃ의 bhagavato는 소유격, 경 첫머리가 아닌 viharati는 '머문다'(현재 뜻), dukkhaṃ은 vedanaṃ을 꾸미는 자리 말고는 명사(tampi dukkhaṃ은 서술어 형용사), Ye keci saṅkhārā 구절의 꾸밈말은 남성 복수
+  - fill_missing.py는 머리 카드가 없으면 그 낱말이 원문에 이어서 나오는 구절 카드(+이루는 낱말)를 옮기고, 이미 넣은 카드가 덮는 낱말은 건너뛴다. 옮긴 이루는 낱말 카드의 머리 카드가 없으면 홀로 선 카드로 바꾸고(label·formInVerse·'안에 들어 있어요' 줄 지움), formInVerse가 그 구절에 없으면 지우거나 머리 카드 낱말로 맞춘다
+  - 진행: 2026-12-12 모든 경 과 완료 — 짧은 과 6개 135장, 불타오름 경 125장, 도 분별경 135장, 무아상경 211장, 초전법륜경 604장, 대념처경 2,198장. 새 경 과를 만들 때도 missing_check.py가 0이어야 한다
 - 복합어·연성어·구절 카드 뒤에는 그것을 이루는 낱말 카드가 빠짐없이 있어야 한다.
   - 이루는 낱말 카드는 **경전 속 실제 꼴**로 쓴다(ekaputtamanurakkhe → ekaputtaṃ, anurakkhe). 원형은 '문법 더 보기'에서 설명한다.
   - 소유 복합어의 끝 낱말을 경전 속 꼴로 보여 줄 때(sumanā → manā)는 명사라도 형용사처럼 '~을 지닌'으로 푼다(manā 마음을 지닌, vaco 말을 지닌).
