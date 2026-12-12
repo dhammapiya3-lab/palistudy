@@ -5,6 +5,7 @@ const NAMES: Record<string, string> = {
   AA: '앙굿따라 니까야 주석서',
   UdA: '우다나 주석서',
   VibhA: '위방가 주석서',
+  'VibhṬ': '위방가 복주석서',
   SnA: '숫따니빠따 주석서',
   DA: '디가 니까야 주석서',
   DṬ: '디가 니까야 복주석서',
