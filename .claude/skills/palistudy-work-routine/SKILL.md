@@ -50,6 +50,7 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 - **방문 통계 한 줄은 지우지 않는다** (운영자 요청, 2026-12-07): `portal/index.html`·`portal/404.html`·`primer/index.html`·`suttalog/index.html` 의 `</body>` 앞 `<script src="https://dhammadana.kr/assets/sbhit.js" defer></script>` — 법보시 도서관 통계 화면 '빠알리어 공부' 칸이 이것으로 셈. 새 HTML 쪽을 만들면 같은 줄을 넣는다. 관리자 기기 빼기는 그 기기에서 `/?dd-notrack=1` 을 한 번 연다.
 - 경전 글·낱말 카드·한글 발음을 고칠 때는 `palistudy-sutta-content` 스킬을 따른다.
 - **단순 화면(시각장애인용)도 두 앱의 기본 지침을 그대로 따른다.** 일반 화면의 카드·용어·문법 표기를 고치면 단순 화면에도 그대로 나와야 하고(같은 데이터를 읽음), 단순 화면에만 쓰는 글도 `palistudy-sutta-content` 원칙을 지킨다.
+- **새 판 올린 직후 하얀 화면 막기**(2026-12-13): 사이트(GitHub Pages)는 첫 화면(index.html)을 브라우저에 10분 남겨 두고, 새 판을 올리면 예전 프로그램 파일(`assets/main-*.js`)은 지워진다. 그래서 두 앱 `sw.js`의 화면(navigate) 받기는 꼭 `fetch(req, { cache: 'no-store' })`로 하고, 두 앱 `index.html` 머리의 '못 받으면 한 번만 새로 받기' 스크립트(`palistudy-chunk-reload`, 1분 안에 되풀이 안 함)를 지우지 않는다.
 
 ## 3. 검사
 

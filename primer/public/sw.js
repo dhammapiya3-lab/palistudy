@@ -86,7 +86,7 @@ self.addEventListener('fetch', (event) => {
   // 단순 화면(/primer/simple/)은 앱 화면과 다른 페이지 — 앱 화면 자리에 저장하지 않고 제 주소로 따로 저장
   if (req.mode === 'navigate' && new URL(req.url).pathname.startsWith('/primer/simple')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((response) => {
           if (response.ok) { const clone = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)) }
           return response
@@ -97,9 +97,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 화면(HTML): 네트워크 우선, 끊겼으면 저장해 둔 앱 화면
+  // 브라우저에 10분 동안 남는 예전 화면(HTML)을 쓰지 않고 늘 새로 받음 — 새 판을 올린 직후
+  // 예전 화면이 지워진 프로그램 파일을 불러 하얀 화면이 되던 문제 (경전으로 배우기와 같은 방식)
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((response) => {
           if (response.ok) {
             const clone = response.clone()

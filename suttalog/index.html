@@ -34,6 +34,21 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+    <!-- 새 판을 올린 직후, 브라우저에 남은 예전 첫 화면이 이미 지워진 프로그램 파일을 부르면 하얀 화면이 됨
+         → 그 파일을 못 받으면 한 번만 새로 받아 옴 (1분 안에 되풀이하지 않음, 화면 파일 새로고침과 같은 기록 이름) -->
+    <script>
+      window.addEventListener('error', function (e) {
+        var t = e.target
+        if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return
+        if ((t.src || t.href || '').indexOf('/assets/') < 0) return
+        try {
+          var k = 'palistudy-chunk-reload'
+          if (Date.now() - (Number(sessionStorage.getItem(k)) || 0) < 60000) return
+          sessionStorage.setItem(k, String(Date.now()))
+        } catch (err) { return }
+        location.reload()
+      }, true)
+    </script>
   </head>
   <body>
     <div id="root"></div>
