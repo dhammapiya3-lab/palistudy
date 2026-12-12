@@ -10,6 +10,7 @@ import { getLessonTitle } from './utils/lessons-meta'
 import { initSyncOnStart } from './utils/sync'
 import InstallNudge from './shared/InstallNudge'
 import ScrollToTop from './shared/ScrollToTop'
+import SimpleModeSwitch from './shared/SimpleModeSwitch'
 import { lazyScreen, preloadScreens } from './shared/lazy-screen'
 import Loading from './components/Loading'
 
@@ -72,6 +73,8 @@ export default function App() {
   if (!onboarded) {
     return (
       <BrowserRouter basename="/suttalog" unstable_useTransitions={false}>
+        {/* 시각장애인용 단순 화면으로 가는 숨은 링크(맨 앞) — 처음 오신 분은 첫 안내에서 바로 */}
+        <SimpleModeSwitch />
         <Onboarding onComplete={completeOnboarding} />
       </BrowserRouter>
     )
@@ -80,6 +83,8 @@ export default function App() {
   // unstable_useTransitions={false}: 새 화면 파일을 받는 동안 예전 화면이 멈춰 보이지 않고 '불러오는 중…'이 바로 뜨게
   return (
     <BrowserRouter basename="/suttalog" unstable_useTransitions={false}>
+      {/* 시각장애인용 단순 화면으로 가는 숨은 링크(맨 앞) · 홈 위 '단순 | 일반' */}
+      <SimpleModeSwitch />
       {/* 새 화면은 맨 위부터 (기초 다지기 세부 항목 등이 아래쪽에서 시작하던 문제) */}
       <ScrollToTop />
       <Suspense fallback={<Loading />}>

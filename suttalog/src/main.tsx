@@ -8,8 +8,12 @@ import { applySavedDisplayPrefs } from './utils/display-prefs'
 import { applyTheme } from './utils/theme'
 import { adminFromUrl } from './utils/admin'
 import { applySavedFonts } from './utils/ui-font'
+import { simpleRedirect } from './shared/simple-mode'
 
 adminFromUrl()
+
+// 단순 화면(시각장애인용)을 고른 기기는 앱 첫 화면을 열면 단순 화면으로
+const toSimple = simpleRedirect()
 
 // 새로고침 복원: 404.html이 ?p=원래경로(+?쿼리 +#해시) 로 보내주면 그 주소로 되돌림
 try {
@@ -61,7 +65,7 @@ if ('serviceWorker' in navigator) {
   }
 }
 
-createRoot(document.getElementById('root')!).render(
+if (!toSimple) createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
