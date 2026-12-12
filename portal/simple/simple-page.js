@@ -1,0 +1,115 @@
+// 대문 단순 화면(/simple/) 동작 — 두 앱 단순 화면(shared/simple/listbox.ts·listkeys.ts·look.ts)과 같은 키·기록
+// 목록: ↑↓ · Enter·Space · Home/End · PageUp/Down · 글자 키(초성도), 끝에서 더 누르면 '목록의 끝입니다'
+// 단축키: Alt+Shift+K 지금 위치 · V 화면 색 · H 사용법 · M 첫 줄로 / 가− 가+ 글자 크기(80~200%)
+(function () {
+  var ul = document.getElementById('s-list')
+  var items = [].slice.call(ul.querySelectorAll('li'))
+  var toastEl = document.getElementById('s-toast')
+  var timer = 0
+  var sel = 0
+  var ZOOMS = [80, 90, 100, 115, 130, 150, 175, 200]
+  var THEMES = [['dark', '기본, 검은 바탕'], ['light', '밝은 화면, 흰 바탕'], ['mono', '흑백'], ['hc', '고대비, 검은 바탕 노란 글씨']]
+  function get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }
+  function put(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v) } catch (e) { /* 무시 */ } }
+  function say(msg) { toastEl.textContent = ''; clearTimeout(timer); timer = setTimeout(function () { toastEl.textContent = msg }, 30) }
+
+  // 글자 크기·화면 색 — 기록 이름과 단계는 shared/simple/look.ts와 같음
+  function zoomNow() {
+    var v = Number(get('palistudy-simple-zoom'))
+    if (ZOOMS.indexOf(v) >= 0) return v
+    var old = Number(get('palistudy-simple-size'))
+    return old === 1 ? 130 : old === 2 ? 150 : 100
+  }
+  function themeIdx() {
+    var t = get('palistudy-simple-theme')
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === t) return i
+    return 0
+  }
+  function applyLook() {
+    var z = zoomNow()
+    document.documentElement.style.setProperty('--sz', Math.round(28 * z) / 100 + 'px')
+    document.documentElement.dataset.stheme = THEMES[themeIdx()][0]
+    var zi = ZOOMS.indexOf(z)
+    ;[['s-zout', 0], ['s-zin', ZOOMS.length - 1]].forEach(function (x) {
+      var b = document.getElementById(x[0])
+      b.setAttribute('aria-disabled', String(zi === x[1]))
+      b.querySelector('.s-now').textContent = ', 지금 ' + z + '퍼센트'
+    })
+  }
+  function zoomStep(d) {
+    var j = ZOOMS.indexOf(zoomNow()) + d
+    if (j < 0) return say('가장 작은 글자입니다.')
+    if (j >= ZOOMS.length) return say('가장 큰 글자입니다.')
+    put('palistudy-simple-zoom', ZOOMS[j] === 100 ? null : String(ZOOMS[j]))
+    put('palistudy-simple-size', null)
+    applyLook()
+    say('글자 ' + ZOOMS[j] + '퍼센트')
+  }
+  function nextTheme() {
+    var i = (themeIdx() + 1) % THEMES.length
+    put('palistudy-simple-theme', i ? THEMES[i][0] : null)
+    applyLook()
+    say('화면: ' + THEMES[i][1])
+  }
+  document.getElementById('s-zout').addEventListener('click', function () { zoomStep(-1) })
+  document.getElementById('s-zin').addEventListener('click', function () { zoomStep(1) })
+  applyLook()
+
+  function pick(i) {
+    sel = Math.max(0, Math.min(i, items.length - 1))
+    items.forEach(function (li, k) {
+      if (k === sel) { li.setAttribute('aria-selected', 'true'); li.tabIndex = 0 } else { li.removeAttribute('aria-selected'); li.tabIndex = -1 }
+    })
+    items[sel].focus()
+  }
+  function step(d) {
+    if (d > 0 && sel >= items.length - 1) return say('목록의 끝입니다.')
+    if (d < 0 && sel <= 0) return say('목록의 처음입니다.')
+    pick(sel + d)
+  }
+  // 한글 첫소리(초성) — 글자 키로 줄 찾기('ㅂ' 또는 '빠'로 빠알리 프라이머)
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
+  function initial(t) {
+    var c = t.charAt(0), n = c.charCodeAt(0) - 0xac00
+    return n >= 0 && n < 11172 ? CHO.charAt(Math.floor(n / 588)) : c.toLowerCase()
+  }
+  function normal() { put('palistudy-ui', null) }
+  function act() {
+    var li = items[sel]
+    if (li.dataset.say) return say(li.dataset.say)
+    if (li.dataset.ui === 'normal') normal()
+    location.href = li.dataset.href
+  }
+  ul.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return
+    var k = e.key
+    if (k === 'ArrowDown') step(1)
+    else if (k === 'ArrowUp') step(-1)
+    else if (k === 'Home' || k === 'PageUp') pick(0)
+    else if (k === 'End' || k === 'PageDown') pick(items.length - 1)
+    else if (k === 'Enter' || k === ' ') act()
+    else if (k.length === 1 && /\S/.test(k)) {
+      for (var d = 1; d <= items.length; d++) {
+        var i = (sel + d) % items.length
+        if (initial(items[i].getAttribute('aria-label')) === initial(k)) { pick(i); break }
+      }
+    } else return
+    e.preventDefault()
+  })
+  // Alt+Shift 단축키 — 두 앱 단순 화면과 같은 글자
+  document.addEventListener('keydown', function (e) {
+    if (!(e.altKey && e.shiftKey) || e.ctrlKey || e.metaKey) return
+    var c = e.code
+    if (c === 'KeyK') say('지금 위치: 빠알리어 공부, 단순 화면, 두 앱 고르기. ' + items.length + '줄 가운데 ' + (sel + 1) + '번째 줄, ' + items[sel].getAttribute('aria-label'))
+    else if (c === 'KeyV') nextTheme()
+    else if (c === 'KeyH') say(items[2].dataset.say)
+    else if (c === 'KeyM') pick(0)
+    else return
+    e.preventDefault()
+  })
+  items.forEach(function (li, i) { li.addEventListener('click', function () { pick(i); act() }) })
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[data-ui="normal"]')) normal()
+  })
+  pick(0)
+})()

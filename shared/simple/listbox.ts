@@ -1,43 +1,26 @@
 // 단순 화면(시각장애인용) — 목록 하나(listbox)로 모든 화면을 그림
-// 법보시 도서관 단순 화면과 같은 방식: ↑↓ 고르기 · Enter 열기 · Backspace 위로 · Home/End · 글자 키
-// 모든 목록 맨 위에 '▲ 위로'(첫 화면 빼고). 보이는 글은 그대로, 낭독기에는 aria-label로 읽을 글을 줌.
+// 법보시 도서관 단순 화면과 같은 방식: ↑↓ 고르기 · Enter 열기 · Backspace 위로 · Home/End · PageUp/Down · 글자 키
+// 모든 목록 맨 위에 '▲ 위로, 한 단계 위: …'(첫 화면 빼고). 보이는 글은 그대로, 낭독기에는 aria-label로 읽을 글을 줌.
+// 화면 경로(몇 번째 줄을 열어 왔는지)를 브라우저 기록(history.state)에 적어, 새로 고침해도 그 화면으로 되돌아감(replay).
+import { clearToast, toast } from './toast'
+import { drawForm } from './form'
+import type { Mark, Sound, View } from './types'
 
-/** 소리 낼 빠알리 글 — 단축키(다시 듣기·천천히·음절·철자)가 이것을 씀 */
-export type Sound = { pali: string; ko?: string }
+export { toast }
 
-export type Line = {
-  /** 낭독기가 읽을 글(이름) */
-  label: string
-  /** 화면에 보일 글(HTML) — 없으면 label을 그대로 보임 */
-  html?: string
-  /** Enter를 누르면 할 일 */
-  act?: () => void
-  /** 이 줄을 골랐을 때 단축키가 쓸 소리 */
-  item?: Sound
-  cls?: string
-}
+export type { Line, Mark, Sound, View } from './types'
 
-export type View = {
-  title: string
-  /** 낭독기가 읽을 제목(로마자·기호가 든 제목) — 없으면 title */
-  titleSr?: string
-  /** 제목 아래 작은 안내(화면에만 보이고 낭독기는 목록 이름으로 제목만 읽음) */
-  sub?: string
-  lines: Line[]
-  /** 이 화면 전체의 소리(낱말 화면 등) */
-  item?: Sound
-  /** 처음 고를 줄 번호 */
-  start?: number
-  /** 숫자 키 1~9로 그 번째 보기로 옮김(확인 문제) — 보기 첫 줄의 번호 */
-  numberFrom?: number
-}
-
-type Frame = { make: () => View; sel: number }
+/** 화면 하나 — path: 첫 화면부터 몇 번째 줄을 열어 왔는지 */
+type Frame = { make: () => View; sel: number; title: string; vtitle: string; path: number[] }
 
 const stack: Frame[] = []
 let cur: View | null = null
 let sel = 0
-const UP = '▲ 위로'
+/** 새로 고침 뒤 화면을 되살리는 중 — 브라우저 기록을 새로 쌓지 않음(예전 기록이 그대로 있으므로) */
+let replaying = false
+/** 마지막으로 실행한 줄(어느 화면의 몇 번째) — open이 경로에 적음 */
+let pendingSel = -1
+let pendingDepth = 0
 
 export function esc(s: string): string {
   return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
@@ -45,9 +28,13 @@ export function esc(s: string): string {
 
 /** 새 화면 열기 — 첫 화면이 아니면 맨 위에 '▲ 위로' 줄을 붙임 */
 export function open(make: () => View): void {
-  if (stack.length) stack[stack.length - 1].sel = sel
-  stack.push({ make, sel: -1 })
-  if (stack.length > 1) history.pushState({ depth: stack.length }, '')
+  const parent = stack[stack.length - 1]
+  if (parent) parent.sel = sel
+  const via = pendingDepth === stack.length ? pendingSel : -1
+  pendingDepth = 0
+  const path = parent ? [...parent.path, via] : []
+  stack.push({ make, sel: -1, title: '', vtitle: '', path })
+  if (stack.length > 1 && !replaying) history.pushState({ sdepth: stack.length, spath: path }, '')
   draw(true, true)
 }
 
@@ -62,11 +49,58 @@ export function up(): void {
   if (stack.length > 1) history.back()
 }
 
-window.addEventListener('popstate', () => {
-  if (stack.length <= 1) return
-  stack.pop()
+let afterPop: (() => void) | null = null
+/** n단계 위로 — then: 그 화면을 그린 뒤 할 일(알림은 여기서 — 새 화면이 지난 알림을 지우므로) */
+export function back(n: number, then?: () => void): void {
+  const k = Math.min(n, stack.length - 1)
+  if (k <= 0) { then?.(); return }
+  afterPop = then ?? null
+  history.go(-k)
+}
+
+/** 첫 화면으로(Alt+Shift+M) — 브라우저 기록도 첫 화면 자리로 되돌림 */
+export function home(then?: () => void): void { back(stack.length - 1, then) }
+
+/** 지금 화면의 i번째 줄을 골라 실행(단축키로 첫 화면의 줄을 열 때 — 경로에도 그 줄로 적힘) */
+export function openLine(i: number): void {
+  pick(i, false)
+  activate()
+}
+
+window.addEventListener('popstate', e => {
+  const d = Math.max(1, Number((e.state as { sdepth?: number } | null)?.sdepth) || 1)
+  if (d >= stack.length) return // 앞으로 가기 등 — 되살릴 수 없는 화면은 그대로
+  while (stack.length > d) stack.pop()
   draw(true, true)
+  const f = afterPop
+  afterPop = null
+  f?.()
 })
+
+/** 새로 고침 전에 보던 화면 경로(브라우저 기록에 적어 둔 것) */
+export function savedPath(): number[] {
+  const p = (history.state as { spath?: unknown } | null)?.spath
+  return Array.isArray(p) ? p.filter((n): n is number => Number.isInteger(n)) : []
+}
+
+/** 경로대로 줄을 다시 열어 그 화면으로 — 과 자료를 받는 동안은 기다림(한 단계 5초까지) */
+export async function replay(path: number[]): Promise<void> {
+  replaying = true
+  try {
+    for (const i of path) {
+      const n = stack.length
+      if (!cur || i < 0 || i >= cur.lines.length) break
+      pick(i, false)
+      activate()
+      for (let t = 0; t < 100 && stack.length === n; t++) await new Promise(r => setTimeout(r, 50))
+      if (stack.length === n) break
+    }
+  } finally { replaying = false }
+  // 끝까지 못 갔으면 남은 브라우저 기록을 지금 화면 자리로 되돌림(뒤로 가기가 헛돌지 않게)
+  const want = path.length + 1
+  if (stack.length < want) history.go(stack.length - want)
+  pick(sel, true)
+}
 
 export function current(): View | null { return cur }
 
@@ -75,16 +109,34 @@ export function currentSound(): Sound | undefined {
   return cur?.lines[sel]?.item ?? cur?.item
 }
 
+/** 지금 고른 줄의 책갈피 자리, 없으면 화면의 것 */
+export function currentMark(): Mark | undefined {
+  return cur?.lines[sel]?.mark ?? cur?.mark
+}
+
+/** 지금 위치(Alt+Shift+K) — 지나온 화면 제목과 고른 줄 */
+export function whereText(): string {
+  const n = cur?.lines.length ?? 0
+  const l = cur?.lines[sel]
+  return `지금 위치: ${stack.map(f => f.title).join(', ')}. ${n}줄 가운데 ${sel + 1}번째 줄${l ? `, ${l.label}` : ''}`
+}
+
 function draw(focus: boolean, newScreen = false): void {
   const f = stack[stack.length - 1]
   const v = f.make()
-  if (stack.length > 1) v.lines = [{ label: UP, act: up, cls: 'up' }, ...v.lines]
+  f.title = v.titleSr ?? v.title
+  f.vtitle = v.title
+  const parent = stack[stack.length - 2]
+  if (parent) {
+    v.lines = [{
+      label: `▲ 위로, 한 단계 위: ${parent.title}`, act: up, cls: 'up',
+      html: `▲ 위로 <span class="s-upto">· 한 단계 위: ${esc(parent.vtitle)}</span>`,
+    }, ...v.lines]
+  }
   cur = v
-  // 지난 화면의 알림은 지움. 새 화면을 열 때는 아직 띄우지 않은 알림(과를 불러오는 중…)도 취소해 늦게 읽히지 않게
-  // (같은 화면을 다시 그릴 때는 취소하지 않음 — '녹음했습니다' 뒤의 refresh 등)
-  if (newScreen) window.clearTimeout(toastTimer)
-  document.getElementById('s-toast')!.textContent = ''
-  const first = stack.length > 1 ? 1 : 0
+  // 새 화면을 열 때는 아직 띄우지 않은 알림(과를 불러오는 중…)도 취소 — 같은 화면을 다시 그릴 때는 그대로('녹음했습니다' 뒤)
+  clearToast(newScreen)
+  const first = parent ? 1 : 0
   sel = f.sel >= 0 && f.sel < v.lines.length ? f.sel : Math.min((v.start ?? 0) + first, v.lines.length - 1)
   const h1 = document.getElementById('s-title')!
   h1.textContent = v.title
@@ -99,12 +151,12 @@ function draw(focus: boolean, newScreen = false): void {
   ul.querySelectorAll('li').forEach((li, i) => {
     li.addEventListener('click', () => { pick(i, true); activate() })
   })
-  pick(sel, focus)
+  const hasForm = drawForm(v.form, focus)
+  pick(sel, focus && !hasForm)
 }
 
-function pick(i: number, focus: boolean): void {
-  const ul = document.getElementById('s-list')!
-  const items = ul.querySelectorAll<HTMLLIElement>('li')
+export function pick(i: number, focus: boolean): void {
+  const items = document.getElementById('s-list')!.querySelectorAll<HTMLLIElement>('li')
   if (!items.length) return
   sel = Math.max(0, Math.min(i, items.length - 1))
   items.forEach((li, k) => {
@@ -116,59 +168,19 @@ function pick(i: number, focus: boolean): void {
   items[sel].scrollIntoView({ block: 'nearest' })
 }
 
-function activate(): void {
+/** 고른 줄 실행 — 그 줄이 새 화면을 열면(과 자료를 받은 뒤라도) 경로에 이 줄 번호를 적음 */
+export function activate(): void {
+  pendingSel = sel
+  pendingDepth = stack.length
   cur?.lines[sel]?.act?.()
 }
 
-// 한글 첫소리(초성) — 글자 키로 줄 찾기
-const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
-function initial(s: string): string {
-  const c = s.replace(/^[^\p{L}\p{N}]+/u, '').charAt(0)
-  const code = c.charCodeAt(0) - 0xac00
-  return code >= 0 && code < 11172 ? CHO[Math.floor(code / 588)] : c.toLowerCase()
+/** 줄이 아니라 단축키로 여는 화면 — 경로에 -1(되살릴 때 여기서 멈춤) */
+export function openFromKey(make: () => View): void {
+  pendingDepth = 0
+  open(make)
 }
 
-function onKey(e: KeyboardEvent): void {
-  if (e.altKey || e.ctrlKey || e.metaKey) return
-  const n = cur?.lines.length ?? 0
-  const k = e.key
-  if (k === 'ArrowDown') pick(sel + 1, true)
-  else if (k === 'ArrowUp') pick(sel - 1, true)
-  else if (k === 'Home') pick(0, true)
-  else if (k === 'End') pick(n - 1, true)
-  else if (k === ' ') {
-    // Space: 소리가 있는 줄(낱말·문장)은 앱 녹음 듣기, 없는 줄은 Enter와 같음 — ↓로 뜻 듣고 Space로 소리 듣기
-    const it = cur?.lines[sel]?.item
-    if (it && onSpaceSound) onSpaceSound(it); else activate()
-  } else if (k === 'Enter') activate()
-  else if (k === 'Backspace') up()
-  else if (/^[1-9]$/.test(k) && cur?.numberFrom !== undefined) {
-    const at = cur.numberFrom + (stack.length > 1 ? 1 : 0) + Number(k) - 1
-    if (at < n) pick(at, true)
-  } else if (k.length === 1 && /\S/.test(k) && cur) {
-    const want = initial(k)
-    for (let d = 1; d <= n; d++) {
-      const i = (sel + d) % n
-      if (initial(cur.lines[i].label) === want) { pick(i, true); break }
-    }
-    return
-  } else return
-  e.preventDefault()
-}
+export const selIndex = (): number => sel
+export const depth = (): number => stack.length
 
-let onSpaceSound: ((s: Sound) => void) | null = null
-/** Space로 소리 듣기 — app.ts가 녹음 재생을 넘김(listbox가 소리 코드를 직접 가져오지 않게) */
-export function setSpaceSound(fn: (s: Sound) => void): void { onSpaceSound = fn }
-
-export function initListbox(): void {
-  document.getElementById('s-list')!.addEventListener('keydown', onKey)
-}
-
-let toastTimer = 0
-/** 알림 글(낭독기가 읽음) — 화면 아래 띠에도 보임 */
-export function toast(msg: string): void {
-  const t = document.getElementById('s-toast')!
-  t.textContent = ''
-  window.clearTimeout(toastTimer)
-  toastTimer = window.setTimeout(() => { t.textContent = msg }, 30)
-}

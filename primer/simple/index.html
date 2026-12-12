@@ -6,20 +6,27 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/primer/favicon.svg" />
+    <!-- 화면 색(단순 화면 설정)을 그리기 전에 — 밝은 화면으로 고른 분께 검은 화면이 번쩍이지 않게 -->
+    <script>try{var t=localStorage.getItem('palistudy-simple-theme');if(t)document.documentElement.dataset.stheme=t}catch(e){}</script>
     <title>빠알리 프라이머 — 단순 화면(시각장애인용)</title>
   </head>
   <body>
     <header class="s-head">
       <span class="s-brand" aria-hidden="true">빠알리어 공부</span>
-      <nav class="s-mode" aria-label="화면 방식">
-        <a href="/primer/simple/" aria-current="page">단순</a>
-        <span aria-hidden="true">|</span>
-        <a href="/primer/">일반</a>
-      </nav>
+      <div class="s-tools">
+        <button type="button" id="s-zout" class="s-zbtn">가−<span class="s-wide"> 작게</span><span class="sr s-now"></span></button>
+        <button type="button" id="s-zin" class="s-zbtn">가+<span class="s-wide"> 크게</span><span class="sr s-now"></span></button>
+        <nav class="s-mode" aria-label="화면 방식">
+          <a href="/primer/simple/" aria-current="page">단순</a>
+          <span aria-hidden="true">|</span>
+          <a href="/primer/">일반</a>
+        </nav>
+      </div>
     </header>
     <main class="s-main">
       <h1 id="s-title" tabindex="-1">불러오는 중</h1>
       <p id="s-sub" class="s-sub" hidden></p>
+      <form id="s-form" class="s-form" hidden></form>
       <ul id="s-list" role="listbox" aria-labelledby="s-title"></ul>
     </main>
     <div id="s-toast" class="s-toast" role="status" aria-live="polite"></div>

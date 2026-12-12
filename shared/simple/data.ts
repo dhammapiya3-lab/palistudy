@@ -1,6 +1,9 @@
 // 단순 화면용으로 과 자료를 묶음 — 두 앱이 일반 화면과 같은 레슨 자료(단계 목록)를 그대로 넘김
 // 두 앱의 단계 모양이 조금 달라서(경전으로 배우기는 label·cmt 등이 더 있음) 여기서는 쓰는 칸만 정함
 import { misspell } from './pron'
+import { srText } from './say'
+import type { LibraryStore } from '../library-store'
+import type { Account } from './types'
 
 export type Teach = {
   type: 'teach'; at?: number; word: string; pronKo: string; meaning: string
@@ -46,6 +49,10 @@ export type SimpleApp = {
   lessons: LessonDef[]
   /** 진도 기록 — 일반 화면과 같은 기록(없으면 진도 없이) */
   progress?: Progress
+  /** 내 서재 책갈피 — 일반 화면과 같은 기록(없으면 내 서재 없이) */
+  library?: LibraryStore
+  /** 로그인 — 일반 화면과 같은 로그인(없으면 로그인 줄 없이) */
+  account?: Account
 }
 
 /** 진도 기록 연결 — 앱마다 일반 화면의 기록 저장소에 맞춰 넘김 */
@@ -181,4 +188,10 @@ export function partName(p: LessonPack, no: number): string {
 /** 계 번호 이름: 1 → '첫째 계' (경전으로 배우기 오계·팔계) */
 export function silaName(no: number): string {
   return `${['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째', '일곱째', '여덟째'][no - 1] ?? `${no}번째`} 계`
+}
+
+/** 과 이름을 낭독기에 — '1-2과'는 '1과에서 2과' */
+export function lessonSr(p: { no?: number; title: string }): string {
+  const t = lessonName(p).replace(/(\d+)-(\d+)과/, '$1과에서 $2과').replace(/\s*[:+]\s*/g, ', ')
+  return srText(t)
 }

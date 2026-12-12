@@ -7,7 +7,6 @@ import { esc } from './listbox'
 
 const K_PH = 'palistudy-simple-ph'
 const K_SLOW = 'palistudy-simple-slow'
-const K_SIZE = 'palistudy-simple-size'
 // 녹음 목소리(남/여) — 두 앱과 같은 기록(shared/voice-setting.ts의 'palistudy-voice')을 그대로 씀
 // (그 파일을 직접 가져오면 빌드 도구(rolldown)가 공용 조각을 나누다 멈춰서 같은 규칙으로 따로 읽음)
 const K_VOICE = 'palistudy-voice'
@@ -32,14 +31,6 @@ export function slowRate(): number {
   return SLOW_STEPS.includes(v) ? v : 0.7
 }
 export function setSlow(v: number): void { put(K_SLOW, v === 0.7 ? null : String(v)) }
-
-/** 글자 크기 — 단순 화면 본문만 */
-export const SIZES = [{ px: 28, name: '크게' }, { px: 34, name: '더 크게' }, { px: 40, name: '아주 크게' }]
-export function sizeIdx(): number { const n = Number(get(K_SIZE)); return n > 0 && n < SIZES.length ? n : 0 }
-export function setSize(i: number): void {
-  put(K_SIZE, i ? String(i) : null)
-  document.documentElement.style.setProperty('--sz', `${SIZES[i].px}px`)
-}
 
 // 한글 모음 자리(중성) → 길게 끌 때 덧붙일 홑모음 (ㅑ→ㅏ, ㅞ→ㅔ, ㅘ→ㅏ …)
 const TAIL_VOWEL: Record<number, number> = { 2: 0, 3: 1, 6: 4, 7: 5, 9: 0, 10: 1, 11: 5, 12: 8, 14: 4, 15: 5, 16: 20, 17: 13, 19: 20 }

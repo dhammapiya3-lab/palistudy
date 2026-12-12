@@ -1,33 +1,51 @@
-// 단순 화면(시각장애인용) 시작 — 두 앱이 각자 과 목록(SimpleApp)과 진도 기록 연결을 넘겨 부름
-// 법보시 도서관 단순 화면과 같은 방식(목록 하나 · ↑↓ · Enter · Backspace · Alt+Shift 단축키)
+// 단순 화면(시각장애인용) 시작 — 두 앱이 각자 과 목록(SimpleApp)과 진도·책갈피·로그인 연결을 넘겨 부름
+// 법보시 도서관 단순 화면과 같은 방식(목록 하나 · ↑↓ · Enter · Backspace · Alt+Shift 단축키).
+// 단축키 글자도 도서관과 맞춤(2026-12-12): M 첫 화면 · L 내 서재 · B 책갈피 · K 지금 위치 · S 설정 · V 화면 · H 안내 · P 듣기
 import './simple.css'
 import type { Line, View } from './listbox'
-import { currentSound, esc, initListbox, open, refresh, setSpaceSound, toast } from './listbox'
+import { currentSound, esc, home, open, openFromKey, openLine, refresh, replay, savedPath, toast, whereText } from './listbox'
+import { initListbox, setSpaceSound } from './listkeys'
 import { loadRecordings, stopSound } from './audio'
-import { lessonName, loadPack, type LessonDef, type SimpleApp } from './data'
+import { lessonName, lessonSr, loadPack, type LessonDef, type SimpleApp } from './data'
 import { hasProgress, nextLesson, stateText, setProgressLink } from './progress'
 import { hear, hearSlow, hearSyllables, spell } from './hear'
-import { lessonSr, lessonView } from './views-lesson'
+import { lessonView } from './views-lesson'
 import { voiceView } from './recorder'
-import { SIZES, SLOW_STEPS, phOn, readVoiceGender, saveVoiceGender, setPh, setSize, setSlow, sizeIdx, slowRate, srText } from './say'
+import { SLOW_STEPS, phOn, readVoiceGender, saveVoiceGender, setPh, setSlow, slowRate, srText } from './say'
+import { THEMES, initLook, nextTheme, themeIdx, zoomNow, zoomStep } from './look'
+import { initMine, mineView, toggleMark } from './views-mine'
 
-const KEYS: [string, string, () => void][] = [
-  ['R', '지금 고른 낱말이나 문장 녹음 다시 듣기', () => void hear(currentSound())],
-  ['T', '천천히 듣기', () => void hearSlow(currentSound())],
-  ['Y', '음절 나눠 듣기', () => void hearSyllables(currentSound())],
-  ['S', '철자 듣기', () => spell(currentSound())],
-  ['M', '내 발음 비교하기 화면 열기', () => { const s = currentSound(); if (s) open(voiceView(s, '고른 글')); else toast('먼저 낱말이나 문장을 고르세요.') }],
-  ['H', '단축키 안내', () => open(keysView)],
+// 첫 화면 '과 목록' 줄 번호(단축키 N이 첫 화면의 그 줄을 엶)
+const HOME_LIST = 1
+
+/** [글자, 설명, 할 일, 묶음] — 묶음: 듣기 · 이동 · 화면 */
+const KEYS: [string, string, () => void, string][] = [
+  ['P', '고른 낱말이나 문장 녹음 듣기', () => void hear(currentSound()), '듣기'],
+  ['T', '천천히 듣기', () => void hearSlow(currentSound()), '듣기'],
+  ['Y', '음절 나눠 듣기', () => void hearSyllables(currentSound()), '듣기'],
+  ['E', '철자 듣기', () => spell(currentSound()), '듣기'],
+  ['R', '내 발음 녹음해 비교하기', () => { const s = currentSound(); if (s) openFromKey(voiceView(s, '고른 글')); else toast('먼저 낱말이나 문장을 고르세요.') }, '듣기'],
+  ['B', '책갈피 넣기와 빼기', () => toggleMark(), '이동'],
+  ['K', '지금 위치 알리기', () => toast(whereText()), '이동'],
+  ['M', '첫 화면으로', () => home(), '이동'],
+  ['N', '과 목록', () => home(() => openLine(HOME_LIST)), '이동'],
+  ['L', '내 서재, 책갈피와 로그인', () => openFromKey(mineView), '이동'],
+  ['S', '설정', () => openFromKey(settingsView), '화면'],
+  ['V', '화면 색 바꾸기, 기본, 밝은 화면, 흑백, 고대비', nextTheme, '화면'],
+  ['H', '단축키 안내', () => openFromKey(keysView), '화면'],
 ]
 
 function keysView(): View {
+  const group = (g: string) => KEYS.filter(k => k[3] === g).map(([k, what]) => ({ label: `${g}: Alt 시프트 ${k}, ${what}` }))
   return {
     title: '단축키 안내',
+    sub: '단축키는 모두 Alt와 시프트를 함께 누른 채 글자를 누릅니다. 맥은 Option과 시프트.',
     lines: [
-      { label: '목록: 위아래 화살표로 고르기, Enter로 열기나 듣기, 스페이스로 고른 낱말이나 문장의 녹음 듣기, 백스페이스로 위로, Home과 End로 처음과 끝, 글자 키로 그 글자로 시작하는 줄 찾기.' },
+      { label: '목록: 위아래 화살표로 고르기, Enter로 열기나 듣기, 스페이스로 고른 낱말이나 문장의 녹음 듣기, 백스페이스로 위로, Home과 End로 처음과 끝, PageUp과 PageDown으로 열 줄씩, 글자 키로 그 글자로 시작하는 줄 찾기.' },
       { label: '확인 문제: 숫자 1부터 4로 보기 고르기, Enter로 정하기.' },
       { label: 'Esc: 나오는 소리 멈추기.' },
-      ...KEYS.map(([k, what]) => ({ label: `Alt 시프트 ${k}: ${what}` })),
+      ...group('듣기'), ...group('이동'), ...group('화면'),
+      { label: '위쪽 줄의 가 빼기 작게, 가 더하기 크게 단추로 글자 크기를 바꿉니다.' },
       { label: '낭독기 읽기 모드에서는 화살표와 글자 키를 낭독기가 먼저 가져갑니다. 목록에서 입력 모드(포커스 모드)로 바꾸어 쓰세요.' },
     ],
   }
@@ -35,14 +53,15 @@ function keysView(): View {
 
 function settingsView(): View {
   const g = readVoiceGender()
-  const si = sizeIdx()
   return {
     title: '설정',
     lines: [
       { label: `한글 음역 읽기: ${phOn() ? '켬. 빠알리 낱말을 한글 발음으로 읽습니다. 한글 발음은 대강의 소리이니 바른 소리는 앱 녹음으로 들으세요' : '끔. 빠알리 낱말은 빠알리 낱말이라고만 알리고 소리는 Space나 Enter로 앱 녹음을 듣습니다'}. Enter로 바꾸기`, act: () => { setPh(!phOn()); refresh() } },
       { label: `녹음 목소리: ${g === 'f' ? '여성' : '남성'}. Enter로 바꾸기`, act: () => { saveVoiceGender(g === 'f' ? 'm' : 'f'); refresh() } },
       { label: `천천히 듣기 빠르기: ${slowRate()}배. Enter로 바꾸기`, act: () => { const i = SLOW_STEPS.indexOf(slowRate()); setSlow(SLOW_STEPS[(i + 1) % SLOW_STEPS.length]); refresh() } },
-      { label: `글자 크기: ${SIZES[si].name}. Enter로 바꾸기`, act: () => { setSize((si + 1) % SIZES.length); refresh() } },
+      { label: `글자 크게, 지금 ${zoomNow()}퍼센트`, act: () => { zoomStep(1); refresh() } },
+      { label: `글자 작게, 지금 ${zoomNow()}퍼센트`, act: () => { zoomStep(-1); refresh() } },
+      { label: `화면 색: ${THEMES[themeIdx()].name}. Enter로 바꾸기`, act: () => { nextTheme(); refresh() } },
     ],
   }
 }
@@ -82,6 +101,7 @@ function homeView(app: SimpleApp): () => View {
       lines: [
         { label: `이어서 학습하기: ${lessonSr(next)}${stateText(next.id)}`, html: `이어서 학습하기: ${esc(lessonName(next))}`, act: () => openLesson(next) },
         { label: `${app.appName} 과 목록, ${app.lessons.length}개 과`, act: () => open(listView(app)) },
+        { label: '내 서재, 책갈피와 로그인', act: () => open(mineView) },
         { label: '단축키 안내', act: () => open(keysView) },
         { label: '설정', act: () => open(settingsView) },
         // 대문 단순 화면(/simple/ — 두 앱 고르기)으로. 기록은 그대로(단순 화면)
@@ -107,12 +127,16 @@ document.addEventListener('click', e => {
   if ((e.target as Element).closest?.('.s-mode a:not([aria-current])')) chooseGeneral()
 })
 
-/** 단순 화면 시작 */
+/** 단순 화면 시작 — 새로 고침이면 보던 화면으로 되돌아감 */
 export async function startSimple(app: SimpleApp): Promise<void> {
-  setSize(sizeIdx())
+  initLook()
   initListbox()
   setSpaceSound(s => void hear(s))
   setProgressLink(app.progress)
+  initMine(app, openLesson)
+  const path = savedPath()
   await loadRecordings()
   open(homeView(app))
+  if (path.length) await replay(path)
 }
+

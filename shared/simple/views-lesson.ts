@@ -2,7 +2,8 @@
 import type { Line, Sound, View } from './listbox'
 import { esc, open, toast } from './listbox'
 import type { LessonPack, Part, Teach } from './data'
-import { isPart, lessonName, partName, wordsIn } from './data'
+import { isPart, lessonName, lessonSr, partName, wordsIn } from './data'
+export { lessonSr }
 import { reach } from './progress'
 import { hear, hearLetters, hearSlow, hearSyllables, spell } from './hear'
 import { paliHtml, paliName, phOn, srLong, srText } from './say'
@@ -12,6 +13,8 @@ import { playUrls, recUrl } from './audio'
 import { ORDER, howView, pairsView } from './views-practice'
 import { quizView } from './quiz'
 import { voiceView, voicePickView } from './recorder'
+import { markLine } from './views-mine'
+import type { Mark } from './listbox'
 
 export const snd = (pali: string, ko?: string): Sound => ({ pali, ko })
 
@@ -33,10 +36,6 @@ function playWhole(p: LessonPack): void {
 }
 
 /** 낭독기에 읽힐 과 이름 — '10-11과: 부정사+현재분사' → '10과에서 11과, 부정사, 현재분사' */
-export function lessonSr(p: { no?: number; title: string }): string {
-  const t = lessonName(p).replace(/(\d+)-(\d+)과/, '$1과에서 $2과').replace(/\s*[:+]\s*/g, ', ')
-  return srText(t)
-}
 
 /** 모두 글자 카드인 과(자모와 발음 2) */
 const isLetters = (ws: Teach[]) => ws.length > 0 && ws.every(w => ORDER.includes(w.word.toLowerCase()))
@@ -109,14 +108,17 @@ function partView(p: LessonPack, x: Part, name: string): () => View {
   const v = x.verse
   const s = snd(v.pali, v.pronKo)
   const main = x.words.filter(w => !isPart(w))
+  const mark: Mark | undefined = v.at !== undefined ? { lessonId: p.id, raw: v.at, pali: v.pali, pronKo: v.pronKo, translation: v.translation } : undefined
   reach(p.id, v.at)
   return () => ({
     title: name,
     item: s,
+    mark,
     lines: [
       { label: `문장 듣기, ${paliName(v.pali, v.pronKo)}. Enter로 듣기`, html: paliHtml(v.pali, '— Enter로 듣기'), item: s, act: () => void hear(s) },
       { label: '문장 천천히 듣기', item: s, act: () => void hearSlow(s) },
       ...(v.translation ? [{ label: `뜻: ${srText(v.translation)}`, html: `뜻: ${esc(v.translation)}`, item: s }] : []),
+      ...(mark ? markLine(mark) : []),
       // 낱말과 뜻: 한글 발음과 뜻을 한 번에 낭독기에 넘김 — 낭독기 빠르기와 관계없이 녹음과 겹치지 않음(운영자 결정 2026-12-12)
       ...(main.length ? [
         { label: '낱말과 뜻 이어 듣기, 한글 발음과 뜻을 낭독기로', act: () => toast(main.map(w => `${srLong((w.pronKo || toHangul(w.word)).replace(/\./g, ''))}, ${srText(w.meaning)}`).join('. ') + '.') },
@@ -139,7 +141,8 @@ function wordLine(w: Teach, i: number, lid?: string): Line {
       : `${kindSr} ${i + 1}, ${paliName(w.word, w.pronKo)}, ${srText(w.meaning, false)}`,
     html: paliHtml(w.word, `${w.meaning} · ${kind}`),
     item: s,
-    act: () => { if (lid) reach(lid, w.at); open(wordView(w)) },
+    mark: wordMark(w, lid),
+    act: () => { if (lid) reach(lid, w.at); open(wordView(w, lid)) },
   }
 }
 
@@ -147,8 +150,13 @@ export function wordsView(title: string, ws: Teach[], lid?: string): () => View 
   return () => ({ title, lines: ws.map((w, i) => wordLine(w, i, lid)) })
 }
 
-export function wordView(w: Teach): () => View {
+/** 낱말 책갈피 자리 — 일반 화면처럼 과 id와 단계 번호 */
+const wordMark = (w: Teach, lid?: string): Mark | undefined =>
+  lid && w.at !== undefined ? { lessonId: lid, raw: w.at, pali: w.word, pronKo: w.pronKo, translation: w.meaning } : undefined
+
+export function wordView(w: Teach, lid?: string): () => View {
   const s = snd(w.word, w.pronKo)
+  const mark = wordMark(w, lid)
   const n = syllables(w.word).length
   const ko = hangulSyllables(w.word, w.pronKo)
   const more = [
@@ -161,6 +169,7 @@ export function wordView(w: Teach): () => View {
     titleSr: `${paliName(w.word, w.pronKo) === '빠알리 낱말' ? '낱말' : paliName(w.word, w.pronKo)}: ${srText(w.meaning)}`,
     sub: w.word,
     item: s,
+    mark,
     lines: [
       { label: '녹음 듣기, Enter로 듣기', html: paliHtml(w.word, '녹음 듣기, Enter로 듣기'), item: s, act: () => void hear(s) },
       { label: '천천히 듣기', item: s, act: () => void hearSlow(s) },
@@ -168,6 +177,7 @@ export function wordView(w: Teach): () => View {
       { label: '철자 듣기', item: s, act: () => spell(s) },
       { label: '글자 소리 차례로 듣기', item: s, act: () => void hearLetters(s) },
       { label: `뜻: ${srText(w.meaning)}`, html: `뜻: ${esc(w.meaning)}`, item: s },
+      ...(mark ? markLine(mark) : []),
       ...(w.grammar ? [{ label: `문법: ${srText(w.grammar)}`, html: `문법: ${w.grammar}`, item: s }] : []),
       ...(more ? [{ label: '문법 더 보기와 주석서 풀이', act: () => open(textView('문법 더 보기', more, s)) }] : []),
       { label: '이 낱말 소리 내는 법', act: () => open(howView(null, w)) },
