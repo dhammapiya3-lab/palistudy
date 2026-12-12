@@ -8,14 +8,25 @@ import { phOn, slowRate, srLong } from './say'
 
 const NO_REC = '이 글은 아직 앱 녹음이 없습니다.'
 
+/** 문장 녹음이 없으면 낱말 녹음을 차례로 — 낱말 녹음이 모두 있을 때만 */
+async function wordByWord(text: string, rate: number): Promise<boolean> {
+  const ws = text.split(/[\s/]+/).map(w => w.replace(/^[\p{P}]+|[\p{P}]+$/gu, '')).filter(Boolean)
+  if (ws.length < 2) return false
+  const urls = ws.map(recUrl)
+  if (urls.some(u => !u)) return false
+  toast('문장 녹음이 아직 없어 낱말 녹음을 이어 들려 드립니다.')
+  await playUrls(urls as string[], rate, 250)
+  return true
+}
+
 export async function hear(s: Sound | undefined): Promise<void> {
   if (!s) return toast('들을 빠알리 글이 없습니다.')
-  if (!(await playText(s.pali))) toast(NO_REC)
+  if (!(await playText(s.pali)) && !(await wordByWord(s.pali, 1))) toast(NO_REC)
 }
 
 export async function hearSlow(s: Sound | undefined): Promise<void> {
   if (!s) return toast('들을 빠알리 글이 없습니다.')
-  if (!(await playText(s.pali, slowRate()))) toast(NO_REC)
+  if (!(await playText(s.pali, slowRate())) && !(await wordByWord(s.pali, slowRate()))) toast(NO_REC)
 }
 
 /** 음절 나눠 듣기 — 음절 녹음(음절 사이 쉼)이 있으면 그것, 없으면 천천히 듣기로 대신함 */

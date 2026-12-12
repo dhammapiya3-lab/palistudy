@@ -41,6 +41,8 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      // 두 페이지: 앱(index.html) + 단순 화면(시각장애인용, simple/index.html)
+      input: { main: resolve(__dirname, 'index.html'), simple: resolve(__dirname, 'simple/index.html') },
       output: {
         entryFileNames: 'assets/[name]-[hash].js',
         chunkFileNames: 'assets/[name]-[hash].js',

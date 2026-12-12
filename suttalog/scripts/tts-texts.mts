@@ -19,8 +19,8 @@ import { ALPHABET_DATA } from '../src/features/lessons/basics-data/alphabet.ts'
 import { VOCAB_DATA } from '../src/features/lessons/basics-data/vocab.ts'
 import { GRAMMAR_DATA } from '../src/features/lessons/basics-data/grammar.ts'
 import { READING_DATA } from '../src/features/lessons/basics-data/reading.ts'
-import { syllableText } from '../src/simple/pron.ts'
-import { PAIRS } from '../src/simple/sounds.ts'
+import { syllableText } from '../../shared/simple/pron.ts'
+import { PAIRS } from '../../shared/simple/sounds.ts'
 
 const out = new Set<string>()
 const add = (text: string | undefined | null) => {

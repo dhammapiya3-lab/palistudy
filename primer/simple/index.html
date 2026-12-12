@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/primer/favicon.svg" />
+    <title>빠알리 프라이머 — 단순 화면(시각장애인용) 시안</title>
+  </head>
+  <body>
+    <header class="s-head">
+      <span class="s-brand" aria-hidden="true">빠알리어 공부</span>
+      <nav class="s-mode" aria-label="화면 방식">
+        <a href="/primer/simple/" aria-current="page">단순</a>
+        <span aria-hidden="true">|</span>
+        <a href="/primer/">일반</a>
+      </nav>
+    </header>
+    <main class="s-main">
+      <h1 id="s-title" tabindex="-1">불러오는 중</h1>
+      <p id="s-sub" class="s-sub" hidden></p>
+      <ul id="s-list" role="listbox" aria-labelledby="s-title"></ul>
+    </main>
+    <div id="s-toast" class="s-toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/simple/main.ts"></script>
+  </body>
+</html>

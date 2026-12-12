@@ -2,7 +2,7 @@
 import type { Line, Sound, View } from './listbox'
 import { open } from './listbox'
 import type { LessonPack, Part, Teach } from './data'
-import { isPart, silaName } from './data'
+import { isPart, partName } from './data'
 import { hear, hearLetters, hearSlow, hearSyllables, spell } from './hear'
 import { paliHtml, paliName, phOn, srLong, srText } from './say'
 import { hangulSyllables, syllables } from './pron'
@@ -33,9 +33,9 @@ export function lessonView(p: LessonPack): () => View {
     title: `${p.no}과 ${p.title}`,
     sub: p.subtitle,
     lines: [
-      { label: '이 과 소개', act: () => open(textView('오계 소개', p.intro)) },
-      { label: `다섯 계 차례로 배우기, 계 ${p.parts.length}개`, act: () => open(partsView(p)) },
-      { label: '다섯 계 이어 듣기, 앱 녹음으로 첫째 계부터 다섯째 계까지', act: () => void playWhole(p) },
+      { label: '이 과 소개', act: () => open(textView(`${p.title} 소개`, p.intro)) },
+      { label: `${partsTitle(p)}, ${p.parts.length}개`, act: () => open(partsView(p)) },
+      { label: `${p.parts.length > 1 ? '모두 이어 듣기, 앱 녹음으로 처음부터 끝까지' : '문장 듣기'}`, act: () => void playWhole(p) },
       { label: `낱말 모두 보기, ${p.words.length}개`, act: () => open(wordsView('낱말 모두 보기', p.words)) },
       ...p.grammar.map(g => ({ label: `문법: ${g.title}`, act: () => open(textView(g.title, `${g.exampleKo}\n${g.explanation}`, snd(g.example))) })),
       { label: '소리 내는 법, 글자마다 혀 위치와 숨과 길이', act: () => open(howView(p)) },
@@ -46,23 +46,25 @@ export function lessonView(p: LessonPack): () => View {
   })
 }
 
+const partsTitle = (p: LessonPack) => p.def.partsTitle ?? '문장 차례로 배우기'
+
 function partsView(p: LessonPack): () => View {
   return () => ({
-    title: '다섯 계 차례로 배우기',
+    title: partsTitle(p),
     lines: p.parts.map(x => ({
-      label: `${silaName(x.no)}: ${x.verse.translation}`,
+      label: `${partName(p, x.no)}: ${x.verse.translation}`,
       item: snd(x.verse.pali, x.verse.pronKo),
-      act: () => open(partView(x)),
+      act: () => open(partView(p, x)),
     })),
   })
 }
 
-function partView(x: Part): () => View {
+function partView(p: LessonPack, x: Part): () => View {
   const v = x.verse
   const s = snd(v.pali, v.pronKo)
   const main = x.words.filter(w => !isPart(w))
   return () => ({
-    title: silaName(x.no),
+    title: partName(p, x.no),
     item: s,
     lines: [
       { label: `문장 듣기, ${paliName(v.pali, v.pronKo)}. Enter로 듣기`, html: paliHtml(v.pali, '— Enter로 듣기'), item: s, act: () => void hear(s) },
@@ -70,7 +72,7 @@ function partView(x: Part): () => View {
       { label: `뜻: ${v.translation}`, item: s },
       { label: '낱말 하나씩 이어 듣기', act: () => void playUrls(main.map(w => recUrl(w.word)).filter((u): u is string => !!u), 1, 900) },
       ...x.words.map((w, i) => wordLine(w, i)),
-      { label: '이 문장 내 발음 비교하기', act: () => open(voiceView(s, silaName(x.no))) },
+      { label: '이 문장 내 발음 비교하기', act: () => open(voiceView(s, partName(p, x.no))) },
     ],
   })
 }

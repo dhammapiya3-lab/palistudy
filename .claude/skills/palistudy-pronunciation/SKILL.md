@@ -32,7 +32,7 @@ description: "palistudy 앱의 빠알리어 발음 목소리 규칙(텔루구어
 
 ### 경전으로 배우기
 
-- 단순 화면(시각장애인용)의 '음절 나눠 듣기' 녹음(음절 사이 쉼표: `pā, ṇā, ti, pā, tā`)과 짝 소리 낱말(pati 등)도 `tts-texts.mts`가 함께 뽑는다(`src/simple/pron.ts`의 음절 나누기, `src/simple/sounds.ts`의 PAIRS). 단순 화면이 있는 과를 늘리면 그 목록(`['pancasila']`)에 과 id를 더한다.
+- 단순 화면(시각장애인용)의 '음절 나눠 듣기' 녹음(음절 사이 쉼표: `pā, ṇā, ti, pā, tā`)과 짝 소리 낱말(pati 등)도 `tts-texts.mts`가 함께 뽑는다(`shared/simple/pron.ts`의 음절 나누기, `shared/simple/sounds.ts`의 PAIRS). 단순 화면이 있는 과를 늘리면 그 목록(`['pancasila']`)에 과 id를 더한다.
 
 1. `cd suttalog && npx tsx scripts/tts-texts.mts` → `scripts/tts-texts.json` 갱신
 2. 낱말 쪽지 색인 `src/features/lessons/gloss-index.generated.ts`에도 바뀐 낱말이 맞게 들어갔는지 본다(만드는 법은 `scripts/gen-gloss.py` 머리말).
@@ -45,6 +45,7 @@ description: "palistudy 앱의 빠알리어 발음 목소리 규칙(텔루구어
 ### 빠알리 프라이머
 
 1. 새로 녹음할 글을 `primer/scripts/tts/extra-texts.json`에 넣는다.
+   - 단순 화면(시각장애인용) 시안 1과의 음절 녹음 글(`bud, dho`처럼 쉼표로 나눔)·짝 소리 낱말·확인 문제 빠알리 문장도 여기에 넣어 둠. 단순 화면 과를 늘리면 그 과의 것도 더한다(음절 글은 `shared/simple/pron.ts`의 `syllableText`로 만듦).
 2. main에 올린 뒤 `git push origin main:tts/add-te` → `generate.py add te`가 녹음이 없는 것만 만들고 여성 녹음도 맞춘다.
 3. 위 6~7번과 같이 가져와서 배포한다.
 
