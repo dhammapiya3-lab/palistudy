@@ -1,0 +1,86 @@
+// 기초 단어 추가 과 — 37보리분법 나머지(바른 노력·성취수단·기능·힘), 네 가지 필수품, 열 가지 족쇄·세 가지 번뇌 (vocab.ts의 VOCAB_DATA에 합쳐짐)
+// 예문은 VRI 6차 결집본에서 확인:
+//   DN 28 Sampasādanīya (M 3.0084, 단락 145) · AN 4.69 Padhāna (M 1.0385, 단락 69) · SN 51.3 (M 3.0222, 단락 815)
+//   SN 48.1 (M 3.0169, 단락 471) · SN 50.1 (M 3.0217, 단락 705) · 청정도론 22장 Bodhipakkhiyakathā (M 2.0318, 단락 818)
+//   iddhipāda·chandasamādhi 풀이: DN 33 주석서 (M 3.0189) · MN 2 (M 1.0012, 단락 23) · AN 10.13 (M 3.0269, 단락 13) · SN 45.163 (M 3.0052)
+//   족쇄 풀이: Dhs 주석서 (M 0.0282), MN 2 주석서 (M 1.0076), MN 22 주석서 (M 2.0021)
+import type { VocabLessonData } from './vocab'
+
+export const VOCAB_DATA9: Record<string, VocabLessonData> = {
+  bodhipakkhiya: {
+    title: '바른 노력·성취수단·기능·힘 (sammappadhāna, iddhipāda, indriya, bala)',
+    source: 'DN 28 확신경(Sampasādanīya) · AN 4.69 · SN 51.3 · SN 48.1 · SN 50.1 · 청정도론 22장',
+    sourceVerse: 'Cattāro satipaṭṭhānā, cattāro sammappadhānā, cattāro iddhipādā, pañcindriyāni, pañca balāni, satta bojjhaṅgā, ariyo aṭṭhaṅgiko maggo.',
+    sourceKo: '네 가지 마음챙김의 확립, 네 가지 바른 노력, 네 가지 성취수단, 다섯 기능, 다섯 힘, 일곱 깨달음 요소, 여덟 요소를 갖춘 성스러운 길.',
+    words: [
+      { pali: 'bodhipakkhiyā', ko: '깨달음의 편에 있는 (법들)', grammar: '형용사 bodhipakkhiya, 남성 복수 주격 (dhammā를 꾸밈) — 청정도론: 깨달음이라 불리는 성스러운 도의 편에 있기 때문에(ariyamaggassa pakkhe bhavattā) bodhipakkhiyā라 한다. 위 일곱 무리를 모두 합쳐 서른일곱 가지', pronKo: '보-디빡키야-' },
+      { pali: 'sattatiṃsa', ko: '서른일곱, 37', grammar: '수사 — 청정도론: ime sattatiṃsa dhammā 이 서른일곱 가지 법', pronKo: '삿따띵사' },
+      { pali: 'sammappadhānā', ko: '바른 노력들', grammar: '남성명사 sammappadhāna, 복수 주격 — sammā(바르게) + padhāna(노력). 연성으로 ā가 짧아지고 p가 겹침', pronKo: '삼맙빠다-나-', root: 'pa + √dhā' },
+      { pali: 'saṃvarappadhānaṃ', ko: '단속의 노력', grammar: '중성명사 saṃvarappadhāna, 단수 주격 — AN 4.69: 아직 일어나지 않은 악하고 해로운 법들이 일어나지 않도록 애씀', pronKo: '상와랍빠다-낭' },
+      { pali: 'pahānappadhānaṃ', ko: '버림의 노력', grammar: '중성명사 pahānappadhāna, 단수 주격 — AN 4.69: 이미 일어난 악하고 해로운 법들을 버리도록 애씀', pronKo: '빠하-납빠다-낭' },
+      { pali: 'bhāvanāppadhānaṃ', ko: '닦음의 노력', grammar: '중성명사 bhāvanāppadhāna, 단수 주격 — AN 4.69: 아직 일어나지 않은 유익한 법들이 일어나도록 애씀', pronKo: '바-와납-빠다-낭' },
+      { pali: 'anurakkhaṇāppadhānaṃ', ko: '지킴의 노력', grammar: '중성명사 anurakkhaṇāppadhāna, 단수 주격 — AN 4.69: 이미 일어난 유익한 법들이 머물고 늘어나도록 애씀', pronKo: '아누락카납-빠다-낭' },
+      { pali: 'iddhipādā', ko: '성취수단들', grammar: '남성명사 iddhipāda, 복수 주격 — iddhi(성취) + pāda(발, 바탕). 주석서: 성취의 발, 또는 성취인 발(iddhiyā pādaṃ, iddhibhūtaṃ vā pādaṃ)', pronKo: '잇디빠-다-' },
+      { pali: 'chanda', ko: '열의', grammar: '남성명사 (줄기 꼴) — SN 51.3 chandasamādhi: 열의를 의지해 일어난 삼매(주석서: chandaṃ nissāya pavatto samādhi)', pronKo: '찬다' },
+      { pali: 'vīriya', ko: '정진', grammar: '중성명사 (줄기 꼴) — vīriyasamādhi 정진을 의지한 삼매', pronKo: '위-리야' },
+      { pali: 'citta', ko: '마음', grammar: '중성명사 (줄기 꼴) — cittasamādhi 마음을 의지한 삼매', pronKo: '찟따' },
+      { pali: 'vīmaṃsā', ko: '검증, 살펴봄', grammar: '여성명사 (-ā 어간), 단수 주격 꼴 — vīmaṃsāsamādhi 검증을 의지한 삼매', pronKo: '위-망사-' },
+      { pali: 'pañcindriyāni', ko: '다섯 기능', grammar: '중성명사 indriya, 복수 주격 — pañca + indriyāni, 연성으로 앞 a가 빠짐', pronKo: '빤찐드리야-니' },
+      { pali: 'saddhindriyaṃ', ko: '믿음의 기능', grammar: '중성명사 saddhindriya, 단수 주격 — saddhā(믿음) + indriya. SN 48.1', pronKo: '삿딘드리양' },
+      { pali: 'vīriyindriyaṃ', ko: '정진의 기능', grammar: '중성명사 vīriyindriya, 단수 주격 — vīriya + indriya', pronKo: '위-리인드리양' },
+      { pali: 'satindriyaṃ', ko: '마음챙김의 기능', grammar: '중성명사 satindriya, 단수 주격 — sati + indriya', pronKo: '사띤드리양' },
+      { pali: 'samādhindriyaṃ', ko: '삼매의 기능', grammar: '중성명사 samādhindriya, 단수 주격 — samādhi + indriya', pronKo: '사마-딘드리양' },
+      { pali: 'paññindriyaṃ', ko: '지혜의 기능', grammar: '중성명사 paññindriya, 단수 주격 — paññā + indriya', pronKo: '빤닌드리양' },
+      { pali: 'balāni', ko: '힘들', grammar: '중성명사 bala, 복수 주격 — pañca balāni 다섯 힘. 기능과 같은 다섯 가지가 굳건해지면 힘이라 부름', pronKo: '발라-니' },
+      { pali: 'saddhābalaṃ', ko: '믿음의 힘', grammar: '중성명사 saddhābala, 단수 주격 — saddhā + bala. SN 50.1', pronKo: '삿다-발랑' },
+      { pali: 'vīriyabalaṃ', ko: '정진의 힘', grammar: '중성명사 vīriyabala, 단수 주격', pronKo: '위-리야발랑' },
+      { pali: 'satibalaṃ', ko: '마음챙김의 힘', grammar: '중성명사 satibala, 단수 주격', pronKo: '사띠발랑' },
+      { pali: 'samādhibalaṃ', ko: '삼매의 힘', grammar: '중성명사 samādhibala, 단수 주격', pronKo: '사마-디발랑' },
+      { pali: 'paññābalaṃ', ko: '지혜의 힘', grammar: '중성명사 paññābala, 단수 주격', pronKo: '빤냐-발랑' },
+    ],
+  },
+  requisites: {
+    title: '스님의 네 가지 필수품 (cīvara, piṇḍapāta, senāsana …)',
+    source: 'Majjhima Nikāya 2 모든 번뇌 경 (MN 2) — 수용으로 버려야 할 번뇌',
+    sourceVerse: 'Idha, bhikkhave, bhikkhu paṭisaṅkhā yoniso cīvaraṃ paṭisevati\nPaṭisaṅkhā yoniso piṇḍapātaṃ paṭisevati\nPaṭisaṅkhā yoniso senāsanaṃ paṭisevati\nPaṭisaṅkhā yoniso gilānappaccayabhesajjaparikkhāraṃ paṭisevati',
+    sourceKo: '비구들이여, 여기 비구는 지혜롭게 숙고하여 가사를 사용한다.\n지혜롭게 숙고하여 탁발 음식을 사용한다.\n지혜롭게 숙고하여 거처를 사용한다.\n지혜롭게 숙고하여 병자를 위한 약품을 사용한다.',
+    words: [
+      { pali: 'paṭisaṅkhā', ko: '숙고하고서, 돌이켜 살펴서', grammar: '절대분사 — paṭisaṅkhāya의 줄어든 꼴(문법서 Padarūpasiddhi: paṭisaṅkhāya yoniso → paṭisaṅkhā yoniso)', pronKo: '빠띠상카-', root: 'paṭi + saṃ + √khā' },
+      { pali: 'yoniso', ko: '지혜롭게, 이치에 맞게', grammar: '부사 — yoni(근원)에서 나온 꼴', pronKo: '요-니소-' },
+      { pali: 'paṭisevati', ko: '사용한다, 수용한다', grammar: '현재 3인칭 단수', pronKo: '빠띠세-와띠', root: 'paṭi + √sev' },
+      { pali: 'cīvaraṃ', ko: '가사를', grammar: '중성명사 cīvara, 단수 목적격', pronKo: '찌-와랑' },
+      { pali: 'piṇḍapātaṃ', ko: '탁발 음식을', grammar: '남성명사 piṇḍapāta, 단수 목적격 — piṇḍa(덩이, 음식) + pāta(떨어짐): 발우에 떨어진 음식', pronKo: '삔다빠-땅' },
+      { pali: 'senāsanaṃ', ko: '거처를', grammar: '중성명사 senāsana, 단수 목적격 — sena(눕는 곳) + āsana(앉는 곳)', pronKo: '세-나-사낭' },
+      { pali: 'gilānappaccayabhesajjaparikkhāraṃ', ko: '병자를 위한 약품을', grammar: '남성명사 gilānappaccayabhesajjaparikkhāra, 단수 목적격 — 아래 네 낱말이 묶인 복합어', pronKo: '길라-납빳짜야베-삿자빠릭카-랑' },
+      { pali: 'gilāna', ko: '병든 이, 병자', grammar: '형용사·명사 (줄기 꼴) — 뒤의 paccaya와 이어지며 p가 겹침(gilānappaccaya)', pronKo: '길라-나' },
+      { pali: 'paccaya', ko: '조건, 필요한 것', grammar: '남성명사 (줄기 꼴)', pronKo: '빳짜야', root: 'paṭi + √i' },
+      { pali: 'bhesajja', ko: '약', grammar: '중성명사 (줄기 꼴)', pronKo: '베-삿자' },
+      { pali: 'parikkhāra', ko: '필수품, 살림 도구', grammar: '남성명사 (줄기 꼴)', pronKo: '빠릭카-라' },
+    ],
+  },
+  samyojana: {
+    title: '열 가지 족쇄와 세 가지 번뇌 (saṃyojana, āsava)',
+    source: 'Aṅguttara Nikāya 10.13 족쇄 경 (AN 10.13) · SN 45.163 번뇌 경',
+    sourceVerse: 'Sakkāyadiṭṭhi, vicikicchā, sīlabbataparāmāso, kāmacchando, byāpādo – imāni pañcorambhāgiyāni saṃyojanāni.\nRūparāgo, arūparāgo, māno, uddhaccaṃ, avijjā – imāni pañcuddhambhāgiyāni saṃyojanāni.',
+    sourceKo: '유신견, 의심, 계금취, 감각적 욕망, 악의 — 이것이 다섯 가지 낮은 단계의 족쇄이다.\n색계 탐욕, 무색계 탐욕, 자만, 들뜸, 무명 — 이것이 다섯 가지 높은 단계의 족쇄이다.',
+    words: [
+      { pali: 'saṃyojanāni', ko: '족쇄들', grammar: '중성명사 saṃyojana, 복수 주격 — 중생을 윤회에 묶어 두는 것', pronKo: '상요-자나-니', root: 'saṃ + √yuj (묶다)' },
+      { pali: 'orambhāgiyāni', ko: '낮은 단계의', grammar: '형용사 orambhāgiya, 중성 복수 주격 (saṃyojanāni를 꾸밈) — 주석서: oraṃ은 욕계. 욕계에 다시 태어나게 하는 조건', pronKo: '오-람바-기야-니' },
+      { pali: 'uddhambhāgiyāni', ko: '높은 단계의', grammar: '형용사 uddhambhāgiya, 중성 복수 주격 (saṃyojanāni를 꾸밈) — pañca + uddhambhāgiyāni → pañcuddhambhāgiyāni', pronKo: '웃담바-기야-니' },
+      { pali: 'sakkāyadiṭṭhi', ko: '유신견, 존재 더미를 자아로 보는 견해', grammar: '여성명사 (-i 어간), 단수 주격 — sakkāya(존재 더미, 오온) + diṭṭhi(견해)', pronKo: '삭까-야딧티' },
+      { pali: 'vicikicchā', ko: '의심', grammar: '여성명사 (-ā 어간), 단수 주격', pronKo: '위찌낏차-' },
+      { pali: 'sīlabbataparāmāso', ko: '계율과 의례에 대한 집착(계금취)', grammar: '남성명사 sīlabbataparāmāsa, 단수 주격 — 주석서: ‘계로 청정해지고 의례로 청정해진다’며 잘못 붙잡음', pronKo: '실-랍바따빠라-마-소-' },
+      { pali: 'kāmacchando', ko: '감각적 욕망', grammar: '남성명사 kāmacchanda, 단수 주격 — 다섯 장애 과에도 나옴', pronKo: '까-맛찬도-' },
+      { pali: 'byāpādo', ko: '악의', grammar: '남성명사 byāpāda, 단수 주격', pronKo: '뱌-빠-도-' },
+      { pali: 'rūparāgo', ko: '색계 존재에 대한 탐욕', grammar: '남성명사 rūparāga, 단수 주격 — 주석서: rūpabhave chandarāgo 색계 존재에 대한 욕망과 탐욕', pronKo: '루-빠라-고-' },
+      { pali: 'arūparāgo', ko: '무색계 존재에 대한 탐욕', grammar: '남성명사 arūparāga, 단수 주격 — 주석서: arūpabhave chandarāgo', pronKo: '아루-빠라-고-' },
+      { pali: 'māno', ko: '자만', grammar: '남성명사 māna, 단수 주격', pronKo: '마-노-' },
+      { pali: 'uddhaccaṃ', ko: '들뜸', grammar: '중성명사 uddhacca, 단수 주격', pronKo: '웃닷짱' },
+      { pali: 'avijjā', ko: '무명(無明), 모름', grammar: '여성명사 (-ā 어간), 단수 주격', pronKo: '아윗자-' },
+      { pali: 'āsavā', ko: '번뇌들', grammar: '남성명사 āsava, 복수 주격 — SN 45.163: Tayome, bhikkhave, āsavā 비구들이여, 이 세 가지 번뇌가 있다', pronKo: '아-사와-', root: 'ā + √su (흐르다)' },
+      { pali: 'kāmāsavo', ko: '감각적 욕망의 번뇌', grammar: '남성명사 kāmāsava, 단수 주격 — kāma + āsava', pronKo: '까-마-사오-' },
+      { pali: 'bhavāsavo', ko: '존재의 번뇌', grammar: '남성명사 bhavāsava, 단수 주격 — bhava(존재) + āsava', pronKo: '바와-사오-' },
+      { pali: 'avijjāsavo', ko: '무명의 번뇌', grammar: '남성명사 avijjāsava, 단수 주격 — avijjā + āsava', pronKo: '아윗자-사오-' },
+    ],
+  },
+}

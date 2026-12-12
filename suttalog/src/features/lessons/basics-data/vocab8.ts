@@ -27,7 +27,7 @@ export const VOCAB_DATA8: Record<string, VocabLessonData> = {
       { pali: 'adhiṭṭhānaṃ', ko: '결의, 굳은 결심', grammar: 'adhiṭṭhāna(중성명사)의 단수 주격 — adhi + √ṭhā (서다)', pronKo: '아딧타-낭' },
       { pali: 'mettā', ko: '자애(慈)', grammar: '여성명사 (-ā 어간), 단수 주격 — 게송의 mettupekkhā = mettā + upekkhā', pronKo: '멧따-' },
       { pali: 'upekkhā', ko: '평온(捨)', grammar: '여성명사 (-ā 어간), 단수 주격', pronKo: '우뻭카-' },
-      { pali: 'dasā', ko: '열 가지', grammar: '수사 dasa의 복수 주격 — te dasā 그것들이 열 가지', pronKo: '다사-' },
+      { pali: 'dasā', ko: '열 가지', grammar: '수사 dasa, 남성 복수 주격 (te를 따름) — te dasā 그것들이 열 가지', pronKo: '다사-' },
     ],
   },
 }
