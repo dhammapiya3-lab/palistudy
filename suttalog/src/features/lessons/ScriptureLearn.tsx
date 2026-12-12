@@ -35,6 +35,7 @@ import { getUiFont, setUiFont, applySavedFonts } from '../../utils/ui-font'
 import { fitWordSize } from '../../shared/fit-word'
 import { DEFAULT_PALI_SIZE, getNoteSize, setNoteSize, getPaliSize, setPaliSize, PALI_MIN, PALI_MAX } from '../../utils/display-prefs'
 import QuickTextSizes from '../../shared/QuickTextSizes'
+import QuickSettings from './QuickSettings'
 import { countQuizHint, shouldShowQuizHint, twoColumnOptions } from '../../shared/option-layout'
 
 type Step = StepType
@@ -234,10 +235,16 @@ export default function ScriptureLearn() {
     )
   }
 
-  return <LessonLoader key={lid} lid={lid} />
+  return <LessonReloader key={lid} lid={lid} />
 }
 
-function LessonLoader({ lid }: { lid: string }) {
+// 빠른 설정에서 낱말 카드 건너뛰기 등을 바꾸면 과를 다시 짬 — 진도는 원본 단계 번호로 저장돼 있어 지금 단계에서 이어짐
+function LessonReloader({ lid }: { lid: string }) {
+  const [ver, setVer] = useState(0)
+  return <LessonLoader key={ver} lid={lid} onReload={() => setVer(v => v + 1)} />
+}
+
+function LessonLoader({ lid, onReload }: { lid: string; onReload: () => void }) {
   const [steps, setSteps] = useState<Step[] | undefined>(() => getCachedLesson(lid))
   const [failed, setFailed] = useState(false)
   // '한 번 학습한 단어는 건너뛰기' — 꺼져 있으면 null(기본: 모든 낱말을 빠짐없이 배움)
@@ -280,12 +287,12 @@ function LessonLoader({ lid }: { lid: string }) {
       </CenterScreen>
     )
   }
-  return <LessonPlayer lid={lid} rawSteps={steps} learned={learned} />
+  return <LessonPlayer lid={lid} rawSteps={steps} learned={learned} onReload={onReload} />
 }
 
 // ───────────────────────── 레슨 진행 ─────────────────────────
 
-function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[]; learned: Set<string> | null }) {
+function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSteps: Step[]; learned: Set<string> | null; onReload: () => void }) {
   const nav = useNavigate()
   const location = useLocation()
   const canSpeak = ttsAvailable()
@@ -964,10 +971,11 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
   return (
     <div className="min-h-dvh flex flex-col" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
       {/* === 머리줄 === */}
+      {/* 머리줄 단추는 px 고정 — 앱 글씨를 '매우 크게'로 해도 단추가 커져 줄 밖으로 밀려나지 않게(2026-12-12 빠른 설정 단추 추가) */}
       <header className="sticky top-0 z-30 shrink-0 px-2 pt-2 pb-2" style={{ backgroundColor: 'var(--color-bg)' }}>
         <div className="flex items-center gap-1 min-w-0" style={HEADER_ZOOM_STYLE}>
           <button onClick={() => { stopSpeech(); nav('/') }} aria-label="레슨 나가기"
-            className="w-10 h-11 shrink-0 flex items-center justify-center rounded-full text-lg active:scale-90 transition-transform"
+            className="w-[40px] h-[44px] shrink-0 flex items-center justify-center rounded-full text-lg active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}>✕</button>
           <span className="min-w-0 truncate text-xs font-semibold px-2 py-0.5 rounded-full"
             style={{ backgroundColor: 'color-mix(in srgb, var(--color-primary) 10%, var(--color-surface))', color: 'var(--color-primary)', border: '1px solid var(--color-border-light)' }}>
@@ -980,7 +988,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
           {memoInHeader && (
             // 책갈피가 없는 단계: 메모 버튼을 여기에(화면 위를 가리는 떠 있는 버튼은 쓰지 않음)
             <button onClick={() => { setEditMemo(null); setShowMemo(true) }} aria-label="메모 남기기"
-              className="w-10 h-11 shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
+              className="w-[40px] h-[44px] shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
               style={{ color: 'var(--color-text-secondary)' }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
@@ -989,7 +997,7 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             </button>
           )}
           <button onClick={() => setShowTOC(true)} aria-label="단계 목차 열기" aria-haspopup="dialog"
-            className="w-10 h-11 shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
+            className="w-[40px] h-[44px] shrink-0 flex items-center justify-center rounded-full active:scale-90 transition-transform"
             style={{ color: 'var(--color-text-secondary)' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" />
@@ -997,11 +1005,13 @@ function LessonPlayer({ lid, rawSteps, learned }: { lid: string; rawSteps: Step[
             </svg>
           </button>
           {/* 글씨 크기 — 머리 줄 오른쪽에서 바로 조절(설정의 화면 글씨·해설 글자·빠알리 글자 크기와 같은 값) */}
-          <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-10 h-11">
+          <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-[40px] h-[44px]">
             <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }}
               pali={{ get: getPaliSize, set: setPaliSize, min: PALI_MIN, max: PALI_MAX,
                 title: '빠알리 글자 크기', desc: '낱말 카드의 큰 빠알리 낱말과 경전 구절 글자' }} />
           </FontSizeQuick>
+          {/* 빠른 설정 — 낱말 카드 건너뛰기·확인 문제·소리 등을 공부하다가 바로 바꿈 */}
+          <QuickSettings easy={easy} className="w-[40px] h-[44px]" onApply={() => { stopSpeech(); onReload() }} />
           <LearnCounts learned={(readSession(lid).seen || []).length} toRetry={madiStats.current.madi === curMadi ? madiStats.current.wrongs.length : 0} />
         </div>
         {/* 진도 막대 — 머리줄 아래 전체 폭. 누르거나 끌어서 원하는 단계로 이동 */}
