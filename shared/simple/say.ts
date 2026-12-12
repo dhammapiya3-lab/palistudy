@@ -73,7 +73,9 @@ const VOWEL_SOUND: Record<string, string> = {
 }
 
 export function srText(text: string, explain = true): string {
-  return text.replace(/(^|[\s(/·,])-(?=[A-Za-zĀāĪīŪū])/g, '$1').replace(LATIN, tok => {
+  // 어미 표시(-ar, -an, -as …)는 글자 이름이 아니라 소리로 — 앞 '-'는 낭독기에 넘기지 않음
+  return text.replace(/\bvs\.?(?=\s)/g, '대').replace(/(^|[\s(/·,])-([A-Za-zĀāĪīŪūṃṅñṭḍṇḷ]+)/g, (_m, pre: string, tok: string) =>
+    pre + (VOWEL_SOUND[tok.toLowerCase()] ?? (tok.length <= 3 ? srLong(toHangul(tok)) : tok))).replace(LATIN, tok => {
     const v = VOWEL_SOUND[tok.toLowerCase()]
     if (v) return v
     if (/^[A-Z]{2,}$/.test(tok.replace(/[0-9]/g, ''))) return tok // VRI·DPD·KhpA 같은 약자

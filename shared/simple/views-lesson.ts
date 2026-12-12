@@ -1,14 +1,15 @@
 // 단순 화면 — 과 폴더 · 계(구절) 폴더 · 낱말 폴더 · 읽기 화면
 import type { Line, Sound, View } from './listbox'
-import { open, toast } from './listbox'
+import { esc, open, toast } from './listbox'
 import type { LessonPack, Part, Teach } from './data'
-import { isPart, partName } from './data'
+import { isPart, lessonName, partName, wordsIn } from './data'
+import { reach } from './progress'
 import { hear, hearLetters, hearSlow, hearSyllables, spell } from './hear'
 import { paliHtml, paliName, phOn, srLong, srText } from './say'
-import { hangulSyllables, syllables } from './pron'
+import { hangulSyllables, letterName, syllables } from './pron'
 import { toHangul } from '../pali-hangul'
 import { playUrls, recUrl } from './audio'
-import { howView, pairsView } from './views-practice'
+import { ORDER, howView, pairsView } from './views-practice'
 import { quizView } from './quiz'
 import { voiceView, voicePickView } from './recorder'
 
@@ -29,17 +30,46 @@ function playWhole(p: LessonPack): void {
   void playUrls(w ? [w] : p.parts.map(x => recUrl(x.verse.pali)).filter((u): u is string => !!u), 1, 1200)
 }
 
+/** 낭독기에 읽힐 과 이름 — '10-11과: 부정사+현재분사' → '10과에서 11과, 부정사, 현재분사' */
+export function lessonSr(p: { no?: number; title: string }): string {
+  const t = lessonName(p).replace(/(\d+)-(\d+)과/, '$1과에서 $2과').replace(/\s*[:+]\s*/g, ', ')
+  return srText(t)
+}
+
+/** 모두 글자 카드인 과(자모와 발음 2) */
+const isLetters = (ws: Teach[]) => ws.length > 0 && ws.every(w => ORDER.includes(w.word.toLowerCase()))
+
+/** 소리 내어 따라 읽기 문장 → 구절 모양으로(그 문장에 나오는 낱말과 함께) */
+const speakParts = (p: LessonPack): Part[] => p.speaks.map((s, i) => ({
+  no: i + 1,
+  verse: { type: 'verse', at: s.at, pali: s.pali, pronKo: s.pronKo, translation: s.translation ?? '' },
+  words: wordsIn(s.pali, p.words),
+}))
+const speakName = (no: number) => `따라 읽기 ${no}`
+
 export function lessonView(p: LessonPack): () => View {
+  const sp = speakParts(p)
+  const letters = isLetters(p.words)
   return () => ({
-    title: `${p.no}과 ${p.title}`,
+    title: lessonName(p),
+    titleSr: lessonSr(p),
     sub: p.subtitle,
     lines: [
-      { label: '이 과 소개', act: () => open(textView(`${p.title} 소개`, p.intro)) },
-      { label: `${partsTitle(p)}, ${p.parts.length}개`, act: () => open(partsView(p)) },
-      { label: `${p.parts.length > 1 ? '모두 이어 듣기, 앱 녹음으로 처음부터 끝까지' : '문장 듣기'}`, act: () => void playWhole(p) },
-      { label: `낱말 모두 보기, ${p.words.length}개`, act: () => open(wordsView('낱말 모두 보기', p.words)) },
-      ...p.grammar.map(g => ({ label: `문법: ${g.title}`, act: () => open(textView(g.title, `${g.exampleKo}\n${g.explanation}`, snd(g.example))) })),
-      { label: '소리 내는 법, 글자마다 혀 위치와 숨과 길이', act: () => open(howView(p)) },
+      ...(p.intro ? [{ label: '이 과 소개', act: () => open(textView(`${p.title} 소개`, p.intro)) }] : []),
+      ...(p.parts.length ? [
+        { label: `${partsTitle(p)}, ${p.parts.length}개`, act: () => open(partsView(p)) },
+        { label: `${p.parts.length > 1 ? '모두 이어 듣기, 앱 녹음으로 처음부터 끝까지' : '문장 듣기'}`, act: () => void playWhole(p) },
+      ] : []),
+      ...(p.words.length ? [{
+        label: letters ? `글자 하나씩 배우기, ${p.words.length}자` : `낱말 모두 보기, ${p.words.length}개`,
+        act: () => open(wordsView(letters ? '글자 하나씩 배우기' : '낱말 모두 보기', p.words, p.id)),
+      }] : []),
+      ...p.grammar.map(g => ({
+        label: `${g.more ? '더 알아보기' : '문법'}: ${srText(g.title)}`, html: `${g.more ? '더 알아보기' : '문법'}: ${esc(g.title)}`,
+        act: () => { reach(p.id, g.at); open(textView(g.title, `${g.exampleKo}\n${g.explanation}`, snd(g.example))) },
+      })),
+      ...(sp.length ? [{ label: `소리 내어 따라 읽기, ${sp.length}개`, act: () => open(speaksView(p, sp)) }] : []),
+      ...(p.words.length ? [{ label: '소리 내는 법, 글자마다 혀 위치와 숨과 길이', act: () => open(howView(p)) }] : []),
       { label: '짝 소리 구별 연습, 듣고 고르기', act: () => open(pairsView()) },
       { label: '확인 문제, 보기 4개에서 고르기', act: () => open(quizView(p)) },
       { label: '내 발음 비교 듣기, 내 목소리를 녹음해 앱 녹음과 번갈아 듣기', act: () => open(voicePickView(p)) },
@@ -55,45 +85,61 @@ function partsView(p: LessonPack): () => View {
     lines: p.parts.map(x => ({
       label: `${partName(p, x.no)}: ${x.verse.translation}`,
       item: snd(x.verse.pali, x.verse.pronKo),
-      act: () => open(partView(p, x)),
+      act: () => open(partView(p, x, partName(p, x.no))),
     })),
   })
 }
 
-function partView(p: LessonPack, x: Part): () => View {
+function speaksView(p: LessonPack, sp: Part[]): () => View {
+  return () => ({
+    title: '소리 내어 따라 읽기',
+    sub: '문장을 듣고 소리 내어 따라 읽어 보세요. 내 목소리를 녹음해 비교할 수도 있습니다.',
+    lines: sp.map(x => ({
+      label: `${speakName(x.no)}: ${x.verse.translation || paliName(x.verse.pali, x.verse.pronKo)}`,
+      item: snd(x.verse.pali, x.verse.pronKo),
+      act: () => open(partView(p, x, speakName(x.no))),
+    })),
+  })
+}
+
+function partView(p: LessonPack, x: Part, name: string): () => View {
   const v = x.verse
   const s = snd(v.pali, v.pronKo)
   const main = x.words.filter(w => !isPart(w))
+  reach(p.id, v.at)
   return () => ({
-    title: partName(p, x.no),
+    title: name,
     item: s,
     lines: [
       { label: `문장 듣기, ${paliName(v.pali, v.pronKo)}. Enter로 듣기`, html: paliHtml(v.pali, '— Enter로 듣기'), item: s, act: () => void hear(s) },
       { label: '문장 천천히 듣기', item: s, act: () => void hearSlow(s) },
-      { label: `뜻: ${v.translation}`, item: s },
+      ...(v.translation ? [{ label: `뜻: ${v.translation}`, item: s }] : []),
       // 낱말과 뜻: 한글 발음과 뜻을 한 번에 낭독기에 넘김 — 낭독기 빠르기와 관계없이 녹음과 겹치지 않음(운영자 결정 2026-12-12)
-      { label: '낱말과 뜻 이어 듣기, 한글 발음과 뜻을 낭독기로', act: () => toast(main.map(w => `${srLong((w.pronKo || toHangul(w.word)).replace(/\./g, ''))}, ${srText(w.meaning)}`).join('. ') + '.') },
-      { label: '낱말 녹음만 이어 듣기', act: () => void playUrls(main.map(w => recUrl(w.word)).filter((u): u is string => !!u), 1, 900) },
-      ...x.words.map((w, i) => wordLine(w, i)),
-      { label: '이 문장 내 발음 비교하기', act: () => open(voiceView(s, partName(p, x.no))) },
+      ...(main.length ? [
+        { label: '낱말과 뜻 이어 듣기, 한글 발음과 뜻을 낭독기로', act: () => toast(main.map(w => `${srLong((w.pronKo || toHangul(w.word)).replace(/\./g, ''))}, ${srText(w.meaning)}`).join('. ') + '.') },
+        { label: '낱말 녹음만 이어 듣기', act: () => void playUrls(main.map(w => recUrl(w.word)).filter((u): u is string => !!u), 1, 900) },
+      ] : []),
+      ...x.words.map((w, i) => wordLine(w, i, p.id)),
+      { label: '이 문장 내 발음 비교하기', act: () => open(voiceView(s, name)) },
     ],
   })
 }
 
-function wordLine(w: Teach, i: number): Line {
+function wordLine(w: Teach, i: number, lid?: string): Line {
   const s = snd(w.word, w.pronKo)
-  const kind = isPart(w) ? `이루는 낱말, ${w.formInVerse} 안` : '낱말'
-  const kindSr = isPart(w) ? `이루는 낱말` : '낱말'
+  const letter = ORDER.includes(w.word.toLowerCase())
+  const kind = isPart(w) ? `이루는 낱말, ${w.formInVerse} 안` : letter ? '글자' : '낱말'
+  const kindSr = isPart(w) ? `이루는 낱말` : letter ? '글자' : '낱말'
   return {
-    label: `${kindSr} ${i + 1}, ${paliName(w.word, w.pronKo)}, ${w.meaning}`,
+    label: `${kindSr} ${i + 1}, ${letter ? letterName(w.word) : paliName(w.word, w.pronKo)}, ${srText(w.meaning, false)}`,
     html: paliHtml(w.word, `${w.meaning} · ${kind}`),
     item: s,
-    act: () => open(wordView(w)),
+    act: () => { if (lid) reach(lid, w.at); open(wordView(w)) },
   }
 }
 
-export function wordsView(title: string, ws: Teach[]): () => View {
-  return () => ({ title, lines: ws.map(wordLine) })
+export function wordsView(title: string, ws: Teach[], lid?: string): () => View {
+  return () => ({ title, lines: ws.map((w, i) => wordLine(w, i, lid)) })
 }
 
 export function wordView(w: Teach): () => View {

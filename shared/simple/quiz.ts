@@ -4,12 +4,14 @@
 import type { Line, Sound, View } from './listbox'
 import { esc, refresh } from './listbox'
 import type { LessonPack } from './data'
-import { isPart } from './data'
+import { isPart, quizPali } from './data'
 import { recUrl } from './audio'
 import { hear } from './hear'
 import { srText } from './say'
+import { spelling } from './pron'
+import { complete, hasProgress } from './progress'
 
-type Q = { prompt: string; sound?: Sound; listen?: boolean; options: string[]; answer: number; hint?: string }
+type Q = { prompt: string; sound?: Sound; listen?: boolean; spell?: boolean; options: string[]; answer: number; hint?: string }
 
 /** 섞되 늘 같은 차례(문제마다 정답 자리가 달라지게) */
 function rotate<T>(arr: T[], k: number): T[] {
@@ -20,11 +22,9 @@ function rotate<T>(arr: T[], k: number): T[] {
 function buildQuestions(p: LessonPack): Q[] {
   const qs: Q[] = []
   for (const q of p.quizzes) {
-    const m = q.question.match(/"([^"]*[A-Za-zāīūṃṇṭḍñṅḷ][^"]*)"/)
-    const whole = q.question.replace(/^\s*\d+\.\s*/, '')
-    const allPali = /^[\p{Script=Latin}\p{M}\s.,;:!?'’-]+$/u.test(whole)
-    const sound = m ? { pali: m[1] } : allPali ? { pali: whole } : undefined
-    qs.push({ prompt: q.question, sound, options: q.options, answer: q.answer, hint: q.hint })
+    const t = quizPali(q.question)
+    const sound = q.sound ?? (t ? { pali: t } : undefined)
+    qs.push({ prompt: q.question, sound, listen: q.listen, spell: q.spell, options: q.options, answer: q.answer, hint: q.hint })
   }
   // 듣고 고르기: 낱말 녹음을 듣고 뜻 고르기 — 녹음 있는 주요 낱말 가운데 고루 5개
   const main = p.words.filter(w => !isPart(w) && recUrl(w.word))
@@ -51,15 +51,16 @@ function buildQuestions(p: LessonPack): Q[] {
 export function quizView(p: LessonPack): () => View {
   let queue = buildQuestions(p)
   const total = queue.length
-  let firstRight = 0, idx = 0, chosen: number | null = null
+  let firstRight = 0, idx = 0, chosen: number | null = null, finished = false
   const missed = new Set<Q>()
-  const restart = () => { queue = buildQuestions(p); idx = 0; firstRight = 0; chosen = null; missed.clear(); refresh(false) }
+  const restart = () => { queue = buildQuestions(p); idx = 0; finished = false; firstRight = 0; chosen = null; missed.clear(); refresh(false) }
   return () => {
     const q = queue[idx]
+    if (!q && !finished) { finished = true; complete(p.id) }
     if (!q) return {
       title: '확인 문제 끝',
       lines: [
-        { label: `${total}문제 가운데 처음에 ${firstRight}문제를 맞혔습니다. 틀린 문제는 다시 풀어 모두 맞혔습니다.` },
+        { label: `${total}문제 가운데 처음에 ${firstRight}문제를 맞혔습니다. 틀린 문제는 다시 풀어 모두 맞혔습니다.${hasProgress() ? ' 이 과를 다 배운 것으로 적었습니다.' : ''}` },
         { label: '처음부터 다시 풀기', act: restart },
       ],
     }
@@ -73,12 +74,14 @@ export function quizView(p: LessonPack): () => View {
     }
     const next = () => { idx++; chosen = null; refresh(false) }
     const promptSr = srText(q.prompt, false) + (q.sound ? ' Enter로 듣기' : '')
+    // 쓰기 문제의 보기는 철자로(한글 발음으로 읽히면 모두 같게 들림)
+    const say = (o: string) => q.spell ? spelling(o) : srText(o, false)
     const opts: Line[] = q.options.map((o, i) => {
       const mark = chosen === null ? '' : i === q.answer ? ', 정답' : i === chosen ? ', 고른 답, 틀림' : ''
-      return { label: `${i + 1}번, ${srText(o, false)}${mark}`, html: `${i + 1}번, ${esc(o)}${esc(mark)}`, act: () => decide(i) }
+      return { label: `${i + 1}번, ${say(o)}${mark}`, html: `${i + 1}번, ${esc(o)}${esc(mark)}`, act: () => decide(i) }
     })
     const fb: Line[] = chosen === null ? [] : [{
-      label: (chosen === q.answer ? '맞았습니다.' : `틀렸습니다. 바른 답은 ${q.answer + 1}번, ${srText(q.options[q.answer], false)}입니다. 이 문제는 끝에 다시 나옵니다.`)
+      label: (chosen === q.answer ? '맞았습니다.' : `틀렸습니다. 바른 답은 ${q.answer + 1}번, ${say(q.options[q.answer])}입니다. 이 문제는 끝에 다시 나옵니다.`)
         + (q.hint ? ` 도움말: ${srText(q.hint)}` : '') + ' 다음 문제로 가려면 Enter',
       act: next, cls: chosen === q.answer ? 'ok' : 'no',
     }]

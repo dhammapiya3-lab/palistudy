@@ -63,9 +63,12 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 
 ## 단순 화면(시각장애인용) — 두 앱 공용 `shared/simple/` + 앱마다 `simple/index.html`·`src/simple/main.ts`
 
-- 주소 `/suttalog/simple/`(오계 과 시안), `/primer/simple/`(1과 시안). 화면·동작은 모두 `shared/simple/`에 있고, 앱의 `src/simple/main.ts`는 `startSimple({ appName, lessons })`로 과만 넘긴다(과 단계는 일반 화면과 같은 자료). 과를 늘릴 때는 그 `lessons`에 더한다.
+- 주소 `/primer/simple/`(빠알리 프라이머 **47개 과 전부**, 2026-12-12 공개), `/suttalog/simple/`(오계 과 시안, 링크 없음). 화면·동작은 모두 `shared/simple/`에 있고, 앱의 `src/simple/main.ts`는 `startSimple({ appName, lessons, progress })`로 과 목록과 진도 연결만 넘긴다(과 단계는 일반 화면과 같은 자료, 과를 열 때 받음). 과를 늘릴 때는 그 `lessons`에 더한다. 과의 `group`이 둘 이상이면 과 목록이 묶음(기초 · 남성 -a 명사 8격 · …)으로 나뉜다.
+- **진도**: 프라이머는 `primer/src/simple/progress.ts`가 일반 화면과 같은 기록(`suttalog2-storage`의 progress·best·completed·lastLesson)에 적고, 로그인했으면 `initSyncIfSignedIn`으로 함께 동기화. 구절·낱말·문법·따라 읽기를 열면 그 단계까지(앞으로만), 확인 문제를 끝까지 풀면 '다 배움'. 첫 화면 '이어서 학습하기'는 일반 화면 홈과 같은 규칙. 경전으로 배우기는 아직 진도 연결 없음(넘기지 않으면 진도 없이 동작).
+- **들어오는 길**(`shared/SimpleModeSwitch.tsx`·`shared/simple-mode.ts`, 지금은 프라이머만): 맨 앞 숨은 링크 '시각장애인용 단순 모드로 보기'(Tab으로 보임), 홈 위 '단순 | 일반'. 고른 모드는 기록 'palistudy-ui' — '단순'을 누르면 기억해 다음에 앱 첫 화면을 열 때 단순 화면으로, 단순 화면의 '일반'·'일반 화면으로'를 누르면 지움. 주소를 열기만 해서는 바꾸지 않음(법보시 도서관과 같은 방식).
+- 단계 종류: intro·teach·verse·teach-grammar(`more`면 '더 알아보기')·quiz 그대로, speak → '소리 내어 따라 읽기', match-listen → 녹음 듣고 고르기 문제, match-reverse → 보기 4개 문제, writing → **철자 보기 4개**(보기를 글자 이름으로 읽힘, 틀린 보기는 `pron.ts`의 `misspell`: 짧고 긴 모음·잇소리/혀말음·숨소리·겹자음). 모두 글자 카드인 과(자모와 발음 2)는 '글자 하나씩 배우기'로, 글자 소리는 `audio/letters.json` 녹음.
 - 각 앱 `vite.config.ts`의 `rollupOptions.input`에 `simple/index.html`이 들어 있고, 각 앱 `public/sw.js`는 단순 화면 페이지를 앱 화면 자리에 저장하지 않게 따로 다룬다. 법보시 도서관 단순 화면과 같은 방식(목록 하나 ↑↓·Enter·Backspace, 맨 위 '▲ 위로', 단축키는 Alt+Shift+글자). 계획은 프로젝트 문서 「palistudy 단순 화면(시각장애인용) 계획」.
-- `shared/simple/data.ts`가 단계에서 구절·낱말·문법·문제를 모음. 구절의 낱말은 바로 앞에서 배운 낱말(없으면 배운 낱말 전체) 가운데 그 구절에 실제로 나오는 것(이루는 낱말 카드는 함께).
+- `shared/simple/data.ts`가 단계에서 구절·낱말·문법·문제를 모음. 구절의 낱말은 바로 앞에서 배운 낱말(없으면 배운 낱말 전체) 가운데 그 구절에 실제로 나오는 것(이루는 낱말 카드는 함께). 그래도 없으면(낱말 카드가 구절 뒤에 나오는 프라이머 과) 과 전체 낱말 가운데 그 구절에 나오는 것. 녹음 목록의 줄바꿈은 '\\n' 두 글자로 적혀 있어 `audio.ts`가 띄어쓰기로 맞춰 찾는다.
 - 문장 녹음이 없으면 낱말 녹음이 모두 있을 때 낱말 녹음을 이어 들려줌(`hear.ts`).
 - 빠알리어 바른 소리는 앱 녹음만 씀(낭독기 목소리로 로마자 빠알리를 읽히지 않음). 화면에는 빠알리 글자를 그대로 보이고, 낭독기 이름은 설정 '한글 음역 읽기'(**기본 켬**, 운영자 결정 2026-12-12; 기록 'palistudy-simple-ph'가 '0'일 때만 끔)에 따라 한글 발음 또는 '빠알리 낱말'. 설명 글 속 로마자는 늘 한글 발음. '소리 내는 법' 맨 위에 '한글 발음은 대강의 소리, 바른 소리는 녹음' 안내.
 - **Space**: 소리가 있는 줄(`item`)이면 앱 녹음 듣기, 없으면 Enter와 같음(`listbox.ts`의 `setSpaceSound`). 문제 보기 줄에는 `item`을 두지 않는다.

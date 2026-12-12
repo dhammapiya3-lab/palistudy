@@ -10,6 +10,7 @@ import BottomNav from './components/BottomNav'
 import MemoFab from './components/MemoFab'
 import UpdateBanner from './components/UpdateBanner'
 import InstallNudge from './shared/InstallNudge'
+import SimpleModeSwitch from './shared/SimpleModeSwitch'
 import ScrollToTop from './shared/ScrollToTop'
 import { initSyncIfSignedIn } from './utils/sync'
 import { schedulePrefetch } from './features/settings/offline-prefetch'
@@ -49,6 +50,8 @@ export default function App() {
 
   return (
     <div className="overflow-x-clip min-h-screen">
+      {/* 시각장애인용 단순 화면으로 가는 숨은 링크(맨 앞) · 홈 위 '단순 | 일반' */}
+      <SimpleModeSwitch />
       <UpdateBanner />
       {/* 새 화면은 맨 위부터 */}
       <ScrollToTop />

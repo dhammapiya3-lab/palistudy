@@ -45,7 +45,7 @@ description: "palistudy 앱의 빠알리어 발음 목소리 규칙(텔루구어
 ### 빠알리 프라이머
 
 1. 새로 녹음할 글을 `primer/scripts/tts/extra-texts.json`에 넣는다.
-   - 단순 화면(시각장애인용) 시안 1과의 음절 녹음 글(`bud, dho`처럼 쉼표로 나눔)·짝 소리 낱말·확인 문제 빠알리 문장도 여기에 넣어 둠. 단순 화면 과를 늘리면 그 과의 것도 더한다(음절 글은 `shared/simple/pron.ts`의 `syllableText`로 만듦).
+   - 단순 화면(시각장애인용)에 필요한 녹음(낱말 음절 글 `bud, dho`·확인 문제 속 빠알리 문장·짝 소리 낱말)은 `cd primer && npx tsx scripts/tts/simple-texts.mts`가 녹음이 없는 것만 골라 이 파일 끝에 더한다(47개 과 전부, 2026-12-12 기준 740개 더함). 과 글이나 음절 나누기(`shared/simple/pron.ts`)·문제 빠알리 찾기(`shared/simple/data.ts`의 `quizPali`)를 바꾸면 다시 실행한다.
 2. main에 올린 뒤 `git push origin main:tts/add-te` → `generate.py add te`가 녹음이 없는 것만 만들고 여성 녹음도 맞춘다.
 3. 위 6~7번과 같이 가져와서 배포한다.
 

@@ -18,7 +18,8 @@ async function getJson<T>(url: string): Promise<T | null> {
 
 function keyed(raw: Record<string, string> | null): Record<string, string> {
   const m: Record<string, string> = {}
-  for (const [k, v] of Object.entries(raw ?? {})) { const key = ttsKey(k); if (key && !m[key]) m[key] = v }
+  // 녹음 목록에는 줄바꿈이 '\\n' 두 글자로 적혀 있음 → 띄어쓰기로 맞춤
+  for (const [k, v] of Object.entries(raw ?? {})) { const key = ttsKey(k.replace(/\\n/g, ' ')); if (key && !m[key]) m[key] = v }
   return m
 }
 
@@ -84,7 +85,8 @@ export function wait(ms: number): Promise<void> {
 
 /** 빠알리 글 녹음 듣기 — 녹음이 없으면 false */
 export async function playText(text: string, rate = 1): Promise<boolean> {
-  const u = recUrl(text)
+  // 글자 하나(자모와 발음 과의 a, kh …)는 글자 녹음
+  const u = (text.length <= 2 ? letterUrl(text.toLowerCase()) : null) ?? recUrl(text)
   if (!u) return false
   await playUrls([u], rate)
   return true

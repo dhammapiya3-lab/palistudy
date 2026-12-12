@@ -1,14 +1,15 @@
-// 단순 화면(시각장애인용) 시작 — 두 앱이 각자 과 목록(SimpleApp)을 넘겨 부름. 지금은 시안(과 하나씩).
+// 단순 화면(시각장애인용) 시작 — 두 앱이 각자 과 목록(SimpleApp)과 진도 기록 연결을 넘겨 부름
 // 법보시 도서관 단순 화면과 같은 방식(목록 하나 · ↑↓ · Enter · Backspace · Alt+Shift 단축키)
 import './simple.css'
-import type { View } from './listbox'
-import { currentSound, initListbox, open, refresh, setSpaceSound, toast } from './listbox'
+import type { Line, View } from './listbox'
+import { currentSound, esc, initListbox, open, refresh, setSpaceSound, toast } from './listbox'
 import { loadRecordings, stopSound } from './audio'
-import { loadPack, type LessonPack, type SimpleApp } from './data'
+import { lessonName, loadPack, type LessonDef, type SimpleApp } from './data'
+import { hasProgress, nextLesson, stateText, setProgressLink } from './progress'
 import { hear, hearSlow, hearSyllables, spell } from './hear'
-import { lessonView } from './views-lesson'
+import { lessonSr, lessonView } from './views-lesson'
 import { voiceView } from './recorder'
-import { SIZES, SLOW_STEPS, phOn, readVoiceGender, saveVoiceGender, setPh, setSize, setSlow, sizeIdx, slowRate } from './say'
+import { SIZES, SLOW_STEPS, phOn, readVoiceGender, saveVoiceGender, setPh, setSize, setSlow, sizeIdx, slowRate, srText } from './say'
 
 const KEYS: [string, string, () => void][] = [
   ['R', '지금 고른 낱말이나 문장 녹음 다시 듣기', () => void hear(currentSound())],
@@ -46,19 +47,47 @@ function settingsView(): View {
   }
 }
 
-function homeView(app: SimpleApp, packs: LessonPack[]): () => View {
-  const first = packs[0]
+/** 과 열기 — 과 자료는 열 때 받음 */
+function openLesson(d: LessonDef): void {
+  toast('과를 불러오는 중입니다.')
+  loadPack(d).then(p => open(lessonView(p)), () => toast('과를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 Enter를 누르세요.'))
+}
+
+const lessonLine = (d: LessonDef): Line => ({ label: `${lessonSr(d)}${stateText(d.id)}`, html: `${esc(lessonName(d))}${esc(stateText(d.id))}`, act: () => openLesson(d) })
+
+/** 과 목록 — 묶음이 있으면 묶음 목록 먼저 */
+function listView(app: SimpleApp): () => View {
+  const groups = [...new Set(app.lessons.map(d => d.group).filter((g): g is string => !!g))]
+  if (groups.length < 2) return () => ({ title: `${app.appName} 과 목록`, lines: app.lessons.map(lessonLine) })
   return () => ({
-    title: `${app.appName}, 단순 화면 시안`,
-    sub: `시안: 지금은 ${packs.map(p => `${p.no}과 ${p.title}`).join(', ')}만 있습니다.`,
-    lines: [
-      { label: `이어서 학습하기: ${app.appName} ${first.no}과 ${first.title}`, act: () => open(lessonView(first)) },
-      { label: `${app.appName} 과 목록, 시안에서는 ${packs.length}개 과만`, act: () => open(() => ({ title: app.appName, lines: packs.map(p => ({ label: `${p.no}과 ${p.title}`, act: () => open(lessonView(p)) })) })) },
-      { label: '단축키 안내', act: () => open(keysView) },
-      { label: '설정', act: () => open(settingsView) },
-      { label: '일반 화면으로', act: () => { location.href = `${import.meta.env.BASE_URL}` } },
-    ],
+    title: `${app.appName} 과 목록`,
+    sub: `${app.lessons.length}개 과를 ${groups.length}묶음으로 나눴습니다.`,
+    lines: groups.map(g => {
+      const ds = app.lessons.filter(d => d.group === g)
+      const done = ds.filter(d => stateText(d.id) === ', 다 배움').length
+      return {
+        label: `${srText(g)}, ${ds.length}개 과${hasProgress() && done ? `, ${done}개 다 배움` : ''}`, html: esc(g),
+        act: () => open(() => ({ title: g, titleSr: srText(g), lines: ds.map(lessonLine) })),
+      }
+    }),
   })
+}
+
+function homeView(app: SimpleApp): () => View {
+  return () => {
+    const nid = nextLesson()
+    const next = app.lessons.find(d => d.id === nid) ?? app.lessons[0]
+    return {
+      title: `${app.appName}, 단순 화면`,
+      lines: [
+        { label: `이어서 학습하기: ${lessonSr(next)}${stateText(next.id)}`, html: `이어서 학습하기: ${esc(lessonName(next))}`, act: () => openLesson(next) },
+        { label: `${app.appName} 과 목록, ${app.lessons.length}개 과`, act: () => open(listView(app)) },
+        { label: '단축키 안내', act: () => open(keysView) },
+        { label: '설정', act: () => open(settingsView) },
+        { label: '일반 화면으로', act: () => { chooseGeneral(); location.href = `${import.meta.env.BASE_URL}` } },
+      ],
+    }
+  }
 }
 
 document.addEventListener('keydown', e => {
@@ -68,11 +97,20 @@ document.addEventListener('keydown', e => {
   if (k) { e.preventDefault(); k[2]() }
 })
 
+/** 일반 화면을 고름 — 다음에 앱을 열어도 일반 화면(SimpleModeSwitch와 같은 기록) */
+function chooseGeneral(): void {
+  try { localStorage.removeItem('palistudy-ui') } catch { /* 무시 */ }
+}
+document.addEventListener('click', e => {
+  if ((e.target as Element).closest?.('.s-mode a:not([aria-current])')) chooseGeneral()
+})
+
 /** 단순 화면 시작 */
 export async function startSimple(app: SimpleApp): Promise<void> {
   setSize(sizeIdx())
   initListbox()
   setSpaceSound(s => void hear(s))
-  const [packs] = await Promise.all([Promise.all(app.lessons.map(loadPack)), loadRecordings()])
-  open(homeView(app, packs))
+  setProgressLink(app.progress)
+  await loadRecordings()
+  open(homeView(app))
 }

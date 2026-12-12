@@ -110,3 +110,21 @@ export function doubles(word: string): string[] {
   }
   return out
 }
+
+// 헷갈리기 쉬운 철자 짝: 짧고 긴 모음 · 잇소리와 혀말음 · 숨소리 유무
+const SWAP: [string, string][] = [['a', 'ā'], ['i', 'ī'], ['u', 'ū'], ['t', 'ṭ'], ['n', 'ṇ'], ['d', 'ḍ'], ['m', 'ṃ'], ['k', 'kh'], ['g', 'gh'], ['b', 'bh']]
+
+/** 틀린 철자 3개 — 한 글자씩 바꾸거나(짧은·긴 모음 등) 자음을 겹침 */
+export function misspell(word: string): string[] {
+  const out = new Set<string>()
+  for (const [x, y] of SWAP) {
+    const i = word.indexOf(x), j = word.indexOf(y)
+    if (j >= 0) out.add(word.slice(0, j) + x + word.slice(j + y.length))
+    else if (i >= 0 && !(x === 'k' || x === 'g' || x === 'b')) out.add(word.slice(0, i) + y + word.slice(i + x.length))
+    else if (i >= 0 && word[i + 1] !== 'h') out.add(word.slice(0, i) + y + word.slice(i + 1))
+  }
+  const c = word.slice(1).search(/[kgcjtdnpbmlsṭḍṇ](?=[aāiīuūeo])/i) + 1
+  if (c > 0) out.add(word.slice(0, c) + word[c] + word.slice(c))
+  out.delete(word)
+  return [...out].slice(0, 3)
+}

@@ -19,6 +19,8 @@ export type Line = {
 
 export type View = {
   title: string
+  /** 낭독기가 읽을 제목(로마자·기호가 든 제목) — 없으면 title */
+  titleSr?: string
   /** 제목 아래 작은 안내(화면에만 보이고 낭독기는 목록 이름으로 제목만 읽음) */
   sub?: string
   lines: Line[]
@@ -83,6 +85,7 @@ function draw(focus: boolean): void {
   sel = f.sel >= 0 && f.sel < v.lines.length ? f.sel : Math.min((v.start ?? 0) + first, v.lines.length - 1)
   const h1 = document.getElementById('s-title')!
   h1.textContent = v.title
+  if (v.titleSr) h1.setAttribute('aria-label', v.titleSr); else h1.removeAttribute('aria-label')
   const sub = document.getElementById('s-sub')!
   sub.textContent = v.sub ?? ''
   sub.hidden = !v.sub

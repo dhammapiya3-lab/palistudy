@@ -10,8 +10,12 @@ import { applyTheme } from './utils/theme'
 import { useStore } from './store/useStore'
 import { normalizeProgress } from './utils/lesson-progress'
 import { adminFromUrl } from './utils/admin'
+import { simpleRedirect } from './shared/simple-mode'
 
 adminFromUrl()
+
+// 단순 화면(시각장애인용)을 고른 기기는 앱 첫 화면을 열면 단순 화면으로
+const toSimple = simpleRedirect()
 
 // 글씨 크기 적용 (localStorage에서 읽어 html font-size 설정)
 applyFontSize()
@@ -25,7 +29,7 @@ normalizeProgress()
 // 새 배포 확인 — 강제 새로고침 없이 '새 버전' 안내만
 startVersionCheck()
 
-createRoot(document.getElementById('root')!).render(
+if (!toSimple) createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {/* 화면 전환을 '기다렸다 바꾸기'로 하지 않음 — 새 화면 파일을 받는 동안 예전 화면이 멈춰 보이던 문제 */}
     <HashRouter unstable_useTransitions={false}>
