@@ -19,8 +19,10 @@ export const snd = (pali: string, ko?: string): Sound => ({ pali, ko })
 export function textView(title: string, text: string, item?: Sound): () => View {
   return () => ({
     title,
+    titleSr: srText(title),
     item,
-    lines: text.split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => ({ label: srText(t), html: t.replace(/[&<>]/g, '') })),
+    // 표의 구분 줄(|---|)처럼 낭독기에 읽을 것이 없는 줄은 뺌
+    lines: text.split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => ({ label: srText(t), html: t.replace(/[&<>]/g, '') })).filter(l => l.label),
   })
 }
 
@@ -83,7 +85,7 @@ function partsView(p: LessonPack): () => View {
   return () => ({
     title: partsTitle(p),
     lines: p.parts.map(x => ({
-      label: `${partName(p, x.no)}: ${x.verse.translation}`,
+      label: `${partName(p, x.no)}: ${srText(x.verse.translation)}`, html: esc(`${partName(p, x.no)}: ${x.verse.translation}`),
       item: snd(x.verse.pali, x.verse.pronKo),
       act: () => open(partView(p, x, partName(p, x.no))),
     })),
@@ -95,7 +97,8 @@ function speaksView(p: LessonPack, sp: Part[]): () => View {
     title: '소리 내어 따라 읽기',
     sub: '문장을 듣고 소리 내어 따라 읽어 보세요. 내 목소리를 녹음해 비교할 수도 있습니다.',
     lines: sp.map(x => ({
-      label: `${speakName(x.no)}: ${x.verse.translation || paliName(x.verse.pali, x.verse.pronKo)}`,
+      label: `${speakName(x.no)}: ${x.verse.translation ? srText(x.verse.translation) : paliName(x.verse.pali, x.verse.pronKo)}`,
+      html: x.verse.translation ? esc(`${speakName(x.no)}: ${x.verse.translation}`) : paliHtml(x.verse.pali, speakName(x.no)),
       item: snd(x.verse.pali, x.verse.pronKo),
       act: () => open(partView(p, x, speakName(x.no))),
     })),
@@ -113,7 +116,7 @@ function partView(p: LessonPack, x: Part, name: string): () => View {
     lines: [
       { label: `문장 듣기, ${paliName(v.pali, v.pronKo)}. Enter로 듣기`, html: paliHtml(v.pali, '— Enter로 듣기'), item: s, act: () => void hear(s) },
       { label: '문장 천천히 듣기', item: s, act: () => void hearSlow(s) },
-      ...(v.translation ? [{ label: `뜻: ${v.translation}`, item: s }] : []),
+      ...(v.translation ? [{ label: `뜻: ${srText(v.translation)}`, html: `뜻: ${esc(v.translation)}`, item: s }] : []),
       // 낱말과 뜻: 한글 발음과 뜻을 한 번에 낭독기에 넘김 — 낭독기 빠르기와 관계없이 녹음과 겹치지 않음(운영자 결정 2026-12-12)
       ...(main.length ? [
         { label: '낱말과 뜻 이어 듣기, 한글 발음과 뜻을 낭독기로', act: () => toast(main.map(w => `${srLong((w.pronKo || toHangul(w.word)).replace(/\./g, ''))}, ${srText(w.meaning)}`).join('. ') + '.') },
@@ -131,7 +134,9 @@ function wordLine(w: Teach, i: number, lid?: string): Line {
   const kind = isPart(w) ? `이루는 낱말, ${w.formInVerse} 안` : letter ? '글자' : '낱말'
   const kindSr = isPart(w) ? `이루는 낱말` : letter ? '글자' : '낱말'
   return {
-    label: `${kindSr} ${i + 1}, ${letter ? letterName(w.word) : paliName(w.word, w.pronKo)}, ${srText(w.meaning, false)}`,
+    // 글자 카드는 '알파벳 이, 소리 긴 에'처럼 글자 이름과 소리를 나눠 말함(운영자 결정 2026-12-12)
+    label: letter ? `${kindSr} ${i + 1}, 알파벳 ${letterName(w.word)}, 소리 ${srText(w.meaning, false)}`
+      : `${kindSr} ${i + 1}, ${paliName(w.word, w.pronKo)}, ${srText(w.meaning, false)}`,
     html: paliHtml(w.word, `${w.meaning} · ${kind}`),
     item: s,
     act: () => { if (lid) reach(lid, w.at); open(wordView(w)) },
@@ -153,6 +158,7 @@ export function wordView(w: Teach): () => View {
   ].filter(Boolean).join('\n')
   return () => ({
     title: `${paliName(w.word, w.pronKo) === '빠알리 낱말' ? '낱말' : paliName(w.word, w.pronKo)}: ${w.meaning}`,
+    titleSr: `${paliName(w.word, w.pronKo) === '빠알리 낱말' ? '낱말' : paliName(w.word, w.pronKo)}: ${srText(w.meaning)}`,
     sub: w.word,
     item: s,
     lines: [
@@ -161,13 +167,13 @@ export function wordView(w: Teach): () => View {
       { label: `음절 나눠 듣기, 음절 ${n}개${phOn() && ko ? `: ${ko.map(srLong).join(', ')}` : ''}`, item: s, act: () => void hearSyllables(s) },
       { label: '철자 듣기', item: s, act: () => spell(s) },
       { label: '글자 소리 차례로 듣기', item: s, act: () => void hearLetters(s) },
-      { label: `뜻: ${w.meaning}`, item: s },
+      { label: `뜻: ${srText(w.meaning)}`, html: `뜻: ${esc(w.meaning)}`, item: s },
       ...(w.grammar ? [{ label: `문법: ${srText(w.grammar)}`, html: `문법: ${w.grammar}`, item: s }] : []),
       ...(more ? [{ label: '문법 더 보기와 주석서 풀이', act: () => open(textView('문법 더 보기', more, s)) }] : []),
       { label: '이 낱말 소리 내는 법', act: () => open(howView(null, w)) },
       { label: '이 낱말 내 발음 비교하기', act: () => open(voiceView(s, '이 낱말')) },
       ...(w.verseLine ? [{
-        label: `경전 속 문장 듣기, 뜻: ${w.verseLineKo ?? ''}`, item: snd(w.verseLine), act: () => void hear(snd(w.verseLine!)),
+        label: `경전 속 문장 듣기, 뜻: ${srText(w.verseLineKo ?? '')}`, html: esc(`경전 속 문장 듣기, 뜻: ${w.verseLineKo ?? ''}`), item: snd(w.verseLine), act: () => void hear(snd(w.verseLine!)),
       }] : []),
     ],
   })

@@ -2,7 +2,7 @@
 // - 빠알리 낱말·문장 이름: 설정 '한글 음역 읽기'(기본 켬)를 켜면 한글 발음, 끄면 '빠알리 낱말'(바른 소리는 늘 앱 녹음)
 // - 설명 글(문법·주석서·소리 내는 법) 속 로마자는 늘 한글 발음으로 — '빠알리 낱말'만 이어지면 뜻을 알 수 없어서
 import { toHangul } from '../pali-hangul'
-import { letterName } from './pron'
+import { letterName, letters } from './pron'
 import { esc } from './listbox'
 
 const K_PH = 'palistudy-simple-ph'
@@ -60,7 +60,7 @@ export function srLong(ko: string): string {
 /** 빠알리 낱말·문장을 낭독기에 부를 이름 */
 export function paliName(pali: string, ko?: string): string {
   if (!phOn()) return '빠알리 낱말'
-  return srLong((ko || toHangul(pali)).replace(/\./g, ''))
+  return srLong((ko || toHangul(pali)).replace(/\./g, '')).replace(/\s*—\s*/g, ', ')
 }
 
 const LATIN = /[A-Za-zĀāĪīŪūṄṅÑñṬṭḌḍṆṇḶḷṂṃṀṁ]+/g
@@ -72,19 +72,65 @@ const VOWEL_SOUND: Record<string, string> = {
   a: '짧은 아', ā: '긴 아아', i: '짧은 이', ī: '긴 이이', u: '짧은 우', ū: '긴 우우', e: '에', o: '오',
 }
 
+// 빠알리 글자표에 없는 로마자(영어 설명 속 w·f 등)의 이름
+const EN_NAME: Record<string, string> = { w: '더블유', f: '에프', q: '큐', x: '엑스', z: '제트' }
+const VOWEL_RE = /[aāiīuūeo]/i
+
+/** 글자 이름으로 읽기(철자): gha → '지 에이치 에이', ddh → '디, 디 에이치' */
+export function spellSr(tok: string): string {
+  const low = tok.toLowerCase()
+  const ls = letters(low)
+  if (!ls.length) return [...low].map(ch => EN_NAME[ch] ?? letterName(ch)).join(' ')
+  return ls.map(t => letterName(t.s)).join(' ')
+}
+
+/** 로마자 낱말 하나 → 낭독기용: 모음이 없는 글자 묶음(ṃ, w, ddh)은 글자 이름, 나머지는 한글 발음 */
+function latinSr(tok: string): string {
+  if (!VOWEL_RE.test(tok)) return spellSr(tok)
+  return srLong(toHangul(tok))
+}
+
+// 낭독기가 기호 이름으로 읽는 것들을 말로 바꿈(화면 글은 그대로)
+function cleanSymbols(t: string): string {
+  return t
+    .replace(/^.*\|.*$/, row => { // 표의 한 줄('| a | b |'·'a | b'): 칸을 쉼표로, 구분 줄(---)은 비움
+      const cells = row.split('|').map(c => c.trim())
+      return cells.every(c => /^:?-*:?$/.test(c)) ? '' : cells.filter(Boolean).join(', ')
+    })
+    .replace(/\s*[\u3400-\u9fff]+/g, '').replace(/\(\s*\)/g, '') // 한자(喉音)와 빈 괄호
+    .replace(/[\u2460-\u2473]/g, c => String(c.charCodeAt(0) - 0x245f)) // ① → 1
+    .replace(/\bpp?\.\s*(\d+)(?:\s*[~–-]\s*(\d+))?/g, (_m, a: string, b?: string) => b ? `${a}쪽에서 ${b}쪽` : `${a}쪽`)
+    .replace(/ʰ/g, '').replace(/^\s*[•·]\s*/, '')
+}
+
+function cleanAfter(t: string): string {
+  return t
+    .replace(/\s*(?:→|⇒|->|=>)\s*/g, ' 에서 ').replace(/\s*(?:←|<-)\s*/g, ' 바탕은 ').replace(/\s*↔\s*/g, ' 대 ')
+    .replace(/([가-힣A-Za-z0-9])~(?=[가-힣A-Za-z0-9])/g, '$1부터 ').replace(/~/g, '') // 도구격~처소격 → 도구격부터 처소격, ~은 → 은
+    .replace(/\s*—\s*/g, ', ').replace(/\s*·\s*/g, ', ').replace(/•/g, '')
+    .replace(/\s{2,}/g, ' ').trim()
+}
+
 export function srText(text: string, explain = true): string {
+  let t = cleanSymbols(text)
+  // 'ka(까)'처럼 뒤에 한글 괄호가 붙은 짧은 로마자는 철자로 — 괄호의 한글과 같게 들리지 않게(ga·gha 구별)
+  t = t.replace(/(^|[^A-Za-zĀāĪīŪūṄṅÑñṬṭḌḍṆṇḶḷṂṃ])([A-Za-zĀāĪīŪūṅñṭḍṇḷṃ]{1,3})(?=\s?\([^)]*[가-힣ㄱ-ㅎ])/g, (_m, pre: string, tok: string) => pre + spellSr(tok))
+  // 'a-'·'y-'처럼 로마자 뒤의 '-'는 장음 표시가 아니라 앞붙이·어간 표시 — 낭독기에 넘기지 않음
+  t = t.replace(/([A-Za-zĀāĪīŪūṃṅñṭḍṇḷ])-(?=[\s,)/→]|$)/g, '$1')
+  // 'na-y-idaṃ'처럼 로마자 사이의 '-'는 끊어 읽기 — 앞 음절이 길게('나아') 읽히지 않게
+  t = t.replace(/([A-Za-zĀāĪīŪūṃṅñṭḍṇḷ])-(?=[A-Za-zĀāĪīŪūṃṅñṭḍṇḷ])/g, '$1 ')
   // 어미 표시(-ar, -an, -as …)는 글자 이름이 아니라 소리로 — 앞 '-'는 낭독기에 넘기지 않음
-  return text.replace(/\bvs\.?(?=\s)/g, '대').replace(/(^|[\s(/·,])-([A-Za-zĀāĪīŪūṃṅñṭḍṇḷ]+)/g, (_m, pre: string, tok: string) =>
-    pre + (VOWEL_SOUND[tok.toLowerCase()] ?? (tok.length <= 3 ? srLong(toHangul(tok)) : tok))).replace(LATIN, tok => {
+  t = t.replace(/\bvs\.?(?=\s)/g, '대').replace(/(^|[\s(/·,])-([A-Za-zĀāĪīŪūṃṅñṭḍṇḷ]+)/g, (_m, pre: string, tok: string) =>
+    pre + (VOWEL_SOUND[tok.toLowerCase()] ?? (tok.length <= 3 ? latinSr(tok) : tok))).replace(LATIN, tok => {
     const v = VOWEL_SOUND[tok.toLowerCase()]
     if (v) return v
     if (/^[A-Z]{2,}$/.test(tok.replace(/[0-9]/g, ''))) return tok // VRI·DPD·KhpA 같은 약자
     if (/^(Khp|KhpA|MA|DA|SA|PsA|VibhA|Snp|AN|SN|MN|DN|Dhp)$/.test(tok)) return tok
-    const low = tok.toLowerCase()
-    if (low.length <= 2 && letterName(low) !== low && !/[aāiīuūeo]$/.test(low.slice(1))) return letterName(low)
+    if (!VOWEL_RE.test(tok)) return spellSr(tok) // 모음 없는 글자(ṃ, w, f, kh)는 글자 이름
     if (!explain && !phOn()) return '빠알리 낱말'
     return srLong(toHangul(tok))
   }).replace(/빠알리 낱말(?:[\s.,!?]+빠알리 낱말)+/g, '빠알리 문장').replace(/[가-힣]-(?!\d)/g, m => srLong(m)).replace(/[√]/g, '어근 ').replace(/\s*\/\s*/g, ', ')
+  return cleanAfter(t)
 }
 
 /** 화면에 보일 빠알리(낭독기에는 숨김) + 한국어 */

@@ -8,7 +8,8 @@ import { isPart, quizPali } from './data'
 import { recUrl } from './audio'
 import { hear } from './hear'
 import { srText } from './say'
-import { spelling } from './pron'
+import { letterName, spelling } from './pron'
+import { ORDER } from './views-practice'
 import { complete, hasProgress } from './progress'
 
 type Q = { prompt: string; sound?: Sound; listen?: boolean; spell?: boolean; options: string[]; answer: number; hint?: string }
@@ -48,6 +49,13 @@ function buildQuestions(p: LessonPack): Q[] {
   return qs
 }
 
+/** 문제 글 → 낭독기용. 따옴표 안의 글자 하나("ā", "kh")는 '알파벳 에이 위 줄'처럼 글자 이름으로 —
+ *  소리('긴 아아')로 읽으면 '"긴 아아"의 발음은?'처럼 문제가 답을 알려 줌 */
+function promptText(prompt: string): string {
+  const marked = prompt.replace(/"([^"]+)"/g, (m, t: string) => ORDER.includes(t.trim().toLowerCase()) ? `알파벳 ${letterName(t.trim().toLowerCase())}` : m)
+  return srText(marked, false)
+}
+
 export function quizView(p: LessonPack): () => View {
   let queue = buildQuestions(p)
   const total = queue.length
@@ -73,9 +81,12 @@ export function quizView(p: LessonPack): () => View {
       refresh(false)
     }
     const next = () => { idx++; chosen = null; refresh(false) }
-    const promptSr = srText(q.prompt, false) + (q.sound ? ' Enter로 듣기' : '')
-    // 쓰기 문제의 보기는 철자로(한글 발음으로 읽히면 모두 같게 들림)
-    const say = (o: string) => q.spell ? spelling(o) : srText(o, false)
+    const promptSr = promptText(q.prompt) + (q.sound ? ' Enter로 듣기' : '')
+    // 쓰기 문제의 보기는 철자로(한글 발음으로 읽히면 모두 같게 들림).
+    // 다른 문제도 한글 발음으로 둘 이상 같게 들리면(연성법 nassa·natthi 등) 모든 보기를 철자로
+    const spoken = q.options.map(o => srText(o, false))
+    const bySpell = q.spell || new Set(spoken).size < spoken.length
+    const say = (o: string) => bySpell ? spelling(o) : srText(o, false)
     const opts: Line[] = q.options.map((o, i) => {
       const mark = chosen === null ? '' : i === q.answer ? ', 정답' : i === chosen ? ', 고른 답, 틀림' : ''
       return { label: `${i + 1}번, ${say(o)}${mark}`, html: `${i + 1}번, ${esc(o)}${esc(mark)}`, act: () => decide(i) }

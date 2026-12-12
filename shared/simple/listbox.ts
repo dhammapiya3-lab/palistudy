@@ -48,7 +48,7 @@ export function open(make: () => View): void {
   if (stack.length) stack[stack.length - 1].sel = sel
   stack.push({ make, sel: -1 })
   if (stack.length > 1) history.pushState({ depth: stack.length }, '')
-  draw(true)
+  draw(true, true)
 }
 
 /** 지금 화면을 다시 그림(설정을 바꾼 뒤 등) — 고른 줄은 그대로 */
@@ -65,7 +65,7 @@ export function up(): void {
 window.addEventListener('popstate', () => {
   if (stack.length <= 1) return
   stack.pop()
-  draw(true)
+  draw(true, true)
 })
 
 export function current(): View | null { return cur }
@@ -75,12 +75,15 @@ export function currentSound(): Sound | undefined {
   return cur?.lines[sel]?.item ?? cur?.item
 }
 
-function draw(focus: boolean): void {
+function draw(focus: boolean, newScreen = false): void {
   const f = stack[stack.length - 1]
   const v = f.make()
   if (stack.length > 1) v.lines = [{ label: UP, act: up, cls: 'up' }, ...v.lines]
   cur = v
-  document.getElementById('s-toast')!.textContent = '' // 지난 화면의 알림은 지움
+  // 지난 화면의 알림은 지움. 새 화면을 열 때는 아직 띄우지 않은 알림(과를 불러오는 중…)도 취소해 늦게 읽히지 않게
+  // (같은 화면을 다시 그릴 때는 취소하지 않음 — '녹음했습니다' 뒤의 refresh 등)
+  if (newScreen) window.clearTimeout(toastTimer)
+  document.getElementById('s-toast')!.textContent = ''
   const first = stack.length > 1 ? 1 : 0
   sel = f.sel >= 0 && f.sel < v.lines.length ? f.sel : Math.min((v.start ?? 0) + first, v.lines.length - 1)
   const h1 = document.getElementById('s-title')!
@@ -161,9 +164,11 @@ export function initListbox(): void {
   document.getElementById('s-list')!.addEventListener('keydown', onKey)
 }
 
+let toastTimer = 0
 /** 알림 글(낭독기가 읽음) — 화면 아래 띠에도 보임 */
 export function toast(msg: string): void {
   const t = document.getElementById('s-toast')!
   t.textContent = ''
-  window.setTimeout(() => { t.textContent = msg }, 30)
+  window.clearTimeout(toastTimer)
+  toastTimer = window.setTimeout(() => { t.textContent = msg }, 30)
 }

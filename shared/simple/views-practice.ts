@@ -6,7 +6,8 @@ import { DOUBLE_HOW, HOW, LENGTH_HOW, PAIRS, type PairSet, type PairSide } from 
 import { doubles, letterName, uniqueLetters } from './pron'
 import { letterUrl, playUrls, recUrl } from './audio'
 import { esc } from './listbox'
-import { phOn, srText } from './say'
+import { phOn, srLong, srText } from './say'
+import { toHangul } from '../pali-hangul'
 
 export const ORDER = ['a', 'ā', 'i', 'ī', 'u', 'ū', 'e', 'o', 'k', 'kh', 'g', 'gh', 'ṅ', 'c', 'ch', 'j', 'jh', 'ñ',
   'ṭ', 'ṭh', 'ḍ', 'ḍh', 'ṇ', 't', 'th', 'd', 'dh', 'n', 'p', 'ph', 'b', 'bh', 'm', 'y', 'r', 'l', 'ḷ', 'v', 's', 'h', 'ṃ']
@@ -14,7 +15,8 @@ export const ORDER = ['a', 'ā', 'i', 'ī', 'u', 'ū', 'e', 'o', 'k', 'kh', 'g',
 function letterLine(l: string): Line {
   const u = letterUrl(l)
   return {
-    label: `${letterName(l)}. ${srText(HOW[l] ?? '')}${u ? ' Enter로 듣기' : ''}`,
+    // '알파벳 이, 소리 에'처럼 글자 이름과 소리를 나눠 말함 — e를 '이'로 부른 뒤 '에'라고 하면 헷갈려서(운영자 결정 2026-12-12)
+    label: `알파벳 ${letterName(l)}, 소리: ${srText(HOW[l] ?? '')}${u ? ' Enter로 듣기' : ''}`,
     html: `<span class="pali big">${esc(l)}</span> <span class="ko">${esc(HOW[l] ?? '')}</span>`,
     act: () => { if (u) void playUrls([u]) },
   }
@@ -47,25 +49,32 @@ function sideUrl(s: PairSide): string | null {
   return s.letter ? letterUrl(s.letter) : s.word ? recUrl(s.word) : null
 }
 
+/** 짝 이름 → 낭독기용: 글자는 글자 이름(ṭ → 티 아래 점), 낱말은 한글 발음(pada → 빠다)
+ *  srText를 쓰면 a가 '짧은 아'로 바뀌어 '짧은 아 짧은 아'처럼 겹쳐 들려서 따로 둠 */
+function nameSr(name: string): string {
+  return name.replace(/[A-Za-zĀāĪīŪūṄṅÑñṬṭḌḍṆṇḶḷṂṃ]+/g, tok =>
+    ORDER.includes(tok.toLowerCase()) ? letterName(tok.toLowerCase()) : srLong(toHangul(tok))).replace(/\s*·\s*/g, ', ')
+}
+
 function sideName(s: PairSide): string {
-  if (!s.word) return s.name
-  const base = s.name.split(',')[0]
-  return phOn() ? `${base}, ${s.ko}` : base
+  if (!s.word) return nameSr(s.name)
+  const base = nameSr(s.name.split(',')[0])
+  return phOn() ? `${base}, ${srLong(s.ko ?? toHangul(s.word))}` : base
 }
 
 export function pairsView(): () => View {
   return () => ({
     title: '짝 소리 구별 연습',
     sub: '두 소리를 번갈아 듣고, 문제에서 방금 들은 소리를 고릅니다.',
-    lines: PAIRS.map(set => ({ label: srText(set.title, false), html: esc(set.title), act: () => open(pairSetView(set)) })),
+    lines: PAIRS.map(set => ({ label: nameSr(set.title), html: esc(set.title), act: () => open(pairSetView(set)) })),
   })
 }
 
 function pairSetView(set: PairSet): () => View {
   const usable = set.pairs.filter(([a, b]) => sideUrl(a) && sideUrl(b))
   return () => ({
-    title: srText(set.title, false),
-    sub: set.title,
+    title: set.title,
+    titleSr: nameSr(set.title),
     lines: [
       ...usable.flatMap(([a, b], i): Line[] => [{
         label: `${i + 1}번 짝 번갈아 듣기: ${sideName(a)}, 그다음 ${sideName(b)}`,
@@ -106,7 +115,7 @@ function pairQuiz(set: PairSet, pairs: [PairSide, PairSide][]): () => View {
     }
     const opts: Line[] = pair.map((s, i) => ({
       label: `${i + 1}번, ${sideName(s)}${answered !== null && i === side ? ', 정답' : ''}`,
-      html: `${i + 1}번, ${esc(sideName(s))}${answered !== null && i === side ? ', 정답' : ''}`,
+      html: `${i + 1}번, ${esc(s.name)}${answered !== null && i === side ? ', 정답' : ''}`,
       act: () => choose(i),
     }))
     const fb: Line[] = answered === null ? [] : [{
