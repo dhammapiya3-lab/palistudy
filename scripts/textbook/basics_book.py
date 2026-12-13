@@ -15,7 +15,7 @@ class BasicsBook(SuttaBook):
 
     def lesson(self, idx, l):
         head = ''
-        if l.get('group') != self.group:
+        if l.get('group') != self.group and not getattr(self, 'solo', False):
             self.group = l.get('group')
             head = f'<section class="part"><div class="ptl">기초 다지기</div><h1 class="pt">{esc(self.group)}</h1></section>'
         return head + super().lesson(idx, l)

@@ -3,7 +3,7 @@
 # 만드는 것: 전체 교재(<앱>-full.pdf) + 과마다 한 파일(<과 id>.pdf) + 목록(index.json, 앱의 '교재 PDF' 화면이 읽음)
 # 운영자 결정(2026-12): 빠알리 프라이머는 '해설 본문판'(낱말 해설을 낱말 아래에)만 올림. --footnote 는 각주판 시험용
 # --only·--no-solo 는 시안 만들 때만 씀
-# --app=basics: 경전으로 배우기 '기초 다지기'를 따로 한 권으로(과별 파일 없음) — 경전 교재 목록(index.json)의 basics 칸에 더함
+# --app=basics: 경전으로 배우기 '기초 다지기'를 따로 한 권 + 과별 파일(basics-<과>.pdf)로 — 경전 교재 목록(index.json)의 basics 칸에 더함
 import datetime, json, os, sys
 from weasyprint import HTML
 from pypdf import PdfReader, PdfWriter
@@ -20,7 +20,7 @@ APPS = {
                      order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
                      base='원문: 6차 결집본(VRI, Chaṭṭha Saṅgāyana) 삼장. 해설: 같은 판의 주석서·복주석서.'),
     'basics': dict(name='경전으로 배우기 · 기초 다지기', en='Learning Pāḷi through the Suttas · Foundations', full='suttalog-basics.pdf',
-                   cls=BasicsBook, groups=True, merge='basics',
+                   cls=BasicsBook, groups=True, merge='basics', prefix='basics-',
                    order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다.',
                    base='경전 13과 교재(‘경전으로 배우기’ 전체 교재)와 따로 낸 책입니다. 원문: 6차 결집본(VRI) 삼장. 해설: 같은 판의 주석서·복주석서.'),
 }
@@ -59,7 +59,7 @@ def full_doc(book, edition, a):
 def solo_doc(book, edition, a):
     """과마다 따로 받을 파일 — 모든 과(과 + 그 과의 정답)를 한 문서로 한 번에 그린 뒤 과 경계에서 나눔
     (과마다 따로 그리면 글꼴을 매번 읽느라 10분 넘게 걸림)"""
-    parts = []
+    parts, book.solo = [], True  # 기초 다지기 묶음 쪽은 과별 파일에 넣지 않음
     for i, l in enumerate(book.data):
         book.answers = []
         body = book.lesson(i, l).replace('class="lesson" id="L', 'class="lesson solo" id="S', 1)
@@ -91,13 +91,6 @@ def main():
              'full': {'file': a['full'], 'pages': len(full.pages), 'bytes': os.path.getsize(full_path)},
              'lessons': []}
     print(f'전체 교재: {len(full.pages)}쪽')
-    if a.get('merge'):  # 따로 낸 한 권 — 이미 있는 목록(index.json)에 칸 하나로 더함
-        ip = os.path.join(outdir, 'index.json')
-        idx = json.load(open(ip, encoding='utf-8')) if os.path.exists(ip) else {'edition': edition, 'lessons': []}
-        idx[a['merge']] = dict(index['full'], count=len(data))
-        json.dump(idx, open(ip, 'w', encoding='utf-8'), ensure_ascii=False)
-        print(f'{a["name"]}: {len(data)}과 → index.json {a["merge"]}')
-        return
     if 'no-solo' in opt:
         return
 
@@ -109,7 +102,8 @@ def main():
     solo.write_pdf(solo_path)
     reader = PdfReader(solo_path)
     for i, l in enumerate(data):
-        path = os.path.join(outdir, l['id'] + '.pdf')
+        fname = a.get('prefix', '') + l['id'] + '.pdf'
+        path = os.path.join(outdir, fname)
         w = PdfWriter()
         for n in range(starts[i], starts[i + 1]):
             w.add_page(reader.pages[n])
@@ -117,9 +111,16 @@ def main():
         w.compress_identical_objects(remove_identicals=True, remove_orphans=True)
         with open(path, 'wb') as f:
             w.write(f)
-        index['lessons'].append({'id': l['id'], 'title': l['title'], 'file': l['id'] + '.pdf',
+        index['lessons'].append({'id': l['id'], 'title': l['title'], 'file': fname, 'group': l.get('group', ''),
                                  'pages': starts[i + 1] - starts[i], 'bytes': os.path.getsize(path)})
     os.remove(solo_path)
+    if a.get('merge'):  # 따로 낸 한 권(기초 다지기) — 이미 있는 목록(index.json)에 칸 하나로 더함
+        ip = os.path.join(outdir, 'index.json')
+        idx = json.load(open(ip, encoding='utf-8')) if os.path.exists(ip) else {'edition': edition, 'lessons': []}
+        idx[a['merge']] = dict(index['full'], count=len(data), lessons=index['lessons'])
+        json.dump(idx, open(ip, 'w', encoding='utf-8'), ensure_ascii=False)
+        print(f'{a["name"]}: {len(data)}과 → index.json {a["merge"]} (과별 {len(data)}개)')
+        return
     json.dump(index, open(os.path.join(outdir, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'과별 교재: {len(data)}개')
 

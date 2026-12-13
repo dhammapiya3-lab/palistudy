@@ -1,11 +1,12 @@
 // 단순 화면 '교재 PDF 받기' — 일반 화면 '복습 > 교재 PDF'(shared/TextbookScreen.tsx)와 같은 파일을 받음 (두 앱)
 // PDF는 배포할 때 만들어짐(scripts/textbook) · 목록 index.json 에 판(날짜)·쪽수·크기
 import type { View } from './listbox'
-import { current, esc, refresh, toast } from './listbox'
+import { current, esc, open, refresh, toast } from './listbox'
 import { srText } from './say'
 
 type TbFile = { file: string; pages: number; bytes: number }
-type TbIndex = { edition: string; full?: TbFile; lessons: (TbFile & { id: string; title: string })[]; basics?: TbFile & { count: number } }
+type TbLesson = TbFile & { id: string; title: string; group?: string }
+type TbIndex = { edition: string; full?: TbFile; lessons: TbLesson[]; basics?: TbFile & { count: number; lessons?: TbLesson[] } }
 
 const TITLE = '교재 PDF 받기'
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -40,6 +41,18 @@ function save(appName: string, file: string, title: string): void {
   }
 }
 
+/** 기초 다지기 과마다 받기 — 줄마다 묶음 이름을 앞에 */
+function basicsView(appName: string, ls: TbLesson[]): View {
+  return {
+    title: '기초 다지기 과마다 받기',
+    lines: ls.map(l => ({
+      label: `${l.group ? `${l.group}, ` : ''}${srText(l.title)} 받기, ${l.pages}쪽`,
+      html: `${esc(l.group ? `${l.group} · ` : '')}${esc(l.title)} 받기, ${l.pages}쪽`,
+      act: () => save(appName, l.file, `기초 다지기 ${l.title}`),
+    })),
+  }
+}
+
 export function textbookView(appName: string): View {
   if (!index && state === 'idle') load()
   if (!index) {
@@ -58,6 +71,7 @@ export function textbookView(appName: string): View {
       ...(d.full ? [{ label: `전체 교재 받기, ${d.lessons.length}개 과, ${d.full.pages}쪽, ${sizeSr(d.full.bytes)}`, act: () => save(appName, d.full!.file, '전체 교재') }] : []),
       // 기초 다지기 교재 — 경전으로 배우기만, 따로 엮은 한 권(2026-12-13)
       ...(d.basics ? [{ label: `기초 다지기 교재 받기, ${d.basics.count}개 과, ${d.basics.pages}쪽, ${sizeSr(d.basics.bytes)}`, act: () => save(appName, d.basics!.file, '기초 다지기 교재') }] : []),
+      ...(d.basics?.lessons?.length ? [{ label: `기초 다지기 과마다 받기, ${d.basics.lessons.length}개 과`, act: () => open(() => basicsView(appName, d.basics!.lessons!)) }] : []),
       ...d.lessons.map(l => ({
         label: `${srText(l.title)} 받기, ${l.pages}쪽`,
         html: `${esc(l.title)} 받기, ${l.pages}쪽`,

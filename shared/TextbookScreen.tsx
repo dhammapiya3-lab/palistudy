@@ -4,12 +4,13 @@
 import { useEffect, useState, type ReactNode } from 'react'
 
 interface TextbookFile { file: string; pages: number; bytes: number }
+type LessonFile = TextbookFile & { id: string; title: string; group?: string }
 interface TextbookIndex {
   edition: string
   full?: TextbookFile
-  lessons: (TextbookFile & { id: string; title: string })[]
-  /** 경전으로 배우기 '기초 다지기' — 따로 엮은 한 권(2026-12-13) */
-  basics?: TextbookFile & { count: number }
+  lessons: LessonFile[]
+  /** 경전으로 배우기 '기초 다지기' — 따로 엮은 한 권 + 과마다(2026-12-13) */
+  basics?: TextbookFile & { count: number; lessons?: LessonFile[] }
 }
 
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -48,6 +49,43 @@ function BookCard({ appName, icon, title, info, f, note }: { appName: string; ic
       </div>
       <DownloadLink href={`${BASE}${f.file}`} name={saveName(appName, title)} label={`${title} 받기, ${f.pages}쪽`} />
     </div>
+  )
+}
+
+/** 과 하나 받기 줄 */
+function LessonRow({ appName, l, prefix = '' }: { appName: string; l: LessonFile; prefix?: string }) {
+  return (
+    <li className="rounded-2xl px-4 py-3 flex items-center gap-3"
+      style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
+      <div className="flex-1 min-w-0">
+        <p className="font-bold text-sm" style={{ wordBreak: 'keep-all' }}>{l.title}</p>
+        <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{l.pages}쪽 · {sizeText(l.bytes)}</p>
+      </div>
+      <DownloadLink href={`${BASE}${l.file}`} name={saveName(appName, prefix + l.title)} label={`${prefix}${l.title} 받기, ${l.pages}쪽`} />
+    </li>
+  )
+}
+
+/** 기초 다지기 과마다 받기 — 묶음(알파벳·발음, 기초 단어 …)마다 접었다 펴기 */
+function BasicsLessons({ appName, lessons }: { appName: string; lessons: LessonFile[] }) {
+  const groups = [...new Set(lessons.map(l => l.group ?? ''))]
+  return (
+    <>
+      <h2 className="text-sm font-bold mt-6 mb-2" style={{ color: 'var(--color-text-secondary)' }}>기초 다지기 과마다 받기</h2>
+      <div className="space-y-2">
+        {groups.map(g => {
+          const ls = lessons.filter(l => (l.group ?? '') === g)
+          return (
+            <details key={g} className="rounded-2xl" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
+              <summary className="px-4 py-3 font-bold text-sm cursor-pointer" style={{ minHeight: 44 }}>{g} · {ls.length}과</summary>
+              <ul className="space-y-2 px-2 pb-2">
+                {ls.map(l => <LessonRow key={l.id} appName={appName} l={l} prefix="기초 다지기 " />)}
+              </ul>
+            </details>
+          )
+        })}
+      </div>
+    </>
   )
 }
 
@@ -91,17 +129,9 @@ export default function TextbookScreen({ appName, header }: { appName: string; h
             {/* 과마다 */}
             <h2 className="text-sm font-bold mb-2" style={{ color: 'var(--color-text-secondary)' }}>과마다 받기</h2>
             <ul className="space-y-2">
-              {index.lessons.map(l => (
-                <li key={l.id} className="rounded-2xl px-4 py-3 flex items-center gap-3"
-                  style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-bold text-sm" style={{ wordBreak: 'keep-all' }}>{l.title}</p>
-                    <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{l.pages}쪽 · {sizeText(l.bytes)}</p>
-                  </div>
-                  <DownloadLink href={`${BASE}${l.file}`} name={saveName(appName, l.title)} label={`${l.title} 받기, ${l.pages}쪽`} />
-                </li>
-              ))}
+              {index.lessons.map(l => <LessonRow key={l.id} appName={appName} l={l} />)}
             </ul>
+            {index.basics?.lessons?.length ? <BasicsLessons appName={appName} lessons={index.basics.lessons} /> : null}
           </>
         )}
       </div>
