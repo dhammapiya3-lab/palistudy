@@ -1,5 +1,5 @@
 # 앱 내용(JSON)으로 PDF 교재 만들기 — 배포할 때 자동 실행(.github/workflows/deploy.yml)
-# 사용: python3 make_textbook.py <앱.json> <출력폴더> [--app=primer|suttalog|basics] [--footnote] [--only=과id,과id] [--no-solo]
+# 사용: python3 make_textbook.py <앱.json> <출력폴더> [--app=primer|suttalog|chant|read|basics] [--footnote] [--only=과id,과id] [--no-solo]
 # 만드는 것: 전체 교재(<앱>-full.pdf) + 과마다 한 파일(<과 id>.pdf) + 목록(index.json, 앱의 '교재 PDF' 화면이 읽음)
 # 운영자 결정(2026-12): 빠알리 프라이머는 '해설 본문판'(낱말 해설을 낱말 아래에)만 올림. --footnote 는 각주판 시험용
 # --only·--no-solo 는 시안 만들 때만 씀
@@ -19,11 +19,19 @@ APPS = {
     'suttalog': dict(name='경전으로 배우기', en='Learning Pāḷi through the Suttas', full='suttalog-full.pdf', cls=SuttaBook,
                      order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
                      base='원문: 6차 결집본(VRI, Chaṭṭha Saṅgāyana) 삼장. 해설: 같은 판의 주석서·복주석서.'),
+    # 경전 교재를 둘로 나눈 판 — 같은 자료(textbook-suttalog.json)에서 학습맵 묶음으로 골라 한 권씩(운영자 결정 2026-12-13)
+    'chant': dict(name='경전으로 배우기 · 독송문', cover='경전으로 배우기<br>독송문', en='Learning Pāḷi through the Suttas · Chanting Texts',
+                  full='suttalog-chant.pdf', cls=SuttaBook, pick='독송문 먼저', merge='chant', solo=False),
+    'read': dict(name='경전으로 배우기 · 경전 읽기', cover='경전으로 배우기<br>경전 읽기', en='Learning Pāḷi through the Suttas · Reading the Suttas',
+                 full='suttalog-read.pdf', cls=SuttaBook, pick='경전 읽기', merge='read', solo=False),
     'basics': dict(name='경전으로 배우기 · 기초 다지기', cover='경전으로 배우기<br>기초 다지기', en='Learning Pāḷi through the Suttas · Foundations', full='suttalog-basics.pdf',
                    cls=BasicsBook, groups=True, merge='basics', prefix='basics-',
                    order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다.',
                    base='경전 13과 교재(‘경전으로 배우기’ 전체 교재)와 따로 낸 책입니다. 원문: 6차 결집본(VRI) 삼장. 해설: 같은 판의 주석서·복주석서.'),
 }
+for _k, _what in (('chant', '독송문(예불 때 외우는 글 8과)'), ('read', '경전 읽기(경 5과)')):  # 나머지(설명·모양)는 경전 교재와 같게
+    APPS[_k] = {**APPS['suttalog'], **APPS[_k],
+                'base': f"‘경전으로 배우기’ 전체 교재에서 {_what}만 따로 엮은 책입니다. 과 번호는 앱과 같습니다. " + APPS['suttalog']['base']}
 
 
 def full_doc(book, edition, a):
@@ -71,6 +79,15 @@ def solo_doc(book, edition, a):
             + '<div class="solo-break"></div>'.join(parts) + '</body></html>')
 
 
+def merge_index(outdir, a, edition, entry):
+    """따로 낸 한 권 — 이미 있는 목록(index.json)에 칸 하나(a['merge'])로 더함"""
+    ip = os.path.join(outdir, 'index.json')
+    idx = json.load(open(ip, encoding='utf-8')) if os.path.exists(ip) else {'edition': edition, 'lessons': []}
+    idx[a['merge']] = entry
+    json.dump(idx, open(ip, 'w', encoding='utf-8'), ensure_ascii=False)
+    print(f'{a["name"]}: {entry["count"]}과 → index.json {a["merge"]}')
+
+
 def main():
     args = [x for x in sys.argv[1:] if not x.startswith('--')]
     opt = dict(x[2:].split('=', 1) if '=' in x else (x[2:], '1') for x in sys.argv[1:] if x.startswith('--'))
@@ -80,6 +97,8 @@ def main():
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     edition = now.strftime('%Y년 %-m월 %-d일 판')
     data = json.load(open(src, encoding='utf-8'))
+    if a.get('pick'):  # 묶음 하나만 (독송문·경전 읽기)
+        data = [l for l in data if l.get('group') == a['pick']]
     if 'only' in opt:
         data = [l for l in data if l['id'] in opt['only'].split(',')]
     os.makedirs(outdir, exist_ok=True)
@@ -91,6 +110,9 @@ def main():
              'full': {'file': a['full'], 'pages': len(full.pages), 'bytes': os.path.getsize(full_path)},
              'lessons': []}
     print(f'전체 교재: {len(full.pages)}쪽')
+    if a.get('solo') is False:  # 한 권만 — 과별 파일은 전체 경전 교재 것을 같이 씀
+        merge_index(outdir, a, edition, dict(index['full'], count=len(data)))
+        return
     if 'no-solo' in opt:
         return
 
@@ -114,12 +136,8 @@ def main():
         index['lessons'].append({'id': l['id'], 'title': l['title'], 'file': fname, 'group': l.get('group', ''),
                                  'pages': starts[i + 1] - starts[i], 'bytes': os.path.getsize(path)})
     os.remove(solo_path)
-    if a.get('merge'):  # 따로 낸 한 권(기초 다지기) — 이미 있는 목록(index.json)에 칸 하나로 더함
-        ip = os.path.join(outdir, 'index.json')
-        idx = json.load(open(ip, encoding='utf-8')) if os.path.exists(ip) else {'edition': edition, 'lessons': []}
-        idx[a['merge']] = dict(index['full'], count=len(data), lessons=index['lessons'])
-        json.dump(idx, open(ip, 'w', encoding='utf-8'), ensure_ascii=False)
-        print(f'{a["name"]}: {len(data)}과 → index.json {a["merge"]} (과별 {len(data)}개)')
+    if a.get('merge'):  # 따로 낸 한 권(기초 다지기) — 과별 목록까지 함께
+        merge_index(outdir, a, edition, dict(index['full'], count=len(data), lessons=index['lessons']))
         return
     json.dump(index, open(os.path.join(outdir, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'과별 교재: {len(data)}개')

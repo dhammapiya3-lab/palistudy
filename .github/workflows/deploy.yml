@@ -87,6 +87,9 @@ jobs:
         run: |
           (cd suttalog && npx tsx scripts/export-textbook-data.mts ../textbook-suttalog.json)
           python3 scripts/textbook/make_textbook.py textbook-suttalog.json site/suttalog/textbook --app=suttalog
+          # 전체 교재를 둘로 나눈 판(독송문·경전 읽기) — 같은 자료로 한 권씩
+          python3 scripts/textbook/make_textbook.py textbook-suttalog.json site/suttalog/textbook --app=chant
+          python3 scripts/textbook/make_textbook.py textbook-suttalog.json site/suttalog/textbook --app=read
           (cd suttalog && npx tsx scripts/export-basics-textbook-data.mts ../textbook-basics.json)
           python3 scripts/textbook/make_textbook.py textbook-basics.json site/suttalog/textbook --app=basics
 

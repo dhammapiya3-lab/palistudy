@@ -6,7 +6,7 @@ import { srText } from './say'
 
 type TbFile = { file: string; pages: number; bytes: number }
 type TbLesson = TbFile & { id: string; title: string; group?: string }
-type TbIndex = { edition: string; full?: TbFile; lessons: TbLesson[]; basics?: TbFile & { count: number; lessons?: TbLesson[] } }
+type TbIndex = { edition: string; full?: TbFile; lessons: TbLesson[]; basics?: TbFile & { count: number; lessons?: TbLesson[] }; chant?: TbFile & { count: number }; read?: TbFile & { count: number } }
 
 const TITLE = '교재 PDF 받기'
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -69,6 +69,9 @@ export function textbookView(appName: string): View {
     lines: [
       { label: `안내: 앱의 문법 설명과 낱말 해설과 경전 구절과 확인 문제를 책으로 엮은 PDF입니다. ${d.edition}. 앱 내용이 바뀌면 교재도 새로 만들어집니다. PDF에 글자가 들어 있어 낭독기로 읽을 수 있지만, 표와 상자가 많아 읽는 차례가 화면과 다를 수 있습니다.` },
       ...(d.full ? [{ label: `전체 교재 받기, ${d.lessons.length}개 과, ${d.full.pages}쪽, ${sizeSr(d.full.bytes)}`, act: () => save(appName, d.full!.file, '전체 교재') }] : []),
+      // 둘로 나눈 판 — 독송문·경전 읽기 (경전으로 배우기만, 2026-12-13)
+      ...(d.chant ? [{ label: `독송문 교재 받기, ${d.chant.count}개 과, ${d.chant.pages}쪽, ${sizeSr(d.chant.bytes)}`, act: () => save(appName, d.chant!.file, '독송문 교재') }] : []),
+      ...(d.read ? [{ label: `경전 읽기 교재 받기, ${d.read.count}개 과, ${d.read.pages}쪽, ${sizeSr(d.read.bytes)}`, act: () => save(appName, d.read!.file, '경전 읽기 교재') }] : []),
       // 기초 다지기 교재 — 경전으로 배우기만, 따로 엮은 한 권(2026-12-13)
       ...(d.basics ? [{ label: `기초 다지기 교재 받기, ${d.basics.count}개 과, ${d.basics.pages}쪽, ${sizeSr(d.basics.bytes)}`, act: () => save(appName, d.basics!.file, '기초 다지기 교재') }] : []),
       ...(d.basics?.lessons?.length ? [{ label: `기초 다지기 과마다 받기, ${d.basics.lessons.length}개 과`, act: () => open(() => basicsView(appName, d.basics!.lessons!)) }] : []),

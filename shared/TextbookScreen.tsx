@@ -11,6 +11,9 @@ interface TextbookIndex {
   lessons: LessonFile[]
   /** 경전으로 배우기 '기초 다지기' — 따로 엮은 한 권 + 과마다(2026-12-13) */
   basics?: TextbookFile & { count: number; lessons?: LessonFile[] }
+  /** 경전으로 배우기 전체 교재를 둘로 나눈 판 — 독송문·경전 읽기(2026-12-13) */
+  chant?: TextbookFile & { count: number }
+  read?: TextbookFile & { count: number }
 }
 
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -121,6 +124,9 @@ export default function TextbookScreen({ appName, header }: { appName: string; h
 
             {/* 전체 교재 */}
             {index.full && <BookCard appName={appName} icon="📕" title="전체 교재" info={`${index.lessons.length}과`} f={index.full} />}
+            {/* 둘로 나눈 판 — 전체 교재가 너무 커서(경전으로 배우기) */}
+            {index.chant && <BookCard appName={appName} icon="🙏" title="독송문 교재" info={`${index.chant.count}과`} f={index.chant} />}
+            {index.read && <BookCard appName={appName} icon="📜" title="경전 읽기 교재" info={`${index.read.count}과`} f={index.read} />}
             {/* 기초 다지기 교재 — 경전 과와 따로 엮은 한 권(경전으로 배우기) */}
             {index.basics && <BookCard appName={appName} icon="📗" title="기초 다지기 교재" info={`${index.basics.count}과`} f={index.basics} />}
             <div className="mb-6" />
