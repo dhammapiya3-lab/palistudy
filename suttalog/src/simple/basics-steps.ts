@@ -24,6 +24,10 @@ function tableText(t: { headers: string[]; rows: string[][] }): string {
   return t.rows.map(r => r.map((c, j) => `${t.headers[j] ?? ''} ${c}`.trim()).join(', ')).join('\n')
 }
 
+// 독해 낱말 풀이의 영어 괄호 '(heard)'는 단순 화면에서만 뺀다(운영자 결정 2026-12-13).
+// 낭독기가 영어를 한글 발음으로 읽어서. 부호 없는 로마자만이라 빠알리(ā 등)·한글 괄호는 남는다.
+const noEnglish = (s: string) => s.replace(/\s*\([A-Za-z][A-Za-z /'-]*\)/g, '')
+
 export function basicSteps(kind: BasicKind, id: string, desc: string): Step[] {
   if (kind === 'vocab') {
     const l = VOCAB_DATA[id]
@@ -43,7 +47,7 @@ export function basicSteps(kind: BasicKind, id: string, desc: string): Step[] {
     return [
       intro(desc, `${l.title}. 출처: ${l.source}. 구절마다 낱말 풀이와 함께 읽습니다.`),
       ...l.segments.flatMap((g, i): Step[] => [
-        ...g.wordByWord.map((w): Step => ({ type: 'teach', at: i, word: w.word, pronKo: toHangul(w.word), meaning: w.meaning })),
+        ...g.wordByWord.map((w): Step => ({ type: 'teach', at: i, word: w.word, pronKo: toHangul(w.word), meaning: noEnglish(w.meaning) })),
         verse(i, g.pali, g.translation, g.cmt?.map(c => `${c.text} (${c.src})`).join('\n')),
       ]),
     ]
