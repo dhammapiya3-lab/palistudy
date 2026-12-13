@@ -7,6 +7,7 @@ import { useStore } from '../../../store/useStore'
 import type { StepType } from '../types'
 import ScrubBar from '../../../components/ScrubBar'
 import { stepLabel } from './step-label'
+import StudySearchIcon from '../../../shared/search/StudySearchIcon'
 import type { DeclensionTable } from '../declension-tables'
 
 interface LearnHeaderProps {
@@ -16,6 +17,8 @@ interface LearnHeaderProps {
   refTables: DeclensionTable[]
   onShowRef: () => void
   onShowTOC: () => void
+  /** 찾기 화면 열기 (목차 단추 옆 돋보기) */
+  onSearch?: () => void
   hearts: number
   heartShakeIdx: number | null
   lessonTitle: string
@@ -42,6 +45,7 @@ export default function LearnHeader({
   refTables,
   onShowRef,
   onShowTOC,
+  onSearch,
   hearts,
   heartShakeIdx,
   lessonTitle,
@@ -144,6 +148,9 @@ export default function LearnHeader({
             <line x1="3" y1="18" x2="3.01" y2="18" />
           </svg>
         </button>
+
+        {/* 찾기 — 공부하다가 낱말·구절을 바로 찾음 */}
+        {onSearch && <StudySearchIcon onClick={onSearch} className={iconBtn} />}
 
         {/* 글씨 크기 — 연꽃 옆에서 바로 조절(설정의 '앱 전체 글씨 크기'와 같은 값) */}
         <FontSizeQuick initial={getSavedFontSize()} className={iconBtn}

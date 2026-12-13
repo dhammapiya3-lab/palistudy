@@ -12,6 +12,8 @@ interface Props {
   goInApp: (path: string) => void
   onBack: () => void
   onSpeak: (text: string) => void
+  /** 처음부터 넣어 둘 찾을 말 (낱말 카드의 '나오는 곳 보기'에서 옴) */
+  initialQuery?: string
 }
 
 type Tab = 'all' | 'words' | 'lines' | 'grammar'
@@ -19,9 +21,9 @@ const APP_BASE: Record<AppId, string> = { primer: '/primer', sutta: '/suttalog' 
 const OTHER: Record<AppId, AppId> = { primer: 'sutta', sutta: 'primer' }
 const CHIP = 'rounded-full px-3.5 py-2 text-sm'
 
-export default function SearchPage({ app, goInApp, onBack, onSpeak }: Props) {
-  const [q, setQ] = useState('')
-  const [shownQ, setShownQ] = useState('')   // 잠깐 멈춘 뒤의 글 (치는 동안 화면이 깜빡이지 않게)
+export default function SearchPage({ app, goInApp, onBack, onSpeak, initialQuery = '' }: Props) {
+  const [q, setQ] = useState(initialQuery)
+  const [shownQ, setShownQ] = useState(initialQuery)   // 잠깐 멈춘 뒤의 글 (치는 동안 화면이 깜빡이지 않게)
   const [scope, setScope] = useState<Scope>(readScope)
   const [tab, setTab] = useState<Tab>('all')
   const [recent, setRecent] = useState<string[]>(readRecent)
@@ -33,9 +35,10 @@ export default function SearchPage({ app, goInApp, onBack, onSpeak }: Props) {
     Promise.all([loadIndex(app), loadIndex(OTHER[app])]).then(([mine, other]) => {
       if (alive) setIndexes({ [app]: mine, [OTHER[app]]: other } as Record<AppId, SearchIndex | null>)
     })
-    input.current?.focus()
+    // 낱말 카드에서 낱말을 넣어 왔으면 글자판을 띄우지 않음(결과가 가려지지 않게)
+    if (!initialQuery) input.current?.focus()
     return () => { alive = false }
-  }, [app])
+  }, [app, initialQuery])
 
   useEffect(() => {
     const t = window.setTimeout(() => setShownQ(q), 250)

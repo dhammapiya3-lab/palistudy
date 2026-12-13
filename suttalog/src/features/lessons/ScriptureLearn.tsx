@@ -36,6 +36,8 @@ import { fitWordSize } from '../../shared/fit-word'
 import { DEFAULT_PALI_SIZE, getNoteSize, setNoteSize, getPaliSize, setPaliSize, PALI_MIN, PALI_MAX } from '../../utils/display-prefs'
 import QuickTextSizes from '../../shared/QuickTextSizes'
 import QuickSettings from './QuickSettings'
+import StudySearchIcon from '../../shared/search/StudySearchIcon'
+import WordPlacesLink from '../../shared/search/WordPlacesLink'
 import { countQuizHint, shouldShowQuizHint, twoColumnOptions } from '../../shared/option-layout'
 
 type Step = StepType
@@ -1009,6 +1011,8 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
               <line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
             </svg>
           </button>
+          {/* 찾기 — 공부하다가 낱말·구절을 바로 찾음 */}
+          <StudySearchIcon onClick={() => { stopSpeech(); nav('/search') }} className="shrink-0 w-[40px] h-[44px]" />
           {/* 글씨 크기 — 머리 줄 오른쪽에서 바로 조절(설정의 화면 글씨·해설 글자·빠알리 글자 크기와 같은 값) */}
           <FontSizeQuick initial={getUiFont()} onChange={setUiFont} className="w-[40px] h-[44px]">
             <QuickTextSizes note={{ get: getNoteSize, set: setNoteSize }}
@@ -1116,6 +1120,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
                 <p className="text-lg font-bold whitespace-pre-line">{step.meaning}</p>
                 {step.grammar && <GrammarChip grammar={step.grammar} />}
                 {!vItem && (markBtn || memoBtn) && <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>}
+                {!vItem && <WordPlacesLink word={step.word} app="sutta" onOpen={w => { stopSpeech(); nav(`/search?q=${encodeURIComponent(w)}`) }} />}
               </div>
               {step.parts && step.parts.length > 1 && (
                 <div className="rounded-xl p-3 mt-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
