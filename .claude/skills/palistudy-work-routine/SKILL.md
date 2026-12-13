@@ -116,6 +116,7 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 - 모양은 `scripts/textbook/book.py`(HTML)·`textbook.css`(B5, 글꼴 `fonts/` Noto Serif + 작업 컴퓨터의 Noto CJK). 빠알리 글자는 Noto Serif(latin-ext)로 찍힌다.
 - 운영자 결정(2026-12-13): 빠알리 프라이머는 **해설 본문판**(낱말의 문법·원형·꼴·뜻풀이를 낱말 바로 아래 상자에)만 올린다. 각주판은 `--footnote` 로 시험만 할 수 있다. 과 맨 앞의 큰 문법 설명은 어느 판이든 본문에 둔다. 확인 문제는 과 끝, 정답·풀이는 책 끝(과별 파일은 그 과 끝).
 - 과마다 따로 그리면 PDF 저장 때 글꼴 처리로 10분 넘게 걸린다. 모든 과를 한 문서로 한 번 그려 저장한 뒤 pypdf로 쪽을 나눈다(전체 1분 30초쯤).
+- **단순 화면 짝**: 프라이머 단순 화면 첫 화면 '교재 PDF 받기, 전체 또는 과마다'(점자 배우기 줄 바로 아래, `shared/simple/views-textbook.ts`, 앱이 `startSimple`에 `textbook: true`) → 안내 줄 · 전체 교재 받기 · 과마다 받기, Enter로 내려받고 알림. 일반 화면 목록과 같은 index.json.
 - 서비스워커(`public/sw.js`)는 `/primer/textbook/`을 저장하지 않는다(크고 배포마다 바뀜).
 - 손으로 만들어 보기: `cd primer && npx tsx scripts/export-textbook-data.mts /tmp/tb.json && python3 ../scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbout` (`pip install weasyprint pypdf`)
 - 과 단계 종류(`types.ts`)를 새로 만들면 `book.py`에도 그 단계를 책에 어떻게 넣을지 더한다. 더하지 않으면 그 단계는 책에서 빠진다.

@@ -26,7 +26,7 @@ const lessons: LessonDef[] = LESSON_SOURCES.map(l => {
 // 진도 연결(primerProgress)이 로그인 기록이 있으면 동기화를 준비함 — 책갈피·로그인도 일반 화면과 같은 것을 씀
 void startSimple({
   searchApp: 'primer',
-  appName: '빠알리 프라이머', lessons, progress: primerProgress(), library, brailleHere: true,
+  appName: '빠알리 프라이머', lessons, progress: primerProgress(), library, brailleHere: true, textbook: true,
   account: {
     user: () => { const u = getSyncUser(); return u ? (u.displayName || u.email || '회원') : null },
     google: syncLogin,
