@@ -1,0 +1,109 @@
+/* 빠알리 프라이머 PDF 교재 모양 (B5) */
+@font-face { font-family: PaliA; src: url(fonts/noto-serif-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: PaliA; src: url(fonts/noto-serif-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: PaliB; src: url(fonts/noto-serif-latin-ext-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: PaliB; src: url(fonts/noto-serif-latin-ext-700-normal.woff2); font-weight: 700; }
+
+@page {
+  size: 182mm 257mm;
+  margin: 20mm 18mm 20mm 18mm;
+  @top-center { content: string(lesson); font: 8pt "Noto Sans CJK KR"; color: #8a7f72; }
+  @bottom-center { content: counter(page); font: 8.5pt "Noto Sans CJK KR"; color: #8a7f72; }
+  @footnote { border-top: 0.5pt solid #c9bfb2; padding-top: 2mm; margin-top: 3mm; }
+}
+@page :first { @top-center { content: none; } @bottom-center { content: none; } }
+
+html { font-family: PaliA, PaliB, "Noto Serif CJK KR", serif; font-size: 10pt; line-height: 1.6; color: #2b2622; }
+body { margin: 0; }
+b { font-weight: 700; }
+.pali { font-family: PaliA, PaliB, "Noto Serif CJK KR", serif; }
+.small { font-size: 8.5pt; color: #6b625a; }
+.gap { height: 0.6em; }
+ul { margin: 0.2em 0 0.2em 1.2em; padding: 0; }
+li { margin: 0.05em 0; }
+
+/* 표지 */
+.cover { page-break-after: always; text-align: center; padding-top: 55mm; }
+.ct1 { font: 700 30pt "Noto Serif CJK KR"; color: #7a3b1d; letter-spacing: 0.08em; }
+.ct2 { font-size: 15pt; color: #8a5a3c; margin-top: 4mm; font-style: italic; }
+.ct3 { font: 12pt "Noto Sans CJK KR"; margin-top: 18mm; color: #4a423b; }
+.cv { font: 10pt "Noto Sans CJK KR"; margin-top: 4mm; color: #8a7f72; }
+.cby { font: 10pt "Noto Sans CJK KR"; margin-top: 60mm; color: #4a423b; line-height: 1.8; }
+
+.front, .toc { page-break-after: always; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 1; }
+.toc li { font: 9.5pt "Noto Sans CJK KR"; margin: 0.25em 0; }
+.toc a { color: inherit; text-decoration: none; }
+.toc a::after { content: leader('.') target-counter(attr(href), page); color: #8a7f72; }
+.toc-ans { margin-top: 0.8em !important; font-weight: 700; }
+
+/* 과 */
+.lesson, .answers { page-break-before: always; counter-reset: footnote; }
+h1.lt { string-set: lesson content(); font: 700 17pt "Noto Sans CJK KR"; color: #7a3b1d; margin: 0 0 1mm; border-bottom: 1.2pt solid #7a3b1d; padding-bottom: 1.5mm; }
+.lsub { font: 9.5pt "Noto Sans CJK KR"; color: #8a5a3c; margin-bottom: 4mm; }
+.intro { background: #f6f1ea; border-radius: 2mm; padding: 3mm 4mm; margin-bottom: 4mm; }
+h2.sec { font: 700 11pt "Noto Sans CJK KR"; color: #5b4636; margin: 5mm 0 2mm; padding-left: 2mm; border-left: 2.5pt solid #c26a3c; page-break-after: avoid; }
+
+/* 문법 */
+.gram { margin: 0 0 4mm; }
+.gram h3 { font: 700 10.5pt "Noto Sans CJK KR"; margin: 3mm 0 1.5mm; color: #2b2622; page-break-after: avoid; }
+.gex { background: #fbf8f4; border: 0.5pt solid #e3d9cc; border-radius: 1.5mm; padding: 2mm 3mm; font-size: 10.5pt; }
+.gexk { font-size: 9pt; color: #6b625a; margin: 1mm 0 2mm 1mm; }
+.gdetail { border-left: 1.5pt solid #d8c7b4; padding-left: 3mm; margin-top: 2mm; font-size: 9.5pt; }
+.gdl { font: 700 9pt "Noto Sans CJK KR"; color: #8a5a3c; }
+table.tb { border-collapse: collapse; margin: 1.5mm 0; font-size: 9pt; }
+table.tb th, table.tb td { border: 0.5pt solid #d4c8ba; padding: 0.6mm 2.2mm; text-align: left; vertical-align: top; }
+table.tb th { background: #f1e9df; font-weight: 700; }
+
+/* 낱말 */
+.word { margin: 0 0 2.2mm; page-break-inside: avoid; }
+.wl { }
+.wb { font-size: 11.5pt; font-weight: 700; color: #7a3b1d; }
+.pron { font: 9pt "Noto Sans CJK KR"; color: #8a7f72; margin: 0 2.5mm; }
+.mean { font-weight: 400; }
+.wnote { margin: 0.8mm 0 0 4mm; padding: 1.5mm 3mm; background: #f6f3ef; border-radius: 1.5mm; font-size: 8.8pt; line-height: 1.5; }
+.nr { display: flex; }
+.nl { flex: 0 0 11mm; font: 700 8pt "Noto Sans CJK KR"; color: #8a5a3c; padding-top: 0.3mm; }
+.nb { flex: 1; }
+.ex { margin: 0.8mm 0 0 4mm; font-size: 9pt; color: #4a423b; }
+.exk { color: #6b625a; }
+
+/* 경전 구절 · 읽기 */
+.verse, .speak { margin: 0 0 3.5mm; padding: 2.5mm 4mm; border-left: 2pt solid #c26a3c; background: #fdfaf6; page-break-inside: avoid; }
+.vp { font-size: 11pt; }
+.vp b { color: #b0471a; }
+.vpr { font: 8.8pt "Noto Sans CJK KR"; color: #8a7f72; margin: 0.5mm 0; }
+.vk { font-size: 9.8pt; }
+.vnote { margin-top: 1.5mm; padding-top: 1.5mm; border-top: 0.5pt dashed #d8c7b4; font-size: 8.8pt; color: #4a423b; }
+.sl { font: 700 8pt "Noto Sans CJK KR"; color: #8a5a3c; }
+
+/* 더 알아보기 */
+.more { border: 0.8pt solid #d8c7b4; border-radius: 2mm; padding: 2mm 3.5mm 1mm; margin: 3mm 0; }
+.morel { font: 700 9pt "Noto Sans CJK KR"; color: #8a5a3c; margin-bottom: 1.5mm; }
+
+/* 확인 문제 */
+ol.exs { padding-left: 6mm; margin: 0; }
+ol.exs li { margin: 0 0 2.5mm; page-break-inside: avoid; }
+.q { }
+.opts { font-size: 9.5pt; margin-top: 0.5mm; }
+.opt { display: inline-block; margin-right: 4.5mm; }
+.blank { border-bottom: 0.5pt solid #999; width: 60mm; height: 6mm; }
+
+/* 정답 */
+h2.ah { font: 700 10pt "Noto Sans CJK KR"; color: #5b4636; margin: 4mm 0 1mm; page-break-after: avoid; }
+table.atb { border-collapse: collapse; width: 100%; font-size: 8.6pt; line-height: 1.45; }
+table.atb td { border-bottom: 0.4pt solid #e3d9cc; padding: 0.7mm 1.5mm; vertical-align: top; }
+td.an { width: 6mm; color: #8a7f72; }
+td.aa { width: 38mm; font-weight: 700; }
+td.ae { color: #4a423b; }
+
+/* 각주 */
+.fn { float: footnote; font-size: 8pt; line-height: 1.45; color: #3f3832; }
+.fn::footnote-call { content: counter(footnote); font-size: 6.5pt; vertical-align: super; color: #b0471a; font-family: "Noto Sans CJK KR"; }
+.fn::footnote-marker { content: counter(footnote) ". "; font-family: "Noto Sans CJK KR"; color: #b0471a; }
+.fl { font: 700 7.5pt "Noto Sans CJK KR"; color: #8a5a3c; }
+
+/* 과별 파일: 맨 위 작은 줄, 첫 과는 쪽 넘김 없이 */
+.solo-top { font: 8pt "Noto Sans CJK KR"; color: #8a7f72; margin-bottom: 5mm; }
+.lesson.solo { page-break-before: auto; counter-reset: footnote; }
+.solo-break { page-break-before: always; height: 0; }

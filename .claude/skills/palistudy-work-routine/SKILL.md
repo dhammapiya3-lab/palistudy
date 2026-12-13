@@ -108,6 +108,17 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 - **알림**(`listbox.ts`): 새 화면을 열 때(`open`·뒤로) 아직 띄우지 않은 알림은 취소한다(과가 열린 뒤 '과를 불러오는 중입니다'가 늦게 읽히지 않게). 같은 화면을 다시 그릴 때(`refresh`)는 취소하지 않는다('녹음했습니다' 뒤 refresh).
 - **검사 도구**: 단순 화면을 고쳤거나 과·카드 글을 많이 고친 뒤 `scripts/simple-sr-audit.py`로 모든 과를 열어 낭독기 글을 훑는다(쓰는 법은 파일 맨 위, 프라이머 47개 과 약 8분). 항목: 한자·①·|·•·→·~·ʰ·p.·—·· 기호, 발음부호 로마자, 남은 로마자 낱말, 빈 괄호, '+ ' 뒤가 빔, 같은 말 겹침, 글자 이름 뒤 장음, 보기가 똑같이 들림, 문제 글이 답을 알려 줌, 늦게 읽히는 알림. **모두 0이 될 때까지** 고치고 다시 돌린다. 새 종류의 문제를 찾으면 이 도구의 `CHECKS`에도 더한다.
 
+## 교재 PDF (빠알리 프라이머) — 앱 내용으로 배포 때 자동 생성
+
+- 앱 '복습 > 교재 PDF'(`primer/src/features/review/Textbook.tsx`, 주소 `#/review/textbook`)에서 전체 교재와 과마다 PDF를 받는다.
+- 배포(`deploy.yml`)의 '교재 PDF 만들기' 단계가 만든다: `primer/scripts/export-textbook-data.mts`(과 내용 → JSON) → `scripts/textbook/make_textbook.py`(→ `site/primer/textbook/` 에 `primer-full.pdf`, `<과 id>.pdf`, `index.json`). 이 단계가 실패해도 사이트는 올라간다(`continue-on-error`) — 앱 화면에 '불러오지 못했어요'가 나오면 Actions 기록에서 이 단계를 본다.
+- 모양은 `scripts/textbook/book.py`(HTML)·`textbook.css`(B5, 글꼴 `fonts/` Noto Serif + 작업 컴퓨터의 Noto CJK). 빠알리 글자는 Noto Serif(latin-ext)로 찍힌다.
+- 운영자 결정(2026-12-13): 빠알리 프라이머는 **해설 본문판**(낱말의 문법·원형·꼴·뜻풀이를 낱말 바로 아래 상자에)만 올린다. 각주판은 `--footnote` 로 시험만 할 수 있다. 과 맨 앞의 큰 문법 설명은 어느 판이든 본문에 둔다. 확인 문제는 과 끝, 정답·풀이는 책 끝(과별 파일은 그 과 끝).
+- 과마다 따로 그리면 PDF 저장 때 글꼴 처리로 10분 넘게 걸린다. 모든 과를 한 문서로 한 번 그려 저장한 뒤 pypdf로 쪽을 나눈다(전체 1분 30초쯤).
+- 서비스워커(`public/sw.js`)는 `/primer/textbook/`을 저장하지 않는다(크고 배포마다 바뀜).
+- 손으로 만들어 보기: `cd primer && npx tsx scripts/export-textbook-data.mts /tmp/tb.json && python3 ../scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbout` (`pip install weasyprint pypdf`)
+- 과 단계 종류(`types.ts`)를 새로 만들면 `book.py`에도 그 단계를 책에 어떻게 넣을지 더한다. 더하지 않으면 그 단계는 책에서 빠진다.
+
 ## 4. 올리기
 
 0. **스킬도 같이 고친다.** 작업 방법·규칙·파일 위치·운영자 결정이 바뀌었으면 같은 커밋에서 `.claude/skills/`의 해당 스킬(SKILL.md·scripts)도 고친다. 저장소의 스킬이 원본이다. 목록 `.claude/skills/README.md`는 올리면 자동으로 다시 만들어진다(`scripts/build-skills-index.mjs`). 목록에 '⚠️ 점검 필요'가 붙은 스킬이 있으면 그 스킬을 읽고 바뀐 코드와 맞춘다.

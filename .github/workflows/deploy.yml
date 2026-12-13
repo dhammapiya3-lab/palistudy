@@ -65,6 +65,21 @@ jobs:
           # 경전 앱 깊은 주소가 404 대신 정상(200)으로 열리게 (링크 미리보기용)
           node scripts/spa-pages.mjs site
 
+      # 빠알리 프라이머 교재 PDF — 앱 내용으로 새로 만들어 /primer/textbook/ 에 넣음 (전체 + 과마다, 목록 index.json)
+      # 실패해도 사이트 배포는 계속함 → 앱 '복습 > 교재 PDF' 화면에 '불러오지 못했어요'가 나옴
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 빠알리 프라이머 교재 PDF 만들기
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0 > /dev/null
+          pip install -q weasyprint==70.0 pypdf==6.17.0
+          (cd primer && npx tsx scripts/export-textbook-data.mts ../textbook-primer.json)
+          python3 scripts/textbook/make_textbook.py textbook-primer.json site/primer/textbook
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

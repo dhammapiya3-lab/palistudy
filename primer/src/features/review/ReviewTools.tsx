@@ -1,4 +1,4 @@
-// 복습 탭 위쪽 — 간격 복습 퀴즈 · 내 단어장 · 독송 외우기 · 문법표
+// 복습 탭 위쪽 — 간격 복습 퀴즈 · 내 단어장 · 독송 외우기 · 문법표 · 교재 PDF
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../../store/useStore'
@@ -55,6 +55,18 @@ export default function ReviewTools() {
         <Tool icon="🙏" title="독송 외우기" desc="가려 가며 외우기" onClick={() => nav('/review/recite')} />
         <Tool icon="📊" title="문법표" desc="격변화·동사 활용" onClick={() => nav('/tables')} />
       </div>
+
+      {/* 교재 PDF — 앱 내용 전체·과마다 책으로 받기 */}
+      <button onClick={() => nav('/review/textbook')}
+        className="w-full mt-2.5 rounded-2xl p-3.5 text-left card-shadow transition-all active:scale-[0.98] flex items-center gap-3.5"
+        style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)', minHeight: 64 }}>
+        <span className="text-2xl" aria-hidden="true">📕</span>
+        <span className="flex-1 min-w-0">
+          <span className="block font-bold text-sm">교재 PDF</span>
+          <span className="block text-[11px] mt-0.5 leading-snug" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>앱 내용을 책으로 받기 · 전체 또는 과마다</span>
+        </span>
+        <span aria-hidden="true" style={{ color: 'var(--color-text-secondary)' }}>›</span>
+      </button>
     </div>
   )
 }

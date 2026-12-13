@@ -20,6 +20,7 @@ import { lazyScreen, preloadScreens } from './shared/lazy-screen'
 const ReviewQuiz = lazyScreen(() => import('./features/review/ReviewQuiz'))
 const WordBook = lazyScreen(() => import('./features/review/WordBook'))
 const Recite = lazyScreen(() => import('./features/review/Recite'))
+const Textbook = lazyScreen(() => import('./features/review/Textbook'))
 const GrammarTables = lazyScreen(() => import('./features/reference/GrammarTables'))
 const LibraryPage = lazyScreen(() => import('./features/library/LibraryPage'))
 const Search = lazyScreen(() => import('./features/search/Search'))
@@ -64,6 +65,7 @@ export default function App() {
         <Route path="/review/quiz" element={<ReviewQuiz />} />
         <Route path="/review/words" element={<WordBook />} />
         <Route path="/review/recite" element={<Recite />} />
+        <Route path="/review/textbook" element={<Textbook />} />
         <Route path="/tables" element={<GrammarTables />} />
         <Route path="/library" element={<LibraryPage />} />
         <Route path="/search" element={<Search />} />

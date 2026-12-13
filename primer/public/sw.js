@@ -50,6 +50,8 @@ self.addEventListener('fetch', (event) => {
   if (!url.pathname.startsWith('/primer/')) return
   // 새 판 확인용 파일은 항상 서버에서
   if (url.pathname.endsWith('/version.json')) return
+  // 교재 PDF(/primer/textbook/)는 크고 배포마다 새로 만들어지므로 저장하지 않고 늘 서버에서
+  if (url.pathname.startsWith('/primer/textbook/')) return
 
   // 오디오 파일: 캐시 우선, 없으면 네트워크 → 캐시 저장
   if (url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3')) {
