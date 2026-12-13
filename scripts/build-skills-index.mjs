@@ -12,6 +12,7 @@ const RELATED = {
   'palistudy-work-routine': ['scripts/sync-shared.mjs', '.github/workflows/deploy.yml', 'primer/package.json', 'suttalog/package.json'],
   'palistudy-sutta-content': ['scripts/pali_hangul.py', 'shared/pali-hangul.ts', 'suttalog/scripts/gen-gloss.py', 'suttalog/scripts/inject-commentary.py', 'suttalog/scripts/order-teach.py', 'suttalog/text'],
   'palistudy-pronunciation': ['shared/pali-voice.ts', 'primer/scripts/tts', 'suttalog/scripts/tts-texts.mts', 'share/pali-tts', '.github/workflows/tts.yml', '.github/workflows/share-sync.yml'],
+  'palistudy-textbook-pdf': ['scripts/textbook', 'primer/scripts/export-textbook-data.mts', 'primer/src/features/review/Textbook.tsx', 'shared/simple/views-textbook.ts', 'primer/src/features/grammar/types.ts'],
   'pwa-home-screen-install': ['shared/install-prompt.ts', 'shared/install-steps.ts', 'shared/InstallNudge.tsx', 'shared/InstallApp.tsx'],
 }
 

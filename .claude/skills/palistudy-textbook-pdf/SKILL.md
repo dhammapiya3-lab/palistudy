@@ -1,0 +1,86 @@
+---
+name: "palistudy-textbook-pdf"
+description: "palistudy 앱 내용(과·낱말·문법·경전 구절·확인 문제)으로 PDF 교재를 만들거나, 교재 모양·차례를 고치거나, 앱의 '교재 PDF' 받기 화면을 고치거나, 경전으로 배우기 교재를 새로 만들 때 사용."
+---
+
+# palistudy 교재 PDF 만들기
+
+앱 내용을 그대로 읽어 PDF 교재로 엮는다. 사이트에 올릴 때마다 자동으로 새로 만들어지고, 앱에서 받는다.
+지금은 **빠알리 프라이머**만 있다(2026-12-13 공개). 사용자는 컴퓨터 작업을 잘 모른다 — 설명은 쉬운 우리말로.
+
+## 1. 정해 둔 것 (운영자 결정 2026-12-13)
+
+- 빠알리 프라이머는 **해설 본문판** 하나만 올린다: 낱말의 문법·원형·꼴·뜻풀이를 낱말 바로 아래 회색 상자에.
+  - 각주판(해설을 쪽 아래 각주로)도 시안으로 비교한 뒤 본문판으로 정했다. 각주판은 `--footnote`로 시험만 할 수 있다.
+  - 과 맨 앞의 큰 문법 설명(teach-grammar)은 어느 판이든 본문에 둔다. 각주로 보내면 본문에 남는 것이 거의 없다.
+- 책의 짜임: 표지 → 일러두기(바탕 교재·이용 조건 CC BY-NC-SA 4.0·의견 메일) → 차례(쪽 번호) → 과 → **정답과 풀이**(책 끝).
+- 과 안의 차례는 앱과 같다. 확인 문제는 과 끝에 모으고, 정답·풀이는 책 끝(과별 파일은 그 과 끝).
+- 앱의 '더 알아보기'(단계의 `more`)는 테두리 상자 '더 알아보기 · (이름)'.
+- 크기 B5, 쪽 위에 과 이름, 쪽 아래 쪽 번호(과별 파일은 쪽 번호 없음).
+- 표지·앱 화면에 만든 날 '2026년 12월 13일 판'(한국 시각).
+- 앱에서 받는 곳: 일반 화면 **복습 → '📕 교재 PDF'** 카드(전체 교재 + 과마다), 단순 화면 첫 화면 **'교재 PDF 받기, 전체 또는 과마다'**(점자 배우기 줄 바로 아래). 저장 이름 '빠알리 프라이머 - 2과 목적격.pdf'.
+- 교재 만들기가 실패해도 앱 업데이트는 그대로 올라간다.
+
+새로 정하는 것이 있으면 이 절과 프로젝트 문서 「palistudy 교재 PDF」에 함께 적는다.
+
+## 2. 파일과 흐름
+
+| 하는 일 | 파일 |
+|---|---|
+| 앱 과 내용 → JSON | `primer/scripts/export-textbook-data.mts` (`lesson-sources.ts`의 모든 과를 열어 단계 목록 그대로) |
+| 단계 → 책 HTML | `scripts/textbook/book.py` (`Book` 클래스: `lesson`·`teach`·`verse`·`grammar`·`speak`·`exercise`·`answer_part`, 설명 글 `fmt`) |
+| 모양 | `scripts/textbook/textbook.css` (B5, 색·글꼴·상자·각주) |
+| HTML → PDF, 나누기, 목록 | `scripts/textbook/make_textbook.py` (`full_doc` 전체 책, `solo_doc` 과별) |
+| 빠알리 글꼴 | `scripts/textbook/fonts/` Noto Serif latin·latin-ext woff2 (OFL, `LICENSE-NotoSerif.txt`) |
+| 배포 때 실행 | `.github/workflows/deploy.yml` '빠알리 프라이머 교재 PDF 만들기' (`continue-on-error: true`) |
+| 앱 받기 화면 | `primer/src/features/review/Textbook.tsx`(`#/review/textbook`), 카드 `ReviewTools.tsx`, 경로 `App.tsx` |
+| 단순 화면 짝 | `shared/simple/views-textbook.ts`, 앱이 `startSimple`에 `textbook: true` |
+
+결과(사이트 `/primer/textbook/`): `primer-full.pdf`, 과마다 `<과 id>.pdf`(예: `lesson-02.pdf`), `index.json`
+(`edition`·`full{file,pages,bytes}`·`lessons[{id,title,file,pages,bytes}]` — 두 받기 화면이 이것을 읽음).
+서비스워커(`primer/public/sw.js`)는 `/primer/textbook/`을 저장하지 않는다(크고 배포마다 바뀜).
+
+## 3. 단계 종류 → 책에 넣는 방법
+
+- `intro` → 과 제목 아래 연한 상자(설명)
+- `teach-grammar` → '문법' 아래 제목·예문 상자·설명. `detail`(자세히 알아보기)은 본문판에서 줄 상자, 각주판에서 각주
+- `teach` → '낱말' 아래: **빠알리(굵게)·한글 발음·뜻** 한 줄 + 해설 상자(문법·원형·꼴·뜻풀이 = `grammar`·`baseForm`·`formNote`·`buddhism`) + 경전 속 문장(`verseLine`·`verseLineKo`)
+- `verse` → '경전 구절' 상자(빠알리 — `highlight` 낱말 굵게 · 발음 · 번역), `note`는 구절 아래 점선 밑
+- `speak` → '소리 내어 읽기' 상자
+- `quiz`·`match-listen`·`match-reverse`·`writing` → 과 끝 '확인 문제'(보기 ①②③④). 문제 글 앞의 '1.' 같은 번호는 뗀다. 정답 칸에는 `explain`, 없으면 `hint`
+- 설명 글(`fmt`): 줄바꿈 그대로, '•' 줄은 목록, ' | '가 든 줄이 이어지면 표(첫 줄이 머리칸), 그림 글자(이모지)는 뺀다
+- **`types.ts`에 새 단계 종류를 만들면 `book.py`에도 넣는다.** 넣지 않으면 그 단계는 책에서 조용히 빠진다.
+
+## 4. 손으로 만들어 보기 (고친 뒤 꼭)
+
+```bash
+pip install --break-system-packages weasyprint==70.0 pypdf==6.17.0   # 배포와 같은 판
+cd primer && npm ci && npx tsx scripts/export-textbook-data.mts /tmp/tb.json
+cd .. && python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbout          # 본문판 (1분 30초쯤)
+python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote          # 각주판 시험
+```
+
+- 한국어 글꼴은 작업 컴퓨터의 Noto Serif/Sans CJK KR을 쓴다(배포 컴퓨터는 `apt install fonts-noto-cjk`).
+- 확인: `pymupdf`로 몇 쪽을 그림으로 떠서 직접 본다(표지·차례·과 첫 쪽·낱말 쪽·정답 쪽). 쪽 수, 빈 쪽이 없는지, 빠알리 글자(ā ṃ ṅ ñ ṭ ḍ ṇ ḷ)가 네모로 깨지지 않는지, 각주 번호가 과마다 1부터인지.
+- 앱 화면까지 보려면 `npm run build` 뒤 `cp -r /tmp/tbout primer/dist/textbook`, `npx vite preview --port 3023`로 띄워 복습 → 교재 PDF와 `/primer/simple/` 첫 화면 줄을 눌러 본다(Playwright `expect_download`).
+- 사용자에게 시안을 보일 때는 PDF를 파일로 보내고, 무엇이 본문·각주에 갔는지 한두 줄로 알린다.
+
+## 5. 느려지지 않게 — 꼭 지킬 것
+
+- WeasyPrint는 **PDF를 저장할 때마다** 한국어 글꼴 처리에 10초쯤 걸린다. 과마다 따로 그려 저장하면 47과에 10분이 넘는다.
+- 그래서 과별 파일은 **모든 과(과 + 그 과 정답)를 한 문서로 한 번 그려 한 번 저장**한 뒤, 과가 시작하는 쪽(앵커 `S{번호}`)에서 pypdf로 잘라 만든다. `Document.copy(pages).write_pdf()`도 저장마다 느리므로 쓰지 않는다.
+- 각주 번호는 쪽마다가 아니라 과마다 다시 1(`.lesson { counter-reset: footnote }` — `@page`의 counter-reset은 듣지 않음).
+- 과별 파일은 전체 책 글꼴 조각을 함께 가져 한 파일 900KB쯤이다(괜찮음).
+
+## 6. 올리기
+
+- 배포 작업이 자동으로 만든다. 올린 뒤 `gh run view <번호> --log | grep -E "교재 자료|전체 교재|과별 교재"`로 '전체 교재: N쪽', '과별 교재: 47개'를 확인한다. 다른 대화가 곧이어 올리면 앞 배포는 cancelled — 마지막 배포만 보면 된다.
+- 작업 공간에서는 사이트(palistudy.dhammadana.kr)에 들어갈 수 없다. 실제 휴대폰에서 받아지는지는 확인하지 못했다고 구분해 알린다.
+- 앱 화면(카드·목록)을 바꿀 때는 먼저 시안을 보여 고르게 하고, 단순 화면 짝도 함께 맞춘다(palistudy-work-routine).
+
+## 7. 경전으로 배우기 교재를 만들 때 (아직 안 함)
+
+- 순서: 자료 꺼내기 → 본문판·각주판 시안 PDF를 보여 고르게 → 받기 자리 화면 시안 → 만들기·단순 화면 짝 → 배포.
+- 경전 앱은 과 자료 모양이 다르다(`suttalog/src` — 구절·낱말 카드·이루는 낱말·'뜻 깊이 이해하기'·기초 다지기). `book.py`의 `Book`을 그대로 쓰지 말고, 같은 CSS를 쓰는 경전 앱용 HTML 만들기를 따로 둔다(`scripts/textbook/` 안, 파일 200줄 안쪽).
+- 결과는 `/suttalog/textbook/`, 경전 앱 `public/sw.js`에도 같은 제외 줄.
+- 정할 것: 기초 다지기(130개 과)를 넣을지·따로 낼지, 반복 낱말 카드(앞 구절에서 배운 낱말)를 책에서도 되풀이할지, '뜻 깊이 이해하기'를 본문·각주 어디에 둘지.
