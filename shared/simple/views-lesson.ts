@@ -15,6 +15,7 @@ import { ORDER, howView, pairsView } from './views-practice'
 import { quizView } from './quiz'
 import { voiceView, voicePickView } from './recorder'
 import { markLine } from './views-mine'
+import { cmtOrigLabel, cmtOrigText } from './cmt-orig'
 import { brailleLink } from './braille/link'
 
 export const snd = (pali: string, ko?: string): Sound => ({ pali, ko })
@@ -128,6 +129,7 @@ export function partView(p: LessonPack, x: Part, name: string): () => View {
       { label: '문장 천천히 듣기', item: s, act: () => void hearSlow(s) },
       ...(v.translation ? [{ label: `뜻: ${srText(v.translation)}`, html: `뜻: ${esc(v.translation)}`, item: s }] : []),
       ...(v.deep ? [{ label: '뜻 깊이 이해하기, 주석서 해설', act: () => open(textView('뜻 깊이 이해하기', v.deep!, s)) }] : []),
+      ...(cmtOrigLabel(v.deepCmt) ? [{ label: cmtOrigLabel(v.deepCmt), act: () => open(textView('주석서 빠알리 원문', cmtOrigText(v.deepCmt), s)) }] : []),
       ...(mark ? markLine(mark) : []),
       // 낱말과 뜻: 한글 발음과 뜻을 한 번에 낭독기에 넘김 — 낭독기 빠르기와 관계없이 녹음과 겹치지 않음(운영자 결정 2026-12-12)
       ...(main.length ? [
@@ -189,11 +191,9 @@ export function wordView(w: Teach, lid?: string): () => View {
       { label: `뜻: ${srText(w.meaning)}`, html: `뜻: ${esc(w.meaning)}`, item: s },
       ...(w.grammar ? [{ label: `문법: ${srText(w.grammar)}`, html: `문법: ${w.grammar}`, item: s }] : []),
       ...(more ? [{ label: '문법 더 보기와 주석서 풀이', act: () => open(textView('문법 더 보기', more, s)) }] : []),
-      ...(w.verseLine ? [{
-        label: `경전 속 문장 듣기, 뜻: ${srText(w.verseLineKo ?? '')}`, html: esc(`경전 속 문장 듣기, 뜻: ${w.verseLineKo ?? ''}`), item: snd(w.verseLine), act: () => void hear(snd(w.verseLine!)),
-      }] : []),
-      // 책갈피는 맨 끝(운영자 요청 2026-12-13). '이 낱말 소리 내는 법'·'이 낱말 내 발음 비교하기' 줄은 뺌(같은 날) —
-      // 과 폴더의 '소리 내는 법'·'내 발음 비교 듣기' 줄과 Alt+Shift+R로 씀
+      ...(cmtOrigLabel(w.cmt) ? [{ label: cmtOrigLabel(w.cmt), act: () => open(textView('주석서 빠알리 원문', cmtOrigText(w.cmt), s)) }] : []),
+      ...(w.verseLine ? [{ label: `경전 속 문장 듣기, 뜻: ${srText(w.verseLineKo ?? '')}`, html: esc(`경전 속 문장 듣기, 뜻: ${w.verseLineKo ?? ''}`), item: snd(w.verseLine), act: () => void hear(snd(w.verseLine!)) }] : []),
+      // 책갈피는 맨 끝(2026-12-13). '소리 내는 법'·'내 발음 비교' 줄은 뺌 — 과 폴더 줄과 Alt+Shift+R로 씀
       ...(mark ? markLine(mark) : []),
     ],
   })

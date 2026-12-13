@@ -1,7 +1,7 @@
 // 경전 중심 Duolingo식 학습 UI (데이터는 레슨별 파일을 필요할 때만 불러옴)
 import { useState, useEffect, useMemo, useRef, useCallback, Fragment } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { commentarySource } from './commentary-src'
+import CmtSource from './CmtSource'
 import FontSizeQuick from '../../shared/FontSizeQuick'
 import { soundOff, speakPali, speakSequence, stopSpeech, ttsAvailable } from '../../utils/pali-tts'
 import { pageIdOf, relocateLessonMemos, type StepSnapshot } from '../../utils/memo'
@@ -1197,7 +1197,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
                   {step.cmt.map((c, i) => (
                     <div key={i}>
                       <p className="whitespace-pre-line leading-relaxed">{c.text}</p>
-                      <p className="mt-0.5 text-[10px]" style={{ color: 'var(--color-text-tertiary)' }}>— {commentarySource(c.src)}</p>
+                      <CmtSource src={c.src} orig={c.orig} para={c.para} />
                     </div>
                   ))}
                   <p className="text-[10px] pt-1" style={{ color: 'var(--color-text-tertiary)', borderTop: '1px solid var(--color-border)' }}>VRI 6차 결집본 주석서·복주석서 근거 (쪽수: 미얀마본)</p>
@@ -1571,3 +1571,4 @@ function buildSnapshot(step: Step): StepSnapshot {
   if ('instruction' in step) snap.instruction = step.instruction
   return snap
 }
+

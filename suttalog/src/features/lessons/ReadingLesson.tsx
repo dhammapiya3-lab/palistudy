@@ -7,7 +7,7 @@ import BasicHeader from './BasicTools'
 import BasicLessonMissing from './BasicLessonMissing'
 import { READING_DATA } from './basics-data/reading'
 import { FoldToggle } from './LearnWidgets'
-import { commentarySource } from './commentary-src'
+import CmtSource from './CmtSource'
 import { useScrollToStep, useStepParam } from './basic-step'
 
 export default function ReadingLesson() {
@@ -80,7 +80,7 @@ export default function ReadingLesson() {
                     {seg.cmt.map((c, k) => (
                       <div key={k}>
                         <p className="whitespace-pre-line leading-relaxed">{c.text}</p>
-                        <p className="mt-0.5 text-[10px]" style={{ color: 'var(--color-text-tertiary)' }}>— {commentarySource(c.src)}</p>
+                        <CmtSource src={c.src} orig={c.orig} para={c.para} />
                       </div>
                     ))}
                     <p className="text-[10px] pt-1" style={{ color: 'var(--color-text-tertiary)', borderTop: '1px solid var(--color-border)' }}>VRI 6차 결집본 주석서·복주석서 근거 (쪽수: 미얀마본)</p>

@@ -14,8 +14,8 @@ type Step = { type: string; at?: number } & Record<string, unknown>
 
 const one = (s: string) => s.replace(/\n+/g, ' ').trim()
 const intro = (subtitle: string, description: string): Step => ({ type: 'intro', at: -1, subtitle, description })
-const verse = (at: number, pali: string, translation: string, deep?: string): Step =>
-  ({ type: 'verse', at, pali: one(pali), pronKo: '', translation: one(translation), ...(deep ? { deep } : {}) })
+const verse = (at: number, pali: string, translation: string, deep?: string, deepCmt?: { src: string; orig?: string; para?: string }[]): Step =>
+  ({ type: 'verse', at, pali: one(pali), pronKo: '', translation: one(translation), ...(deep ? { deep } : {}), ...(deepCmt?.some(c => c.orig) ? { deepCmt } : {}) })
 const quiz = (question: string, options: string[], answer: number, hint?: string): Step =>
   ({ type: 'quiz', question, options, answer, ...(hint ? { hint } : {}) })
 
@@ -48,7 +48,7 @@ export function basicSteps(kind: BasicKind, id: string, desc: string): Step[] {
       intro(desc, `${l.title}. 출처: ${l.source}. 구절마다 낱말 풀이와 함께 읽습니다.`),
       ...l.segments.flatMap((g, i): Step[] => [
         ...g.wordByWord.map((w): Step => ({ type: 'teach', at: i, word: w.word, pronKo: toHangul(w.word), meaning: noEnglish(w.meaning) })),
-        verse(i, g.pali, g.translation, g.cmt?.map(c => `${c.text} (${c.src})`).join('\n')),
+        verse(i, g.pali, g.translation, g.cmt?.map(c => `${c.text} (${c.src})`).join('\n'), g.cmt),
       ]),
     ]
   }

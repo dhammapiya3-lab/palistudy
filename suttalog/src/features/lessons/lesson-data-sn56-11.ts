@@ -16,7 +16,7 @@ export type StepType =
       /** 복합어·연성어를 이루는 낱말들 (w: 빠알리, m: 뜻) */
       parts?: { w: string; m: string }[]
       /** 뜻 깊이 이해하기 — VRI 주석서·복주석서 근거 해설 */
-      cmt?: { text: string; src: string }[] }
+      cmt?: { text: string; src: string; orig?: string; para?: string }[] }
   | { type: 'teach-grammar'; icon?: string; title: string; example: string; exampleKo: string; explanation: string }
   | { type: 'verse'; pali: string; pronKo: string; translation: string; highlight?: string[]; note?: string; isTitle?: boolean }
   | { type: 'quiz'; question: string; options: string[]; answer: number; hint?: string }

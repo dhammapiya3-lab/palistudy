@@ -10,10 +10,10 @@ export type Teach = {
   type: 'teach'; at?: number; word: string; pronKo: string; meaning: string
   grammar?: string; baseForm?: string; formNote?: string; buddhism?: string
   verseLine?: string; verseLineKo?: string; label?: string; formInVerse?: string
-  cmt?: { src: string; text: string }[]
+  cmt?: { src: string; text: string; orig?: string; para?: string }[]
 }
 /** deep: 뜻 깊이 이해하기(주석서 해설) — 기초 다지기 독해 구절 */
-export type Verse = { type: 'verse'; at?: number; pali: string; pronKo: string; translation: string; note?: string; deep?: string }
+export type Verse = { type: 'verse'; at?: number; pali: string; pronKo: string; translation: string; note?: string; deep?: string; deepCmt?: { src: string; orig?: string; para?: string }[] }
 export type Quiz = {
   type: 'quiz'; question: string; options: string[]; answer: number; hint?: string
   /** 듣고 고르는 문제의 소리(듣고 고르기 단계에서 옴) */

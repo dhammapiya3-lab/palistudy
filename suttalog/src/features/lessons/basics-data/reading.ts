@@ -18,7 +18,7 @@ import { READING_DATA16 } from './reading16'
 export type ReadingLessonData = {
   title: string; source: string;
   // cmt: 뜻 깊이 이해하기 — VRI 주석서·복주석서 해설(있는 구절에만, 출처 약어는 commentary-src.ts)
-  segments: { pali: string; wordByWord: { word: string; meaning: string }[]; translation: string; cmt?: { text: string; src: string }[] }[];
+  segments: { pali: string; wordByWord: { word: string; meaning: string }[]; translation: string; cmt?: { text: string; src: string; orig?: string; para?: string }[] }[];
 }
 
 const READING_BASE: Record<string, ReadingLessonData> = {
