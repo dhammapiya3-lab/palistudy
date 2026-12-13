@@ -19,7 +19,13 @@ CMT = HERE / 'commentary'
 def src_pages(src: str) -> set:
     """출처에 적힌 (약어, 권, 쪽) 모두 — 'KhpA 0.19–21 · MA 1.202' → 범위 안 쪽 전부"""
     out = set()
-    for ab, vol, a, b in re.findall(r'(\S+)\s+(\d+)\.(\d+)(?:[–-](\d+))?', src):
+    ab = ''
+    for part in src.split(' · '):
+        m = re.match(r'(?:(\S+)\s+)?(\d+)\.(\d+)(?:[–-](\d+))?$', part.strip())
+        if not m:
+            continue
+        ab = m.group(1) or ab  # 'VismṬ 1.249 · 1.264' — 약어 없는 토막은 앞 약어
+        vol, a, b = m.group(2), m.group(3), m.group(4)
         for p in range(int(a), int(b or a) + 1):
             out.add((ab, vol, p))
     return out
