@@ -3,6 +3,7 @@
 // - 확인 문제: 구절이 끝날 때 방금 배운 낱말 2~3개로 뜻 고르기/듣고 고르기를 만듦
 // - 낱말 찾기: 구절 속 낱말 → 같은 과의 낱말 카드(teach)
 // - 기록: 배운 낱말, 틀린 문제, 마지막 학습, 공부 시간 (localStorage 공용 약속 형식)
+import { sameSense } from '../../shared/same-sense'
 import type { StepType } from './lesson-data-sn56-11'
 import { normPali } from './pali-highlight'
 import { localDateStr } from '../../utils/local-date'
@@ -125,7 +126,10 @@ export function teachForStep(steps: Step[], idx: TeachIndex, step: Step, raw: nu
   if (step.type === 'match-listen') return tryText(step.word)
   if (step.type === 'match-reverse') return tryText(answerText)
   if (step.type === 'quiz') {
-    const quoted = [...step.question.matchAll(/["“”‘’']([^"“”‘’']+)["“”‘’']/g)].map(m => m[1])
+    const quoted = [
+      ...[...step.question.matchAll(/「([^」]+)」/g)].map(m => m[1]),
+      ...[...step.question.matchAll(/["“”‘’']([^"“”‘’']+)["“”‘’']/g)].map(m => m[1]),
+    ]
     for (const q of quoted) {
       const r = tryText(q) ?? tryText(q.split(/\s+/)[0])
       if (r !== null) return r
@@ -258,6 +262,8 @@ export function buildCheckStep(steps: Step[], ref: Extract<PracticeRef, { kind: 
     if (!eligible(s)) return
     const w = normPali(s.word), m = normMeaning(s.meaning)
     if (usedW.has(w) || usedM.has(m)) return
+    // 정답과 뜻이 겹치는 낱말(예경, 경배 ↔ 경배, 예경 / 이것이 ↔ 이것은)은 보기로 쓰지 않음 — 운영자 요청 2026-12-13
+    if (sameSense(s.meaning, t.meaning)) return
     usedW.add(w); usedM.add(m)
     pool.push(s)
   })
@@ -266,7 +272,13 @@ export function buildCheckStep(steps: Step[], ref: Extract<PracticeRef, { kind: 
     const j = Math.floor(rand() * (i + 1))
     ;[pool[i], pool[j]] = [pool[j], pool[i]]
   }
-  const others = pool.slice(0, 3)
+  // 오답 보기끼리도 뜻이 겹치지 않게 셋
+  const others: Teach[] = []
+  for (const o of pool) {
+    if (others.length >= 3) break
+    if (others.some(x => sameSense(x.meaning, o.meaning))) continue
+    others.push(o)
+  }
   if (!others.length) return null
   // 보기에는 '(원형)' 같은 카드용 표시를 빼고 뜻만
   const clean = (m: string) => m.replace(/\s*\(원형\)\s*$/, '')
@@ -275,14 +287,19 @@ export function buildCheckStep(steps: Step[], ref: Extract<PracticeRef, { kind: 
     const opts = others.map(o => o.word).filter(w => normPali(w) !== normPali(t.quizWord || t.word))
     const at = Math.min(answer, opts.length)
     opts.splice(at, 0, t.quizWord || t.word)
-    return { type: 'match-reverse', instruction: `‘${clean(t.meaning)}’에 알맞은 낱말은?`, meaning: clean(t.meaning), options: opts, answer: at }
+    return { type: 'match-reverse', instruction: `${quoted(clean(t.meaning), '‘', '’')}에 알맞은 낱말은?`, meaning: clean(t.meaning), options: opts, answer: at }
   }
   const opts = others.map(o => clean(o.meaning))
   opts.splice(answer, 0, clean(t.meaning))
   if (ref.mode === 'listen') {
     return { type: 'match-listen', instruction: '🔊 소리를 듣고 알맞은 뜻을 고르세요', word: t.word, pronKo: t.pronKo, options: opts, answer }
   }
-  return { type: 'quiz', question: `“${t.word}”의 뜻은?`, options: opts, answer }
+  return { type: 'quiz', question: `${quoted(t.word, '“', '”')}의 뜻은?`, options: opts, answer }
+}
+
+/** 문제 글의 따옴표 — 안에 이미 따옴표가 있으면(vutta”nti, ‘…’라고) 겹쳐 보이지 않게 「 」로 (운영자 요청 2026-12-13) */
+function quoted(text: string, open: string, close: string): string {
+  return /["“”‘’']/.test(text) ? `「${text}」` : `${open}${text}${close}`
 }
 
 // ───────────────────────── 기록 (공용 약속 형식) ─────────────────────────

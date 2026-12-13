@@ -12,6 +12,7 @@ import { letterName, spelling } from './pron'
 import { ORDER } from './views-practice'
 import { complete, hasProgress } from './progress'
 import { brailleLink } from './braille/link'
+import { sameSense } from '../same-sense'
 
 type Q = { prompt: string; sound?: Sound; listen?: boolean; spell?: boolean; options: string[]; answer: number; hint?: string }
 
@@ -29,13 +30,26 @@ function buildQuestions(p: LessonPack): Q[] {
     qs.push({ prompt: q.question, sound, listen: q.listen, spell: q.spell, options: q.options, answer: q.answer, hint: q.hint })
   }
   // 듣고 고르기: 낱말 녹음을 듣고 뜻 고르기 — 녹음 있는 주요 낱말 가운데 고루 5개
-  const main = p.words.filter(w => !isPart(w) && recUrl(w.word))
+  // 같은 낱말(같은 꼴)은 과 안에서 처음 나온 카드 하나만 — 구절마다 다시 넣은 반복 카드는 묻지 않음(일반 화면과 같음)
+  const seen = new Set<string>()
+  const main = p.words.filter(w => {
+    if (isPart(w) || !recUrl(w.word)) return false
+    const k = w.word.toLowerCase().replace(/[^a-zāīūṃṅñṭḍṇḷ]/g, '')
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
   const step = Math.max(1, Math.floor(main.length / 5))
   const pick = main.filter((_, i) => i % step === 0).slice(0, 5)
   pick.forEach((w, k) => {
-    const others = [...new Set(main.filter(x => x !== w && x.meaning !== w.meaning).map(x => x.meaning))]
-    if (others.length < 3) return
-    const wrong = rotate(others, k * 2).slice(0, 3)
+    // 정답과 뜻이 겹치는 보기(귀의처로 ↔ 귀의처)는 빼고, 오답끼리도 겹치지 않게 (운영자 요청 2026-12-13)
+    const others = [...new Set(main.filter(x => x !== w && !sameSense(x.meaning, w.meaning)).map(x => x.meaning))]
+    const wrong: string[] = []
+    for (const o of rotate(others, k * 2)) {
+      if (wrong.length >= 3) break
+      if (!wrong.some(x => sameSense(x, o))) wrong.push(o)
+    }
+    if (wrong.length < 3) return
     const opts = rotate([w.meaning, ...wrong], k % 4)
     qs.push({ prompt: '녹음을 듣고 이 낱말의 뜻을 고르세요.', sound: { pali: w.word, ko: w.pronKo }, listen: true, options: opts, answer: opts.indexOf(w.meaning) })
   })
