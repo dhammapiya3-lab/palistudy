@@ -25,6 +25,7 @@ const lessons: LessonDef[] = LESSON_ORDER.map((id, i) => {
 })
 
 void startSimple({
+  searchApp: 'sutta',
   appName: '경전으로 배우기', lessons, progress: suttaProgress(), library,
   account: {
     user: () => { const u = getSyncUser(); return u ? (u.displayName || u.email || '회원') : null },

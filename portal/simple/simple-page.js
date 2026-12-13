@@ -1,6 +1,6 @@
 // 대문 단순 화면(/simple/) 동작 — 두 앱 단순 화면(shared/simple/listbox.ts·listkeys.ts·look.ts)과 같은 키·기록
 // 목록: ↑↓ · Enter·Space · Home/End · PageUp/Down · 글자 키(초성도), 끝에서 더 누르면 '목록의 끝입니다'
-// 단축키: Alt+Shift+K 지금 위치 · V 화면 색 · H 사용법 · M 첫 줄로 / 가− 가+ 글자 크기(80~200%)
+// 단축키: Alt+Shift+K 지금 위치 · V 화면 색 · H 사용법 · M 첫 줄로 · F 찾기 / 가− 가+ 글자 크기(80~200%)
 // 법보시 도서관에서 왔으면 맨 위 '▲ 위로' 줄·Backspace = 도서관 단순 화면(M은 그대로 이 사이트 첫 화면의 첫 줄)
 (function () {
   var ul = document.getElementById('s-list')
@@ -117,6 +117,7 @@
     else if (c === 'KeyV') nextTheme()
     else if (c === 'KeyH') say(document.querySelector('[data-say]').dataset.say)
     else if (c === 'KeyM') pick(fromDd ? 1 : 0)
+    else if (c === 'KeyF') location.href = '/primer/simple/?find' // 찾기(2026-12-13)
     else return
     e.preventDefault()
   })

@@ -15,6 +15,8 @@ import { SLOW_STEPS, phOn, readVoiceGender, saveVoiceGender, setPh, setSlow, slo
 import { THEMES, initLook, nextTheme, themeIdx, zoomNow, zoomStep } from './look'
 import { initMine, mineView, toggleMark } from './views-mine'
 import { brailleHome, openBrailleLesson } from './braille/course'
+import { initFind, openFind } from './find'
+import { goToStep } from './find-views'
 
 // 첫 화면 '과 목록' 줄 번호(단축키 N이 첫 화면의 그 줄을 엶)
 const HOME_LIST = 1
@@ -31,6 +33,7 @@ const KEYS: [string, string, () => void, string][] = [
   ['M', '첫 화면으로', () => home(), '이동'],
   ['N', '과 목록', () => home(() => openLine(HOME_LIST)), '이동'],
   ['L', '내 서재, 책갈피와 로그인', () => openFromKey(mineView), '이동'],
+  ['F', '찾기, 두 앱의 낱말과 구절과 문법', () => openFind(openFromKey), '이동'],
   ['S', '설정', () => openFromKey(settingsView), '화면'],
   ['V', '화면 색 바꾸기, 기본, 밝은 화면, 흑백, 고대비', nextTheme, '화면'],
   ['H', '단축키 안내', () => openFromKey(keysView), '화면'],
@@ -44,6 +47,7 @@ function keysView(): View {
     lines: [
       { label: '목록: 위아래 화살표로 고르기, Enter로 열기나 듣기, 스페이스로 고른 낱말이나 문장의 녹음 듣기, 백스페이스로 위로, Home과 End로 처음과 끝, PageUp과 PageDown으로 열 줄씩, 글자 키로 그 글자로 시작하는 줄 찾기.' },
       { label: '확인 문제: 숫자 1부터 4로 보기 고르기, Enter로 정하기.' },
+      { label: '찾기: 찾을 말 칸에 쓰면 잠깐 뒤 아래에 결과가 나옵니다. 아래 화살표나 Enter로 결과에 들어가고, 시프트 탭으로 칸에 돌아옵니다.' },
       { label: 'Esc: 나오는 소리 멈추기.' },
       ...group('듣기'), ...group('이동'), ...group('화면'),
       { label: '위쪽 줄의 가 빼기 작게, 가 더하기 크게 단추로 글자 크기를 바꿉니다.' },
@@ -103,6 +107,8 @@ function homeView(app: SimpleApp): () => View {
         { label: `이어서 학습하기: ${lessonSr(next)}${stateText(next.id)}`, html: `이어서 학습하기: ${esc(lessonName(next))}`, act: () => openLesson(next) },
         { label: `${app.appName} 과 목록, ${app.lessons.length}개 과`, act: () => open(listView(app)) },
         { label: '빠알리어 점자 배우기, 선택 과정, 11개 과', act: () => openBraille(app) },
+        // 찾기는 '내 서재' 바로 위(운영자 결정 2026-12-13)
+        { label: '찾기, 두 앱의 낱말과 구절과 문법', act: () => openFind() },
         { label: '내 서재, 책갈피와 로그인', act: () => open(mineView) },
         { label: '단축키 안내', act: () => open(keysView) },
         { label: '설정', act: () => open(settingsView) },
@@ -142,10 +148,18 @@ export async function startSimple(app: SimpleApp): Promise<void> {
   setSpaceSound(s => void hear(s))
   setProgressLink(app.progress)
   initMine(app, openLesson)
+  initFind(app)
   const path = savedPath()
   await loadRecordings()
   open(homeView(app))
+  const qs = new URLSearchParams(location.search)
   if (path.length) await replay(path)
+  // 찾기에서 온 주소 — ?find(대문 '찾기' 줄) · ?find=과&step=단계(다른 앱 찾기 결과)
+  else if (qs.has('find')) {
+    history.replaceState(history.state, '', location.pathname)
+    const id = qs.get('find'), step = Number(qs.get('step'))
+    if (id && Number.isInteger(step)) goToStep(id, step); else openFind()
+  }
   // 대문·경전 앱에서 '빠알리어 점자 배우기'로 온 경우(?braille) — 첫 화면의 그 줄을 연 것처럼(새로 고침해도 그 자리)
   else if (app.brailleHere && new URLSearchParams(location.search).has('braille')) {
     const want = new URLSearchParams(location.search).get('braille')

@@ -151,8 +151,9 @@ function draw(focus: boolean, newScreen = false): void {
   ul.querySelectorAll('li').forEach((li, i) => {
     li.addEventListener('click', () => { pick(i, true); activate() })
   })
-  const hasForm = drawForm(v.form, focus)
-  pick(sel, focus && !hasForm)
+  drawForm(v.form, focus)
+  // 커서가 입력 칸에 있으면(로그인 칸·쓰는 중인 찾기 칸) 그대로, 아니면 고른 줄로
+  pick(sel, focus && !document.activeElement?.closest('#s-form'))
 }
 
 export function pick(i: number, focus: boolean): void {

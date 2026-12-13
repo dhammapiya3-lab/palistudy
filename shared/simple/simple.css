@@ -63,7 +63,8 @@ li.no { border-color: var(--no); }
 .pali.big { font-size: 1.3em; display: inline-block; min-width: 2.2em; }
 .ko { color: var(--ko); }
 .s-form { margin: 8px 0 16px; display: grid; gap: 12px; max-width: 640px; }
-.s-form label { display: grid; gap: 4px; }
+.s-form label { display: grid; gap: 4px; min-width: 0; }
+.s-form input { width: 100%; min-width: 0; box-sizing: border-box; }
 .s-form input, .s-form button {
   font: inherit; padding: 8px 12px; border-radius: 8px; border: 2px solid var(--line);
   background: var(--bg); color: var(--fg);
@@ -71,6 +72,8 @@ li.no { border-color: var(--no); }
 .s-form button { font-weight: 700; cursor: pointer; }
 .s-form input:focus, .s-form button:focus { outline: 3px solid var(--selbd); outline-offset: 2px; }
 .s-form .s-err { color: var(--no); margin: 0; }
+.s-form .s-status { margin: 0; color: var(--sub); }
+.s-form .s-err:empty { display: none; }
 .s-toast {
   position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px;
   background: var(--tbg); color: var(--tfg); font-size: 20px; min-height: 1.5em;
