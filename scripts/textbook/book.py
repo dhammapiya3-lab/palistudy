@@ -130,10 +130,16 @@ class Book:
             self.cur_ans.append((n, f'<span class="pali">{esc(s["answer"])}</span>', esc(s.get('hint'))))
             return f'<li value="{n}"><div class="q">{q}</div></li>'
         else:
-            return ''
+            return self.other_exercise(s, n)
         ol = ''.join(f'<span class="opt">{CIRCLED[k]} {esc(o)}</span>' for k, o in enumerate(opts))
         self.cur_ans.append((n, f'{CIRCLED[ans]} {esc(opts[ans])}', self.inl(exp) if exp else ''))
         return f'<li value="{n}"><div class="q">{q}</div><div class="opts">{ol}</div></li>'
+
+    def section(self, s):  # 과 안 두 번째 이후 intro — 프라이머는 쓰지 않음
+        return ''
+
+    def other_exercise(self, s, n):  # 다른 문제 종류 — 하위 클래스가 더함
+        return ''
 
     def lesson(self, idx, l):
         steps = l['steps']
@@ -146,8 +152,10 @@ class Book:
         for s in steps:
             t = s['type']
             if t == 'intro':
+                if s is not intro:
+                    h.append(self.section(s))  # 긴 경전의 소단원 (경전으로 배우기)
                 continue
-            if t in ('quiz', 'match-listen', 'match-reverse', 'writing'):
+            if t in ('quiz', 'match-listen', 'match-reverse', 'writing', 'arrange'):
                 exercises.append(s)
                 continue
             more = s.get('more')

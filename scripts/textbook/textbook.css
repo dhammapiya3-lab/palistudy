@@ -107,3 +107,21 @@ td.ae { color: #4a423b; }
 .solo-top { font: 8pt "Noto Sans CJK KR"; color: #8a7f72; margin-bottom: 5mm; }
 .lesson.solo { page-break-before: auto; counter-reset: footnote; }
 .solo-break { page-break-before: always; height: 0; }
+
+/* 경전으로 배우기 — 소단원 · 구절 머리줄 · 이루는 낱말 · 반복 낱말 · 뜻 깊이 이해하기 */
+h2.ssec { font: 700 12pt "Noto Sans CJK KR"; color: #7a3b1d; margin: 7mm 0 1mm; page-break-after: avoid; }
+.ssd { font-size: 9pt; color: #6b625a; margin-bottom: 3mm; }
+.vh { margin: 3.5mm 0 1.8mm; padding: 1mm 2.5mm; background: #f1e9df; border-radius: 1mm; font-size: 9.3pt; page-break-after: avoid; }
+.vhl { font: 700 7.5pt "Noto Sans CJK KR"; color: #8a5a3c; margin-right: 1.5mm; }
+.word.part { margin-left: 6mm; }
+.ptag { display: block; font: 7.5pt "Noto Sans CJK KR"; color: #8a5a3c; }
+.word.rep .wb { font-weight: 400; }
+.again { font: 7.5pt "Noto Sans CJK KR"; color: #a89c8f; margin-left: 2mm; }
+.cmt { margin: 0.8mm 0 0 4mm; padding: 1.5mm 3mm; border-left: 1.5pt solid #c9a27f; font-size: 8.8pt; line-height: 1.5; }
+.cmtl { font: 700 8pt "Noto Sans CJK KR"; color: #8a5a3c; }
+.ci { margin: 0.4mm 0; }
+.src { font: 7.5pt "Noto Sans CJK KR"; color: #8a7f72; }
+/* 경전 앱 낱말은 해설이 길어 쪽 중간에서 나뉠 수 있게 (빈 반쪽 막기) — 낱말 줄과 해설 첫 줄은 붙여 둠 */
+.word.sw { page-break-inside: auto; }
+.word .wl, .word .ptag { page-break-after: avoid; }
+.wnote, .cmt { page-break-inside: auto; }

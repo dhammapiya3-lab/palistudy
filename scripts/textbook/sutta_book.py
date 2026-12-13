@@ -1,0 +1,79 @@
+# 경전으로 배우기 교재 HTML — 프라이머 Book 을 바탕으로 경전 앱에만 있는 것을 더함
+# · 뜻 깊이 이해하기(cmt, 주석서 해설)  · 이루는 낱말(label)  · 소단원(두 번째 이후 intro)
+# · 같은 과에서 앞에 나온 낱말 카드(반복 카드)는 한 줄로 줄임 — 문법·뜻 해설은 처음 나온 카드에만 (운영자 결정 2026-12-13)
+# · 낱말마다 붙은 경전 구절(verseLine)은 구절이 바뀔 때 한 번만 '이 구절의 낱말' 머리줄로
+import html, re
+from book import Book, esc, fmt
+
+UI_NOTE = re.compile(r'[^.!?]*(탭해서|눌러서|복습하세요)[^.!?]*[.!?]?')
+
+
+class SuttaBook(Book):
+    def lesson(self, idx, l):
+        self.seen, self.cur_line = set(), None
+        l = dict(l, steps=[dict(s) for s in l['steps']])
+        intro = next((s for s in l['steps'] if s['type'] == 'intro'), None)
+        if intro:
+            intro['subtitle'] = f'{l["subtitle"]} · {l["source"]}'
+        return super().lesson(idx, l)
+
+    def section(self, s):
+        title = esc(s['title']).strip('— ').strip()
+        desc = f'<div class="ssd">{fmt(s["description"])}</div>' if s.get('description') else ''
+        return f'<h2 class="ssec">{title}</h2>{desc}'
+
+    def cmt_html(self, cmts):
+        if not cmts:
+            return ''
+        items = [(self.inl(c['text']), esc(c.get('src'))) for c in cmts]
+        if self.mode == 'footnote':
+            inner = ' '.join(f'{t} <span class="src">({s})</span>' for t, s in items)
+            return f'<span class="fn"><span class="fl">뜻 깊이</span> {inner}</span>'
+        return ('<div class="cmt"><div class="cmtl">뜻 깊이 이해하기</div>'
+                + ''.join(f'<div class="ci">{t} <span class="src">({s})</span></div>' for t, s in items) + '</div>')
+
+    def line_head(self, s):
+        """구절이 바뀌면 그 구절을 머리줄로 한 번만 보여 줌"""
+        line = s.get('verseLine')
+        if not line or line == self.cur_line:
+            return ''
+        self.cur_line = line
+        return f'<div class="vh"><span class="vhl">이 구절의 낱말</span> <span class="pali">{esc(line)}</span></div>'
+
+    def teach(self, s):
+        head = self.line_head(s)
+        key = (s['word'], s.get('meaning'), s.get('grammar'))
+        part = s.get('label', '').startswith('이루는 낱말')
+        cls = 'word sw part' if part else 'word sw'
+        tag = f'<span class="ptag">{esc(s["label"])}</span>' if part else ''
+        line = (f'<span class="pali wb">{esc(s["word"])}</span><span class="pron">{esc(s["pronKo"])}</span>'
+                f'<span class="mean">{esc(s["meaning"])}</span>')
+        if key in self.seen:  # 반복 카드 — 한 줄, 해설 없음
+            return f'{head}<div class="{cls} rep"><div class="wl">{line}<span class="again">앞에서 배움</span></div></div>'
+        self.seen.add(key)
+        notes = self.note([
+            ('문법', esc(s.get('grammar'))),
+            ('원형', esc(s.get('baseForm'))),
+            ('꼴', self.body(s['formNote']) if s.get('formNote') else ''),
+            ('해설', self.body(s['buddhism']) if s.get('buddhism') else ''),
+        ])
+        cm = self.cmt_html(s.get('cmt'))
+        if self.mode == 'footnote':  # 문법 해설과 뜻 깊이 해설을 각주 하나로 (번호가 붙어 '12'처럼 보이지 않게)
+            if notes and cm:
+                notes, cm = notes[:-len('</span>')] + ' ' + cm[len('<span class="fn">'):], ''
+            return f'{head}<div class="{cls}">{tag}<div class="wl">{line}{notes}{cm}</div></div>'
+        return f'{head}<div class="{cls}">{tag}<div class="wl">{line}</div>{notes}{cm}</div>'
+
+    def verse(self, s):
+        self.cur_line = None
+        note = UI_NOTE.sub('', s.get('note') or '').strip()
+        return super().verse(dict(s, note=note))
+
+    def other_exercise(self, s, n):
+        if s['type'] != 'arrange':
+            return ''
+        blocks = ' / '.join(f'<span class="pali">{esc(b)}</span>' for b in s['blocks'])
+        q = f'낱말을 차례대로 놓아 문장을 만들어 보세요: ‘{esc(s["translation"])}’<div class="opts">{blocks}</div>'
+        ans = ' '.join(s['blocks'][k] for k in s['correctOrder'])
+        self.cur_ans.append((n, f'<span class="pali">{html.escape(ans)}</span>', ''))
+        return f'<li value="{n}"><div class="q">{q}</div></li>'
