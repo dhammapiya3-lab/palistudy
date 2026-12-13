@@ -39,15 +39,14 @@ function DownloadLink({ href, name, label }: { href: string; name: string; label
 /** 한 권 받기 카드 (전체 교재·기초 다지기 교재) */
 function BookCard({ appName, icon, title, info, f, note }: { appName: string; icon: string; title: string; info: string; f: TextbookFile; note?: string }) {
   return (
-    <div className="rounded-2xl p-4 card-shadow flex items-center gap-3.5 mb-3"
+    <div className="rounded-2xl p-4 card-shadow mb-3"
       style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
-      <span className="text-3xl" aria-hidden="true">{icon}</span>
-      <div className="flex-1 min-w-0">
-        <p className="font-bold">{title}</p>
-        {note && <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>{note}</p>}
-        <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{info} · {f.pages}쪽 · {sizeText(f.bytes)}</p>
+      <p className="font-bold" style={{ wordBreak: 'keep-all' }}><span aria-hidden="true">{icon} </span>{title}</p>
+      {note && <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>{note}</p>}
+      <div className="flex items-center gap-3 mt-2">
+        <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{info} · {f.pages}쪽 · {sizeText(f.bytes)}</p>
+        <DownloadLink href={`${BASE}${f.file}`} name={saveName(appName, title)} label={`${title} 받기, ${f.pages}쪽`} />
       </div>
-      <DownloadLink href={`${BASE}${f.file}`} name={saveName(appName, title)} label={`${title} 받기, ${f.pages}쪽`} />
     </div>
   )
 }
@@ -55,13 +54,13 @@ function BookCard({ appName, icon, title, info, f, note }: { appName: string; ic
 /** 과 하나 받기 줄 */
 function LessonRow({ appName, l, prefix = '' }: { appName: string; l: LessonFile; prefix?: string }) {
   return (
-    <li className="rounded-2xl px-4 py-3 flex items-center gap-3"
+    <li className="rounded-2xl px-4 py-3"
       style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-      <div className="flex-1 min-w-0">
-        <p className="font-bold text-sm" style={{ wordBreak: 'keep-all' }}>{l.title}</p>
-        <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{l.pages}쪽 · {sizeText(l.bytes)}</p>
+      <p className="font-bold text-sm" style={{ wordBreak: 'keep-all' }}>{l.title}</p>
+      <div className="flex items-center gap-3 mt-1.5">
+        <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{l.pages}쪽 · {sizeText(l.bytes)}</p>
+        <DownloadLink href={`${BASE}${l.file}`} name={saveName(appName, prefix + l.title)} label={`${prefix}${l.title} 받기, ${l.pages}쪽`} />
       </div>
-      <DownloadLink href={`${BASE}${l.file}`} name={saveName(appName, prefix + l.title)} label={`${prefix}${l.title} 받기, ${l.pages}쪽`} />
     </li>
   )
 }

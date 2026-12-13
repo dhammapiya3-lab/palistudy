@@ -19,7 +19,7 @@ APPS = {
     'suttalog': dict(name='경전으로 배우기', en='Learning Pāḷi through the Suttas', full='suttalog-full.pdf', cls=SuttaBook,
                      order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
                      base='원문: 6차 결집본(VRI, Chaṭṭha Saṅgāyana) 삼장. 해설: 같은 판의 주석서·복주석서.'),
-    'basics': dict(name='경전으로 배우기 · 기초 다지기', en='Learning Pāḷi through the Suttas · Foundations', full='suttalog-basics.pdf',
+    'basics': dict(name='경전으로 배우기 · 기초 다지기', cover='경전으로 배우기<br>기초 다지기', en='Learning Pāḷi through the Suttas · Foundations', full='suttalog-basics.pdf',
                    cls=BasicsBook, groups=True, merge='basics', prefix='basics-',
                    order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다.',
                    base='경전 13과 교재(‘경전으로 배우기’ 전체 교재)와 따로 낸 책입니다. 원문: 6차 결집본(VRI) 삼장. 해설: 같은 판의 주석서·복주석서.'),
@@ -42,7 +42,7 @@ def full_doc(book, edition, a):
     css = open(os.path.join(HERE, 'textbook.css'), encoding='utf-8').read()
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{a['name']} ({kind})</title>
 <style>{css}</style></head><body class="{book.mode}">
-<section class="cover"><div class="ct1">{a['name']}</div><div class="ct2">{a['en']}</div>
+<section class="cover"><div class="ct1">{a.get('cover', a['name'])}</div><div class="ct2">{a['en']}</div>
 <div class="ct3">앱 교재 · {kind}</div><div class="cv">{esc(edition)}</div>
 <div class="cby">혜통, 담마삐야 엮음<br>palistudy.dhammadana.kr</div></section>
 <section class="front"><h1 class="lt">일러두기</h1>
