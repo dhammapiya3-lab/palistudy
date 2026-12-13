@@ -40,15 +40,34 @@ function DownloadLink({ href, name, label }: { href: string; name: string; label
 }
 
 /** 한 권 받기 카드 (전체 교재·기초 다지기 교재) */
-function BookCard({ appName, icon, title, info, f, note }: { appName: string; icon: string; title: string; info: string; f: TextbookFile; note?: string }) {
+function BookCard({ appName, icon, title, info, f, note, tag }: { appName: string; icon: string; title: string; info: string; f: TextbookFile; note?: string; tag?: string }) {
   return (
     <div className="rounded-2xl p-4 card-shadow mb-3"
       style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
-      <p className="font-bold" style={{ wordBreak: 'keep-all' }}><span aria-hidden="true">{icon} </span>{title}</p>
+      <p className="font-bold" style={{ wordBreak: 'keep-all' }}><span aria-hidden="true">{icon} </span>{title}{tag && <span className="block font-normal text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>({tag})</span>}</p>
       {note && <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>{note}</p>}
       <div className="flex items-center gap-3 mt-2">
         <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{info} · {f.pages}쪽 · {sizeText(f.bytes)}</p>
         <DownloadLink href={`${BASE}${f.file}`} name={saveName(appName, title)} label={`${title} 받기, ${f.pages}쪽`} />
+      </div>
+    </div>
+  )
+}
+
+/** 전체 교재 묶음 — 아래에 '둘로 나눈 판'(독송문·경전 읽기)을 들여 쓴 가지로 (B안, 2026-12-13) */
+function FullBookGroup({ appName, index, full }: { appName: string; index: TextbookIndex; full: TextbookFile }) {
+  // 경전으로 배우기는 기초 다지기가 따로 한 권이라 제목 아랫줄에 작고 연하게 표시
+  const tag = index.basics ? '기초다지기 미포함' : undefined
+  const parts = [index.chant && { icon: '🙏', title: '독송문 교재', f: index.chant },
+    index.read && { icon: '📜', title: '경전 읽기 교재', f: index.read }].filter(Boolean) as { icon: string; title: string; f: TextbookFile & { count: number } }[]
+  const card = <BookCard appName={appName} icon="📕" title="전체 교재" info={`${index.lessons.length}과`} f={full} tag={tag} />
+  if (!parts.length) return card
+  return (
+    <div className="mb-3">
+      {card}
+      <div className="ml-4 pl-3 -mt-1" style={{ borderLeft: '2px solid var(--color-border)' }}>
+        <p className="text-xs pt-1 pb-2" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>전체 교재를 둘로 나눈 판 (내용은 같아요)</p>
+        {parts.map(p => <BookCard key={p.title} appName={appName} icon={p.icon} title={p.title} info={`${p.f.count}과`} f={p.f} />)}
       </div>
     </div>
   )
@@ -122,11 +141,8 @@ export default function TextbookScreen({ appName, header }: { appName: string; h
               앱의 문법 설명·낱말 해설·경전 구절·확인 문제를 책으로 엮었어요. 앱 내용이 바뀌면 교재도 저절로 새로 만들어져요.
             </p>
 
-            {/* 전체 교재 */}
-            {index.full && <BookCard appName={appName} icon="📕" title="전체 교재" info={`${index.lessons.length}과`} f={index.full} />}
-            {/* 둘로 나눈 판 — 전체 교재가 너무 커서(경전으로 배우기) */}
-            {index.chant && <BookCard appName={appName} icon="🙏" title="독송문 교재" info={`${index.chant.count}과`} f={index.chant} />}
-            {index.read && <BookCard appName={appName} icon="📜" title="경전 읽기 교재" info={`${index.read.count}과`} f={index.read} />}
+            {/* 전체 교재 + 둘로 나눈 판(독송문·경전 읽기) — 한 묶음으로 보이게 */}
+            {index.full && <FullBookGroup appName={appName} index={index} full={index.full} />}
             {/* 기초 다지기 교재 — 경전 과와 따로 엮은 한 권(경전으로 배우기) */}
             {index.basics && <BookCard appName={appName} icon="📗" title="기초 다지기 교재" info={`${index.basics.count}과`} f={index.basics} />}
             <div className="mb-6" />
