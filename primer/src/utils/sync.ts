@@ -13,6 +13,8 @@ import { library } from './library'
 import { studyMemos } from './study-memo'
 import { MEMO_KEYS_FIELD, memoKeysForCloud, mergeMemoKeys, forgetMemoKeys } from '../shared/memo-keyring'
 import { deviceKey } from './memo-store'
+import { ADMIN_FIELD } from '../shared/admin-cloud'
+import { adminCloudValue, adminFromCloud } from './admin'
 import { libraryUser, libraryLogin, libraryLogout, libraryRead, libraryWrite } from '../shared/library-account'
 
 // palistudy 전용 Firebase 프로젝트 (경전 앱과 공유 — 컬렉션만 분리)
@@ -429,6 +431,8 @@ function mergeCloudData(data: Record<string, unknown>, adoptSettings: boolean) {
   if (data[MEMO_KEY] !== undefined || data[MEMO_REMOVED_KEY] !== undefined) studyMemos.mergeFrom(data[MEMO_KEY], data[MEMO_REMOVED_KEY])
   // 피드백 메모 열쇠: 내 다른 기기 열쇠를 더함 (그 기기에서 쓴 피드백 메모도 '내 메모'로)
   mergeMemoKeys(data[MEMO_KEYS_FIELD], deviceKey())
+  // 관리자 기기 등록: 계정에 더 나중 것이 있으면 따름 (로그인만 해도 관리자로 돌아옴)
+  void adminFromCloud(data[ADMIN_FIELD])
 
   // 4) 기타 설정
   if (adoptSettings) {
@@ -477,6 +481,7 @@ async function writeLocalToCloud() {
   data['lastSyncAt'] = new Date().toISOString()
   data['deviceInfo'] = navigator.userAgent.slice(0, 100)
   data[MEMO_KEYS_FIELD] = memoKeysForCloud(deviceKey()) // 피드백 메모 열쇠 (내 기기들끼리 나눔)
+  const adm = adminCloudValue(); if (adm) data[ADMIN_FIELD] = adm // 관리자 기기 등록
   await writeDoc(data, true)
 }
 
@@ -490,6 +495,8 @@ export async function overwriteCloud(): Promise<boolean> {
     }
     data['lastSyncAt'] = new Date().toISOString()
     data['deviceInfo'] = navigator.userAgent.slice(0, 100)
+    data[MEMO_KEYS_FIELD] = memoKeysForCloud(deviceKey())
+    const adm = adminCloudValue(); if (adm) data[ADMIN_FIELD] = adm // 진도 초기화해도 관리자 등록은 남김
     await writeDoc(data, false) // 합치지 않고 통째로 바꿈 (예전 판의 진도 키도 지워짐)
     return true
   } catch (e) {

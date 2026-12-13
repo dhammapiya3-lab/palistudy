@@ -5,6 +5,8 @@ import { library } from './library'
 import { studyMemos } from './study-memo'
 import { MEMO_KEYS_FIELD, memoKeysForCloud, mergeMemoKeys, forgetMemoKeys } from '../shared/memo-keyring'
 import { deviceKey } from './memo-store'
+import { ADMIN_FIELD } from '../shared/admin-cloud'
+import { adminCloudValue, adminFromCloud } from './admin'
 import { libraryUser, libraryLogin, libraryLogout, libraryRead, libraryWrite } from '../shared/library-account'
 
 // palistudy 전용 Firebase 프로젝트 (빠알리 프라이머와 같은 로그인, 저장 칸만 suttalog-users로 분리)
@@ -191,6 +193,8 @@ function applyCloud(data: Record<string, unknown>, all: boolean): boolean {
     }
     // 피드백 메모 열쇠: 내 다른 기기 열쇠를 더함 (그 기기에서 쓴 피드백 메모도 '내 메모'로)
     mergeMemoKeys(data[MEMO_KEYS_FIELD], deviceKey())
+    // 관리자 기기 등록: 계정에 더 나중 것이 있으면 따름 (로그인만 해도 관리자로 돌아옴)
+    void adminFromCloud(data[ADMIN_FIELD])
     // 학습 메모(나만 보는 메모)도 같은 방식
     if (data['suttalog-study-memos'] !== undefined || data['suttalog-study-memos-removed'] !== undefined) {
       if (studyMemos.mergeFrom(data['suttalog-study-memos'], data['suttalog-study-memos-removed'])) changed = true
@@ -231,6 +235,7 @@ async function writeLocal() {
     if (key && isSyncKey(key)) data[key] = localStorage.getItem(key) || ''
   }
   data[MEMO_KEYS_FIELD] = memoKeysForCloud(deviceKey()) // 피드백 메모 열쇠 (내 기기들끼리 나눔)
+  const adm = adminCloudValue(); if (adm) data[ADMIN_FIELD] = adm // 관리자 기기 등록
   data['lastSyncAt'] = new Date().toISOString()
   await writeDoc(data, true)
 }
@@ -279,7 +284,8 @@ export function debouncedPush() {
 export async function overwriteCloud(): Promise<boolean> {
   if (!cloudReady()) return false
   try {
-    await writeDoc({ lastSyncAt: new Date().toISOString() }, false)
+    const adm = adminCloudValue() // 진도 초기화해도 관리자 등록은 남김
+    await writeDoc({ lastSyncAt: new Date().toISOString(), ...(adm ? { [ADMIN_FIELD]: adm } : {}) }, false)
     return true
   } catch (e) {
     console.error('클라우드 초기화 실패:', e)
