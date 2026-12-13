@@ -18,6 +18,7 @@ import ScrubBar from '../../components/ScrubBar'
 import MemoModal from '../../components/memo/MemoModal'
 import type { StepType } from './lesson-data-sn56-11'
 import { getCachedLesson, hasLessonData, loadLesson, LESSON_IDS } from './lesson-registry'
+import { healStep } from './heal-step'
 import { normPali, splitByRanges, speakableText, teachRanges, verseRanges, type Range } from './pali-highlight'
 import { lookupGloss } from './word-gloss'
 import type { LessonResult } from '../lesson/LessonComplete'
@@ -317,7 +318,9 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
       localStorage.setItem(K.rawMigrated(lid), '1')
     }
     // 메모의 '이동'으로 들어온 경우(?step=원본 단계 번호) — 그 단계부터 보여 줌
-    const q = Number(new URLSearchParams(location.search).get('step'))
+    // 책갈피에서 온 경우(&w=빠알리)는 카드가 더해져 번호가 밀렸어도 같은 카드를 찾아 엶
+    const sp = new URLSearchParams(location.search)
+    const q = healStep(rawSteps, Number(sp.get('step')), sp.get('w'))
     if (location.search.includes('step=') && Number.isInteger(q) && q >= 0 && q <= lastRaw) {
       return { pos: positionOf(entries, q), finishedBefore: false }
     }

@@ -32,6 +32,15 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
   - 예외: 경 본문 안에 그 낱말을 직접 풀이한 부분(niddesa)이 있으면 그 본문 번역도 넣을 수 있다. 출처는 'DN 22 (대념처경 본문) · 디가 니까야 2권 245쪽'처럼 본문임을 밝힌다(초전법륜경 yampicchaṃ 카드, 운영자 결정 2026-12-13)
   - 같은 낱말이 다른 경에 나오는 **경의 쓰임**(VRI 6차 결집본 경 원문)도 넣을 수 있다. 문장 앞에 '[경의 쓰임]'을 붙이고, 출처는 경 번호(예: 'Snp 3.3 · SN 8.5', 'AN 5.198'), 그 경의 주석·복주석 풀이는 따로 항목으로 적는다. 원문을 그대로 붙이지 않고 우리말로 풀어 쓴다. 예: 축복경 subhāsitā vācā — KhpA + 「잘 말해진 것 경」과 SnA·SA·SṬ + 「말 경」(2026-12-12)
 
+## 1-2. 과 첫머리 '경 제목' 배우기 (운영자 결정 2026-12-13)
+
+- **모든 과(13개)는 첫 intro(단계 0) 바로 뒤에서 제목부터 배운다.** 순서: 제목 카드(`label: '경 제목'`) → 이루는 낱말 카드(`label: '이루는 낱말 · <제목>'`, `formInVerse: <제목>`) → 제목 구절(`{"type": "verse", …, "isTitle": true}`). 낱말 카드의 verseLine은 제목, verseLineKo는 제목 구절 번역과 같게.
+- 제목 꼴은 **6차 결집본 제목 그대로**(첫 글자 대문자): Maṅgalasuttaṃ(Khp 5)·Ratanasuttaṃ(Khp 6)·Mettasuttaṃ(Khp 9)·Saraṇattayaṃ(Khp 1)·Anattalakkhaṇasuttaṃ(SN 22.59)·Ādittasuttaṃ(SN 35.28)·Vibhaṅgasuttaṃ(SN 45.8)·Dhammacakkappavattanasuttaṃ(SN 56.11)·Mahāsatipaṭṭhānasuttaṃ(DN 22). 결집본에 제목이 없는 과는 주석서에 쓰인 이름: Pañcasīlaṃ·Aṭṭhasīlaṃ(담마상가니 주석서 202쪽 'Pañcasīlaṃ aṭṭhasīlaṃ dasasīlaṃ'), Ratanattayaguṇā(삼보 공덕, 위방가 주석서 271쪽 ratanattayaguṇānussaraṇena), Namakkāro(나모 땃사, 장로게 주석서 1권 246쪽 'namoti namakkāro').
+- `isTitle` 구절은 독송문 외우기·전체 경전 보기(`recite-lines.ts`)에서 뺀다(전체 보기 머리에 제목이 이미 있음).
+- 해설: 경 이름은 '경(sutta)' 풀이(디가 니까야 주석서 1권 18쪽 sūcana 등 여섯 뜻)를 suttaṃ 카드와 제목 카드에, 앞말 풀이(maṅgala·ratana·mettā·satipaṭṭhāna·dhammacakka 등)와 주석서가 밝힌 설법 까닭(무아상경 SA 2.256·SṬ 2.227, 불타오름 경 SA 3.9, 도 분별경 SA 3.160, 전법륜경 SA 3.327, 대념처경 DA 2.333~334, 축복경 KhpA 0.75, 삼귀의 KhpA 0.13)을 제목 카드에.
+- 과 끝 '…suttaṃ niṭṭhitaṃ'의 제목 카드는 반복 카드가 되므로 이루는 낱말 카드를 빼고, 제목 카드와 같은 해설을 넣는다(축복경·보배경·자애경·대념처경).
+- 책갈피로 과를 열 때는 `?step=번호&w=빠알리`로 열고, 카드가 더해져 번호가 밀렸으면 `heal-step.ts`가 가까운 같은 카드를 찾아 연다. 메모(`과:번호`)는 빠알리가 없어 바로잡지 못한다.
+
 ## 1-1. 경 번역은 한 곳에서만 (운영자 결정 2026-12-12)
 
 - **과 끝의 '경 전체 번역'과 복습 '독송문 외우기'의 번역은 반드시 같아야 한다.** 둘 다 구절(`verse`) 카드의 `translation` 하나에서 만든다(`suttalog/src/features/recite/recite-lines.ts`의 `buildFull`·`buildLines`). 외우기·전체 보기용 번역을 따로 적어 두지 않는다.

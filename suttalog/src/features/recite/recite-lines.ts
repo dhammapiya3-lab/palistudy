@@ -27,7 +27,7 @@ export function buildLines(steps: StepType[]): Line[] {
   const out: Line[] = []
   const seen = new Set<string>()
   for (const s of steps) {
-    if (s.type !== 'verse') continue
+    if (s.type !== 'verse' || s.isTitle) continue // 과 첫머리 경 제목은 외울 줄에서 뺌
     const lines = s.pali.split('\n').map(l => l.trim()).filter(Boolean)
     const kos = s.translation.split('\n').map(l => l.trim()).filter(Boolean)
     const prons = s.pronKo.split('\n').map(l => l.trim()).filter(Boolean)
@@ -52,7 +52,7 @@ export function buildFull(steps: StepType[]): Line[] {
   const out: Line[] = []
   const seen = new Set<string>()
   for (const s of steps) {
-    if (s.type !== 'verse') continue
+    if (s.type !== 'verse' || s.isTitle) continue // 경 제목은 전체 보기 머리(title)에 이미 있음
     const keys = s.pali.split('\n').map(l => bare(l.trim()).replace(/\s+/g, ' ')).filter(Boolean)
     if (keys.every(k => seen.has(k))) continue
     keys.forEach(k => seen.add(k))
