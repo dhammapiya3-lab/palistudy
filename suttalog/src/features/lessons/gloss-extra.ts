@@ -111,5 +111,5 @@ export const GLOSS_EXTRA: Record<string, { meaning: string; grammar: string }> =
   samaṇānañca: { meaning: '그리고 사문들의 (=> 그리고 사문들을)', grammar: 'samaṇānaṃ(남성명사, 복수 소유격) + ca — 연성' },
   dhammassavanaṃ: { meaning: '법을 들음', grammar: '복합어, 중성 단수 주격' },
   dhammasākacchā: { meaning: '법에 대한 담론', grammar: '복합어, 여성 단수 주격' },
-  vimucciṃsūti: { meaning: '해탈하였다(라고)', grammar: 'vimucciṃsu(동사, 아오리스트 3인칭 복수) + iti — 연성' },
+  vimucciṃsūti: { meaning: '해탈하였다(라고)', grammar: 'vimucciṃsu(동사, 과거형 3인칭 복수) + iti — 연성' },
 }

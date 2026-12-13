@@ -31,7 +31,7 @@ export const LESSON_28: StepWithoutId[] = [
   { type: 'quiz', question: '6. "나를"의 빠알리어는?', options: ['maṃ', 'mayā', 'mama', 'mayi'], answer: 0, hint: '단수 목적격 = maṃ, mamaṃ' },
   { type: 'quiz', question: '7. "너희에게"의 빠알리어 단축형은?', options: ['vo', 'te', 'no', 'me'], answer: 0, hint: '2인칭 복수 단축형 = vo' },
   { type: 'quiz', question: '8. Mayaṃ Bhagavato sāvakā.', options: ['우리는 세존의 제자들이다', '나는 세존의 제자이다', '너희는 세존의 제자들이다', '그들은 세존의 제자들이다'], answer: 0, hint: 'mayaṃ = 우리, Bhagavato = 세존의' },
-  { type: 'quiz', question: '9. mayi의 격은?', options: ['처소격 (나에게서, 내 안에)', '소유격 (나의)', '여격 (나에게)', '도구격 (나에 의해)'], answer: 0, hint: '단수 처소격: mayi, 복수: amhesu' },
+  { type: 'quiz', question: '9. mayi의 격은?', options: ['처소격 (내 안에, 나에 대해)', '소유격 (나의)', '여격 (나에게)', '도구격 (나에 의해)'], answer: 0, hint: '단수 처소격: mayi, 복수: amhesu' },
   { type: 'quiz', question: '10. Te bhikkhū amhākaṃ ovādaṃ karonti.', options: ['그 비구들은 우리의 훈계를 따른다', '그 비구들은 너희의 훈계를 따른다', '우리 비구들은 그들에게 훈계를 한다', '나의 비구들은 그들을 훈계한다'], answer: 0, hint: 'te = 그(지시대명사 복수), amhākaṃ = 우리의(소유격), ovādaṃ karoti = 훈계를 따르다' },
 
   // === 경전 구절 ===

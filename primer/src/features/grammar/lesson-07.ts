@@ -54,7 +54,7 @@ export const LESSON_07: StepWithoutId[] = [
   { type: 'quiz', question: '2. Dūto bhūpālassa nivāse tiṭṭhati.', options: ['심부름꾼은 왕의 집에서 서 있다', '심부름꾼은 왕의 마을에서 서 있다', '심부름꾼들은 왕의 집에서 서 있다', '심부름꾼은 왕에게 집에서 서 있다'], answer: 0, hint: 'bhūpālassa nivāse=왕의 집에서(소유격+처소격)' },
   { type: 'quiz', question: '3. Kākā rukkhesu nisīdanti.', options: ['까마귀들은 나무들에 앉는다', '까마귀는 나무에 앉는다', '새들은 나무들에 앉는다', '까마귀들은 나무들에서 난다'], answer: 0, hint: 'rukkhesu=나무들에(복수 처소격), nisīdanti=앉다(복수)' },
   { type: 'quiz', question: '4. Samaṇo vihārasmiṃ viharati.', options: ['사문은 정사에서 머문다', '사문들은 정사에서 머문다', '사문은 정사로 간다', '사문은 마을에서 머문다'], answer: 0, hint: 'vihārasmiṃ=정사에서(처소격 -smiṃ), viharati=머물다' },
-  { type: 'quiz', question: '5. Manussā loke caranti.', options: ['사람들은 세상에서 행한다', '사람은 세상에서 걷는다', '사람들은 세상을 본다', '사람들은 세상에서 산다'], answer: 0, hint: 'loke=세상에서(처소격), caranti=행하다/걷다(복수)' },
+  { type: 'quiz', question: '5. Manussā loke caranti.', options: ['사람들은 세상에서 행한다', '사람은 세상에서 걷는다', '사람들은 세상을 본다', '사람들은 세상으로 간다'], answer: 0, hint: 'loke=세상에서(처소격), caranti=행하다/걷다(복수)' },
   { type: 'quiz', question: '6. Nāvikā samudde macche passanti.', options: ['선원들은 바다에서 물고기들을 본다', '선원은 바다에서 물고기를 본다', '선원들은 바다로 물고기를 가져온다', '선원들은 바다에서 물고기를 잡는다'], answer: 0, hint: 'samudde=바다에서(처소격), macche=물고기들을' },
   { type: 'quiz', question: '7. Upāsako Buddhe pasīdati.', options: ['우바새는 붓다에 대해 환희한다', '우바새는 붓다에게 경배한다', '우바새들은 붓다에 대해 환희한다', '우바새는 붓다에게 간다'], answer: 0, hint: 'Buddhe=붓다에 대해(처소격), pasīdati=환희하다' },
   { type: 'quiz', question: '8. Devā ākāse sannipatanti.', options: ['천신들은 허공에 모인다', '천신은 허공에서 난다', '천신들은 하늘로 날아오른다', '천신들은 허공에서 걷는다'], answer: 0, hint: 'ākāse=허공에(처소격), sannipatanti=모이다(복수)' },

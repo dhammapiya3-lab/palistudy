@@ -29,12 +29,12 @@ export const LESSON_21: StepWithoutId[] = [
   { type: 'quiz', question: '2. "karaṇīya"의 의미는?', options: ['행해져야 할', '행해진', '행하는', '행할 것이다'], answer: 0, hint: 'kar + anīya = 미래수동분사(의무분사)' },
   { type: 'quiz', question: '3. Odanaṃ pacitabbaṃ dāsiyā.', options: ['밥은 하녀에 의해 요리되어야 한다', '하녀는 밥을 요리한다', '밥은 하녀에 의해 요리되었다', '하녀가 밥을 요리할 것이다'], answer: 0, hint: 'pacitabbaṃ = 요리되어야 할 (중성)' },
   { type: 'quiz', question: '4. -tabba와 -anīya의 관계는?', options: ['의미 동일, 형태만 다름', '능동과 수동의 차이', '현재와 미래의 차이', '의무와 가능의 차이'], answer: 0, hint: 'pacitabba = pacanīya = 요리해야 할' },
-  { type: 'quiz', question: '5. Dānaṃ dātabbaṃ upāsakena.', options: ['보시는 우바새에 의해 주어져야 한다', '우바새는 보시를 준다', '보시는 우바새에게 주어졌다', '우바새가 보시를 줄 것이다'], answer: 0, hint: 'dātabbaṃ = 주어야 할 (중성)' },
+  { type: 'quiz', question: '5. Dānaṃ dātabbaṃ upāsakena.', options: ['보시는 우바새에 의해 주어져야 한다', '우바새는 보시를 준다', '보시는 우바새에게 주어졌다', '우바새가 보시를 줄 것이다'], answer: 0, hint: 'dātabbaṃ = 주어져야 할 (중성)' },
   { type: 'quiz', question: '6. "bhojanīya"는 어떤 동사에서 왔는가?', options: ['bhuñjati (먹다)', 'bhindati (부수다)', 'bhavati (되다)', 'bhāsati (말하다)'], answer: 0, hint: 'bhuj → bhojanīya' },
   { type: 'quiz', question: '7. Buddho vandanīyo manussehi.', options: ['붓다는 사람들에 의해 경배받아야 한다', '사람들은 붓다를 경배한다', '붓다가 사람들을 경배한다', '사람들이 붓다를 경배했다'], answer: 0, hint: 'vandanīyo = 경배받아야 할' },
-  { type: 'quiz', question: '8. 미래수동분사(의무분사)의 3가지 의미는?', options: ['의무·가능·적합', '과거·현재·미래', '능동·수동·중간', '주격·목적격·도구격'], answer: 0, hint: '~해야 할, ~될 수 있는, ~할 만한' },
+  { type: 'quiz', question: '8. 미래수동분사(의무분사)의 3가지 의미는?', options: ['의무·가능·적합', '과거·현재·미래', '능동·수동·사역', '주격·목적격·도구격'], answer: 0, hint: '~해야 할, ~될 수 있는, ~할 만한' },
   { type: 'quiz', question: '9. Nagaraṃ gantabbaṃ mayā.', options: ['도시는 나에 의해 가야 할 곳이다', '나는 도시로 간다', '도시는 나에 의해 갔다', '나는 도시로 갈 것이다'], answer: 0, hint: 'gantabbaṃ = 가야 할, mayā = 나에 의해' },
-  { type: 'quiz', question: '10. Sīlaṃ rakkhitabbaṃ sabbadā.', options: ['계는 항상 지켜져야 한다', '계를 항상 지킨다', '계는 항상 지켜졌다', '계를 항상 지킬 것이다'], answer: 0, hint: 'rakkhitabbaṃ = 지켜야 할, sabbadā = 항상' },
+  { type: 'quiz', question: '10. Sīlaṃ rakkhitabbaṃ sabbadā.', options: ['계는 항상 지켜져야 한다', '계를 항상 지킨다', '계는 항상 지켜졌다', '계를 항상 지킬 것이다'], answer: 0, hint: 'rakkhitabbaṃ = 지켜져야 할, sabbadā = 항상' },
 
   // === 마무리 ===
   { type: 'speak', pali: 'Karaṇīyaṃ kusalaṃ sukhāvahaṃ', pronKo: '까라니-양 꾸살랑 수카-와항', translation: '행해져야 할 선은 행복을 가져온다.' },

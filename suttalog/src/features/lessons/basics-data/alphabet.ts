@@ -69,7 +69,7 @@ export const ALPHABET_DATA: Record<string, {
       { type: 'intro', content: '같은 Dhammapada 1게에서 자음을 분석합니다.\nkh, gh, ch, jh, th, dh, ph, bh처럼 h가 붙은 자음은 두 글자가 아니라 숨을 섞어 내는 한 글자입니다.' },
       { type: 'quiz', content: '"Mano"의 M은 어떤 유형?', options: ['순음 비음 (입술)', '치음 (혀끝+이)', '연구개음 (혀뒤)', '경구개음'], answer: 0 },
       { type: 'quiz', content: '"dhammā"의 dh는?', options: ['d와 h 두 글자', '숨을 섞어 내는 "다" — 한 글자', '영어 th 소리', '묵음'], answer: 1 },
-      { type: 'quiz', content: '"dukkham"의 kh는 어떻게 발음?', options: ['거센소리 "카"', '된소리 "까"', '"크하" 두 소리', '"가"'], answer: 0 },
+      { type: 'quiz', content: '"dukkhaṃ"의 kh는 어떻게 발음?', options: ['거센소리 "카"', '된소리 "까"', '"크하" 두 소리', '"가"'], answer: 0 },
     ],
   },
   special: {

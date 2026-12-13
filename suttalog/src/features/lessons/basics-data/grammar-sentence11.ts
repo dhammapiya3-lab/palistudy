@@ -58,7 +58,7 @@ export const GRAMMAR_SENTENCE11: Record<string, GrammarLessonData> = {
         explain: '-ānaṃ은 복수 소유격. rodati(울다)의 현재분사 rudant의 소유격 복수예요.' },
       { q: '소유격 절대구가 자주 나타내는 뜻은?', options: ['~하는데도 (아랑곳하지 않고)', '~을 위하여', '~보다 더'], answer: 0,
         explain: '부모님이 우시는데도 출가했다 — ‘무시함의 소유격’이라고 불러요.' },
-      { q: 'evaṃ vutte 와 다른 점은?', options: ['evaṃ vutte는 처소격 절대구다', '둘은 완전히 같은 꼴이다', 'evaṃ vutte는 소유격이다'], answer: 0,
+      { q: '소유격 절대구(mātāpitūnaṃ rudantānaṃ)와 evaṃ vutte 의 다른 점은?', options: ['evaṃ vutte는 처소격 절대구다', '둘은 완전히 같은 꼴이다', 'evaṃ vutte는 소유격이다'], answer: 0,
         explain: 'vutte는 처소격(-e). 처소격 절대구는 ‘~하자, ~할 때’를 나타내요.' },
     ],
   },

@@ -50,7 +50,7 @@ export const LESSON_10: StepWithoutId[] = [
 
   // === 연습문제 11과 (현재분사 + 중성명사) ===
   { type: 'quiz', question: '6. Magge gacchanto naro rukkhaṃ passati.', options: ['길에서 가고 있는 사람은 나무를 본다', '길에서 오고 있는 사람은 나무를 본다', '길에서 가고 있는 사람들은 나무를 본다', '길에서 가고 있는 사람은 꽃을 본다'], answer: 0, hint: 'gacchanto=가고 있는(현재분사 단수 주격)' },
-  { type: 'quiz', question: '7. Dānaṃ dadamānā manussā sagge uppajjanti.', options: ['보시하면서 사람들은 천상에 태어난다', '보시하고서 사람들은 천상에 태어난다', '보시하면서 사람은 천상에 태어난다', '보시하면서 사람들은 지상에 태어난다'], answer: 0, hint: 'dadamānā=주면서(현재분사 복수), sagge=천상에' },
+  { type: 'quiz', question: '7. Dānaṃ dadamānā manussā sagge uppajjanti.', options: ['보시하는 사람들은 천상에 태어난다', '보시하고서 사람들은 천상에 태어난다', '보시하는 사람은 천상에 태어난다', '보시하는 사람들은 지상에 태어난다'], answer: 0, hint: 'dadamānā=주는, 보시하는(현재분사 남성 복수 주격, manussā를 꾸밈), sagge=천상에' },
   { type: 'quiz', question: '8. Bhikkhū piṇḍāya carantā gāmaṃ pavisanti.', options: ['비구들은 탁발하며 다니면서 마을에 들어간다', '비구는 탁발하며 다니면서 마을에 들어간다', '비구들은 탁발하며 다니고서 마을에 들어간다', '비구들은 탁발하며 다니면서 도시에 들어간다'], answer: 0, hint: 'carantā=다니면서(현재분사 복수), piṇḍāya=탁발을 위해' },
   { type: 'quiz', question: '9. Kumāro rodamāno mātaraṃ oloketi.', options: ['소년은 울면서 어머니를 바라본다', '소년은 울고서 어머니를 바라본다', '소년들은 울면서 어머니를 바라본다', '소년은 웃으면서 어머니를 바라본다'], answer: 0, hint: 'rodamāno=울면서(현재분사 -māna형)' },
   { type: 'quiz', question: '10. Kassako khette kammaṃ karonto gāyati.', options: ['농부는 밭에서 일하면서 노래한다', '농부는 밭에서 일하고서 노래한다', '농부들은 밭에서 일하면서 노래한다', '농부는 밭에서 일하면서 운다'], answer: 0, hint: 'karonto=하면서(현재분사), kammaṃ=일을/업을' },

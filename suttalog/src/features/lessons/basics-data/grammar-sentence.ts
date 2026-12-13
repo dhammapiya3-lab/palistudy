@@ -56,7 +56,7 @@ export const GRAMMAR_SENTENCE: Record<string, GrammarLessonData> = {
     },
     check: [
       { q: 'buddhasāsana 에서 두 낱말의 관계는?', options: ['부처님과 가르침 (~와)', '부처님의 가르침 (~의)', '부처님인 가르침 (~인)'], answer: 1,
-        explain: '앞 낱말이 소유격(buddhassa)으로 풀리는 의존 복합어입니다.' },
+        explain: '앞 낱말이 소유격(buddhassa)으로 풀리는 격한정 복합어입니다.' },
       { q: 'samaṇabrāhmaṇā 는 어떤 복합어?', options: ['수 복합어', '불변 복합어', '병렬 (A와 B)'], answer: 2,
         explain: 'samaṇā ca brāhmaṇā ca — 두 낱말을 ‘~와’로 나란히 묶은 병렬 복합어.' },
       { q: '복합어에서 격어미가 붙는 곳은 보통?', options: ['끝 낱말', '앞 낱말', '모든 낱말'], answer: 0,

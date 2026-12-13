@@ -47,7 +47,7 @@ export const SUTTA_LINKS: Record<string, SuttaLink[]> = {
   'lesson-11': [L('trisarana', 'Buddhaṃ saraṇaṃ gacchāmi.', 'gacchāmi — 1인칭 단수 현재(나는 갑니다)')],
   'lesson-14': [L('metta', 'Na paro paraṃ nikubbetha …', 'nikubbetha — 원망형(~해서는 안 되리)')],
   'lesson-15': [L('metta', 'Sukhinova khemino hontu, sabbasattā bhavantu sukhitattā.', 'hontu, bhavantu — 3인칭 복수 명령형(~하기를)')],
-  'lesson-16': [L('mangala', '… ekamantaṃ aṭṭhāsi. … gāthāya ajjhabhāsi —', 'aṭṭhāsi, ajjhabhāsi — 아오리스트 과거(섰다, 말했다)')],
+  'lesson-16': [L('mangala', '… ekamantaṃ aṭṭhāsi. … gāthāya ajjhabhāsi —', 'aṭṭhāsi, ajjhabhāsi — 과거형(섰다, 말했다)')],
   'lesson-18': [L('mangala', 'Evaṃ me sutaṃ — …', 'sutaṃ — 과거분사(들은 것)')],
   'lesson-19': [L('sn56-11', 'Ekaṃ samayaṃ bhagavā bārāṇasiyaṃ viharati …', 'bārāṇasiyaṃ — -ī 여성명사의 처소격(바라나시에)')],
   'lesson-21': [L('metta', 'Karaṇīyamatthakusalena …', 'karaṇīyaṃ — 미래수동분사(의무분사): 행해져야 할')],

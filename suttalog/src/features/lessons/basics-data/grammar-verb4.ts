@@ -25,8 +25,8 @@ export const GRAMMAR_VERB4: Record<string, GrammarLessonData> = {
     check: [
       { q: 'bhāveti 는 어느 동사의 사역형?', options: ['bhāsati (말하다)', 'bhavati (있다, 되다)', 'bhuñjati (먹다)'], answer: 1,
         explain: 'bhavati의 모음을 길게(bhā-) 하고 -e-를 붙인 꼴이에요.' },
-      { q: 'bhāvetabba 의 뜻은?', options: ['닦아야 할', '닦은', '닦으면서'], answer: 0,
-        explain: '-tabba는 미래수동분사(의무분사): ‘~해야 할’.' },
+      { q: 'bhāvetabba 의 뜻은?', options: ['닦여야 할', '닦은', '닦으면서'], answer: 0,
+        explain: '-tabba는 미래수동분사(의무분사): 타동사면 ‘~되어야 할’(닦여야 할), 자동사면 ‘~해야 할’(gantabba 가야 할)이에요.' },
       { q: '‘시키다’는 뜻의 -āpe- 꼴은?', options: ['karoti', 'kārāpeti', 'kata'], answer: 1,
         explain: 'karoti → kārāpeti (하게 시키다).' },
     ],
@@ -37,7 +37,7 @@ export const GRAMMAR_VERB4: Record<string, GrammarLessonData> = {
     verse: 'jhāyatha, bhikkhave, mā pamādattha; mā pacchā vippaṭisārino ahuvattha.',
     verseKo: '비구들이여, 선정을 닦아라, 방일하지 마라. 나중에 후회하는 자가 되지 마라.',
     explanation: [
-      { title: 'mā — 금지의 낱말', content: '‘~하지 마라’는 na가 아니라 mā로 나타냅니다.\nmā 뒤에는 보통 과거형(아오리스트)이 오지만, 뜻은 과거가 아니라 금지예요.\nmā 뒤에 명령형이 올 때도 있어요.' },
+      { title: 'mā — 금지의 낱말', content: '‘~하지 마라’는 na가 아니라 mā로 나타냅니다.\nmā 뒤에는 보통 과거형이 오지만, 뜻은 과거가 아니라 금지예요.\nmā 뒤에 명령형이 올 때도 있어요.' },
       { title: '문장 나누어 보기', content: 'jhāyatha = 선정을 닦아라 (jhāyati 명령형 2인칭 복수)\nbhikkhave = 비구들이여\nmā pamādattha = 방일하지 마라 (pamajjati 과거형 2인칭 복수)\nmā … ahuvattha = ~이 되지 마라 (hoti 과거형 2인칭 복수)\npacchā = 나중에\nvippaṭisārino = 후회하는 자들 (-in 어간 vippaṭisārin 복수 주격)' },
       { title: 'na와 mā', content: 'na pamajjati = 방일하지 않는다 (사실을 말함)\nmā pamādattha = 방일하지 마라 (말리는 말)\n\n부처님께서 수행처를 보여 주신 뒤 늘 하시던 당부예요. MN 8, MN 19 등에 나옵니다.' },
     ],

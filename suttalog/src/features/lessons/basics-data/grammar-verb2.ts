@@ -84,8 +84,8 @@ export const GRAMMAR_VERB2: Record<string, GrammarLessonData> = {
       paliCols: [1],
     },
     check: [
-      { q: 'gacchanto 의 뜻은?', options: ['간', '가면서', '가고서'], answer: 1,
-        explain: '현재분사 — 지금 하고 있는 동작. ‘간’은 과거분사 gata, ‘가고서’는 절대분사 gantvā.' },
+      { q: 'gacchanto 의 뜻은?', options: ['간', '가는, 가면서', '가고서'], answer: 1,
+        explain: '현재분사 — 지금 하고 있는 동작을 나타내는 형용사(가는), 부사처럼 ‘가면서’로도 옮겨요. ‘간’은 과거분사 gata, ‘가고서’는 절대분사 gantvā.' },
       { q: '대념처경의 nisinno 는 무엇?', options: ['과거분사 (앉아 있는)', '현재분사', '미래형'], answer: 0,
         explain: 'nisīdati(앉다)의 과거분사 nisinna의 남성 주격 단수입니다.' },
       { q: '현재분사 표지로 알맞은 것 두 가지는?', options: ['-issa- / -eyya', '-tvā / -ya', '-nta / -māna'], answer: 2,
@@ -114,8 +114,8 @@ export const GRAMMAR_VERB2: Record<string, GrammarLessonData> = {
       paliCols: [1, 2],
     },
     check: [
-      { q: 'bhāvetabbaṃ 의 뜻은?', options: ['닦아야 할', '닦고서', '닦으려고'], answer: 0,
-        explain: '-tabba는 ‘~해야 할’. ‘닦고서’는 bhāvetvā, ‘닦으려고’는 bhāvetuṃ.' },
+      { q: 'bhāvetabbaṃ 의 뜻은?', options: ['닦여야 할', '닦고서', '닦으려고'], answer: 0,
+        explain: '-tabba는 타동사면 ‘~되어야 할’(닦여야 할)이에요. ‘닦고서’는 bhāvetvā, ‘닦으려고’는 bhāvetuṃ.' },
       { q: 'na sevitabbā 에서 따르지 말아야 하는 이는?', options: ['antā', 'bhikkhave', 'pabbajitena'], answer: 2,
         explain: '의무분사 문장에서 해야 하는 이는 도구격 — pabbajitena(출가자에 의해).' },
       { q: 'sotuṃ 의 뜻은?', options: ['들은', '들으려고', '들을 것이다'], answer: 1,

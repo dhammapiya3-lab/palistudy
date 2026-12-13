@@ -81,7 +81,7 @@ export const VERB_TABLES: VerbTable[] = [
     ],
   },
   {
-    id: 'v-aor', title: '과거 · 아오리스트 (~했다)', word: 'apaci', meaning: '요리했다', lessonId: 'lesson-16',
+    id: 'v-aor', title: '과거형 (~했다)', word: 'apaci', meaning: '요리했다', lessonId: 'lesson-16',
     note: '앞의 a-(어두첨자)는 붙여도 빼도 같은 뜻',
     rows: [
       { person: P3, sg: 'apaci / paci', pl: 'apaciṃsu / paciṃsu' },

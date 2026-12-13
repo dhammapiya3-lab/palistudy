@@ -90,7 +90,7 @@ export const GRAMMAR_SENTENCE10: Record<string, GrammarLessonData> = {
       { q: 'yathāvādī tathākārī 의 뜻은?', options: ['말하지 않고 행하는', '말하는 대로 행하는', '행한 뒤에 말하는'], answer: 1,
         explain: 'yathā(~하는 대로) vādī(말하는 이), tathā(그렇게) kārī(행하는 이).' },
       { q: 'Yadaniccaṃ taṃ dukkhaṃ 을 나누면?', options: ['yadā + aniccaṃ', 'yaṃ + aniccaṃ', 'yadi + aniccaṃ'], answer: 1,
-        explain: 'yaṃ + aniccaṃ → ṃ이 모음 앞에서 d로 바뀌어 yadaniccaṃ. ‘무상한 것, 그것은 괴로움’.' },
+        explain: 'yaṃ + aniccaṃ → 모음 앞에서 yaṃ의 본디 꼴 yad가 나와 yadaniccaṃ (tadanattā의 tad, etadavoca의 etad와 같아요). ‘무상한 것, 그것은 괴로움’.' },
     ],
   },
 }

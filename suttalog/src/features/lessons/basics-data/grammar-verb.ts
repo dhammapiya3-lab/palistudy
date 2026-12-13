@@ -31,7 +31,7 @@ export const GRAMMAR_VERB: Record<string, GrammarLessonData> = {
     ],
   },
   aorist: {
-    title: '과거형 (아오리스트)',
+    title: '과거형 (과거형)',
     source: 'MN 1 등 많은 경',
     verse: 'Bhagavā etadavoca',
     verseKo: '세존께서 이렇게 말씀하셨다',

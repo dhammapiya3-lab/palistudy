@@ -501,7 +501,7 @@ export const LESSON_01_SANDHI: StepWithoutId[] = [
     type: 'match-reverse',
     instruction: '연성법의 종류를 맞추세요',
     meaning: 'su + akkhāto → svakkhāto (두 모음이 합침)',
-    options: ['① 삭제 (탈락)', '③ 혼유 (결합)', '④ 삽입', '⑩ 자음 변화'],
+    options: ['① 삭제 (탈락)', '③ 혼유 (결합)', '④ 삽입', '⑪ r+k→kkh'],
     answer: 1,
   },
   {

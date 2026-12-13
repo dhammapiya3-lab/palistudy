@@ -60,8 +60,8 @@ export const GRAMMAR_DECL3: Record<string, GrammarLessonData> = {
       paliCols: [1, 2],
     },
     check: [
-      { q: 'satthā 의 사전 꼴(어간)은?', options: ['sattha', 'satthar', 'satthu'], answer: 1,
-        explain: 'satthā는 -ar 어간 satthar(스승)의 주격 단수예요.' },
+      { q: 'satthā 의 사전 꼴(어간)은?', options: ['sattha', 'satthar', 'satthā'], answer: 1,
+        explain: 'satthā는 -ar 어간 satthar(스승)의 주격 단수예요. 빠알리 프라이머에서처럼 satthu로도 적어요.' },
       { q: 'devamanussānaṃ 의 격과 수는?', options: ['복수 소유격', '단수 목적격', '복수 처소격'], answer: 0,
         explain: '-ānaṃ은 -a 어간의 복수 여격·소유격. 여기서는 ‘신과 인간들의’.' },
       { q: '‘스승을’(단수 목적격)은?', options: ['satthu', 'satthari', 'satthāraṃ'], answer: 2,
