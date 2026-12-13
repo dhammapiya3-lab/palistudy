@@ -5,7 +5,7 @@ import { current, esc, refresh, toast } from './listbox'
 import { srText } from './say'
 
 type TbFile = { file: string; pages: number; bytes: number }
-type TbIndex = { edition: string; full: TbFile; lessons: (TbFile & { id: string; title: string })[] }
+type TbIndex = { edition: string; full?: TbFile; lessons: (TbFile & { id: string; title: string })[]; basics?: TbFile & { count: number } }
 
 const TITLE = '교재 PDF 받기'
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -55,7 +55,9 @@ export function textbookView(appName: string): View {
     title: TITLE,
     lines: [
       { label: `안내: 앱의 문법 설명과 낱말 해설과 경전 구절과 확인 문제를 책으로 엮은 PDF입니다. ${d.edition}. 앱 내용이 바뀌면 교재도 새로 만들어집니다. PDF에 글자가 들어 있어 낭독기로 읽을 수 있지만, 표와 상자가 많아 읽는 차례가 화면과 다를 수 있습니다.` },
-      { label: `전체 교재 받기, ${d.lessons.length}개 과, ${d.full.pages}쪽, ${sizeSr(d.full.bytes)}`, act: () => save(appName, d.full.file, '전체 교재') },
+      ...(d.full ? [{ label: `전체 교재 받기, ${d.lessons.length}개 과, ${d.full.pages}쪽, ${sizeSr(d.full.bytes)}`, act: () => save(appName, d.full!.file, '전체 교재') }] : []),
+      // 기초 다지기 교재 — 경전으로 배우기만, 따로 엮은 한 권(2026-12-13)
+      ...(d.basics ? [{ label: `기초 다지기 교재 받기, ${d.basics.count}개 과, ${d.basics.pages}쪽, ${sizeSr(d.basics.bytes)}`, act: () => save(appName, d.basics!.file, '기초 다지기 교재') }] : []),
       ...d.lessons.map(l => ({
         label: `${srText(l.title)} 받기, ${l.pages}쪽`,
         html: `${esc(l.title)} 받기, ${l.pages}쪽`,

@@ -80,13 +80,15 @@ jobs:
           (cd primer && npx tsx scripts/export-textbook-data.mts ../textbook-primer.json)
           python3 scripts/textbook/make_textbook.py textbook-primer.json site/primer/textbook
 
-      # 경전으로 배우기 교재 PDF — 경전 13과 해설 본문판 → /suttalog/textbook/ (기초 다지기는 아직 넣지 않음, 2026-12-13)
+      # 경전으로 배우기 교재 PDF — 경전 13과 해설 본문판 → /suttalog/textbook/ + 기초 다지기는 따로 한 권(suttalog-basics.pdf, 목록 index.json의 basics 칸)
       # 글꼴·프로그램은 위 단계에서 깔았음. 실패해도 사이트 배포는 계속함
       - name: 경전으로 배우기 교재 PDF 만들기
         continue-on-error: true
         run: |
           (cd suttalog && npx tsx scripts/export-textbook-data.mts ../textbook-suttalog.json)
           python3 scripts/textbook/make_textbook.py textbook-suttalog.json site/suttalog/textbook --app=suttalog
+          (cd suttalog && npx tsx scripts/export-basics-textbook-data.mts ../textbook-basics.json)
+          python3 scripts/textbook/make_textbook.py textbook-basics.json site/suttalog/textbook --app=basics
 
       - uses: actions/configure-pages@v5
 

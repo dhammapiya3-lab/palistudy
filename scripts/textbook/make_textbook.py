@@ -1,13 +1,15 @@
 # 앱 내용(JSON)으로 PDF 교재 만들기 — 배포할 때 자동 실행(.github/workflows/deploy.yml)
-# 사용: python3 make_textbook.py <앱.json> <출력폴더> [--app=primer|suttalog] [--footnote] [--only=과id,과id] [--no-solo]
+# 사용: python3 make_textbook.py <앱.json> <출력폴더> [--app=primer|suttalog|basics] [--footnote] [--only=과id,과id] [--no-solo]
 # 만드는 것: 전체 교재(<앱>-full.pdf) + 과마다 한 파일(<과 id>.pdf) + 목록(index.json, 앱의 '교재 PDF' 화면이 읽음)
 # 운영자 결정(2026-12): 빠알리 프라이머는 '해설 본문판'(낱말 해설을 낱말 아래에)만 올림. --footnote 는 각주판 시험용
 # --only·--no-solo 는 시안 만들 때만 씀
+# --app=basics: 경전으로 배우기 '기초 다지기'를 따로 한 권으로(과별 파일 없음) — 경전 교재 목록(index.json)의 basics 칸에 더함
 import datetime, json, os, sys
 from weasyprint import HTML
 from pypdf import PdfReader, PdfWriter
 from book import Book, HERE, esc
 from sutta_book import SuttaBook
+from basics_book import BasicsBook
 
 # 앱마다 다른 것: 책 이름·파일 이름·바탕 설명
 APPS = {
@@ -17,13 +19,22 @@ APPS = {
     'suttalog': dict(name='경전으로 배우기', en='Learning Pāḷi through the Suttas', full='suttalog-full.pdf', cls=SuttaBook,
                      order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
                      base='원문: 6차 결집본(VRI, Chaṭṭha Saṅgāyana) 삼장. 해설: 같은 판의 주석서·복주석서.'),
+    'basics': dict(name='경전으로 배우기 · 기초 다지기', en='Learning Pāḷi through the Suttas · Foundations', full='suttalog-basics.pdf',
+                   cls=BasicsBook, groups=True, merge='basics',
+                   order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다.',
+                   base='경전 13과 교재(‘경전으로 배우기’ 전체 교재)와 따로 낸 책입니다. 원문: 6차 결집본(VRI) 삼장. 해설: 같은 판의 주석서·복주석서.'),
 }
 
 
 def full_doc(book, edition, a):
     """전체 교재: 표지 · 일러두기 · 차례 · 모든 과 · 정답과 풀이"""
     lessons = [book.lesson(i, l) for i, l in enumerate(book.data)]
-    toc = ''.join(f'<li><a href="#L{i}">{esc(l["title"])}</a></li>' for i, l in enumerate(book.data))
+    toc, group = '', None
+    for i, l in enumerate(book.data):
+        if a.get('groups') and l.get('group') != group:  # 기초 다지기: 묶음 이름 줄
+            group = l.get('group')
+            toc += f'<li class="toc-group">{esc(group)}</li>'
+        toc += f'<li><a href="#L{i}">{esc(l["title"])}</a></li>'
     toc += '<li class="toc-ans"><a href="#ANS">정답과 풀이</a></li>'
     kind = '해설 본문판' if book.mode == 'inline' else '해설 각주판'
     how = ('낱말마다 문법·원형·꼴·뜻풀이를 낱말 바로 아래 회색 상자에 넣었습니다.' if book.mode == 'inline'
@@ -80,6 +91,13 @@ def main():
              'full': {'file': a['full'], 'pages': len(full.pages), 'bytes': os.path.getsize(full_path)},
              'lessons': []}
     print(f'전체 교재: {len(full.pages)}쪽')
+    if a.get('merge'):  # 따로 낸 한 권 — 이미 있는 목록(index.json)에 칸 하나로 더함
+        ip = os.path.join(outdir, 'index.json')
+        idx = json.load(open(ip, encoding='utf-8')) if os.path.exists(ip) else {'edition': edition, 'lessons': []}
+        idx[a['merge']] = dict(index['full'], count=len(data))
+        json.dump(idx, open(ip, 'w', encoding='utf-8'), ensure_ascii=False)
+        print(f'{a["name"]}: {len(data)}과 → index.json {a["merge"]}')
+        return
     if 'no-solo' in opt:
         return
 

@@ -128,3 +128,9 @@ h2.ssec { font: 700 12pt "Noto Sans CJK KR"; color: #7a3b1d; margin: 7mm 0 1mm; 
 /* 경 제목 (경전으로 배우기 과 첫머리) */
 .vtl { font: 700 8.5pt "Noto Sans CJK KR"; color: #c26a3c; margin-bottom: 1mm; }
 h2.tsec { margin-top: 4mm; }
+/* 기초 다지기 교재 — 묶음 쪽 */
+@page part { @top-center { content: none; } }
+section.part { page: part; page-break-before: always; page-break-after: always; padding-top: 70mm; text-align: center; }
+.ptl { font: 500 11pt "Noto Sans CJK KR"; color: #c26a3c; letter-spacing: 0.1em; }
+h1.pt { font: 700 22pt "Noto Sans CJK KR"; color: #2b2622; margin-top: 4mm; }
+.toc li.toc-group { list-style: none; font-weight: 700; margin-top: 3mm; color: #7a3b1d; }

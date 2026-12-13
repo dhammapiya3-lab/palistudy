@@ -6,8 +6,10 @@ import { useEffect, useState, type ReactNode } from 'react'
 interface TextbookFile { file: string; pages: number; bytes: number }
 interface TextbookIndex {
   edition: string
-  full: TextbookFile
+  full?: TextbookFile
   lessons: (TextbookFile & { id: string; title: string })[]
+  /** 경전으로 배우기 '기초 다지기' — 따로 엮은 한 권(2026-12-13) */
+  basics?: TextbookFile & { count: number }
 }
 
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -30,6 +32,22 @@ function DownloadLink({ href, name, label }: { href: string; name: string; label
       style={{ backgroundColor: 'var(--color-accent)', color: '#fff' }}>
       받기
     </a>
+  )
+}
+
+/** 한 권 받기 카드 (전체 교재·기초 다지기 교재) */
+function BookCard({ appName, icon, title, info, f, note }: { appName: string; icon: string; title: string; info: string; f: TextbookFile; note?: string }) {
+  return (
+    <div className="rounded-2xl p-4 card-shadow flex items-center gap-3.5 mb-3"
+      style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
+      <span className="text-3xl" aria-hidden="true">{icon}</span>
+      <div className="flex-1 min-w-0">
+        <p className="font-bold">{title}</p>
+        {note && <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>{note}</p>}
+        <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{info} · {f.pages}쪽 · {sizeText(f.bytes)}</p>
+      </div>
+      <DownloadLink href={`${BASE}${f.file}`} name={saveName(appName, title)} label={`${title} 받기, ${f.pages}쪽`} />
+    </div>
   )
 }
 
@@ -65,17 +83,10 @@ export default function TextbookScreen({ appName, header }: { appName: string; h
             </p>
 
             {/* 전체 교재 */}
-            <div className="rounded-2xl p-4 card-shadow flex items-center gap-3.5 mb-6"
-              style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
-              <span className="text-3xl" aria-hidden="true">📕</span>
-              <div className="flex-1 min-w-0">
-                <p className="font-bold">전체 교재</p>
-                <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>
-                  {index.lessons.length}과 · {index.full.pages}쪽 · {sizeText(index.full.bytes)}
-                </p>
-              </div>
-              <DownloadLink href={`${BASE}${index.full.file}`} name={saveName(appName, '전체 교재')} label={`전체 교재 받기, ${index.full.pages}쪽`} />
-            </div>
+            {index.full && <BookCard appName={appName} icon="📕" title="전체 교재" info={`${index.lessons.length}과`} f={index.full} />}
+            {/* 기초 다지기 교재 — 경전 과와 따로 엮은 한 권(경전으로 배우기) */}
+            {index.basics && <BookCard appName={appName} icon="📗" title="기초 다지기 교재" info={`${index.basics.count}과`} f={index.basics} />}
+            <div className="mb-6" />
 
             {/* 과마다 */}
             <h2 className="text-sm font-bold mb-2" style={{ color: 'var(--color-text-secondary)' }}>과마다 받기</h2>
