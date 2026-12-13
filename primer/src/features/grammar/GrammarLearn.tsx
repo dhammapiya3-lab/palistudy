@@ -1,7 +1,6 @@
 import { openMemo, MEMO_FAB_HIDE_CSS } from '../../utils/open-memo'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import WordPlacesLink from '../../shared/search/WordPlacesLink'
 import { useStore } from '../../store/useStore'
 import { estimateMinutes } from '../../utils/lesson-time'
 import { buildGlossary } from './verse-gloss'
@@ -97,7 +96,7 @@ function useEasyFont(on: boolean) {
 }
 
 function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
-  const nav = useNavigate()  // 찾기 화면으로 (머리줄 돋보기·낱말 카드 '나오는 곳 보기')
+  const nav = useNavigate()  // 찾기 화면으로 (머리줄 돋보기)
   const {
     lid, STEPS, stepIdx, isReview,
     hearts, selected, setSelected,
@@ -297,7 +296,6 @@ function GrammarLearnView({ lesson }: { lesson: LessonInfo | null }) {
             <MarkButton key={`${lid}:${stepIdx}`} lessonId={lid} raw={stepIdx}
               pali={step.word} pronKo={step.pronKo} translation={step.grammar ? `${step.meaning} · ${step.grammar}` : step.meaning}>{memoBtn}</MarkButton>
           )}
-          {step.type === 'teach' && <WordPlacesLink word={step.word} app="primer" onOpen={w => nav(`/search?q=${encodeURIComponent(w)}`)} />}
 
           {/* 바로 뒤에 붙은 '더 알아보기' — 원할 때만 */}
           {inlineMore && (

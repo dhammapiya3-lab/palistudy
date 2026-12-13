@@ -37,7 +37,6 @@ import { DEFAULT_PALI_SIZE, getNoteSize, setNoteSize, getPaliSize, setPaliSize, 
 import QuickTextSizes from '../../shared/QuickTextSizes'
 import QuickSettings from './QuickSettings'
 import StudySearchIcon from '../../shared/search/StudySearchIcon'
-import WordPlacesLink from '../../shared/search/WordPlacesLink'
 import { countQuizHint, shouldShowQuizHint, twoColumnOptions } from '../../shared/option-layout'
 
 type Step = StepType
@@ -1120,7 +1119,6 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
                 <p className="text-lg font-bold whitespace-pre-line">{step.meaning}</p>
                 {step.grammar && <GrammarChip grammar={step.grammar} />}
                 {!vItem && (markBtn || memoBtn) && <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>}
-                {!vItem && <WordPlacesLink word={step.word} app="sutta" onOpen={w => { stopSpeech(); nav(`/search?q=${encodeURIComponent(w)}`) }} />}
               </div>
               {step.parts && step.parts.length > 1 && (
                 <div className="rounded-xl p-3 mt-3" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>

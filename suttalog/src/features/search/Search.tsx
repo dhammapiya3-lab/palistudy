@@ -5,7 +5,7 @@ import { speakPali } from '../../utils/pali-tts'
 
 export default function Search() {
   const nav = useNavigate()
-  // 낱말 카드의 '나오는 곳 보기'에서 오면 ?q=낱말
+  // 주소에 ?q=낱말 이 있으면 그 말로 찾기 시작
   const q = new URLSearchParams(useLocation().search).get('q') || ''
   return <SearchPage app="sutta" goInApp={path => nav(path)} onBack={() => (window.history.length > 1 ? nav(-1) : nav('/'))} onSpeak={t => speakPali(t)} initialQuery={q} />
 }

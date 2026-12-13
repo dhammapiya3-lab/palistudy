@@ -12,7 +12,7 @@ interface Props {
   goInApp: (path: string) => void
   onBack: () => void
   onSpeak: (text: string) => void
-  /** 처음부터 넣어 둘 찾을 말 (낱말 카드의 '나오는 곳 보기'에서 옴) */
+  /** 처음부터 넣어 둘 찾을 말 (주소의 ?q=) */
   initialQuery?: string
 }
 
