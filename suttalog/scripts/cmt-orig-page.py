@@ -34,6 +34,8 @@ def load(romn: Path, f: str) -> str:
 def pages_of(xml: str, vol: str, first: int, last: int) -> str:
     """vol.first ~ vol.last 쪽 글. 단락 시작에 [¶N] 표시"""
     xml = re.sub(r'<note>.*?</note>', '', xml, flags=re.S)
+    # 새 장(경) 제목은 [§]로 표시 — 단락 번호는 장마다 새로 시작하므로 앞 장의 번호를 잇지 않게 함
+    xml = re.sub(r'<p rend="chapter"[^>]*>', '\n[§] ', xml)
     xml = re.sub(r'<p rend="[^"]*" n="(\d+)"[^>]*>', r'\n[¶\1] ', xml)
     xml = re.sub(r'</p>|<head[^>]*>', '\n', xml)
     start = xml.find(f'<pb ed="M" n="{vol}.{first:04d}"')
@@ -41,12 +43,12 @@ def pages_of(xml: str, vol: str, first: int, last: int) -> str:
         return ''
     end = xml.find(f'<pb ed="M" n="{vol}.{last + 1:04d}"', start)
     # 쪽 첫머리가 어느 단락 안인지(앞 쪽에서 이어짐)
-    prev = re.findall(r'\[¶(\d+)\]', xml[:start])
+    prev = re.findall(r'\[¶(\d+)\]|\[§\]', xml[:start])
     body = xml[start:end if end > 0 else None]
     body = re.sub(r'<pb ed="M" n="\d+\.(\d+)"\s*/>', r' ⟨\1쪽⟩ ', body)
     text = html.unescape(TAG.sub('', body))
     text = '\n'.join(re.sub(r'[ \t]+', ' ', ln).strip() for ln in text.split('\n'))
-    head = f'[¶{prev[-1]} 이어짐] ' if prev else ''
+    head = f'[¶{prev[-1]} 이어짐] ' if prev and prev[-1] else ''
     return head + re.sub(r'\n{2,}', '\n', text).strip()
 
 
@@ -73,11 +75,13 @@ def span(src: str, start: str, end: str, romn: Path) -> dict:
     if i < 0 or j < 0:
         raise SystemExit(f'{src}: 시작 글 「{start}」 또는 끝 글 「{end}」을 못 찾음')
     piece = re.sub(r'\s*⟨\d+쪽⟩\s*', ' ', t[i:j + len(end)])
-    piece = re.sub(r'\n?\[¶\d+[^\]]*\] ?(\d+\. )?', '\n', piece)
+    piece = re.sub(r'\n?(\[¶\d+[^\]]*\]|\[§\]) ?(\d+\. )?', '\n', piece)
     piece = '\n'.join(re.sub(r' +', ' ', ln).strip() for ln in piece.split('\n') if ln.strip())
-    paras = re.findall(r'\[¶(\d+)', t[:i + 1])
+    paras = re.findall(r'\[¶(\d+)|\[§\]', t[:i + 1])  # 마지막이 [§](새 장)이면 단락 번호 없음
     pg = re.findall(r'⟨(\d+)쪽⟩', t[:i + 1])
-    return {'orig': piece, 'para': paras[-1] if paras else '', 'page': int(pg[-1]) if pg else p1}
+    pg_end = re.findall(r'⟨(\d+)쪽⟩', t[:j + len(end)])  # 토막이 끝나는 쪽(쪽을 넘어가면 범위로 적음)
+    return {'orig': piece, 'para': paras[-1] if paras else '', 'page': int(pg[-1]) if pg else p1,
+            'page_end': int(pg_end[-1]) if pg_end else p1}
 
 
 def main() -> None:

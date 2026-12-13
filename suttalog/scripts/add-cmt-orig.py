@@ -3,7 +3,7 @@ scripts/commentary/orig/<과>.json 의 항목마다 VRI 6차 결집본에서 원
 scripts/commentary/ 의 모든 과(·_shared.json)의 같은 해설(출처 src + 해설 속 key 글이 같음)에 넣음.
   항목: {"src": 해설 출처, "key": 해설 글 일부, "spans": [[쪽, 시작 글, 끝 글], …]}
   · 여러 토막은 ' … '로 이음(긴 요약 해설은 핵심 문장만)  · 단락 번호는 첫 토막의 것
-  · 토막마다 원문이 실제로 있는 쪽이 출처 쪽수(범위)에 없으면 알려 줌 → 출처를 6차 결집본 실제 쪽으로 고친다(운영자 지침 2026-12-13)
+  · 토막마다 원문이 실제로 있는 쪽(시작~끝 쪽 모두)이 출처 쪽수(범위)에 없으면 알려 줌 → 출처를 6차 결집본 실제 쪽으로 고친다(운영자 지침 2026-12-13)
 실행: python3 scripts/add-cmt-orig.py [과 …] → 그다음 python3 scripts/inject-commentary.py
 준비: VRI romn 폴더(/tmp/pbt/tx/romn, pali-burmese-toolkit 스킬 setup)"""
 import importlib.util, json, re, sys
@@ -43,8 +43,11 @@ def main() -> None:
             want = src_pages(sp['src'])
             for (s, _, _), p in zip(sp['spans'], parts):
                 ab, vol = re.match(r'(\S+)\s+(\d+)\.', s).groups()
-                if (ab, vol, p['page']) not in want:
-                    print(f'  ⚠ 쪽수 다름: {sp["src"]} 「{sp["key"]}」 → 원문은 {ab} {vol}.{p["page"]}쪽')
+                for pg in range(p['page'], p['page_end'] + 1):  # 토막이 지나는 쪽 모두
+                    if (ab, vol, pg) not in want:
+                        rng = f'{p["page"]}' if p['page'] == p['page_end'] else f'{p["page"]}–{p["page_end"]}'
+                        print(f'  ⚠ 쪽수 다름: {sp["src"]} 「{sp["key"]}」 → 원문은 {ab} {vol}.{rng}쪽')
+                        break
         # 다른 과에 같은 해설(출처·글)이 있으면 그곳에도 함께 넣음
         for f in sorted(CMT.glob('*.json')):
             data = json.loads(f.read_text(encoding='utf-8'))
