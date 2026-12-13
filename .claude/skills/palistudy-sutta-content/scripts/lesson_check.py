@@ -77,8 +77,10 @@ def check(lid, C, cmt_path):
             seen = defaultdict(list)
             for j in grp:
                 seen[(C[j]['word'].lower(), C[j].get('label', ''))].append(j)
+            # 구절 안에 그 낱말이 여러 번 나오면(삼귀의 둘째·셋째 줄의 saraṇaṃ gacchāmi) 나온 횟수만큼은 겹쳐도 됨
+            toks = re.findall(r"[^\s.,;:!?'‘’\"“”—–-]+", norm(o.get('pali') or ''))
             for (w, lab), v in seen.items():
-                if len(v) > 1:
+                if len(v) > max(1, toks.count(norm(w))):
                     msgs.append((v[1], w, f'같은 묶음에 같은 카드가 겹침 (단계 {v})'))
             grp = []
     # 해설 원본 단계 번호
