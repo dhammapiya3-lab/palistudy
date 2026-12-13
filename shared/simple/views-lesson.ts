@@ -1,7 +1,7 @@
 // 단순 화면 — 과 폴더 · 계(구절) 폴더 · 낱말 폴더 · 읽기 화면
 import type { Line, Sound, View } from './listbox'
 import { esc, open, toast } from './listbox'
-import type { LessonPack, Part, Teach } from './data'
+import type { Grammar, LessonPack, Part, Teach } from './data'
 import { isPart, lessonName, lessonSr, partName, wordsIn } from './data'
 export { lessonSr }
 import { reach } from './progress'
@@ -42,12 +42,12 @@ function playWhole(p: LessonPack): void {
 const isLetters = (ws: Teach[]) => ws.length > 0 && ws.every(w => ORDER.includes(w.word.toLowerCase()))
 
 /** 소리 내어 따라 읽기 문장 → 구절 모양으로(그 문장에 나오는 낱말과 함께) */
-const speakParts = (p: LessonPack): Part[] => p.speaks.map((s, i) => ({
+export const speakParts = (p: LessonPack): Part[] => p.speaks.map((s, i) => ({
   no: i + 1,
   verse: { type: 'verse', at: s.at, pali: s.pali, pronKo: s.pronKo, translation: s.translation ?? '' },
   words: wordsIn(s.pali, p.words),
 }))
-const speakName = (no: number) => `따라 읽기 ${no}`
+export const speakName = (no: number) => `따라 읽기 ${no}`
 
 export function lessonView(p: LessonPack): () => View {
   const sp = speakParts(p)
@@ -68,7 +68,7 @@ export function lessonView(p: LessonPack): () => View {
       }] : []),
       ...p.grammar.map(g => ({
         label: `${g.more ? '더 알아보기' : '문법'}: ${srText(g.title)}`, html: `${g.more ? '더 알아보기' : '문법'}: ${esc(g.title)}`,
-        act: () => { reach(p.id, g.at); open(textView(g.title, `${g.exampleKo}\n${g.explanation}${g.detail ? `\n\n자세히 알아보기\n${g.detail}` : ''}`, snd(g.example))) },
+        act: () => openGrammar(p, g),
       })),
       ...(sp.length ? [{ label: `소리 내어 따라 읽기, ${sp.length}개`, act: () => open(speaksView(p, sp)) }] : []),
       ...(p.words.length ? [{ label: '소리 내는 법, 글자마다 혀 위치와 숨과 길이', act: () => open(howView(p)) }] : []),
@@ -78,6 +78,12 @@ export function lessonView(p: LessonPack): () => View {
       ...brailleLink(p.id),
     ],
   })
+}
+
+/** 문법 설명 열기(과 폴더 · 찾기 결과) */
+export function openGrammar(p: LessonPack, g: Grammar): void {
+  reach(p.id, g.at)
+  open(textView(g.title, `${g.exampleKo}\n${g.explanation}${g.detail ? `\n\n자세히 알아보기\n${g.detail}` : ''}`, snd(g.example)))
 }
 
 const partsTitle = (p: LessonPack) => p.def.partsTitle ?? '문장 차례로 배우기'
@@ -106,7 +112,7 @@ function speaksView(p: LessonPack, sp: Part[]): () => View {
   })
 }
 
-function partView(p: LessonPack, x: Part, name: string): () => View {
+export function partView(p: LessonPack, x: Part, name: string): () => View {
   const v = x.verse
   const s = snd(v.pali, v.pronKo)
   const main = x.words.filter(w => !isPart(w))
@@ -179,14 +185,14 @@ export function wordView(w: Teach, lid?: string): () => View {
       { label: '철자 듣기', item: s, act: () => spell(s) },
       { label: '글자 소리 차례로 듣기', item: s, act: () => void hearLetters(s) },
       { label: `뜻: ${srText(w.meaning)}`, html: `뜻: ${esc(w.meaning)}`, item: s },
-      ...(mark ? markLine(mark) : []),
       ...(w.grammar ? [{ label: `문법: ${srText(w.grammar)}`, html: `문법: ${w.grammar}`, item: s }] : []),
       ...(more ? [{ label: '문법 더 보기와 주석서 풀이', act: () => open(textView('문법 더 보기', more, s)) }] : []),
-      { label: '이 낱말 소리 내는 법', act: () => open(howView(null, w)) },
-      { label: '이 낱말 내 발음 비교하기', act: () => open(voiceView(s, '이 낱말')) },
       ...(w.verseLine ? [{
         label: `경전 속 문장 듣기, 뜻: ${srText(w.verseLineKo ?? '')}`, html: esc(`경전 속 문장 듣기, 뜻: ${w.verseLineKo ?? ''}`), item: snd(w.verseLine), act: () => void hear(snd(w.verseLine!)),
       }] : []),
+      // 책갈피는 맨 끝(운영자 요청 2026-12-13). '이 낱말 소리 내는 법'·'이 낱말 내 발음 비교하기' 줄은 뺌(같은 날) —
+      // 과 폴더의 '소리 내는 법'·'내 발음 비교 듣기' 줄과 Alt+Shift+R로 씀
+      ...(mark ? markLine(mark) : []),
     ],
   })
 }
