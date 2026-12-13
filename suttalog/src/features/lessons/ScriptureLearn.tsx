@@ -893,8 +893,32 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
   // 칠한 글자 조각 그리기
   const renderSegments = (text: string, ranges: Range[], mode: 'context' | 'verse') =>
     splitByRanges(text, ranges).map((seg, i) => {
+      if (!seg.hl && mode === 'verse') {
+        // 색칠 안 된 낱말도 누르면 소리 + 뜻 쪽지 (겉모양은 그대로, 연 낱말만 테두리)
+        return (
+          <span key={i} style={{ color: 'var(--color-primary)' }}>
+            {seg.text.split(/([\p{L}\p{M}’']*[\p{L}\p{M}])/u).map((part, j) => {
+              if (!(j % 2)) return part
+              const w = speakableText(part)
+              const open = wordNote?.text === w
+              return (
+                <button key={j} lang="pi"
+                  onClick={() => {
+                    if (canSpeak) speak(w)
+                    setWordNote(open ? null : { text: w, teachRaw: findTeach(teachIdx, w, entry.raw) })
+                  }}
+                  className="rounded text-left"
+                  style={{ font: 'inherit', color: 'inherit', background: 'none', padding: 0,
+                    outline: open ? '2px solid var(--color-accent)' : undefined, outlineOffset: 1 }}
+                  aria-expanded={open}
+                  aria-label={`${w} 뜻 보기${canSpeak ? '·발음 듣기' : ''}`}>{part}</button>
+              )
+            })}
+          </span>
+        )
+      }
       if (!seg.hl) {
-        return <span key={i} style={{ color: mode === 'context' ? 'var(--color-text-secondary)' : 'var(--color-primary)' }}>{seg.text}</span>
+        return <span key={i} style={{ color: 'var(--color-text-secondary)' }}>{seg.text}</span>
       }
       if (mode === 'verse') {
         // 누르면 소리 + 아래에 뜻 쪽지(같은 과 낱말 카드에서 찾음)

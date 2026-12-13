@@ -87,26 +87,32 @@ export function sectionShortName(title: string): string {
 
 export type TeachIndex = Map<string, number[]>
 
-/** 같은 과의 낱말 카드 색인: 정규화한 word·formInVerse → 원본 단계 번호들 */
+/** 같은 과의 낱말 카드 색인: 정규화한 word·formInVerse → 원본 단계 번호들
+ *  - 그냥 키: 그 낱말 자체를 가르치는 카드
+ *  - '#' + 키: 같은 낱말이지만 '이루는 낱말' 카드
+ *  - '@' + 키: 그 낱말 안에 들어 있는 카드(formInVerse) — 예: dosagginā 안의 agginā */
 export function buildTeachIndex(steps: Step[]): TeachIndex {
   const idx: TeachIndex = new Map()
   const add = (k: string, raw: number) => {
-    if (!k) return
+    if (!k || k === '#' || k === '@') return
     const arr = idx.get(k)
     if (arr) { if (!arr.includes(raw)) arr.push(raw) } else idx.set(k, [raw])
   }
   steps.forEach((s, raw) => {
     if (s.type !== 'teach') return
-    add(normPali(s.word), raw)
+    const part = ((s as { label?: string }).label ?? '').startsWith('이루는 낱말')
+    add((part ? '#' : '') + normPali(s.word), raw)
     const f = s.formInVerse
-    if (f) (Array.isArray(f) ? f : [f]).forEach(x => add(normPali(x), raw))
+    if (f) (Array.isArray(f) ? f : [f]).forEach(x => add('@' + normPali(x), raw))
   })
   return idx
 }
 
-/** 글자(낱말)에 맞는 낱말 카드 — near 이전의 가장 가까운 카드, 없으면 처음 나오는 카드 */
+/** 글자(낱말)에 맞는 낱말 카드 — 낱말 자체 카드 → 이루는 낱말 카드 → 그 안에 든 카드 순서로 찾고,
+ *  각각 near 이전의 가장 가까운 카드, 없으면 처음 나오는 카드 */
 export function findTeach(idx: TeachIndex, text: string, near: number): number | null {
-  const arr = idx.get(normPali(text))
+  const k = normPali(text)
+  const arr = idx.get(k) ?? idx.get('#' + k) ?? idx.get('@' + k)
   if (!arr?.length) return null
   let best: number | null = null
   for (const r of arr) if (r <= near && (best === null || r > best)) best = r
