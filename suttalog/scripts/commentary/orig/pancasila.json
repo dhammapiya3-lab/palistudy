@@ -3,10 +3,10 @@
  {"src": "DhsA 0.202", "key": "계로 이루어진 공덕행의 토대", "spans": [["DhsA 0.202", "Pañcasīlaṃ aṭṭhasīlaṃ dasasīlaṃ samādiyantassa", "‘sīlamayaṃ puññakiriyavatthu’ nāma."]]},
  {"src": "Vism 1.7", "key": "'계란 무엇인가'", "spans": [["Vism 1.7", "Kiṃ sīlanti pāṇātipātādīhi", "avītikkamo sīla’’nti (paṭi. ma. 1.39)."], ["Vism 1.8", "Avītikkamo sīlanti samādinnasīlassa", "anatikkamo."]]},
  {"src": "Vism 1.8", "key": "계의 특징은 '바르게 둠'", "spans": [["Vism 1.8-9", "Sīlanaṃ lakkhaṇaṃ tassa", "na tiṭṭhatīti."]]},
- {"src": "Vism 1.7", "key": "두 뜻을 문법가들이", "spans": [["Vism 1.7-8", "Etadeva hettha atthadvayaṃ", "atthaṃ vaṇṇayanti."]]},
+ {"src": "Vism 1.8", "key": "두 뜻을 문법가들이", "spans": [["Vism 1.8", "Etadeva hettha atthadvayaṃ", "atthaṃ vaṇṇayanti."]]},
  {"src": "Vism 1.15", "key": "늘 지키는 계(niccasīla)", "spans": [["Vism 1.15", "Upāsakaupāsikānaṃ niccasīlavasena", "idaṃ gahaṭṭhasīlanti"]]},
  {"src": "KhpA 0.14", "key": "처음 다섯은 그 자체로 허물", "spans": [["KhpA 0.14-15", "Purimāni cettha pañca", "paṇṇattivajjatoti"]]},
- {"src": "KhpA 0.17", "key": "'생명(pāṇa)'이란 생명 기능에 묶인", "spans": [["KhpA 0.16-17", "pāṇoti jīvitindriyappaṭibaddhā", "vadhakacetanā pāṇātipāto."]]},
+ {"src": "KhpA 0.16", "key": "'생명(pāṇa)'이란 생명 기능에 묶인", "spans": [["KhpA 0.16", "pāṇoti jīvitindriyappaṭibaddhā", "vadhakacetanā pāṇātipāto."]]},
  {"src": "KhpA 0.21", "key": "살생이 이루어지는 다섯 요소", "spans": [["KhpA 0.21", "Aṅgatoti ettha ca pāṇātipātassa", "tena ca maratīti."]]},
  {"src": "KhpA 0.19", "key": "덕이 없는 짐승 등에서는", "spans": [["KhpA 0.19", "Mahāsāvajjatoti guṇavirahitesu", "Esa nayo sesesupi."]]},
  {"src": "KhpA 0.19–21", "key": "살생의 방법(payoga) 여섯 가지", "spans": [["KhpA 0.19", "Payogatoti ettha ca pāṇātipātassa", "chappayogā."], ["KhpA 0.20", "Māraṇatthantu kāyena", "nissaggiyo payogo."], ["KhpA 0.20", "Māraṇatthameva opātakhaṇanaṃ", "thāvaro payogo."], ["KhpA 0.21", "Māraṇatthaṃ pana vijjāparijappanaṃ", "iddhimayo payogoti."]]},
@@ -26,7 +26,7 @@
  {"src": "KhpA 0.15", "key": "바르게(sammā) 취합니다(ādiyāmi)", "spans": [["KhpA 0.15", "Sammā ādiyāmi samādiyāmi", "ādiyāmīti vuttaṃ hoti."]]},
  {"src": "KhpA 0.18", "key": "받아 지니는 법", "spans": [["KhpA 0.18", "Ādānatoti", "pañca ca cetanā hontīti veditabbā."]]},
  {"src": "KhpA 0.18", "key": "깨짐: 재가자는", "spans": [["KhpA 0.18-19", "Bhedatoti sāmaṇerānañcettha", "teneva kammabaddho’’ti."]]},
- {"src": "KhpA 0.17", "key": "'주지 않은 것(adinna)'이란", "spans": [["KhpA 0.16-17", "Adinnādānanti ettha adinnanti", "theyyacetanā adinnādānaṃ."]]},
+ {"src": "KhpA 0.16", "key": "'주지 않은 것(adinna)'이란", "spans": [["KhpA 0.16", "Adinnādānanti ettha adinnanti", "theyyacetanā adinnādānaṃ."]]},
  {"src": "MA 1.202", "key": "도둑질이 이루어지는 다섯 요소", "spans": [["MA 1.202", "Tassa pañca sambhārā honti parapariggahitaṃ", "tena haraṇanti."]]},
  {"src": "MA 1.202", "key": "하찮은 남의 물건이면", "spans": [["MA 1.202", "Taṃ hīne parasantake", "vatthusmiṃ appasāvajjaṃ."], ["MA 1.202", "Cha payogā sāhatthikādayova.", "ayamettha saṅkhepo."]]},
  {"src": "KhpA 0.21–22", "key": "도둑질은 세 가지 느낌", "spans": [["KhpA 0.21-22", "Vedanātoti", "tathā musāvādo."], ["KhpA 0.22", "Mūlatoti pāṇātipāto", "dosamohamūlā vā."]]},
@@ -34,7 +34,7 @@
  {"src": "MA 1.202", "key": "'감각적 욕망들에서'란", "spans": [["MA 1.202", "Kāmesumicchācāroti ettha pana", "methunasamācāresu."]]},
  {"src": "MA 1.202", "key": "'삿된 행위'란 오로지", "spans": [["MA 1.202", "Micchācāroti ekantanindito", "agamanīyaṭṭhānavītikkamacetanā kāmesumicchācāro."]]},
  {"src": "MA 1.202", "key": "'가서는 안 될 대상(agamanīyaṭṭhāna)'", "spans": [["MA 1.202-203", "Tattha agamanīyaṭṭhānaṃ nāma", "idaṃ agamanīyaṭṭhānaṃ nāma."]]},
- {"src": "MA 1.202", "key": "삿된 음행이 이루어지는 네 요소", "spans": [["MA 1.202-203", "So panesa micchācāro", "Eko payogo sāhatthiko eva."]]},
+ {"src": "MA 1.202–203", "key": "삿된 음행이 이루어지는 네 요소", "spans": [["MA 1.202-203", "So panesa micchācāro", "Eko payogo sāhatthiko eva."]]},
  {"src": "KhpA 0.17", "key": "'거짓(musā)'이란 속이려는", "spans": [["KhpA 0.17", "Musāvādoti ettha musāti", "micchācetanā musāvādo."]]},
  {"src": "MA 1.203", "key": "다른 풀이: '거짓(musā)'", "spans": [["MA 1.203", "Aparo nayo musāti", "tathāviññattisamuṭṭhāpikā cetanā musāvādo."]]},
  {"src": "MA 1.203", "key": "거짓말이 이루어지는 네 요소", "spans": [["MA 1.203", "Tassa cattāro sambhārā honti atathaṃ", "musāvādakammunā bajjhati."]]},
@@ -51,5 +51,5 @@
  {"src": "KhpA 0.17", "key": "둘 다 취하게 한다는 뜻에서 맛자", "spans": [["KhpA 0.17", "Majjanti tadubhayameva", "vuccati majjaṃ."]]},
  {"src": "KhpA 0.17", "key": "의도는 취함과 방일의 원인이 되기에 '방일의 원인", "spans": [["KhpA 0.17", "Pamādaṭṭhānanti yāya cetanāya", "pamādaṭṭhānanti vuccati,"]]},
  {"src": "KhpA 0.17", "key": "에서 원인이란, 곡주", "spans": [["KhpA 0.17", "Pamādaṭṭhānanti yāya cetanāya", "‘‘surāmerayamajjapamādaṭṭhāna’’nti veditabbā."]]},
- {"src": "VibhA 0.364", "key": "방일을 일으키는 원인(kāraṇa)", "spans": [["VibhA 0.364-365", "Yāya cetanāya taṃ pivanti", "tasmā surāmerayamajjapamādaṭṭhānā."]]}
+ {"src": "VibhA 0.365", "key": "방일을 일으키는 원인(kāraṇa)", "spans": [["VibhA 0.365", "Yāya cetanāya taṃ pivanti", "tasmā surāmerayamajjapamādaṭṭhānā."]]}
 ]
