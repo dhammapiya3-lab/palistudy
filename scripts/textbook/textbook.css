@@ -125,3 +125,6 @@ h2.ssec { font: 700 12pt "Noto Sans CJK KR"; color: #7a3b1d; margin: 7mm 0 1mm; 
 .word.sw { page-break-inside: auto; }
 .word .wl, .word .ptag { page-break-after: avoid; }
 .wnote, .cmt { page-break-inside: auto; }
+/* 경 제목 (경전으로 배우기 과 첫머리) */
+.vtl { font: 700 8.5pt "Noto Sans CJK KR"; color: #c26a3c; margin-bottom: 1mm; }
+h2.tsec { margin-top: 4mm; }

@@ -59,7 +59,7 @@ export type SimpleApp = {
   account?: Account
   /** 빠알리어 점자 배우기를 이 앱 안에서 엶(프라이머). 없으면 프라이머 단순 화면으로 넘어감 — 글자 녹음이 프라이머에 있음 */
   brailleHere?: boolean
-  /** 첫 화면에 '교재 PDF 받기' 줄(빠알리 프라이머 — 배포 때 만든 /primer/textbook/) */
+  /** 첫 화면에 '교재 PDF 받기' 줄(두 앱 — 배포 때 만든 /<앱>/textbook/) */
   textbook?: boolean
   /** 찾기에서 이 앱의 찾기 자료 이름 — 다른 앱 결과는 그 앱 단순 화면으로 넘어감 */
   searchApp: 'primer' | 'sutta'

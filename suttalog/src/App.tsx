@@ -29,6 +29,7 @@ const Settings = lazyScreen(() => import('./features/settings/SettingsPage'))
 const MemoList = lazyScreen(() => import('./features/memo/MemoList'))
 const NotFound = lazyScreen(() => import('./features/notfound/NotFound'))
 const WordReview = lazyScreen(() => import('./features/review/WordReview'))
+const Textbook = lazyScreen(() => import('./features/review/Textbook'))
 const WordBook = lazyScreen(() => import('./features/review/WordBook'))
 const Library = lazyScreen(() => import('./features/library/LibraryPage'))
 const Recite = lazyScreen(() => import('./features/recite/Recite'))
@@ -103,6 +104,7 @@ export default function App() {
             <Route path="/search" element={<Search />} />
             {/* 낱말 복습·독송문 외우기는 하단 메뉴 없이 한 화면 */}
             <Route path="/review/words" element={<WordReview />} />
+            <Route path="/review/textbook" element={<Textbook />} />
             <Route path="/recite/:lessonId" element={<Recite />} />
             {/* 과 전체 경전 보기(과 마친 화면·내 서재에서) */}
             <Route path="/full/:lessonId" element={<SuttaFull />} />

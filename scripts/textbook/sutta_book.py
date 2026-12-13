@@ -2,6 +2,7 @@
 # · 뜻 깊이 이해하기(cmt, 주석서 해설)  · 이루는 낱말(label)  · 소단원(두 번째 이후 intro)
 # · 같은 과에서 앞에 나온 낱말 카드(반복 카드)는 한 줄로 줄임 — 문법·뜻 해설은 처음 나온 카드에만 (운영자 결정 2026-12-13)
 # · 낱말마다 붙은 경전 구절(verseLine)은 구절이 바뀔 때 한 번만 '이 구절의 낱말' 머리줄로
+# · 과 첫머리의 경 제목(제목 카드 + 이루는 낱말 + isTitle 구절)은 '경 제목' 소단원으로
 import html, re
 from book import Book, esc, fmt
 
@@ -15,9 +16,17 @@ class SuttaBook(Book):
         intro = next((s for s in l['steps'] if s['type'] == 'intro'), None)
         if intro:
             intro['subtitle'] = f'{l["subtitle"]} · {l["source"]}'
+        t = next((k for k, s in enumerate(l['steps']) if s.get('isTitle')), None)
+        if t is not None:  # 제목 카드 앞에 '경 제목' 머리, 이루는 낱말 위 구절 머리줄은 생략
+            first = next(k for k, s in enumerate(l['steps']) if s['type'] == 'teach')
+            if first < t:
+                self.cur_line = l['steps'][t]['pali']
+                l['steps'].insert(first, {'type': 'intro', 'title': '경 제목', 'isTitleHead': True})
         return super().lesson(idx, l)
 
     def section(self, s):
+        if s.get('isTitleHead'):
+            return '<h2 class="ssec tsec">경 제목</h2><div class="ssd">제목의 뜻부터 배웁니다.</div>'
         title = esc(s['title']).strip('— ').strip()
         desc = f'<div class="ssd">{fmt(s["description"])}</div>' if s.get('description') else ''
         return f'<h2 class="ssec">{title}</h2>{desc}'
@@ -67,7 +76,10 @@ class SuttaBook(Book):
     def verse(self, s):
         self.cur_line = None
         note = UI_NOTE.sub('', s.get('note') or '').strip()
-        return super().verse(dict(s, note=note))
+        h = super().verse(dict(s, note=note))
+        if s.get('isTitle'):  # 제목 구절은 '제목' 표시가 붙은 상자로
+            h = h.replace('<div class="verse">', '<div class="verse vtitle"><div class="vtl">제목</div>', 1)
+        return h
 
     def other_exercise(self, s, n):
         if s['type'] != 'arrange':

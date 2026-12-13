@@ -37,6 +37,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url)
   // 다른 도메인(글꼴, GitHub API 등)과 이 앱 밖의 경로는 가로채지 않음
   if (url.origin !== self.location.origin || !url.pathname.startsWith('/suttalog/')) return
+  // 교재 PDF(/suttalog/textbook/)는 크고 배포마다 새로 만들어지므로 저장하지 않고 늘 서버에서
+  if (url.pathname.startsWith('/suttalog/textbook/')) return
 
   // 페이지 이동(HTML): 네트워크 우선 → 받으면 앱 셸로 저장, 오프라인이면 저장된 앱 셸
   // (BrowserRouter라 어느 깊은 주소든 같은 index.html로 열림)

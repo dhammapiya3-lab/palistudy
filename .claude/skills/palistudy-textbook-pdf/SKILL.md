@@ -6,7 +6,7 @@ description: "palistudy 앱 내용(과·낱말·문법·경전 구절·확인 �
 # palistudy 교재 PDF 만들기
 
 앱 내용을 그대로 읽어 PDF 교재로 엮는다. 사이트에 올릴 때마다 자동으로 새로 만들어지고, 앱에서 받는다.
-지금은 **빠알리 프라이머**만 있다(2026-12-13 공개). 사용자는 컴퓨터 작업을 잘 모른다 — 설명은 쉬운 우리말로.
+두 앱 모두 있다 — **빠알리 프라이머**(2026-12-13 공개), **경전으로 배우기**(경전 13과, 2026-12-13 공개). 사용자는 컴퓨터 작업을 잘 모른다 — 설명은 쉬운 우리말로.
 
 ## 1. 정해 둔 것 (운영자 결정 2026-12-13)
 
@@ -18,7 +18,10 @@ description: "palistudy 앱 내용(과·낱말·문법·경전 구절·확인 �
 - 앱의 '더 알아보기'(단계의 `more`)는 테두리 상자 '더 알아보기 · (이름)'.
 - 크기 B5, 쪽 위에 과 이름, 쪽 아래 쪽 번호(과별 파일은 쪽 번호 없음).
 - 표지·앱 화면에 만든 날 '2026년 12월 13일 판'(한국 시각).
-- 앱에서 받는 곳: 일반 화면 **복습 → '📕 교재 PDF'** 카드(전체 교재 + 과마다), 단순 화면 첫 화면 **'교재 PDF 받기, 전체 또는 과마다'**(점자 배우기 줄 바로 아래). 저장 이름 '빠알리 프라이머 - 2과 목적격.pdf'.
+- 앱에서 받는 곳: 일반 화면 **복습 → '📕 교재 PDF'** 카드(전체 교재 + 과마다 — 프라이머는 복습 도구 아래, 경전으로 배우기는 복습 화면 맨 위(시안 A)), 단순 화면 첫 화면 **'교재 PDF 받기, 전체 또는 과마다'**(점자 배우기 줄 바로 아래, 두 앱). 저장 이름 '<앱 이름> - <과 제목>.pdf'(예: '빠알리 프라이머 - 2과 목적격.pdf').
+- **경전으로 배우기도 해설 본문판.** 한 과 안에서 같은 낱말이 다시 나오면(삼귀의 gacchāmi 등) 한 줄(낱말·발음·뜻·'앞에서 배움')로 줄이고 문법·뜻 해설('뜻 깊이 이해하기' 포함)은 처음 카드에만. 다른 과에서는 줄이지 않고 다시 전부. '뜻 깊이 이해하기'는 해설 상자 아래 줄 상자, 이루는 낱말은 들여 쓰고 '이루는 낱말 · ○○', 구절이 바뀔 때 '이 구절의 낱말' 머리줄.
+- 경전 과 첫머리의 경 제목(제목 카드 + 이루는 낱말 + `isTitle` 구절)은 '경 제목' 소단원으로, 제목 구절 상자에 '제목' 표시. 이루는 낱말 위 '이 구절의 낱말' 머리줄은 생략.
+- 경전으로 배우기 교재에는 **기초 다지기를 넣지 않는다**(이번엔 경전 13과만, 2026-12-13). 전체 교재 약 1,180쪽(대념처경이 절반 넘음).
 - 교재 만들기가 실패해도 앱 업데이트는 그대로 올라간다.
 
 새로 정하는 것이 있으면 이 절과 프로젝트 문서 「palistudy 교재 PDF」에 함께 적는다.
@@ -27,18 +30,18 @@ description: "palistudy 앱 내용(과·낱말·문법·경전 구절·확인 �
 
 | 하는 일 | 파일 |
 |---|---|
-| 앱 과 내용 → JSON | `primer/scripts/export-textbook-data.mts` (`lesson-sources.ts`의 모든 과를 열어 단계 목록 그대로) |
-| 단계 → 책 HTML | `scripts/textbook/book.py` (`Book` 클래스: `lesson`·`teach`·`verse`·`grammar`·`speak`·`exercise`·`answer_part`, 설명 글 `fmt`) |
+| 앱 과 내용 → JSON | `primer/scripts/export-textbook-data.mts` (`lesson-sources.ts`의 모든 과를 열어 단계 목록 그대로), `suttalog/scripts/export-textbook-data.mts` (경전 13과, 학습맵 순서) |
+| 단계 → 책 HTML | `scripts/textbook/book.py` (`Book` 클래스: `lesson`·`teach`·`verse`·`grammar`·`speak`·`exercise`·`answer_part`, 설명 글 `fmt`), `scripts/textbook/sutta_book.py` (`SuttaBook` — 경 제목·소단원·뜻 깊이·이루는 낱말·반복 낱말 한 줄·낱말 순서 맞추기 문제) |
 | 모양 | `scripts/textbook/textbook.css` (B5, 색·글꼴·상자·각주) |
-| HTML → PDF, 나누기, 목록 | `scripts/textbook/make_textbook.py` (`full_doc` 전체 책, `solo_doc` 과별) |
+| HTML → PDF, 나누기, 목록 | `scripts/textbook/make_textbook.py --app=primer|suttalog` (`full_doc` 전체 책, `solo_doc` 과별; 시안용 `--only=과id,…`·`--no-solo`) |
 | 빠알리 글꼴 | `scripts/textbook/fonts/` Noto Serif latin·latin-ext woff2 (OFL, `LICENSE-NotoSerif.txt`) |
-| 배포 때 실행 | `.github/workflows/deploy.yml` '빠알리 프라이머 교재 PDF 만들기' (`continue-on-error: true`) |
-| 앱 받기 화면 | `primer/src/features/review/Textbook.tsx`(`#/review/textbook`), 카드 `ReviewTools.tsx`, 경로 `App.tsx` |
-| 단순 화면 짝 | `shared/simple/views-textbook.ts`, 앱이 `startSimple`에 `textbook: true` |
+| 배포 때 실행 | `.github/workflows/deploy.yml` '빠알리 프라이머 교재 PDF 만들기'·'경전으로 배우기 교재 PDF 만들기' (둘 다 `continue-on-error: true`) |
+| 앱 받기 화면 | 본체 `shared/TextbookScreen.tsx`(두 앱 공용, 앱 이름·머리를 받음). 프라이머 `primer/src/features/review/Textbook.tsx`(`#/review/textbook`)·카드 `ReviewTools.tsx`; 경전 `suttalog/src/features/review/Textbook.tsx`(`/review/textbook`)·카드 `TextbookCard.tsx`(복습 `Review.tsx` 맨 위) |
+| 단순 화면 짝 | `shared/simple/views-textbook.ts`(`textbookView(appName)`), 두 앱이 `startSimple`에 `textbook: true` |
 
-결과(사이트 `/primer/textbook/`): `primer-full.pdf`, 과마다 `<과 id>.pdf`(예: `lesson-02.pdf`), `index.json`
+결과(사이트 `/primer/textbook/`·`/suttalog/textbook/`): `primer-full.pdf`·`suttalog-full.pdf`, 과마다 `<과 id>.pdf`(예: `lesson-02.pdf`, `metta.pdf`), `index.json`
 (`edition`·`full{file,pages,bytes}`·`lessons[{id,title,file,pages,bytes}]` — 두 받기 화면이 이것을 읽음).
-서비스워커(`primer/public/sw.js`)는 `/primer/textbook/`을 저장하지 않는다(크고 배포마다 바뀜).
+서비스워커(`primer/public/sw.js`·`suttalog/public/sw.js`)는 `/<앱>/textbook/`을 저장하지 않는다(크고 배포마다 바뀜).
 
 ## 3. 단계 종류 → 책에 넣는 방법
 
@@ -57,6 +60,9 @@ description: "palistudy 앱 내용(과·낱말·문법·경전 구절·확인 �
 pip install --break-system-packages weasyprint==70.0 pypdf==6.17.0   # 배포와 같은 판
 cd primer && npm ci && npx tsx scripts/export-textbook-data.mts /tmp/tb.json
 cd .. && python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbout          # 본문판 (1분 30초쯤)
+(cd suttalog && npm ci && npx tsx scripts/export-textbook-data.mts /tmp/st.json)
+python3 scripts/textbook/make_textbook.py /tmp/st.json /tmp/stout --app=suttalog    # 경전 (몇 분 걸림)
+python3 scripts/textbook/make_textbook.py /tmp/st.json /tmp/sv --app=suttalog --only=pancasila,metta --no-solo  # 시안 빨리
 python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote          # 각주판 시험
 ```
 
@@ -78,9 +84,8 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
 - 작업 공간에서는 사이트(palistudy.dhammadana.kr)에 들어갈 수 없다. 실제 휴대폰에서 받아지는지는 확인하지 못했다고 구분해 알린다.
 - 앱 화면(카드·목록)을 바꿀 때는 먼저 시안을 보여 고르게 하고, 단순 화면 짝도 함께 맞춘다(palistudy-work-routine).
 
-## 7. 경전으로 배우기 교재를 만들 때 (아직 안 함)
+## 7. 경전으로 배우기 교재 (2026-12-13 공개)
 
-- 순서: 자료 꺼내기 → 본문판·각주판 시안 PDF를 보여 고르게 → 받기 자리 화면 시안 → 만들기·단순 화면 짝 → 배포.
-- 경전 앱은 과 자료 모양이 다르다(`suttalog/src` — 구절·낱말 카드·이루는 낱말·'뜻 깊이 이해하기'·기초 다지기). `book.py`의 `Book`을 그대로 쓰지 말고, 같은 CSS를 쓰는 경전 앱용 HTML 만들기를 따로 둔다(`scripts/textbook/` 안, 파일 200줄 안쪽).
-- 결과는 `/suttalog/textbook/`, 경전 앱 `public/sw.js`에도 같은 제외 줄.
-- 정할 것: 기초 다지기(130개 과)를 넣을지·따로 낼지, 반복 낱말 카드(앞 구절에서 배운 낱말)를 책에서도 되풀이할지, '뜻 깊이 이해하기'를 본문·각주 어디에 둘지.
+- 해 온 순서: 자료 꺼내기 → 본문판·각주판 시안 → 본문판으로 결정 → 경 제목 카드 넣은 시안 → 받기 자리(복습 맨 위) → 단순 화면 짝 → 배포.
+- 경전 앱은 과 자료 모양이 다르다(`suttalog/src` — 구절·낱말 카드·이루는 낱말·'뜻 깊이 이해하기'). 그래서 `sutta_book.py`의 `SuttaBook`이 `Book`을 물려받아 다른 부분만 고친다(같은 CSS, 파일 200줄 안쪽). 경전 앱에 새 단계 종류·칸을 만들면 여기에도 넣는다.
+- 정할 것(남음): 기초 다지기(130개 과)를 나중에 넣을지·따로 낼지.

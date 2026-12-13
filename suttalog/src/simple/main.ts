@@ -30,6 +30,8 @@ void startSimple({
   appName: '경전으로 배우기', lessons, progress: suttaProgress(), library,
   // 기초 다지기 — 첫 화면 '과 목록' 바로 아래 한 줄(운영자 결정 2026-12-13)
   basics: { title: '기초 다지기', lessons: BASIC_LESSONS },
+  // 교재 PDF 받기 줄 — 일반 화면 '복습 맨 위 교재 PDF'의 짝(2026-12-13)
+  textbook: true,
   account: {
     user: () => { const u = getSyncUser(); return u ? (u.displayName || u.email || '회원') : null },
     google: async () => { await initSync(); return syncLogin() },

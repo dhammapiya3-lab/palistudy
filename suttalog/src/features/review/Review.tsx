@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { LESSON_META, isReciteLesson, lessonNumber } from '../../utils/lessons-meta'
 import { getAllProgress, setLessonPos } from '../../utils/lesson-progress'
 import { BASIC_SKILLS, basicRoute, isBasicDone } from '../lessons/basics'
+import TextbookCard from './TextbookCard'
 import { backfillSeenWords, getDueSummary, uniqueSeenWords } from '../../utils/word-review'
 
 export default function Review() {
@@ -40,6 +41,7 @@ export default function Review() {
     return (
       <div className="px-4 pt-6">
         <h1 className="text-xl font-bold mb-6">🔄 복습</h1>
+        <TextbookCard />
         <div className="flex flex-col items-center justify-center text-center mt-12">
           <div className="text-6xl mb-6" aria-hidden="true">📚</div>
           <h2 className="text-lg font-bold mb-2">아직 복습할 것이 없어요</h2>
@@ -62,6 +64,8 @@ export default function Review() {
     <div className="px-4 pt-6 max-w-lg mx-auto">
       <h1 className="text-xl font-bold mb-1">🔄 복습</h1>
       <p className="text-sm mb-4" style={{ color: 'var(--color-text-secondary)' }}>배운 낱말을 다시 떠올리고, 공부한 과를 다시 열어 보세요.</p>
+
+      <TextbookCard />
 
       {/* ── 오늘 복습할 낱말 ── */}
       <section className="mb-6" aria-labelledby="rv-words">

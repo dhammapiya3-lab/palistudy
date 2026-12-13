@@ -116,7 +116,7 @@ function homeView(app: SimpleApp): () => View {
         ...(app.basics ? [basicsLine(app.basics)] : []),
         { label: '빠알리어 점자 배우기, 선택 과정, 11개 과', act: () => openBraille(app) },
         // 교재 PDF — 일반 화면 '복습 > 교재 PDF'의 짝(2026-12-13)
-        ...(app.textbook ? [{ label: '교재 PDF 받기, 전체 또는 과마다', act: () => open(textbookView) }] : []),
+        ...(app.textbook ? [{ label: '교재 PDF 받기, 전체 또는 과마다', act: () => open(() => textbookView(app.appName)) }] : []),
         // 찾기는 '내 서재' 바로 위(운영자 결정 2026-12-13)
         { label: '찾기, 두 앱의 낱말과 구절과 문법', act: () => openFind() },
         { label: '내 서재, 책갈피와 로그인', act: () => open(mineView) },
