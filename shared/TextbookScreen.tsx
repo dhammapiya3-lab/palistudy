@@ -14,6 +14,8 @@ interface TextbookIndex {
   /** 경전으로 배우기 전체 교재를 둘로 나눈 판 — 독송문·경전 읽기(2026-12-13) */
   chant?: TextbookFile & { count: number }
   read?: TextbookFile & { count: number }
+  /** 경전 읽기에서 대념처경만 뺀 판 — 경전 읽기 카드 안 둘째 줄(2026-12-13) */
+  readShort?: TextbookFile & { count: number }
 }
 
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -40,7 +42,7 @@ function DownloadLink({ href, name, label }: { href: string; name: string; label
 }
 
 /** 한 권 받기 카드 (전체 교재·기초 다지기 교재) */
-function BookCard({ appName, icon, title, info, f, note, tag }: { appName: string; icon: string; title: string; info: string; f: TextbookFile; note?: string; tag?: string }) {
+function BookCard({ appName, icon, title, info, f, note, tag, sub }: { appName: string; icon: string; title: string; info: string; f: TextbookFile; note?: string; tag?: string; sub?: { label: string; f: TextbookFile & { count: number } } }) {
   return (
     <div className="rounded-2xl p-4 card-shadow mb-3"
       style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
@@ -50,6 +52,16 @@ function BookCard({ appName, icon, title, info, f, note, tag }: { appName: strin
         <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{info} · {f.pages}쪽 · {sizeText(f.bytes)}</p>
         <DownloadLink href={`${BASE}${f.file}`} name={saveName(appName, title)} label={`${title} 받기, ${f.pages}쪽`} />
       </div>
+      {/* 같은 책의 줄인 판 (경전 읽기 → 대념처경 제외, 2026-12-13) */}
+      {sub && (
+        <div className="mt-3 pt-3" style={{ borderTop: '1px dashed var(--color-border)' }}>
+          <p className="text-sm font-bold" style={{ wordBreak: 'keep-all' }}>{sub.label}</p>
+          <div className="flex items-center gap-3 mt-1">
+            <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{sub.f.count}과 · {sub.f.pages}쪽 · {sizeText(sub.f.bytes)}</p>
+            <DownloadLink href={`${BASE}${sub.f.file}`} name={saveName(appName, `${title} (${sub.label})`)} label={`${title} ${sub.label} 판 받기, ${sub.f.pages}쪽`} />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -59,7 +71,8 @@ function FullBookGroup({ appName, index, full }: { appName: string; index: Textb
   // 경전으로 배우기는 기초 다지기가 따로 한 권이라 제목 아랫줄에 작고 연하게 표시
   const tag = index.basics ? '기초다지기 미포함' : undefined
   const parts = [index.chant && { icon: '🙏', title: '독송문 교재', f: index.chant },
-    index.read && { icon: '📜', title: '경전 읽기 교재', f: index.read }].filter(Boolean) as { icon: string; title: string; f: TextbookFile & { count: number } }[]
+    index.read && { icon: '📜', title: '경전 읽기 교재', f: index.read, sub: index.readShort && { label: '대념처경 제외', f: index.readShort } }]
+    .filter(Boolean) as { icon: string; title: string; f: TextbookFile & { count: number }; sub?: { label: string; f: TextbookFile & { count: number } } }[]
   const card = <BookCard appName={appName} icon="📕" title="전체 교재" info={`${index.lessons.length}과`} f={full} tag={tag} />
   if (!parts.length) return card
   return (
@@ -67,7 +80,7 @@ function FullBookGroup({ appName, index, full }: { appName: string; index: Textb
       {card}
       <div className="ml-4 pl-3 -mt-1" style={{ borderLeft: '2px solid var(--color-border)' }}>
         <p className="text-xs pt-1 pb-2" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>전체 교재를 둘로 나눈 판 (내용은 같아요)</p>
-        {parts.map(p => <BookCard key={p.title} appName={appName} icon={p.icon} title={p.title} info={`${p.f.count}과`} f={p.f} />)}
+        {parts.map(p => <BookCard key={p.f.file} appName={appName} icon={p.icon} title={p.title} sub={p.sub} info={`${p.f.count}과`} f={p.f} />)}
       </div>
     </div>
   )

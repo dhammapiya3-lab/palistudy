@@ -1,5 +1,5 @@
 # 앱 내용(JSON)으로 PDF 교재 만들기 — 배포할 때 자동 실행(.github/workflows/deploy.yml)
-# 사용: python3 make_textbook.py <앱.json> <출력폴더> [--app=primer|suttalog|chant|read|basics] [--footnote] [--only=과id,과id] [--no-solo]
+# 사용: python3 make_textbook.py <앱.json> <출력폴더> [--app=primer|suttalog|chant|read|readshort|basics] [--footnote] [--only=과id,과id] [--no-solo]
 # 만드는 것: 전체 교재(<앱>-full.pdf) + 과마다 한 파일(<과 id>.pdf) + 목록(index.json, 앱의 '교재 PDF' 화면이 읽음)
 # 운영자 결정(2026-12): 빠알리 프라이머는 '해설 본문판'(낱말 해설을 낱말 아래에)만 올림. --footnote 는 각주판 시험용
 # --only·--no-solo 는 시안 만들 때만 씀
@@ -24,12 +24,16 @@ APPS = {
                   full='suttalog-chant.pdf', cls=SuttaBook, pick='독송문 먼저', merge='chant', solo=False),
     'read': dict(name='경전으로 배우기 · 경전 읽기', cover='경전으로 배우기<br>경전 읽기', en='Learning Pāḷi through the Suttas · Reading the Suttas',
                  full='suttalog-read.pdf', cls=SuttaBook, pick='경전 읽기', merge='read', solo=False),
+    # 경전 읽기에서 대념처경(mn10, 교재의 절반 넘음)만 뺀 판(운영자 결정 2026-12-13)
+    'readshort': dict(name='경전으로 배우기 · 경전 읽기 (대념처경 제외)', cover='경전으로 배우기<br>경전 읽기<br><span style="font-size:60%">대념처경 제외</span>',
+                      en='Learning Pāḷi through the Suttas · Reading the Suttas (without the Mahāsatipaṭṭhāna Sutta)',
+                      full='suttalog-read-short.pdf', cls=SuttaBook, pick='경전 읽기', skip='mn10', merge='readShort', solo=False),
     'basics': dict(name='경전으로 배우기 · 기초 다지기', cover='경전으로 배우기<br>기초 다지기', en='Learning Pāḷi through the Suttas · Foundations', full='suttalog-basics.pdf',
                    cls=BasicsBook, groups=True, merge='basics', prefix='basics-',
                    order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다.',
                    base='경전 13과 교재(‘경전으로 배우기’ 전체 교재)와 따로 낸 책입니다. 원문: 6차 결집본(VRI) 삼장. 해설: 같은 판의 주석서·복주석서.'),
 }
-for _k, _what in (('chant', '독송문(예불 때 외우는 글 8과)'), ('read', '경전 읽기(경 5과)')):  # 나머지(설명·모양)는 경전 교재와 같게
+for _k, _what in (('chant', '독송문(예불 때 외우는 글 8과)'), ('read', '경전 읽기(경 5과)'), ('readshort', '경전 읽기 가운데 대념처경을 뺀 경 4과')):  # 나머지(설명·모양)는 경전 교재와 같게
     APPS[_k] = {**APPS['suttalog'], **APPS[_k],
                 'base': f"‘경전으로 배우기’ 전체 교재에서 {_what}만 따로 엮은 책입니다. 과 번호는 앱과 같습니다. " + APPS['suttalog']['base']}
 
@@ -98,7 +102,7 @@ def main():
     edition = now.strftime('%Y년 %-m월 %-d일 판')
     data = json.load(open(src, encoding='utf-8'))
     if a.get('pick'):  # 묶음 하나만 (독송문·경전 읽기)
-        data = [l for l in data if l.get('group') == a['pick']]
+        data = [l for l in data if l.get('group') == a['pick'] and l['id'] not in a.get('skip', '').split(',')]
     if 'only' in opt:
         data = [l for l in data if l['id'] in opt['only'].split(',')]
     os.makedirs(outdir, exist_ok=True)

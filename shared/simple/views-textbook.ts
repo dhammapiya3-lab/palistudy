@@ -6,7 +6,7 @@ import { srText } from './say'
 
 type TbFile = { file: string; pages: number; bytes: number }
 type TbLesson = TbFile & { id: string; title: string; group?: string }
-type TbIndex = { edition: string; full?: TbFile; lessons: TbLesson[]; basics?: TbFile & { count: number; lessons?: TbLesson[] }; chant?: TbFile & { count: number }; read?: TbFile & { count: number } }
+type TbIndex = { edition: string; full?: TbFile; lessons: TbLesson[]; basics?: TbFile & { count: number; lessons?: TbLesson[] }; chant?: TbFile & { count: number }; read?: TbFile & { count: number }; readShort?: TbFile & { count: number } }
 
 const TITLE = '교재 PDF 받기'
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -72,6 +72,7 @@ export function textbookView(appName: string): View {
       // 둘로 나눈 판 — 독송문·경전 읽기 (경전으로 배우기만, 2026-12-13)
       ...(d.chant ? [{ label: `전체 교재를 둘로 나눈 판 중 독송문 교재 받기, ${d.chant.count}개 과, ${d.chant.pages}쪽, ${sizeSr(d.chant.bytes)}`, act: () => save(appName, d.chant!.file, '독송문 교재') }] : []),
       ...(d.read ? [{ label: `전체 교재를 둘로 나눈 판 중 경전 읽기 교재 받기, ${d.read.count}개 과, ${d.read.pages}쪽, ${sizeSr(d.read.bytes)}`, act: () => save(appName, d.read!.file, '경전 읽기 교재') }] : []),
+      ...(d.readShort ? [{ label: `경전 읽기 교재 중 대념처경을 뺀 판 받기, ${d.readShort.count}개 과, ${d.readShort.pages}쪽, ${sizeSr(d.readShort.bytes)}`, act: () => save(appName, d.readShort!.file, '경전 읽기 교재 (대념처경 제외)') }] : []),
       // 기초 다지기 교재 — 경전으로 배우기만, 따로 엮은 한 권(2026-12-13)
       ...(d.basics ? [{ label: `기초 다지기 교재 받기, ${d.basics.count}개 과, ${d.basics.pages}쪽, ${sizeSr(d.basics.bytes)}`, act: () => save(appName, d.basics!.file, '기초 다지기 교재') }] : []),
       ...(d.basics?.lessons?.length ? [{ label: `기초 다지기 과마다 받기, ${d.basics.lessons.length}개 과`, act: () => open(() => basicsView(appName, d.basics!.lessons!)) }] : []),
