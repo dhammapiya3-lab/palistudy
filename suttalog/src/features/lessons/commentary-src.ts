@@ -16,6 +16,7 @@ const NAMES: Record<string, string> = {
   'SṬ': '상윳따 니까야 복주석서',
   Sārattha: '율장 복주석서 사랏타디빠니',
   Vimati: '율장 복주석서 위마띠위노다니',
+  Vajira: '율장 복주석서 와지라붓디',
   Mohavicchedanī: '아비담마 마띠까 주석서 모하윗체다니',
   PsA: '빠띠삼비다막가 주석서',
   ThagA: '장로게 주석서',
