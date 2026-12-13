@@ -7,6 +7,7 @@ import { LESSON_GROUPS, LESSON_META, LESSON_ORDER } from '../utils/lessons-meta'
 import { library } from '../utils/library'
 import { getSyncUser, initSync, initSyncOnStart, syncLogin, syncLoginLibrary, syncLogout } from '../utils/sync'
 import { suttaProgress } from './progress'
+import { BASIC_LESSONS } from './basics'
 
 initSyncOnStart() // 로그인한 적이 있으면 진도·책갈피를 다른 기기와 맞춤
 
@@ -27,6 +28,8 @@ const lessons: LessonDef[] = LESSON_ORDER.map((id, i) => {
 void startSimple({
   searchApp: 'sutta',
   appName: '경전으로 배우기', lessons, progress: suttaProgress(), library,
+  // 기초 다지기 — 첫 화면 '과 목록' 바로 아래 한 줄(운영자 결정 2026-12-13)
+  basics: { title: '기초 다지기', lessons: BASIC_LESSONS },
   account: {
     user: () => { const u = getSyncUser(); return u ? (u.displayName || u.email || '회원') : null },
     google: async () => { await initSync(); return syncLogin() },

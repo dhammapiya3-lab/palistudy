@@ -3,6 +3,7 @@
 import type { Bookmark } from '../library-store'
 import type { LessonDef, SimpleApp } from './data'
 import { lessonName, lessonSr } from './data'
+import { allLessons } from './all-lessons'
 import type { Line, Mark, View } from './listbox'
 import { back, currentMark, esc, open, refresh, toast, up } from './listbox'
 import { paliHtml, paliName, srText } from './say'
@@ -31,7 +32,7 @@ export function markLine(m: Mark): Line[] {
   return [{ label: on ? '책갈피에서 빼기, 지금 책갈피에 있음' : '책갈피 넣기', act: () => toggleMark(m) }]
 }
 
-const lessonOf = (b: Bookmark) => app?.lessons.find(d => d.id === b.lessonId)
+const lessonOf = (b: Bookmark) => allLessons(app).find(d => (d.markId ?? d.id) === b.lessonId)
 
 function markName(b: Bookmark): string {
   const d = lessonOf(b)

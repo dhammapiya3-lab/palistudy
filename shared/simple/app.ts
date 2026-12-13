@@ -79,15 +79,15 @@ function openLesson(d: LessonDef): void {
 
 const lessonLine = (d: LessonDef): Line => ({ label: `${lessonSr(d)}${stateText(d.id)}`, html: `${esc(lessonName(d))}${esc(stateText(d.id))}`, act: () => openLesson(d) })
 
-/** 과 목록 — 묶음이 있으면 묶음 목록 먼저 */
-function listView(app: SimpleApp): () => View {
-  const groups = [...new Set(app.lessons.map(d => d.group).filter((g): g is string => !!g))]
-  if (groups.length < 2) return () => ({ title: `${app.appName} 과 목록`, lines: app.lessons.map(lessonLine) })
+/** 과 목록 — 묶음이 있으면 묶음 목록 먼저 (과 목록 · 기초 다지기) */
+function listView(title: string, lessons: LessonDef[]): () => View {
+  const groups = [...new Set(lessons.map(d => d.group).filter((g): g is string => !!g))]
+  if (groups.length < 2) return () => ({ title, titleSr: srText(title), lines: lessons.map(lessonLine) })
   return () => ({
-    title: `${app.appName} 과 목록`,
-    sub: `${app.lessons.length}개 과를 ${groups.length}묶음으로 나눴습니다.`,
+    title, titleSr: srText(title),
+    sub: `${lessons.length}개 과를 ${groups.length}묶음으로 나눴습니다.`,
     lines: groups.map(g => {
-      const ds = app.lessons.filter(d => d.group === g)
+      const ds = lessons.filter(d => d.group === g)
       const done = ds.filter(d => stateText(d.id) === ', 다 배움').length
       return {
         label: `${srText(g)}, ${ds.length}개 과${hasProgress() && done ? `, ${done}개 다 배움` : ''}`, html: esc(g),
@@ -95,6 +95,11 @@ function listView(app: SimpleApp): () => View {
       }
     }),
   })
+}
+
+function basicsLine(b: NonNullable<SimpleApp['basics']>): Line {
+  const groups = new Set(b.lessons.map(d => d.group)).size
+  return { label: `${b.title}, ${groups}묶음 ${b.lessons.length}개 과`, act: () => open(listView(b.title, b.lessons)) }
 }
 
 function homeView(app: SimpleApp): () => View {
@@ -105,7 +110,9 @@ function homeView(app: SimpleApp): () => View {
       title: `${app.appName}, 단순 화면`,
       lines: [
         { label: `이어서 학습하기: ${lessonSr(next)}${stateText(next.id)}`, html: `이어서 학습하기: ${esc(lessonName(next))}`, act: () => openLesson(next) },
-        { label: `${app.appName} 과 목록, ${app.lessons.length}개 과`, act: () => open(listView(app)) },
+        { label: `${app.appName} 과 목록, ${app.lessons.length}개 과`, act: () => open(listView(`${app.appName} 과 목록`, app.lessons)) },
+        // 기초 다지기는 과 목록 바로 아래 따로 한 줄(운영자 결정 2026-12-13)
+        ...(app.basics ? [basicsLine(app.basics)] : []),
         { label: '빠알리어 점자 배우기, 선택 과정, 11개 과', act: () => openBraille(app) },
         // 찾기는 '내 서재' 바로 위(운영자 결정 2026-12-13)
         { label: '찾기, 두 앱의 낱말과 구절과 문법', act: () => openFind() },

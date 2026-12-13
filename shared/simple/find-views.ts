@@ -4,6 +4,7 @@ import { APP_NAME, type GramHit, type LineHit, type Loc, type WordHit } from '..
 import type { Line, View } from './listbox'
 import { esc, open, toast } from './listbox'
 import { loadPack, partName, type LessonPack, type SimpleApp } from './data'
+import { allLessons } from './all-lessons'
 import { lessonView, openGrammar, partView, speakName, speakParts, wordView } from './views-lesson'
 import { hear, hearSlow, spell } from './hear'
 import { paliHtml, paliName, srText } from './say'
@@ -12,7 +13,7 @@ let app: SimpleApp | null = null
 export function setFindApp(a: SimpleApp): void { app = a }
 
 const DIR = { primer: '/primer/simple/', sutta: '/suttalog/simple/' } as const
-const NOT_HERE = '이 자리는 경전으로 배우기 기초 다지기 과에 있어 단순 화면에는 아직 없습니다. 뜻과 문법은 찾기 결과에서 들을 수 있습니다.'
+const NOT_HERE = '이 자리는 단순 화면에 없습니다. 뜻과 문법은 찾기 결과에서 들을 수 있습니다.'
 
 /** 자리 이름 — '경전으로 배우기, 11과 무아상경, 구절 2' */
 const placeSr = (loc: Loc, extra = '') => `${APP_NAME[loc.app]}, ${srText(loc.title)}${extra ? `, ${extra}` : ''}`
@@ -22,7 +23,6 @@ const placeHtml = (loc: Loc, extra = '') => esc(`${APP_NAME[loc.app]} ${loc.titl
 export function goTo(loc: Loc): void {
   if (!app) return
   if (loc.app !== app.searchApp) {
-    if (loc.lessonId.includes('/')) return toast(NOT_HERE)
     location.href = `${DIR[loc.app]}?find=${encodeURIComponent(loc.lessonId)}&step=${loc.raw}`
     return
   }
@@ -31,7 +31,7 @@ export function goTo(loc: Loc): void {
 
 /** 이 앱의 과 id·단계 번호로 가기(다른 앱에서 넘어온 주소도 이것으로) */
 export function goToStep(lessonId: string, raw: number): void {
-  const def = app?.lessons.find(d => d.id === lessonId)
+  const def = allLessons(app).find(d => d.id === lessonId)
   if (!def) return toast(NOT_HERE)
   toast('과를 불러오는 중입니다.')
   loadPack(def).then(p => { open(lessonView(p)); openAt(p, raw) }, () => toast('과를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 Enter를 누르세요.'))

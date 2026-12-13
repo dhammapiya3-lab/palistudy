@@ -104,6 +104,11 @@ for (const id of LESSON_IDS) {
     if (s.type === 'quiz') add(quizPali(s.question))
   }
 }
+// 기초 다지기 단순 화면(2026-12-13): 낱말 음절 나눠 듣기, 확인 문제 속 빠알리
+for (const l of Object.values(VOCAB_DATA)) for (const w of l.words) add(syllableText(w.pali))
+for (const l of Object.values(READING_DATA)) for (const seg of l.segments) for (const w of seg.wordByWord) add(syllableText(w.word))
+for (const l of Object.values(GRAMMAR_DATA)) for (const q of l.check ?? []) add(quizPali(q.q))
+for (const l of Object.values(ALPHABET_DATA)) for (const s of l.steps) if (s.type === 'quiz') add(quizPali(s.content))
 // 짝 소리 구별 연습의 낱말(pati · patti 등)
 for (const set of PAIRS) for (const pair of set.pairs) for (const side of pair) if (side.word) add(side.word)
 

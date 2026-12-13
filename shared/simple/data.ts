@@ -2,6 +2,7 @@
 // 두 앱의 단계 모양이 조금 달라서(경전으로 배우기는 label·cmt 등이 더 있음) 여기서는 쓰는 칸만 정함
 import { misspell } from './pron'
 import { srText } from './say'
+import { setMarkId } from './all-lessons'
 import type { LibraryStore } from '../library-store'
 import type { Account } from './types'
 
@@ -11,7 +12,8 @@ export type Teach = {
   verseLine?: string; verseLineKo?: string; label?: string; formInVerse?: string
   cmt?: { src: string; text: string }[]
 }
-export type Verse = { type: 'verse'; at?: number; pali: string; pronKo: string; translation: string; note?: string }
+/** deep: 뜻 깊이 이해하기(주석서 해설) — 기초 다지기 독해 구절 */
+export type Verse = { type: 'verse'; at?: number; pali: string; pronKo: string; translation: string; note?: string; deep?: string }
 export type Quiz = {
   type: 'quiz'; question: string; options: string[]; answer: number; hint?: string
   /** 듣고 고르는 문제의 소리(듣고 고르기 단계에서 옴) */
@@ -41,6 +43,8 @@ export type LessonDef = {
   partName?: (no: number) => string
   /** '구절 차례로 배우기' 줄 이름 */
   partsTitle?: string
+  /** 책갈피 과 이름표 — 일반 화면과 같게(기초 다지기 'basic:종류/과'), 없으면 id */
+  markId?: string
 }
 
 /** 앱 설정 — 단순 화면 첫 화면·기록 이름 */
@@ -57,6 +61,8 @@ export type SimpleApp = {
   brailleHere?: boolean
   /** 찾기에서 이 앱의 찾기 자료 이름 — 다른 앱 결과는 그 앱 단순 화면으로 넘어감 */
   searchApp: 'primer' | 'sutta'
+  /** 첫 화면 '과 목록' 아래 따로 여는 과 묶음(경전 앱 '기초 다지기' — 운영자 결정 2026-12-13) */
+  basics?: { title: string; lessons: LessonDef[] }
 }
 
 /** 진도 기록 연결 — 앱마다 일반 화면의 기록 저장소에 맞춰 넘김 */
@@ -92,7 +98,6 @@ export type LessonPack = {
 
 const norm = (s: string) => s.normalize('NFC').toLowerCase()
 const tokens = (s: string) => new Set(norm(s).split(/[^\p{L}\p{M}]+/u).filter(Boolean))
-
 const cache = new Map<string, Promise<LessonPack>>()
 
 /** 과 자료 받기 — 한 번 받은 과는 다시 받지 않음 */
@@ -103,6 +108,7 @@ export function loadPack(def: LessonDef): Promise<LessonPack> {
 }
 
 async function build(def: LessonDef): Promise<LessonPack> {
+  if (def.markId) setMarkId(def.id, def.markId)
   const steps = await def.load()
   const parts: Part[] = []
   const whole: Verse[] = []
@@ -114,7 +120,8 @@ async function build(def: LessonDef): Promise<LessonPack> {
   let pending: Teach[] = []
   let intro = '', subtitle = ''
   steps.forEach((raw, at) => {
-    const s = { ...raw, at } as Teach | Verse | Quiz | Grammar | Intro | Speak | MatchListen | MatchReverse | Writing
+    // 단계 번호는 차례, 자료가 번호(at)를 정해 넘기면 그것(기초 다지기 — 일반 화면 ?step·책갈피와 같은 번호)
+    const s = { ...raw, at: (raw as { at?: number }).at ?? at } as Teach | Verse | Quiz | Grammar | Intro | Speak | MatchListen | MatchReverse | Writing
     if (s.type === 'intro') { intro = s.description; subtitle = s.subtitle }
     else if (s.type === 'teach') { pending.push(s); words.push(s) }
     else if (s.type === 'teach-grammar') grammar.push(s)
@@ -128,7 +135,7 @@ async function build(def: LessonDef): Promise<LessonPack> {
       // 바로 앞에서 배운 낱말이 있으면 그 낱말들, 없으면 이 구절에 나오는 배운 낱말들
       // 그중 이 구절에 실제로 나오는 낱말만(이루는 낱말 카드는 앞 낱말에 딸려 있으니 함께)
       const t = tokens(s.pali)
-      const ws = (pending.length ? pending : words).filter(w => isPart(w) || t.has(norm(w.word)))
+      const ws = (pending.length ? pending : words).filter(w => isPart(w) || w.at === s.at || t.has(norm(w.word))) // 같은 번호 = 그 구절 낱말(기초 다지기 독해)
       if (!pending.length && parts.length && parts.every(p => norm(s.pali).includes(norm(p.verse.pali).replace(/[.]$/, '')))) whole.push(s)
       else parts.push({ no: parts.length + 1, verse: s, words: ws })
       pending = []
@@ -158,10 +165,9 @@ export function wordsIn(pali: string, ws: Teach[]): Teach[] {
   return ws.filter(w => !isPart(w) && t.has(norm(w.word)))
 }
 
-// 문제 글 속 들을 빠알리 — 녹음 목록 만들기 스크립트도 쓰므로 화면 코드가 없는 pron.ts에 둠
-export { quizPali } from './pron'
+export { quizPali } from './pron' // 문제 글 속 들을 빠알리 — 녹음 목록 스크립트도 써서 pron.ts에 둠
 
-/** 고른 낱말 뒤에 딸린 이루는 낱말 카드까지 함께(원래 차례대로) */
+// 고른 낱말 뒤에 딸린 이루는 낱말 카드까지 함께(원래 차례대로)
 function withParts(picked: Teach[], all: Teach[]): Teach[] {
   const out: Teach[] = []
   let on = false

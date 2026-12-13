@@ -32,7 +32,7 @@ description: "palistudy 앱의 빠알리어 발음 목소리 규칙(텔루구어
 
 ### 경전으로 배우기
 
-- 단순 화면(시각장애인용)의 '음절 나눠 듣기' 녹음(음절 사이 쉼표: `pā, ṇā, ti, pā, tā`), 확인 문제 속 빠알리(`shared/simple/pron.ts`의 `quizPali`), 짝 소리 낱말(pati 등)도 `tts-texts.mts`가 **모든 경전 과**에서 함께 뽑는다(`pron.ts`의 음절 나누기, `shared/simple/sounds.ts`의 PAIRS). 낱말을 고치거나 과를 더하면 다시 실행.
+- 단순 화면(시각장애인용)의 '음절 나눠 듣기' 녹음(음절 사이 쉼표: `pā, ṇā, ti, pā, tā`), 확인 문제 속 빠알리(`shared/simple/pron.ts`의 `quizPali`), 짝 소리 낱말(pati 등)도 `tts-texts.mts`가 **모든 경전 과와 기초 다지기 과**(2026-12-13 — 기초 다지기 낱말 음절·문법 확인 문제 속 빠알리 426개 더함)에서 함께 뽑는다(`pron.ts`의 음절 나누기, `shared/simple/sounds.ts`의 PAIRS). 낱말을 고치거나 과를 더하면 다시 실행.
 
 1. `cd suttalog && npx tsx scripts/tts-texts.mts` → `scripts/tts-texts.json` 갱신
 2. 낱말 쪽지 색인 `src/features/lessons/gloss-index.generated.ts`에도 바뀐 낱말이 맞게 들어갔는지 본다(만드는 법은 `scripts/gen-gloss.py` 머리말).

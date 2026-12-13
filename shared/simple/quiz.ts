@@ -103,7 +103,7 @@ export function quizView(p: LessonPack): () => View {
       sub: q.listen ? '먼저 Enter로 녹음을 들으세요.' : undefined,
       item: q.sound,
       numberFrom: 1,
-      start: chosen === null ? (q.sound ? 0 : 1) : 5,
+      start: chosen === null ? (q.sound ? 0 : 1) : 1 + q.options.length,
       lines: [
         { label: promptSr, html: q.prompt.replace(/"([^"]*)"/, (_m, w: string) => `"<span class="pali" aria-hidden="true">${esc(w)}</span>"`) + (q.sound ? ' Enter로 듣기' : ''), item: q.sound, act: () => void hear(q.sound) },
         ...opts,

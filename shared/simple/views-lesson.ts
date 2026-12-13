@@ -1,8 +1,9 @@
 // 단순 화면 — 과 폴더 · 계(구절) 폴더 · 낱말 폴더 · 읽기 화면
-import type { Line, Sound, View } from './listbox'
+import type { Line, Mark, Sound, View } from './listbox'
 import { esc, open, toast } from './listbox'
 import type { Grammar, LessonPack, Part, Teach } from './data'
 import { isPart, lessonName, lessonSr, partName, wordsIn } from './data'
+import { markIdOf } from './all-lessons'
 export { lessonSr }
 import { reach } from './progress'
 import { hear, hearLetters, hearSlow, hearSyllables, spell } from './hear'
@@ -15,7 +16,6 @@ import { quizView } from './quiz'
 import { voiceView, voicePickView } from './recorder'
 import { markLine } from './views-mine'
 import { brailleLink } from './braille/link'
-import type { Mark } from './listbox'
 
 export const snd = (pali: string, ko?: string): Sound => ({ pali, ko })
 
@@ -36,8 +36,6 @@ function playWhole(p: LessonPack): void {
   void playUrls(w ? [w] : p.parts.map(x => recUrl(x.verse.pali)).filter((u): u is string => !!u), 1, 1200)
 }
 
-/** 낭독기에 읽힐 과 이름 — '10-11과: 부정사+현재분사' → '10과에서 11과, 부정사, 현재분사' */
-
 /** 모두 글자 카드인 과(자모와 발음 2) */
 const isLetters = (ws: Teach[]) => ws.length > 0 && ws.every(w => ORDER.includes(w.word.toLowerCase()))
 
@@ -52,6 +50,7 @@ export const speakName = (no: number) => `따라 읽기 ${no}`
 export function lessonView(p: LessonPack): () => View {
   const sp = speakParts(p)
   const letters = isLetters(p.words)
+  const one = p.parts.length === 1 && partsTitle(p) === partName(p, 1)
   return () => ({
     title: lessonName(p),
     titleSr: lessonSr(p),
@@ -59,7 +58,9 @@ export function lessonView(p: LessonPack): () => View {
     lines: [
       ...(p.intro ? [{ label: '이 과 소개', act: () => open(textView(`${p.title} 소개`, p.intro)) }] : []),
       ...(p.parts.length ? [
-        { label: `${partsTitle(p)}, ${p.parts.length}개`, act: () => open(partsView(p)) },
+        // 구절 하나뿐인 기초 다지기(경전 구절·예문·게송)는 목록 없이 바로 그 구절
+        one ? { label: `${partsTitle(p)}: ${srText(p.parts[0].verse.translation)}`, html: esc(`${partsTitle(p)}: ${p.parts[0].verse.translation}`), item: snd(p.parts[0].verse.pali), act: () => open(partView(p, p.parts[0], partsTitle(p))) }
+          : { label: `${partsTitle(p)}, ${p.parts.length}개`, act: () => open(partsView(p)) },
         { label: `${p.parts.length > 1 ? '모두 이어 듣기, 앱 녹음으로 처음부터 끝까지' : '문장 듣기'}`, act: () => void playWhole(p) },
       ] : []),
       ...(p.words.length ? [{
@@ -116,7 +117,7 @@ export function partView(p: LessonPack, x: Part, name: string): () => View {
   const v = x.verse
   const s = snd(v.pali, v.pronKo)
   const main = x.words.filter(w => !isPart(w))
-  const mark: Mark | undefined = v.at !== undefined ? { lessonId: p.id, raw: v.at, pali: v.pali, pronKo: v.pronKo, translation: v.translation } : undefined
+  const mark: Mark | undefined = v.at !== undefined ? { lessonId: markIdOf(p.id), raw: v.at, pali: v.pali, pronKo: v.pronKo, translation: v.translation } : undefined
   reach(p.id, v.at)
   return () => ({
     title: name,
@@ -126,6 +127,7 @@ export function partView(p: LessonPack, x: Part, name: string): () => View {
       { label: `문장 듣기, ${paliName(v.pali, v.pronKo)}. Enter로 듣기`, html: paliHtml(v.pali, '— Enter로 듣기'), item: s, act: () => void hear(s) },
       { label: '문장 천천히 듣기', item: s, act: () => void hearSlow(s) },
       ...(v.translation ? [{ label: `뜻: ${srText(v.translation)}`, html: `뜻: ${esc(v.translation)}`, item: s }] : []),
+      ...(v.deep ? [{ label: '뜻 깊이 이해하기, 주석서 해설', act: () => open(textView('뜻 깊이 이해하기', v.deep!, s)) }] : []),
       ...(mark ? markLine(mark) : []),
       // 낱말과 뜻: 한글 발음과 뜻을 한 번에 낭독기에 넘김 — 낭독기 빠르기와 관계없이 녹음과 겹치지 않음(운영자 결정 2026-12-12)
       ...(main.length ? [
@@ -160,7 +162,7 @@ export function wordsView(title: string, ws: Teach[], lid?: string): () => View 
 
 /** 낱말 책갈피 자리 — 일반 화면처럼 과 id와 단계 번호 */
 const wordMark = (w: Teach, lid?: string): Mark | undefined =>
-  lid && w.at !== undefined ? { lessonId: lid, raw: w.at, pali: w.word, pronKo: w.pronKo, translation: w.meaning } : undefined
+  lid && w.at !== undefined ? { lessonId: markIdOf(lid), raw: w.at, pali: w.word, pronKo: w.pronKo, translation: w.meaning } : undefined
 
 export function wordView(w: Teach, lid?: string): () => View {
   const s = snd(w.word, w.pronKo)

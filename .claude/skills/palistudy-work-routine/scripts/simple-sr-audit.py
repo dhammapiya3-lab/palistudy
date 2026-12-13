@@ -6,7 +6,8 @@
   mkdir -p /tmp/site && ln -sfn "$PWD/dist" /tmp/site/primer && (cd /tmp/site && python3 -m http.server 4399 &)
   python3 .claude/skills/palistudy-work-routine/scripts/simple-sr-audit.py http://localhost:4399/primer/simple/
   (경전으로 배우기: /tmp/site/suttalog 로 걸고 주소를 /suttalog/simple/ 로)
-옵션: --lessons N (앞의 N개 과만), --out 파일.json (모은 글 저장)
+옵션: --lessons N (앞의 N개 과만), --out 파일.json (모은 글 저장),
+      --list 기초 다지기 (첫 화면에서 이 글이 든 줄의 과 목록을 훑음, 기본 '과 목록' — 경전 앱 기초 다지기 130개 과 약 20분)
 결과: 검사 항목마다 걸린 줄 수와 예. 모두 0이면 '문제 없음'으로 끝나고, 하나라도 있으면 종료 코드 1.
 필요: pip install playwright && playwright install chromium
 """
@@ -41,7 +42,7 @@ CHECKS = OrderedDict([
 ABBR = re.compile(r'\b(VRI|DPD|PTS|CST|Khp|KhpA|MA|DA|SA|AA|PsA|VibhA|Snp|AN|SN|MN|DN|Dhp|DhpA|Vin|Vism|Nom|Acc)\b')
 
 
-def crawl(url, max_lessons):
+def crawl(url, max_lessons, list_name='과 목록'):
     rows = []
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -78,7 +79,7 @@ def crawl(url, max_lessons):
 
         # 과 목록 → (묶음) → 과
         home = labels()
-        click(next(i for i, l in enumerate(home) if '과 목록' in l), 300)
+        click(next(i for i, l in enumerate(home) if l.startswith(list_name) or f' {list_name}' in l), 300)
         lessons = []
         top = labels()
         grouped = any('개 과' in l for l in top[1:])
@@ -102,7 +103,7 @@ def crawl(url, max_lessons):
             rec(lt, '과 폴더')
             for j, l in enumerate(labels()):
                 if not l.startswith(('문법', '더 알아보기', '이 과 소개', '문장 차례로', '소리 내어 따라', '낱말 모두',
-                                     '글자 하나씩', '소리 내는 법', '짝 소리')) and '차례로 배우기' not in l:
+                                     '글자 하나씩', '소리 내는 법', '짝 소리', '경전 구절', '게송', '예문')) and '차례로 배우기' not in l:
                     continue
                 t0 = title()
                 click(j, 220)
@@ -111,7 +112,7 @@ def crawl(url, max_lessons):
                 rec(lt, l[:30])
                 sub = labels()
                 for m in range(1, len(sub)):  # 한 단계 더(문장·짝 묶음)
-                    if not sub[m].startswith(('문장 ', '따라 읽기', '계 ', '번째')) and not (l.startswith('짝 소리') or '차례로' in l):
+                    if not sub[m].startswith(('문장 ', '따라 읽기', '계 ', '번째', '경전 구절', '게송', '예문')) and not (l.startswith('짝 소리') or '차례로' in l):
                         continue
                     t1 = title()
                     click(m, 150)
@@ -187,7 +188,8 @@ def main():
     args = sys.argv[1:]
     url = next((a for a in args if a.startswith('http')), 'http://localhost:4399/primer/simple/')
     n = int(args[args.index('--lessons') + 1]) if '--lessons' in args else 0
-    rows, errs = crawl(url, n)
+    lst = args[args.index('--list') + 1] if '--list' in args else '과 목록'
+    rows, errs = crawl(url, n, lst)
     if '--out' in args:
         json.dump(rows, open(args[args.index('--out') + 1], 'w'), ensure_ascii=False)
     found = check(rows)
