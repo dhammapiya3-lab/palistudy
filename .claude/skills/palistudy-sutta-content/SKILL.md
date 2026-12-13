@@ -73,6 +73,7 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
   - 'X의 끝 낱말', 'bhavaṃ 수식', '술어'처럼 **문헌 출처가 없는 짧은 설명은 문법 칸에 둬도 된다**(운영자 결정 2026-12-13).
   - **예외: 기초 다지기 카드(`suttalog/src/features/lessons/basics-data/`)**는 따로 문법 설명 칸이 없으므로 문법 칸의 설명·출처를 그대로 둔다(운영자 결정 2026-12-13). 형용사 뜻은 '~의' 대신 '~인'(sumanā 기쁜 마음인).
 - **형용사 뜻은 명사처럼 보이지 않게 쓴다**(운영자 결정 2026-12-12). 문법 칸이 형용사(대명형용사·-in 형용사 포함)이면 뜻 칸 맨 앞은 꾸미는 꼴(~인·~한·~는·~ㄴ)로 쓴다: seṭṭho '최고'(X) → '최고인, 가장 뛰어난', vara '최고, 뛰어난 것'(X) → '최고인, 뛰어난', varaṃ '최고인, 뛰어난'. 경전에서 명사처럼 쓰인 자리면 꾸미는 꼴을 먼저 적고 그 뒤에 쓰인 뜻을 잇는다: anuttaro '위없는, 위없는 분', kāyānupassī '몸을 관찰하는, 몸을 관찰하는 자', viññū '지혜로운, 지혜로운 이들이', sabbaṃ '모든, 모든 것'. 부사처럼 쓰인 자리(avidūre 멀지 않은 곳에, yathābhūtaṃ 있는 그대로)와 서수(첫 번째)는 그대로 둔다. 형용사가 아닌 낱말(jaṅgha 정강이 등)에 '형용사'가 잘못 붙어 있으면 문법 칸을 고친다.
+- **형용사·분사 뜻은 동사처럼 쓰지 않고 형용사처럼 쓴다**(운영자 결정 2026-12-13, 두 앱·모든 과). 문법 칸이 형용사·과거분사·현재분사·미래수동분사이면 뜻 칸은 꾸미는 꼴로 쓴다: 과거분사 '닦아진·버려진·간·다한'(닦아졌다·버려졌다·끝났다 X), 현재분사 '불타는·머무는'(불타오르고 있다 X), 미래수동분사 '닦여야 할'. 문장에서 서술어로 쓰인 자리(Khīṇā jāti, bhāvitaṃ 등)라도 꾸미는 꼴을 먼저 적고, 실제 쓰인 뜻은 '(=> 다했다)'처럼 뒤에 잇는다: '다한 (=> 다했다)'. 명사로 쓰인 것(과거분사에서 온 명사, 행위명사)과 절대분사는 이 규칙 밖이다. 점검: `python3 <이 스킬>/scripts/adjective_meaning_check.py <저장소>` → 0장이어야 한다.
 - **목적어로 쓰이는 소유격**(운영자 결정 2026-12-12, 두 앱·모든 과): 행위를 나타내는 명사가 받는 소유격이 그 행위의 대상이면 뜻 칸에 목적어 풀이를 함께 적는다 — '어리석은 자들의 (=> 어리석은 자들을)'. 문법 칸은 '소유격' 그대로, 받침에 따라 을/를. gloss-extra.ts의 같은 꼴(ñātakānañca 등)도 똑같이.
   - 해당: asevanā ca bālānaṃ·paṇḍitānañca sevanā·pūjā ca pūjaneyyānaṃ·puttadārassa saṅgaho·ñātakānañca saṅgaho·samaṇānañca dassanaṃ·ariyasaccāna dassanaṃ(축복경), sokaparidevānaṃ samatikkamāya·ñāyassa adhigamāya·nibbānassa sacchikiriyāya·āyatanānaṃ paṭilābho·kaḷevarassa nikkhepo·uppannassa … pahānaṃ·uppannānaṃ … dhammānaṃ pahānāya·sukhassa/dukkhassa pahānā(대념처경·도 분별경), devamanussānaṃ satthā(삼보 공덕, '=> 신과 인간들을 [가르치는]').
   - 해당 아님(소유격이 주어 쪽): sattānaṃ visuddhiyā, dukkhadomanassānaṃ atthaṅgamāya, anuppannassa … uppādo, pahīnassa … anuppādo, khandhānaṃ pātubhāvo·bhedo, āyuno saṃhāni, vitakkavicārānaṃ vūpasamā, pītiyā virāgā, rūpassa samudayo. 이런 곳은 고치지 않는다.
@@ -109,7 +110,7 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
 - -tabba/-anīya: '미래수동분사(의무분사)'
 - 원망형의 attanopada 어미(-etha 등: nikubbetha, atimaññetha, labhetha)는 '중간태'가 아니라 **'반조태'**로 쓴다(문법 칸 '원망형 3인칭 단수 (반조태)', 두 앱 모두, 운영자 결정 2026-12-11). -māna·-āna 현재분사(vedayamāno, sayāno 등)는 '중간태'라 하지 않고 **'현재분사 (-māna형)'**으로 쓴다(운영자 결정 2026-12-11). 두 앱 어디에도 '중간태'라는 말은 쓰지 않는다.
 - **분사의 수동·능동(운영자 결정 2026-12-08)**: 뜻 칸에 직역으로 적는다.
-  - 과거분사: 타동사 → 수동 '~된, ~해진'(bhāvitaṃ 닦아졌다, pahīnaṃ 버려졌다, sutaṃ 들려진 것). 자동사(가다·오다·서다·앉다·생기다·죽다 등)와 움직임 동사만 능동 '~한'(gata 간, nisinna 앉은, uppanna 일어난). 근거는 아래 '능동 과거분사의 근거'.
+  - 과거분사: 타동사 → 수동 '~된, ~해진'(bhāvitaṃ 닦아진, pahīnaṃ 버려진, sutaṃ 들려진 것 — 뜻 칸은 형용사처럼, 위 '형용사·분사 뜻' 규칙). 자동사(가다·오다·서다·앉다·생기다·죽다 등)와 움직임 동사만 능동 '~한'(gata 간, nisinna 앉은, uppanna 일어난). 근거는 아래 '능동 과거분사의 근거'.
   - 관례상 능동으로 읽는 예외는 그대로 둔다: buddha·sambuddha 깨달은 (분), sata 마음챙긴, patta 얻은/이른, suppayutta 잘 몰두한.
   - 움직임 동사(gacchati처럼)는 목적어를 받아도 과거분사가 보통 능동이다(수동으로도 쓰임: ayaṃ tehi yāto patho, 문맥으로 가림). 순수 자동사(nisinna·sutta 등)는 주어와 쓰이면 늘 능동이고, 그 밖엔 비인칭(pasuttaṃ bhavatā)·동작 명사(gate ṭhite nisinne)로만 쓰인다(운영자 결정 2026-12-12). 예: tiṇṇa 건넌(tarati), patta 이른, upagata 다가간. 이런 카드에는 까닭을 한 마디 적는다(SN 1.1 tiṇṇaṃ: 'tarati는 gacchati처럼 움직임을 나타내는 동사라 과거분사도 능동 ‘건넌’으로 씀. 여기서도 visattikaṃ(집착을)을 목적어로 받음', 운영자 결정 2026-12-12).
   - **능동 과거분사의 근거(운영자 결정 2026-12-12)**: 『목갈라나 문법』 5.57~5.59(6차 결집본 e0801n, M 187~188쪽) — 5.58 자세·머묾·생겨남 동사(ṭhā·ās·vas·silis·sī·ruh·jar·jan: ṭhita·jāta), 5.59 움직임 동사(목적어를 받아도 능동: gata·atīta·tiṇṇa·patta)와 자동사(nisinna·sutta·uppanna·mata·khīṇa·āditta·parinibbuta·pabbajita·pasanna·paduṭṭha·vimutta·santa·pamatta·sampanna·paṭipanna), 5.57 일이 시작될 때(pasutta). buddha는 청정도론 대복주(bujjhitā saccānīti buddho suddhakattuvasena), sata·suppayutta는 관례. 능동 과거분사 카드는 근거를 **문법 칸이 아니라 '문법 더 보기'(formNote) 끝 줄**에 적는다: '· 자동사라 능동 뜻으로 읽어요 (근거: 목갈라나 문법 5.59)', '· 움직임 동사라 …(5.59)', '· 자세·생겨남 동사라 …(5.58)', '· 관례상 능동 뜻으로 읽어요'. 문법 칸은 '과거분사, 남성 단수 주격'까지만(운영자 결정 2026-12-13, 예전에 문법 칸 끝에 붙였던 179장을 모두 옮김). 프라이머 19과(lesson-18)의 '능동으로 쓰이는 과거분사 — 문법서의 근거' 카드에 같은 설명이 있다.
@@ -141,6 +142,7 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
    - '앱에만' 있는 글자는 중략 복원과 전체 읽기 카드다.
    - 새 과를 넣으면 스크립트 맨 위 `M`에 과 id와 원문 파일 번호를 추가한다.
 2. **격 검사**: `python3 <이 스킬>/scripts/case_check.py <저장소>/suttalog` — 격이 빠진 후보가 0장이어야 한다. 나오면 문맥을 보고 격을 채운다.
+   - **형용사·분사 뜻 검사**: `python3 <이 스킬>/scripts/adjective_meaning_check.py <저장소>` — 뜻 칸이 '~다'로 끝나는 형용사·분사 카드가 0장이어야 한다. 나오면 꾸미는 꼴로 고치고 서술어 뜻은 '(=> ~다)'로 잇는다.
    - **성 검사**: `python3 <이 스킬>/scripts/gender_check.py <저장소>` — 두 앱(기초 다지기 포함)의 형용사류 카드 중 성이 빠진 후보가 0장이어야 한다. 나오면 꾸미는 명사를 찾아 성을 채운다.
    - **성·수 전체 검사**: `python3 <이 스킬>/scripts/gender_number_check.py <저장소>` — 두 앱의 낱말 하나짜리 카드(명사·복합어·대명사 포함)와 기초 다지기 풀이에서 격이 있는데 성이나 수가 빠진 곳이 0곳이어야 한다(운영자 결정 2026-12-12). 복합어의 성은 끝 낱말의 성, 소유 복합어는 꾸미는 명사의 성. 1·2인칭 대명사·굳은 부사·띄어 쓴 구절 카드는 뺀다.
    - **반복 카드 검사**: `python3 <이 스킬>/scripts/repeat_parts_check.py <저장소>/suttalog` — 반복 낱말 카드 뒤 이루는 낱말이 0장이어야 한다.
