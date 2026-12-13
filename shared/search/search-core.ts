@@ -80,8 +80,10 @@ export function searchIndexes(indexes: SearchIndex[], query: string): SearchResu
 
 /** 그 자리(과·단계)로 가는 주소 — 사이트 맨 위부터 */
 export function locHref(loc: Loc): string {
-  return loc.app === 'primer'
-    ? `/primer/learn/${loc.lessonId}?step=${loc.raw}`
+  if (loc.app === 'primer') return `/primer/learn/${loc.lessonId}?step=${loc.raw}`
+  // 경전 앱 기초 다지기 과는 id가 '종류/과'(vocab/refuge)
+  return loc.lessonId.includes('/')
+    ? `/suttalog/learn/${loc.lessonId}?step=${loc.raw}`
     : `/suttalog/learn/scripture/${loc.lessonId}?step=${loc.raw}`
 }
 

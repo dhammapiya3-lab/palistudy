@@ -6,12 +6,16 @@ import { closeBasicLesson, finishBasicLesson } from './basics'
 import BasicHeader from './BasicTools'
 import BasicLessonMissing from './BasicLessonMissing'
 import { GRAMMAR_DATA, type CheckQ } from './basics-data/grammar'
+import { useScrollToStep, useStepParam } from './basic-step'
 
 export default function GrammarLesson() {
   const nav = useNavigate()
   const { lessonId } = useParams<{ lessonId: string }>()
   const lesson = lessonId ? GRAMMAR_DATA[lessonId] : null
   const [checked, setChecked] = useState(false)
+  // 찾기 결과에서 온 경우(?step=N) N번째 설명으로 (0은 예문 — 맨 위라 그대로)
+  const step = useStepParam()
+  useScrollToStep('exp-', step && step > 0 ? step - 1 : null)
 
   if (!lesson || !lessonId) return <BasicLessonMissing />
 
@@ -38,7 +42,7 @@ export default function GrammarLesson() {
 
         {/* 설명 */}
         {lesson.explanation.map((exp, i) => (
-          <div key={i} className="rounded-2xl p-4" style={{ backgroundColor: 'color-mix(in srgb, #F9A825 12%, var(--color-surface))', border: '1px solid color-mix(in srgb, #F9A825 40%, var(--color-surface))' }}>
+          <div key={i} id={`exp-${i}`} className="rounded-2xl p-4" style={{ scrollMarginTop: 72, backgroundColor: 'color-mix(in srgb, #F9A825 12%, var(--color-surface))', border: '1px solid color-mix(in srgb, #F9A825 40%, var(--color-surface))' }}>
             <p className="font-bold text-sm mb-2">{exp.title}</p>
             <p className="text-sm whitespace-pre-line leading-relaxed">{exp.content}</p>
           </div>

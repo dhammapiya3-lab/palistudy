@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { LESSON_IDS, loadLesson } from '../src/features/lessons/lesson-registry.ts'
 import { LESSON_ORDER, getLessonTitle, lessonNumber } from '../src/utils/lessons-meta.ts'
+import { basicSources } from './basics-search-src.mts'
 import { buildSearchIndex, type IndexSource } from '../../shared/search/build-index.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -16,6 +17,8 @@ const sources: IndexSource[] = []
 for (const id of ids) {
   sources.push({ id, title: `${lessonNumber(id)}과 ${getLessonTitle(id)}`, steps: await loadLesson(id) })
 }
+// 경전 과 다음에 기초 다지기 과 (같은 점수면 경전 과가 앞에 보임)
+sources.push(...basicSources())
 const content = JSON.stringify(buildSearchIndex('sutta', sources, ['verse'], '구절'))
 
 if (!existsSync(out) || readFileSync(out, 'utf8') !== content) {

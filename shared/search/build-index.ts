@@ -40,7 +40,9 @@ export function buildSearchIndex(app: SearchIndex['app'], sources: IndexSource[]
     idx.lessons[src.id] = src.title
     const seen = new Set<string>()
     let lineNo = 0
-    src.steps.forEach((s, raw) => {
+    src.steps.forEach((s, at) => {
+      // 단계 번호: 단계에 raw가 있으면 그것(기초 다지기 과), 없으면 목록 자리
+      const raw = typeof s.raw === 'number' ? s.raw : at
       if (s.type === 'teach') {
         const w = str(s.word).trim(), m = str(s.meaning).trim()
         if (!w) return

@@ -8,6 +8,7 @@ import BasicLessonMissing from './BasicLessonMissing'
 import { READING_DATA } from './basics-data/reading'
 import { FoldToggle } from './LearnWidgets'
 import { commentarySource } from './commentary-src'
+import { useScrollToStep, useStepParam } from './basic-step'
 
 export default function ReadingLesson() {
   const nav = useNavigate()
@@ -15,6 +16,8 @@ export default function ReadingLesson() {
   const lesson = lessonId ? READING_DATA[lessonId] : null
   // 펼친 '뜻 깊이 이해하기' (구절 번호)
   const [openCmt, setOpenCmt] = useState<Record<number, boolean>>({})
+  // 찾기 결과에서 온 경우(?step=N) N번째 구절로
+  useScrollToStep('seg-', useStepParam())
 
   if (!lesson || !lessonId) return <BasicLessonMissing />
 
@@ -31,7 +34,7 @@ export default function ReadingLesson() {
         <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>📜 {lesson.source}</p>
 
         {lesson.segments.map((seg, i) => (
-          <div key={i} className="space-y-3">
+          <div key={i} id={`seg-${i}`} className="space-y-3 rounded-2xl" style={{ scrollMarginTop: 72 }}>
             {/* 빠알리 원문 */}
             <div className="rounded-2xl p-4" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
               <p lang="pi" className="pali-text font-semibold leading-relaxed" style={{ color: 'var(--color-primary)', fontSize: 'calc(var(--pali-fontsize) * 1.15)' }}>

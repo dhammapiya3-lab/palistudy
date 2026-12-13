@@ -7,13 +7,17 @@ import BasicHeader from './BasicTools'
 import BasicLessonMissing from './BasicLessonMissing'
 import { VOCAB_DATA } from './basics-data/vocab'
 import { fitWordSize } from '../../shared/fit-word'
+import { useStepParam } from './basic-step'
 
 export default function VocabLesson() {
   const nav = useNavigate()
   const { lessonId } = useParams<{ lessonId: string }>()
   const lesson = lessonId ? VOCAB_DATA[lessonId] : null
-  const [phase, setPhase] = useState<'verse' | 'words'>('verse')
-  const [wordIndex, setWordIndex] = useState(0)
+  // 찾기 결과에서 낱말 카드로 바로 온 경우(?step=N, N번째 낱말)
+  const step = useStepParam()
+  const startWord = lesson && step !== null && step >= 1 && step <= lesson.words.length ? step - 1 : null
+  const [phase, setPhase] = useState<'verse' | 'words'>(startWord === null ? 'verse' : 'words')
+  const [wordIndex, setWordIndex] = useState(startWord ?? 0)
   const [flipped, setFlipped] = useState(false)
 
   if (!lesson || !lessonId) return <BasicLessonMissing />
