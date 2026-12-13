@@ -1,5 +1,5 @@
 // 메모 화면 — 빠알리 프라이머와 같은 메모 목록 (온라인 저장소)
-import { useCallback, useState } from 'react'
+import { useCallback, useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getMemos, type Memo } from '../../utils/memo-cloud'
 import { useMemos } from '../../components/memo/useMemos'
@@ -13,6 +13,12 @@ export default function MemoList() {
   const memos = useMemos()
   const [loading, setLoading] = useState(false)
   const [admin, setAdmin] = useState(isAdmin)
+  // 보관해 둔 곳(IndexedDB)에서 관리자 표시를 늦게 되살렸을 때 바로 반영
+  useEffect(() => {
+    const on = () => setAdmin(isAdmin())
+    window.addEventListener('palistudy-admin-restored', on)
+    return () => window.removeEventListener('palistudy-admin-restored', on)
+  }, [])
   const [modal, setModal] = useState<{ open: boolean; edit: Memo | null }>({ open: false, edit: null })
   const load = useCallback(async () => { setLoading(true); await getMemos(); setLoading(false) }, [])
 

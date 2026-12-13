@@ -20,6 +20,12 @@ const DRAFT_KEY = 'pali-memo-draft'
 export default function MemoFab() {
   const [open, setOpen] = useState(false)
   const [admin, setAdmin] = useState(isAdmin)
+  // 보관해 둔 곳(IndexedDB)에서 관리자 표시를 늦게 되살렸을 때 바로 반영
+  useEffect(() => {
+    const on = () => setAdmin(isAdmin())
+    window.addEventListener('palistudy-admin-restored', on)
+    return () => window.removeEventListener('palistudy-admin-restored', on)
+  }, [])
   // 복습·문법표 안쪽 화면은 아래쪽에 큰 버튼이 있어 메모 버튼을 조금 올림
   const { pathname } = useLocation()
   const hidden = useHideOnScroll()

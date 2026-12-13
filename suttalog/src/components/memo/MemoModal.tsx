@@ -25,6 +25,12 @@ export default function MemoModal({ open, onClose, initialTab, editMemo }: {
   editMemo?: Memo | null
 }) {
   const [admin, setAdmin] = useState(isAdmin)
+  // 보관해 둔 곳(IndexedDB)에서 관리자 표시를 늦게 되살렸을 때 바로 반영
+  useEffect(() => {
+    const on = () => setAdmin(isAdmin())
+    window.addEventListener('palistudy-admin-restored', on)
+    return () => window.removeEventListener('palistudy-admin-restored', on)
+  }, [])
   // 메모 단추를 누르면 먼저 쓰는 칸 (목록은 위쪽 탭으로)
   const [tab, setTab] = useState<Tab>('write')
   const [kind, setKind] = useMemoKind()

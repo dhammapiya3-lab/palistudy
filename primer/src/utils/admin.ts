@@ -3,6 +3,7 @@
 // 저장소(Supabase)가 암호를 직접 확인하므로, 암호를 모르면 다른 사람의 메모를 읽을 수 없음
 // 관리자 기기 등록: 관리자 링크(…?admin=암호)를 한 번 열면 이 기기가 관리자로 기억됨 — 암호를 외울 필요 없음
 import { getAdminCode, rpc, setAdminCode } from './memo-store'
+import { keepAdminCode, restoreAdminCode } from '../shared/admin-keep'
 
 const KEY = 'palistudy-memo-admin'
 
@@ -19,11 +20,17 @@ export async function unlockAdmin(code: string): Promise<boolean> {
   if (!ok) return false
   try { localStorage.setItem(KEY, 'yes') } catch { /* 무시 */ }
   setAdminCode(c)
+  keepAdminCode(c) // 업데이트 뒤에도 남도록 쿠키·IndexedDB에도 적어 둠
   return true
 }
 
 /** 주소에 ?admin=암호 가 붙어 오면 이 기기를 관리자로 등록하고, 주소에서는 바로 지움 */
 export function adminFromUrl(): void {
+  // 먼저: 예전에 등록한 기기인데 localStorage만 비었으면 보관해 둔 곳에서 되살림
+  restoreAdminCode(isAdmin() ? getAdminCode() : '', code => {
+    try { localStorage.setItem(KEY, 'yes') } catch { /* 무시 */ }
+    setAdminCode(code)
+  })
   try {
     const u = new URL(window.location.href)
     const code = u.searchParams.get('admin')
@@ -39,4 +46,5 @@ export function adminFromUrl(): void {
 export function lockAdmin() {
   try { localStorage.removeItem(KEY) } catch { /* 무시 */ }
   setAdminCode(null)
+  keepAdminCode(null) // 보관해 둔 곳에서도 지움
 }
