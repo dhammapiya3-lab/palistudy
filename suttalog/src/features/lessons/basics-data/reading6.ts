@@ -37,7 +37,7 @@ export const READING_DATA6: Record<string, ReadingLessonData> = {
           { word: 'tesaṃ', meaning: '그것들의 (지시대명사 ta-, 남성 복수 소유격 — ye를 다시 받음)' },
           { word: 'hetuṃ', meaning: '원인을 (hetu, 남성 -u 어간 단수 목적격)' },
           { word: 'tathāgato', meaning: '여래께서 (남성 단수 주격)' },
-          { word: 'āha', meaning: '말씀하셨다 (√ah의 완료형, 3인칭 단수)' },
+          { word: 'āha', meaning: '말씀하셨다 (√brū가 āha로 바뀐 완료형, 3인칭 단수)' },
         ],
         translation: '원인에서 생겨난 법들, 그것들의 원인을 여래께서는 말씀하셨고,',
       },
