@@ -194,5 +194,8 @@
  {"src": "KhpA 0.90–91", "key": "경에서는 목적격으로 쓴다", "spans": [["KhpA 0.90–91", "Idha ⟨", "upayogavacananiddeso katoti viññeyyo."]]},
  {"src": "KhpA 0.93–94", "key": "주석가들은 '사람이 쓰고 누리는 것이", "spans": [["KhpA 0.93–94", "Aṭṭhakathācariyā pana bhaṇanti", "vacanamupādāya sāvatthī."]]},
  {"src": "KhpA 0.94", "key": "'제따'라 한다. 그", "spans": [["KhpA 0.94", "Jetavaneti ettha attano paccatthikajanaṃ", "pāṇino yācati viyāti attho."], ["KhpA 0.94", "Jetassa vanaṃ jetavanaṃ.", "tasmā jetavananti vuccati."]]},
- {"src": "KhpA 0.94–95", "key": "그 장자의 이름은 수닷따였다", "spans": [["KhpA 0.94–95", "Anāthapiṇḍikassa ārāmeti ettha sudatto", "anāthapiṇḍikoti saṅkhyaṃ gato."]]}
+ {"src": "KhpA 0.94–95", "key": "그 장자의 이름은 수닷따였다", "spans": [["KhpA 0.94–95", "Anāthapiṇḍikassa ārāmeti ettha sudatto", "anāthapiṇḍikoti saṅkhyaṃ gato."]]},
+ {"src": "Snp 3.3 · SN 8.5 · 숫따니빠따 344쪽", "key": "「잘 말해진 것 경」에서 세존께서 말씀하신다", "spans": [["Snpm 0.344", "‘‘Catūhi, bhikkhave, aṅgehi samannāgatā vācā", "saccaṃyeva bhāsati no alikaṃ."]]},
+ {"src": "AN 5.198 · 앙굿따라 니까야 2권 212–213쪽; AA 3.74", "key": "「말 경」에서는 잘 말해진 말의 요소를 다섯으로", "spans": [["ANm 2.212-213", "‘‘Pañcahi", "mettacittena ca bhāsitā hoti."]]},
+ {"src": "AN 8.5 · 앙굿따라 니까야 3권 6–7쪽 · KhpA 0.129", "key": "여덟 가지 세상의 법은 얻음과 잃음", "spans": [["ANm 3.6-7", "‘‘Aṭṭhime", "sukhañca, dukkhañca."]]}
 ]

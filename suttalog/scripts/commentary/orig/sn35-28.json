@@ -91,5 +91,8 @@
  {"src": "Vism 2.91", "key": "청정도론: 즐거움(sukha)은 원하는 감촉을 경험하는", "spans": [["Vism 2.91", "Tattha iṭṭhaphoṭṭhabbānubhavana", "kāyindriyapadaṭṭhānaṃ."], ["Vism 2.91", "Iṭṭhārammaṇānubhavanalakkhaṇaṃ", "passaddhipadaṭṭhānaṃ."]]},
  {"src": "Vism 2.91", "key": "청정도론: 평온(upekkhā), 곧 괴롭지도 즐겁지도", "spans": [["Vism 2.91", "Majjhattavedayitalakkhaṇā", "nippītikacittapadaṭṭhānāti."]]},
  {"src": "Vism 2.91 · 2.135", "key": "'근심'은 마음의 괴로움이다. 마음을 짓누르는 것이 특", "spans": [["Vism 2.91", "Aniṭṭhārammaṇānubhavanalakkhaṇaṃ", "hadayavatthupadaṭṭhānaṃ."], ["Vism 2.135", "Taṃ cittapīḷanalakkhaṇaṃ", "mānasabyādhipaccupaṭṭhānaṃ."]]},
- {"src": "Vism 2.93", "key": "청정도론: 닿기에 '접촉(phassa)'이다. 닿는 것", "spans": [["Vism 2.93", "Tattha phusatīti phasso.", "cittaṃ ārammaṇañca saṅghaṭṭeti,"]]}
+ {"src": "Vism 2.93", "key": "청정도론: 닿기에 '접촉(phassa)'이다. 닿는 것", "spans": [["Vism 2.93", "Tattha phusatīti phasso.", "cittaṃ ārammaṇañca saṅghaṭṭeti,"]]},
+ {"src": "SN 35.23 · 상윳따 니까야 2권 248쪽", "key": "「모든 것 경」", "spans": [["SNm 2.248", "‘‘Sabbaṃ vo, bhikkhave, desessāmi.", "avisayasmi’’nti."]]},
+ {"src": "SN 35.28 (불타오름 경 본문) · 상윳따 니까야 2권 251쪽", "key": "무엇으로 불타오르는가? 세존께서 이 경에서 바로 답하신다", "spans": [["SNm 2.251", "Kiñca, bhikkhave, sabbaṃ ādittaṃ?", "upāyāsehi āditta’nti vadāmi"]]},
+ {"src": "It 93 · 이띠웃따까 257쪽", "key": "「불 경」", "spans": [["Itm 0.257-258", "‘‘Tayome, bhikkhave, aggī.", "asesaṃ dukkhamaccaguṃ."]]}
 ]

@@ -23,6 +23,12 @@ FILES = {
     'DṬn': ['s0104t.nrf', 's0105t.nrf'],
     'PsA': ['s0517a.att'], 'Nidd1': ['s0515m.mul'], 'PugA': ['abh03a.att'],
     'JA': ['s0513a1.att', 's0513a2.att', 's0513a3.att', 's0513a4.att', 's0514a1.att', 's0514a2.att', 's0514a3.att'],
+    # 경 본문(삼장)을 근거로 든 해설 — spans 에서만 쓰는 약어(화면 출처에는 나오지 않음)
+    'DNm': ['s0101m.mul', 's0102m.mul', 's0103m.mul'],
+    'SNm': ['s0301m.mul', 's0302m.mul', 's0303m.mul', 's0304m.mul', 's0305m.mul'],
+    'ANm': ['s0401m.mul', 's0402m1.mul', 's0402m2.mul', 's0402m3.mul', 's0403m1.mul', 's0403m2.mul', 's0403m3.mul',
+            's0404m1.mul', 's0404m2.mul', 's0404m3.mul', 's0404m4.mul'],
+    'Itm': ['s0504m.mul'], 'Snpm': ['s0505m.mul'],
 }
 TAG = re.compile(r'<[^>]+>')
 
