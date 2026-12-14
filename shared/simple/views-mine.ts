@@ -70,7 +70,7 @@ function marksView(): View {
   return {
     title: '책갈피', sub: list.length ? `${list.length}개 · 최근에 넣은 것부터` : undefined,
     lines: list.length
-      ? list.map(b => ({ label: markName(b), html: paliHtml(b.pali, b.translation ? `— ${esc(b.translation)}` : ''), item: { pali: b.pali, ko: b.pronKo }, act: () => open(markView(b)) }))
+      ? list.map(b => ({ label: markName(b), html: paliHtml(b.pali, b.translation ? `— ${b.translation}` : '')  /* paliHtml이 escape함 — 두 번 하면 &quot; 가 보임 */, item: { pali: b.pali, ko: b.pronKo }, act: () => open(markView(b)) }))
       : [{ label: '책갈피가 없습니다. 문장이나 낱말 화면에서 Alt 시프트 B, 또는 책갈피 넣기 줄로 넣습니다.' }],
   }
 }

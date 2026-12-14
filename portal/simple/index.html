@@ -11,7 +11,7 @@
        법보시 도서관 단순 화면에서 오면(?from=dd) 도서관에서 고른 화면 색(&theme=)·글자 크기(&zoom=)를 그대로 적고,
        이 창에서는 첫 화면 맨 위에 '▲ 위로, 한 단계 위: 법보시 도서관' 줄(sessionStorage palistudy-from-dd) — 2026-12-13 -->
   <script>try{var q=new URLSearchParams(location.search),L=localStorage;if(q.get('ui')==='simple')L.setItem('palistudy-ui','simple');
-  if(q.get('from')==='dd'){try{sessionStorage.setItem('palistudy-from-dd','1')}catch(e){}
+  var fd=q.get('from');if(fd==='dd'||fd==='ddn'){try{sessionStorage.setItem('palistudy-from-dd',fd==='dd'?'1':'n')}catch(e){}
    var th=q.get('theme');if(['dark','light','mono','hc'].indexOf(th)>=0){if(th==='dark')L.removeItem('palistudy-simple-theme');else L.setItem('palistudy-simple-theme',th)}
    var zm=Number(q.get('zoom'));if([80,90,100,115,130,150,175,200].indexOf(zm)>=0){if(zm===100)L.removeItem('palistudy-simple-zoom');else L.setItem('palistudy-simple-zoom',String(zm));L.removeItem('palistudy-simple-size')}
    history.replaceState(null,'',location.pathname)}
@@ -40,7 +40,7 @@
     li[role=option][aria-selected=true] { border-color: var(--selbd); background: var(--selbg); }
     li[role=option]:focus { outline: 3px solid var(--selbd); outline-offset: 2px; }
     .s-toast { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px; background: var(--tbg); color: var(--tfg); font-size: 20px; min-height: 1.5em; border-top: 2px solid var(--line); }
-    .s-toast:empty { display: none; }
+    .s-toast:empty { padding: 0; border: 0; min-height: 0; } /* display:none 이면 낭독기가 알림을 못 읽음 */
     @media (max-width: 520px) { .s-zbtn .s-wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
   </style>
 </head>
@@ -64,7 +64,7 @@
       <li role="option" data-href="/suttalog/simple/" aria-label="경전으로 배우기, 독송문과 경전을 한 낱말씩, 13개 과">경전으로 배우기, 독송문과 경전을 한 낱말씩, 13개 과</li>
       <li role="option" data-href="/primer/simple/?braille" aria-label="빠알리어 점자 배우기, 선택 과정, 11개 과">빠알리어 점자 배우기, 선택 과정, 11개 과</li>
       <li role="option" data-href="/primer/simple/?find" aria-label="찾기, 두 앱의 낱말과 구절과 문법">찾기, 두 앱의 낱말과 구절과 문법</li>
-      <li role="option" data-say="위아래 화살표로 고르고 Enter로 엽니다. 앱 안에서는 백스페이스로 위로 가고, 단축키 안내는 Alt 시프트 H, 지금 위치는 Alt 시프트 K, 첫 화면은 Alt 시프트 M, 앱 안의 내 서재는 Alt 시프트 L, 찾기는 Alt 시프트 F, 화면 색은 Alt 시프트 V입니다. 로그인은 앱 안의 내 서재에서 법보시 도서관 아이디와 비밀번호로 한 번 하면 됩니다. 도서관에서 로그인했어도 이 사이트에는 저절로 이어지지 않습니다. 위쪽 줄의 가 빼기, 가 더하기 단추로 글자 크기를 바꿉니다. 낭독기 읽기 모드에서는 목록에서 입력 모드로 바꾸어 쓰세요." aria-label="사용법 듣기">사용법 듣기</li>
+      <li role="option" data-say="위아래 화살표로 고르고 Enter로 엽니다. 앱 안에서는 백스페이스로 위로 가고, 단축키 안내는 Alt 시프트 H, 지금 위치는 Alt 시프트 K, 첫 화면은 Alt 시프트 M, 앱 안의 내 서재는 Alt 시프트 L, 찾기는 Alt 시프트 F, 화면 색은 Alt 시프트 V입니다. 로그인은 앱 안의 내 서재에서 법보시 도서관 아이디와 비밀번호로 한 번 하면 됩니다. 도서관에서 로그인했어도 이 사이트에는 저절로 이어지지 않습니다. 위쪽 줄의 가 빼기, 가 더하기 단추로 글자 크기를 바꿉니다. 낭독기 읽기 모드에서는 목록에서 입력 모드로 바꾸어 쓰세요." aria-label="사용법 듣기, 하위 목록">사용법 듣기</li>
       <li role="option" data-href="/?ui=normal" data-ui="normal" aria-label="일반 화면으로">일반 화면으로</li>
     </ul>
   </main>

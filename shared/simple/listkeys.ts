@@ -56,4 +56,12 @@ export function setSpaceSound(fn: (s: Sound) => void): void { onSpaceSound = fn 
 
 export function initListbox(): void {
   document.getElementById('s-list')!.addEventListener('keydown', onKey)
+  // 다른 창(메모장 등)에 갔다 돌아오면 커서를 고른 줄에 되돌림 — 커서가 사라져 낭독기가 아무것도 읽지 않던 것(2026-12-14 이용자 시험)
+  window.addEventListener('focus', () => {
+    setTimeout(() => {
+      const a = document.activeElement
+      if (a && a !== document.body && a !== document.documentElement) return
+      if (current()) pick(selIndex(), true)
+    }, 50)
+  })
 }

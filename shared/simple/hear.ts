@@ -32,7 +32,13 @@ export async function hearSlow(s: Sound | undefined): Promise<void> {
 /** 음절 나눠 듣기 — 음절 녹음(음절 사이 쉼)이 있으면 그것, 없으면 천천히 듣기로 대신함 */
 export async function hearSyllables(s: Sound | undefined): Promise<void> {
   if (!s) return toast('들을 빠알리 글이 없습니다.')
-  if (s.pali.trim().includes(' ')) return toast('음절 나눠 듣기는 낱말에서 씁니다. 문장 안의 낱말을 골라 주세요.')
+  // 문장(낱말 여럿)이면 낱말마다 음절 녹음을 차례로 — 녹음이 모자라면 낱말 줄에서 쓰는 법을 알림(2026-12-14 이용자 의견: 어떻게 고르는지 몰랐음)
+  if (s.pali.trim().includes(' ')) {
+    const ws = s.pali.split(/[\s/]+/).map(w => w.replace(/^[\p{P}]+|[\p{P}]+$/gu, '')).filter(Boolean)
+    const us = ws.map(w => recUrl(syllableText(w)))
+    if (us.every(Boolean)) { toast(`낱말 ${ws.length}개를 음절 나눠 차례로 들려 드립니다.`); await playUrls(us as string[], 1, 700); return }
+    return toast('이 문장은 낱말마다 음절 나눠 듣기를 합니다. 아래 화살표로 낱말 줄(낱말 1, 낱말 2 …)로 내려가 고른 뒤 Alt 시프트 Y를 누르거나, 낱말 줄에서 Enter로 낱말 화면을 열어 음절 나눠 듣기 줄을 고르세요.')
+  }
   const n = syllables(s.pali).length
   const ko = hangulSyllables(s.pali, s.ko)
   toast(`음절 ${n}개${phOn() && ko ? `: ${ko.map(srLong).join(', ')}` : ''}`)

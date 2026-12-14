@@ -16,6 +16,8 @@ export type Line = {
   /** 이 줄의 책갈피(Alt+Shift+B) */
   mark?: Mark
   cls?: string
+  /** Enter로 아래 목록(하위 화면)이 열리는 줄 — 낭독기에 ', 하위 목록'을 붙여 설명 줄과 구분(2026-12-14 이용자 시험) */
+  folder?: boolean
 }
 
 export type View = {
@@ -35,6 +37,8 @@ export type View = {
   form?: FormSpec
   /** 이 화면의 책갈피(Alt+Shift+B) — 고른 줄에 mark가 없으면 이것 */
   mark?: Mark
+  /** 앞·다음 구절이나 낱말로(Alt+Shift+← →) — 같은 목록의 이웃 화면으로 바꿔 그림 */
+  sib?: { prev?: () => void; next?: () => void }
 }
 
 /** 책갈피할 구절·낱말 — 일반 화면 책갈피와 같은 칸(과 id, 단계 번호) */

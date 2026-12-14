@@ -32,7 +32,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <!-- 화면 방식: ?ui=simple·?ui=normal 주소로 정하고, 단순 화면을 고른 기기는 단순 화면(/simple/)으로.
        단, 이 사이트의 일반 화면(두 앱 등)에서 눌러 온 경우는 보내지 않음 — 두 모드가 섞이지 않게 (법보시 도서관과 같은 규칙) -->
-  <script>try{var u=new URLSearchParams(location.search).get('ui');if(u==='simple')localStorage.setItem('palistudy-ui','simple');else if(u==='normal')localStorage.removeItem('palistudy-ui');else if(localStorage.getItem('palistudy-ui')==='simple'&&!(function(){try{var r=new URL(document.referrer);return r.origin===location.origin&&!/\/simple\//.test(r.pathname)}catch(e){return false}})())location.replace('/simple/')}catch(e){}</script>
+  <script>try{var u=new URLSearchParams(location.search).get('ui');if(u==='simple')localStorage.setItem('palistudy-ui','simple');else if(u==='normal')localStorage.removeItem('palistudy-ui');else if(localStorage.getItem('palistudy-ui')==='simple'&&!(function(){try{var r=new URL(document.referrer);return r.origin===location.origin&&!/\/simple\//.test(r.pathname)}catch(e){return false}})())location.replace('/simple/'+location.search)}catch(e){}</script>
 
   <style>
     /* 색은 두 앱(index.css)의 변수와 같은 값 */

@@ -79,7 +79,8 @@ li.no { border-color: var(--no); }
   background: var(--tbg); color: var(--tfg); font-size: 20px; min-height: 1.5em;
   border-top: 2px solid var(--line);
 }
-.s-toast:empty { display: none; }
+/* 비어 있어도 display:none 으로 숨기지 않음 — 숨겼다 보이면 낭독기가 '새로 생긴 칸'으로 보고 알림을 읽지 않음(2026-12-14 이용자 시험: K·목록 끝·철자·글자 크기 알림이 안 들리던 원인) */
+.s-toast:empty { padding: 0; border: 0; min-height: 0; }
 @media (max-width: 520px) { .s-zbtn .s-wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 /* 점자 배우기(braille/) — 큰 점 그림: 왼쪽 줄 1·2·3점, 오른쪽 줄 4·5·6점 */
 .bcell { display: inline-grid; grid-template-columns: repeat(2, .5em); gap: .12em .18em; padding: .12em .2em; vertical-align: middle;

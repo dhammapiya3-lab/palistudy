@@ -146,7 +146,7 @@ function draw(focus: boolean, newScreen = false): void {
   sub.hidden = !v.sub
   const ul = document.getElementById('s-list')!
   ul.innerHTML = v.lines.map((l, i) =>
-    `<li role="option" id="s-o${i}" tabindex="-1" aria-label="${esc(l.label)}"` +
+    `<li role="option" id="s-o${i}" tabindex="-1" aria-label="${esc(l.label)}${l.folder ? ', 하위 목록' : ''}"` +
     `${l.cls ? ` class="${l.cls}"` : ''}>${l.html ?? esc(l.label)}</li>`).join('')
   ul.querySelectorAll('li').forEach((li, i) => {
     li.addEventListener('click', () => { pick(i, true); activate() })
@@ -174,6 +174,19 @@ export function activate(): void {
   pendingSel = sel
   pendingDepth = stack.length
   cur?.lines[sel]?.act?.()
+}
+
+/** 지금 화면을 같은 목록의 이웃 화면으로 바꿈(Alt+Shift+← →) — 브라우저 기록은 늘리지 않고 경로의 마지막 줄 번호만 바꿈 */
+export function swapTo(make: () => View, parentLine: number): void {
+  const f = stack[stack.length - 1]
+  if (!f || stack.length < 2) return
+  f.make = make
+  f.sel = -1
+  f.path = [...f.path.slice(0, -1), parentLine]
+  const parent = stack[stack.length - 2]
+  parent.sel = parentLine
+  history.replaceState({ sdepth: stack.length, spath: f.path }, '')
+  draw(true, true)
 }
 
 /** 줄이 아니라 단축키로 여는 화면 — 경로에 -1(되살릴 때 여기서 멈춤) */
