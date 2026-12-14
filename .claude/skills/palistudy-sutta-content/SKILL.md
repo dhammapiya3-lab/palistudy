@@ -84,6 +84,42 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
   - 빠알리 프라이머 문법 카드의 설명이 길면 `explanation`에는 핵심만 짧게 쓰고, 전체 설명은 줄이거나 지우지 말고 `detail`에 그대로 둔다. 카드에 '자세히 알아보기' 단추가 생겨 누르면 펼쳐진다. 단순 화면에서는 핵심 다음에 전체 설명을 이어서 읽는다(운영자 결정 2026-12-12, 첫 적용: 19과 과거분사 카드 3장)
 - **격은 문맥에 맞게 하나만 적는다.** 중성 -aṃ처럼 주격·목적격 꼴이 같아도 '주격·목적격'을 함께 쓰지 않고, 그 문장에서의 격 하나를 고른다(예: Na ca khuddamācare kiñci의 kiṃ은 khuddaṃ과 같은 자리라 목적격). 문법 칸에 고른 격, 설명 칸에 왜 그 격인지 한 줄을 적는다. 다른 격(여격·소유격, 도구격·소유격 등)도 같다. 실제로 두 가지로 읽히는 경우만 두 격을 쓰고 '(두 가지로 읽음)'과 각각의 풀이를 적는다(예: Evaṃ me sutaṃ의 me, 대념처경 aññena hatthaṭṭhikaṃ…의 뼈 이름). 복합어 앞말처럼 격이 없는 것은 격을 적지 않는다. 빠알리 프라이머의 격변화 표는 문맥이 없으니 그대로 둔다(운영자 결정, 2026-12).
 - **꼴은 처소격인데 주격으로 쓰인 -e(남성 -a 명사 주격 -o 대신 -e)**는 문법 칸에 꼴대로 '처소격 (주격으로 쓰임)'을 적고, 뜻 칸에 꼴의 뜻과 실제 뜻을 함께 적는다: 보배경 Vanappagumbe '숲 덤불에서 (=> 숲 덤불이)', 이루는 낱말 pagumbe '덤불에 (=> 덤불이)', 꾸밈말 phussitagge도 같은 격. '문법 더 보기'에 주격으로 읽는 근거를 적는다 — 『목갈라나 문법』 2.110 Kvace vā 풀이(94쪽, 이 구절이 예문), 『삿다니띠』 빠다말라 166쪽(처소격 견해 반박), 쿳다까빠타 주석서 160~161쪽(vanappagumbo를 vanappagumbe라 말함), 장로게 주석서 1권 84쪽·빠띠삼비다막가 주석서 1권 13쪽(paccatte bhummavacanaṃ). 운영자 결정 2026-12-12
+- **여러 격이 같은 꼴인데 하나를 고를 때는 문법 설명(문법 더 보기)에 그 격으로 본 근거를 적는다**(운영자 결정 2026-12-14). 두 앱의 모든 카드에 해당한다.
+  - 같은 꼴이 되는 흔한 경우: 중성 -aṃ(주격·목적격), -ā(남성 복수 주격·단수 탈격), -e(남성 복수 목적격·단수 처소격), -ehi(복수 도구격·탈격), -assa·-ānaṃ·me·te(여격·소유격), 여성 -āya(도구격·여격·탈격·소유격·처소격), -i·-u 어간의 -ī·-ū·-ayo·-avo 등.
+  - **근거는 먼저 주석서·복주석서, 다음 문법서에서 찾아** '주석서 풀이: … (책 이름 권·쪽)'처럼 원문 구절과 함께 적는다(`pali-burmese-toolkit`으로 6차 결집본에서 확인, 기억으로 쓰지 않음).
+    - 주석서가 격을 직접 밝힌 말로 찾으면 빠르다: paccatta(주격)·upayoga(목적격)·karaṇa(도구격)·sampadāna(여격)·nissakka(탈격)·sāmi(소유격)·bhumma(처소격)·ālapana(호격) + vacanaṃ. 예: 'upayogatthe sāmivacanaṃ'(목적격 뜻의 소유격), 'karaṇatthe paccattavacanaṃ', 'bhummatthe upayogavacanaṃ'. 주석서가 낱말을 다른 꼴로 바꿔 푼 것(me → mama/mayhaṃ/mayā)도 근거가 된다.
+    - 주석서에 없으면 문법서 규칙(『목갈라나 문법』 e0801n, 『깟짜야나 문법』 e0802n, 『빠다루빠싯디』 e0805n, 『삿다니띠』 e0803n)을 번호와 함께 적는다.
+  - **앞뒤 문맥으로 너무 분명하면 근거자료 대신 문맥 설명만 적어도 된다.** 예: 'bhikkhū āmantesi — 동사 āmantesi(불렀다)의 목적어라 목적격', 'Rūpaṃ aniccaṃ — 문장의 주어라 주격', 'saṅghassa dadāti — 주는 대상이라 여격'. 문맥으로 갈리거나 번역에 따라 달라질 수 있는 자리는 반드시 문헌 근거를 단다.
+  - 문헌 출처는 문법 칸에 넣지 않고 문법 설명에만 적는다(위 원칙과 같음).
+  - 적는 모양: 문법 더 보기(formNote) 맨 끝에 한 덩이를 붙이고, 있던 글은 건드리지 않는다.
+    ```
+    📌 왜 목적격일까? (중성 -aṃ은 주격·목적격 꼴이 같아요)
+    · 앞의 Buddhaṃ과 함께 gacchāmi(갑니다)의 목적어예요.
+    · 주석서 풀이: 'buddhaṃ saraṇanti gacchāmi' — … (쿳다까빠타 주석서 9쪽)
+    ```
+    남성 -aṃ(Buddhaṃ)·-o처럼 꼴이 하나뿐인 격은 넣지 않는다.
+  - 자주 쓰는 근거: namo와 함께 → 여격 『빠다루빠싯디』 305 'Namosaddayoge … catutthīvibhatti hoti' (156쪽) / 부사로 쓴 목적격(dutiyaṃ·tatiyaṃ) → 『빠요가싯디』 'kriyāvisesane kammani dutiyā' (122쪽) / 제목·이름으로 홀로 쓴 주격 → 『깟짜야나 문법』 284 'Liṅgatthe paṭhamā' (152쪽).
+  - 진행: 나모 땃사·삼귀의 시안(2026-12-14). 다음은 앱 순서대로 오계부터. 후보 수(2026-12-14 셈, 같은 낱말·문법 한 가지로): 오계 10·팔계 9·삼보 공덕 18·축복경 86·자애경 57·보배경 101·초전법륜경 144·무아상경 115·도 분별경 112·대념처경 637·불타오름 경 87. 빠알리 프라이머는 아직 세지 않음.
+- **여격·소유격이 같은 꼴일 때는 '위함·줌'이 아니면 소유격으로 적는다**(운영자 결정 2026-12-14).
+  - 바탕: -āya 꼴을 빼면 여격과 소유격은 꼴이 모두 같다(-assa, -ānaṃ, 여성 -āya, me·te·no·vo, mayhaṃ·tuyhaṃ, amhākaṃ·tumhākaṃ, tassa·tesaṃ 등). 근거: 『빠다루빠싯디』 92 'Ṭhapetvā āyādesaṃ sabbattha catutthīchaṭṭhīnaṃ samānaṃ rūpaṃ'(M 50쪽). 그래서 우리말 '~에게'로 옮겨진다고 여격으로 정하지 않는다.
+  - **소유격**으로 적는 자리 (뜻 칸은 '나의 (=> 나에게)'처럼 직역 뒤에 우리말 풀이, 문법 칸은 '소유격'):
+    1. 생겨남·있음 동사(uppajjati·udapādi·hoti·atthi·pātubhavati)의 경험자·소유자 — 초전법륜경 '…'nti me, bhikkhave, … cakkhuṃ udapādi'의 me: 나의 (=> 나에게). udapādi가 능동이라 도구격(mayā)이 아니고, '나를 위해'가 아니라 여격(mayhaṃ)도 아님. tassa evaṃ hoti도 같음. (상윳따 주석서 초전법륜경 풀이는 이 me를 따로 풀지 않음 — 문법서 규칙으로 정함)
+    2. 관계·소속 — Dhammadāyādā me, bhikkhave, bhavatha (장부 주석서 'mamāti attho', 제1권 28쪽).
+    3. 과거분사의 행위자 — mama sutaṃ, sādhu sammato bahujanassa, suppaṭividdhā buddhānaṃ dhammadhātu (『목갈라나 문법』 2.39 'Kitakappayoge kattukammesu bahulaṃ sambandhavacanicchāyaṃ chaṭṭhī', M 82쪽).
+    4. 행위명사·kita 낱말의 목적어 — asevanā ca bālānaṃ, avisaṃvādako lokassa (같은 곳). 뜻 칸은 '어리석은 자들의 (=> 어리석은 자들을)'(기존 원칙).
+    5. 기억하는 대상 — sarati rajjassa (『목갈라나 문법』 2.39 'Chaṭṭhī sambandhe', M 81쪽).
+  - **여격**으로 적는 자리:
+    1. 주는 대상 — saṅghassa dadāti (『목갈라나 문법』 2.24 'Catutthī sampadāne … yassa sammā padīyate', M 74쪽; 『깟짜야나 문법』 276 'Yassa dātukāmo rocate dhārayate vā taṃ sampadānaṃ').
+    2. 위함·목적 — atthāya hitāya sukhāya, nālaṃ dārabharaṇāya (『목갈라나 문법』 2.25 'Tādatthye', M 74쪽).
+    3. 이익을 받는 이 — Sādhu me, bhante, bhagavā … desetu (장부 주석서 'mayhanti attho').
+    4. namo·svāgataṃ·sotthi와 함께 — Namo tassa bhagavato (『깟짜야나 문법』 294 예문 'Namo te buddha vīratthu, sotthi pajānaṃ … svāgataṃ te mahārāja').
+  - **문법서끼리 갈리는 자리**: 『깟짜야나 문법』 276·277과 『삿다니띠』(tassa purisassa bhattaṃ na ruccati)는 여격(sampadāna)으로, 『목갈라나 문법』 2.25는 'chaṭṭhī sambandhavacanicchāyaṃ, na cevaṃ virodho siyā sadisarūpattā'라며 소유격으로 본다(M 74~75쪽). 운영자 결정(2026-12-14):
+    - **ruccati·khamati·paṭissuṇāti → 여격.** 예: taṃ me na ruccati, taṃ me nakkhamati (MN 63) — me '나에게', Khamati saṅghassa (율장 갈마문) — saṅghassa '승가에게', Te bhikkhū bhagavato paccassosuṃ — bhagavato '세존께'(『깟짜야나 문법』 277·『빠다루빠싯디』 303이 이 문장을 여격 예문으로 듦; 『목갈라나 문법』 2.25는 소유격; 주석서는 'bhagavato vacanaṃ(āmantanaṃ) paṭiassosuṃ'으로 뜻을 풀며 격은 밝히지 않음 — 운영자 결정 2026-12-14, 대념처경·무아상경·도 분별경 4장에 양쪽 근거와 주석서 풀이를 넣음).
+    - **pihayati → 소유격.** 우리말로 목적어처럼 옮겨지므로 뜻 칸은 '그의 (=> 그를)'. 예: devāpi tassa pihayanti tādino (Dhp 94).
+    - 이 동사들의 카드에는 **문법 설명(문법 더 보기)에 두 근거를 모두 적는다**: 앱이 고른 격과 그 근거 문법서, 다른 격으로 보는 문법서와 그 구절(『깟짜야나 문법』 276 'Yassa dātukāmo rocate dhārayate vā taṃ sampadānaṃ' / 『목갈라나 문법』 2.25 'Kassa sāduṃ na ruccati … khamati saṅghassa … chaṭṭhī sambandhavacanicchāyaṃ'). 문헌 출처는 문법 칸에 넣지 않는다.
+    - **그 밖의 동사도 문법서·주석서에서 실제로 해석이 갈리면 운영자에게 묻지 말고 이 목록에 넣는다**(운영자 결정 2026-12-14). 격은 『깟짜야나 문법』·『빠다루빠싯디』를 기본으로 고르되, 주석서가 그 자리를 다른 꼴로 분명히 바꿔 풀면(me → mama 등) 주석서를 따른다. 어느 쪽이든 카드의 문법 더 보기에 양쪽 근거(책·번호·쪽)를 모두 적는다. 문헌이 갈리지 않으면 목록에 넣지 않는다.
+  - me가 수동 과거분사와 함께 행위자일 때는 도구격(mayā)으로도 읽힌다(gāthābhigītaṃ me — 장부 주석서 'mayāti attho'). Evaṃ me sutaṃ처럼 주석서가 두 가지로 읽는 자리만 두 격을 쓴다(위 원칙).
+  - 문법 더 보기에는 장부 주석서의 me 세 가지 풀이(제1권 28쪽: 'Me-saddo tīsu atthesu dissati … mayāti … mayhanti … mamāti attho')와 왜 그 격인지 한 줄을 적는다. 고칠 때 두 앱 전체에서 '여격'으로 적힌 카드를 찾아 위 기준으로 다시 본다. 2026-12-14 두 앱 전체를 다시 봄: 소유격으로 바꾼 것 18장(초전법륜경 me 11장·대념처경 'atthi me' 1장 → '나의 (=> 나에게)', 대념처경 panassa의 assa 1장 → '그의 (=> 그에게)', 대념처경 'na ca vata no jāti' no 5장 → '우리의 (=> 우리에게)'). 여격 그대로: namo 뒤(나모 땃사), 목적의 -āya, ābādhāya·itthattāya, 자애경 aññamaññassa, 보배경 mānusiyā pajāya, 도 분별경 vo desessāmi, bhagavato paccassosuṃ. 프라이머 여격 카드·문장은 모두 주는 대상·위함이거나 문맥 없는 표라 그대로.
 - **경전 속 꼴로 나온 낱말은 문법 칸에 격·수를 반드시 적는다**(운영자 결정 2026-12-12). 예: maraṇaṃ → '중성명사, 단수 주격', apāyehi → '남성명사, 복수 탈격', jātipi의 jāti → '여성명사, 단수 주격', 대명사가 붙은 꼴도 etadavoca → '대명사 (etaṃ, 중성 단수 목적격) + 동사'. 격은 문맥에 따라 하나만 고르고, 해석이 정말 갈릴 때만 둘을 쓴다. 복합어 앞자리(어간 꼴, kāya·dhamma 등)는 격이 없으니 적지 않는다.
 - 뜻 칸과 문법 칸을 나눈다. 뜻 칸에 문법 설명을 중복해 넣지 않는다.
 - **문법 칸(grammar)에는 품사·성·수·격 같은 짧은 문법 이름만 적는다**(운영자 결정 2026-12-13). 능동·수동의 까닭, 주석서 풀이, 문법서·주석서·경 번호 같은 **문헌 출처는 문법 칸에 넣지 않고 '문법 더 보기'(formNote, 화면의 'ⓘ 문법 설명 보기')로 보낸다.** 예: sampanno → 문법 칸 '과거분사, 남성 단수 주격', 문법 더 보기 '· 자동사라 능동 뜻으로 읽어요 (근거: 목갈라나 문법 5.59)'. 점검: `python3 <이 스킬>/scripts/grammar_field_check.py <저장소>` → 0장이어야 한다.
