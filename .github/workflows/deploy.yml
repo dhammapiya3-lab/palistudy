@@ -25,12 +25,15 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# 두 작업으로 나눔 (2026-12-15)
+#   build  : 빌드·교재 PDF·사이트 꾸러미(github-pages) 올리기
+#   deploy : 꾸러미를 사이트에 내보내기
+# 한 작업 안에서 올리자마자 내보내면 GitHub이 꾸러미를 아직 못 찾아
+# "No artifacts named github-pages were found"로 실패하는 일이 있었음.
+# 작업을 나누면 사이에 틈이 생기고, 그래도 실패하면 1분 쉬고 한 번 더 내보낸다.
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -103,5 +106,23 @@ jobs:
         with:
           path: site
 
-      - id: deploy
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy2.outputs.page_url || steps.deploy1.outputs.page_url }}
+    steps:
+      # 첫 번째 내보내기 — 실패해도 작업을 멈추지 않고 아래에서 한 번 더 함
+      - id: deploy1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: 실패하면 1분 기다림
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+
+      # 두 번째 내보내기 — 이것도 실패하면 배포 실패로 표시됨(사이트는 이전 판 그대로)
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
