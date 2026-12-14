@@ -25,6 +25,7 @@ const NAMES: Record<string, string> = {
   'VismṬ': '청정도론 복주석서',
   'KkvAbhṬ': '깡카위따라니 새 복주석서',
   Nidd1: '마하닛데사',
+  Nidd1A: '마하닛데사 주석서',
   PugA: '뿍갈라빤냣띠 주석서',
   JA: '자따까 주석서',
 }

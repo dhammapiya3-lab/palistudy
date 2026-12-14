@@ -21,7 +21,7 @@ FILES = {
     'VinA': ['vin01a.att', 'vin02a1.att', 'vin02a2.att', 'vin02a3.att', 'vin02a4.att'],
     'Sārattha': ['vin01t1.tik', 'vin01t2.tik', 'vin02t.tik'], 'Vimati': ['vin07t.nrf'], 'Vajira': ['vin06t.nrf'], 'KkvAbhṬ': ['vin09t.nrf'],
     'DṬn': ['s0104t.nrf', 's0105t.nrf'],
-    'PsA': ['s0517a.att'], 'Nidd1': ['s0515m.mul'], 'PugA': ['abh03a.att'],
+    'PsA': ['s0517a.att'], 'Nidd1': ['s0515m.mul'], 'Nidd1A': ['s0515a.att'], 'PugA': ['abh03a.att'],
     'JA': ['s0513a1.att', 's0513a2.att', 's0513a3.att', 's0513a4.att', 's0514a1.att', 's0514a2.att', 's0514a3.att'],
     # 경 본문(삼장)을 근거로 든 해설 — spans 에서만 쓰는 약어(화면 출처에는 나오지 않음)
     'DNm': ['s0101m.mul', 's0102m.mul', 's0103m.mul'],
