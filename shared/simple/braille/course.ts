@@ -13,13 +13,15 @@ import { inputMode, keyTestView, setInputMode, writeView } from './write'
 import { allBrf, download, lessonBrf, lessonFile } from './sheet'
 
 // ── 진도 ──
-type Rec = { done: string[]; last?: string }
+type Rec = { done: string[]; last?: string; intro?: boolean }
 const KEY = 'palistudy-braille'
 function rec(): Rec {
-  try { const r = JSON.parse(localStorage.getItem(KEY) ?? '') as Rec; return { done: Array.isArray(r.done) ? r.done : [], last: r.last } } catch { return { done: [] } }
+  try { const r = JSON.parse(localStorage.getItem(KEY) ?? '') as Rec; return { done: Array.isArray(r.done) ? r.done : [], last: r.last, intro: r.intro } } catch { return { done: [] } }
 }
 function save(r: Rec): void { try { localStorage.setItem(KEY, JSON.stringify(r)) } catch { /* 무시 */ } }
-export function seen(id: string): void { const r = rec(); r.last = id; save(r) }
+export function seen(id: string): void { const r = rec(); r.last = id; r.intro = true; save(r) }
+/** 과정 안내를 들었거나 과를 연 적이 있으면 다음부터 첫 화면 커서는 '이어서 배우기'에 */
+function introSeen(): void { const r = rec(); if (!r.intro) { r.intro = true; save(r) } }
 export function done(id: string): void { const r = rec(); if (!r.done.includes(id)) r.done.push(id); r.last = id; save(r) }
 const isDone = (id: string) => rec().done.includes(id)
 const state = (l: BLesson) => isDone(l.id) ? ', 다 배움' : ''
@@ -126,16 +128,29 @@ function settingsLines(): Line[] {
   ]
 }
 
-/** 과정 첫 화면 */
-export function brailleHome(): View {
-  const nx = nextLesson()
-  const n = rec().done.length
+/** 과정 안내 — 첫 화면에서는 한 줄로 접어 두고 Enter로 엶 */
+function guideView(): View {
   return {
-    title: '빠알리어 점자 배우기',
-    sub: `선택 과정, 11개 과${n ? `, ${n}개 다 배움` : ''}`,
+    title: '과정 안내',
     lines: [
       { label: '점자를 쓰고 싶은 분을 위한 선택 과정입니다. 빠알리 프라이머의 자모와 발음 과를 먼저 들으면 글자 소리를 알아 배우기 쉽습니다. 순서는 자유입니다. 진도는 본 공부와 따로, 이 기기에 적습니다.' },
       { label: '빠알리어 점자는 영어 점자 알파벳을 바탕으로 합니다. 영어에도 있는 21자는 영어 점자와 같은 칸이고, 긴 모음·점이 붙은 글자·숨소리 글자 20자만 빠알리어에만 있는 칸입니다. 영어 점자를 아시면 이 20자만 새로 익히면 됩니다.' },
+    ],
+  }
+}
+
+/** 과정 첫 화면 */
+export function brailleHome(): View {
+  const nx = nextLesson()
+  const r = rec()
+  const n = r.done.length
+  return {
+    title: '빠알리어 점자 배우기',
+    sub: `선택 과정, 11개 과${n ? `, ${n}개 다 배움` : ''}`,
+    // 처음 온 분은 안내 줄에, 다시 온 분은 '이어서 배우기'에서 시작
+    start: r.intro || r.last || n ? 1 : 0,
+    lines: [
+      { label: '과정 안내 듣기: 순서와 진도, 영어 점자와의 관계. Enter로 열기', act: () => { introSeen(); open(guideView) } },
       { label: `이어서 배우기: ${lessonTitle(nx)}${state(nx)}`, act: () => open(lessonView(nx)) },
       ...B_LESSONS.map(l => ({ label: `${lessonTitle(l)}${state(l)}`, act: () => open(lessonView(l)) })),
       { label: '11개 과 점자 연습지를 한 파일로 내려받기, BRF', act: () => { download('palistudy-braille-all.brf', allBrf()); toast('연습지를 내려받았습니다.') } },
