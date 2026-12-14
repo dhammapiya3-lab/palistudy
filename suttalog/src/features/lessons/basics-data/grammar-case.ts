@@ -44,8 +44,8 @@ export const GRAMMAR_CASE: Record<string, GrammarLessonData> = {
     explanation: [
       { title: '여격의 모양', content: '남성·중성 -a 어간: -āya\nsamatikkama → samatikkamāya (넘기 위해)\n\n여성 -ā 어간: -āya\n(sacchi)kiriyā → sacchikiriyāya (실현을 위해)\n\n여성 -i 어간: -iyā\nvisuddhi → visuddhiyā (청정을 위해)\n\n-ant 어간: -ato\nbhagavant → bhagavato (세존께)' },
       { title: '① 목적 (~을 위해)', content: '대념처경 첫머리에는 ‘~을 위해’가 다섯 번 이어져요.\n\nsattānaṃ visuddhiyā — 중생의 청정을 위해\nsokaparidevānaṃ samatikkamāya — 슬픔과 비탄을 넘기 위해\ndukkhadomanassānaṃ atthaṅgamāya — 괴로움과 근심을 사라지게 하기 위해\nñāyassa adhigamāya — 바른 이치를 얻기 위해\nnibbānassa sacchikiriyāya — 열반을 실현하기 위해' },
-      { title: '② 받는 이 (~에게, ~께)', content: 'Namo tassa bhagavato\n= 그 세존께 예경합니다\n\nte bhikkhū bhagavato paccassosuṃ\n= 그 비구들이 세존께 응답하였다 (SN 45.8)\n\nnāññamaññassa dukkhamiccheyya\n= 서로에게 괴로움을 바라지 말기를 (Khp 9)' },
-      { title: '소유격과 같은 꼴', content: '-assa, -ato, 복수 -ānaṃ은 여격과 소유격이 모양이 같아요. 문맥으로 구별해요.\n\nsattānaṃ visuddhiyā\nsattānaṃ = 중생들의 (소유격)\nvisuddhiyā = 청정을 위해 (여격)\n\n‘~을 위해’로 옮기면 여격, ‘~의’로 옮기면 소유격이에요.' },
+      { title: '② 받는 이 (~에게, ~께)', content: 'Namo tassa bhagavato\n= 그 세존께 예경합니다\n\nte bhikkhū bhagavato paccassosuṃ\n= 그 비구들이 세존께 응답하였다 (SN 45.8)' },
+      { title: '소유격과 같은 꼴', content: '-assa, -ato, 복수 -ānaṃ은 여격과 소유격이 모양이 같아요. 문맥으로 구별해요.\n\nsattānaṃ visuddhiyā\nsattānaṃ = 중생들의 (소유격)\nvisuddhiyā = 청정을 위해 (여격)\n\n‘~을 위해’로 옮기면 여격, ‘~의’로 옮기면 소유격이에요.\n\nnāññamaññassa dukkhamiccheyya (Khp 9)\naññamaññassa = 서로의 (소유격)\n= 서로가 서로의 괴로움을 바라지 말기를\n괴로움(dukkhaṃ)이 누구의 것인지를 나타내니 소유격이에요. 우리말 ‘~에게’로 옮겨진다고 다 여격은 아니에요.' },
     ],
     table: {
       headers: ['낱말', '어간', '어미', '뜻'],
@@ -54,7 +54,6 @@ export const GRAMMAR_CASE: Record<string, GrammarLessonData> = {
         ['samatikkamāya', 'samatikkama (남성 -a)', '-āya', '넘기 위해'],
         ['sacchikiriyāya', 'sacchikiriyā (여성 -ā)', '-āya', '실현을 위해'],
         ['bhagavato', 'bhagavant (-ant)', '-ato', '세존께'],
-        ['aññamaññassa', 'aññamañña', '-assa', '서로에게'],
       ],
       paliCols: [0],
     },
