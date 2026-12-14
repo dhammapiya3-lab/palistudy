@@ -47,7 +47,7 @@ export const LESSON_META: Record<string, GeneratedLessonMeta> = {
   "lesson-taddhita": { stepCount: 12, search: "kayika\n몸에 속한, 몸과 관계된, 육체적인\ncetasika\n마음에 속한, 마음과 관계된, 정신적인\nkatannuta\n은혜를 앎, 감사함 (직역: 행해진 것을 앎)" },
   "lesson-correlative": { stepCount: 12, search: "yatha\n~하는 대로, ~처럼\ntatha\n그렇게, 그와 같이\nyasma\n~이기 때문에\ntasma\n그러므로" },
   "lesson-case-uses": { stepCount: 14, search: "samayam\n때 (한때)\nkalena\n알맞은 때에\nnibbanaya\n열반으로, 열반을 위해\njatipaccaya\n태어남을 조건으로" },
-  "lesson-irregular": { stepCount: 14, search: "avoca\n말했다\nsiya\n~이리라, ~일 것이다\nbhavantu\n~이 되기를, ~이어라\naddasa\n보았다" },
+  "lesson-irregular": { stepCount: 15, search: "avoca\n말했다\nsiya\n~이리라, ~일 것이다\nbhavantu\n~이 되기를, ~이어라\naddasa\n보았다" },
   "lesson-particles": { stepCount: 13, search: "kho\n실로, 참으로\npana\n그런데, 또한, 한편\neva\n바로, 오직\nnama\n~라는 (이름), 참으로" },
   "lesson-peyyala": { stepCount: 13, search: "pe\n이하 같음 (반복 생략)\nsutam\n들려진 (것)\nabhinandum\n기뻐하였다" },
 }
