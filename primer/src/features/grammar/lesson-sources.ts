@@ -27,7 +27,7 @@ export const LESSON_SOURCES: LessonSource[] = [
   // 동사 활용
   { id: 'lesson-09', title: '9과: 절대분사', subtitle: '-(i)tvā/-ya · ~하고서', icon: '⏭️', load: () => import('./lesson-09').then(m => m.LESSON_09) },
   { id: 'lesson-10', title: '10-11과: 부정사+현재분사', subtitle: '-tuṃ · -nta/-māna', icon: '🔄', load: () => import('./lesson-10').then(m => m.LESSON_10) },
-  { id: 'lesson-11', title: '12과: 동사 인칭변화', subtitle: '1·2·3인칭 현재형', icon: '👥', load: () => import('./lesson-11').then(m => m.LESSON_11) },
+  { id: 'lesson-11', title: '12과: 동사 인칭변화 (현재형)', subtitle: '1·2·3인칭 현재형', icon: '👥', load: () => import('./lesson-11').then(m => m.LESSON_11) },
   { id: 'lesson-12', title: '13과: -e/-nā 어간', subtitle: 'deseti · kiṇāti · hoti', icon: '📚', load: () => import('./lesson-12').then(m => m.LESSON_12) },
   { id: 'lesson-13', title: '14과: 미래형', subtitle: '-(i)ssa · ~할 것이다', icon: '🔮', load: () => import('./lesson-13').then(m => m.LESSON_13) },
   { id: 'lesson-14', title: '15과: 원망형', subtitle: '-eyya · 만약 ~한다면', icon: '💭', load: () => import('./lesson-14').then(m => m.LESSON_14) },
