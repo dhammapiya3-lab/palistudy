@@ -4,9 +4,9 @@ type G = [string, string]
 const V3 = (m: string): G => [m, '동사 현재, 3인칭 복수']
 
 export const VERSE_GLOSS_EXTRA: Record<string, Record<string, G>> = {
-  'lesson-passive': { me: ['나의', '대명사, 소유격 (단축형)'] },
-  'lesson-peyyala': { me: ['나에 의해 / 나의', '대명사 ahaṃ의 단축형, 도구격/소유격'], te: ['그', '지시대명사, 남성 복수 주격'] },
-  'lesson-case-uses': { me: ['나에 의해 / 나의', '대명사 ahaṃ의 단축형, 도구격/소유격'] },
+  'lesson-passive': { me: ['나의', '대명사, 1인칭 소유격'] },
+  'lesson-peyyala': { me: ['나에 의해 / 나의', '대명사, 1인칭 도구격/소유격'], te: ['그', '지시대명사, 남성 복수 주격'] },
+  'lesson-case-uses': { me: ['나에 의해 / 나의', '대명사, 1인칭 도구격/소유격'] },
   'lesson-01': {
     narā: ['사람들은', '남성명사, 복수 주격'], bhāsanti: V3('말한다'),
     mātulā: ['삼촌들은', '남성명사, 복수 주격'], pacanti: V3('요리한다'),
@@ -137,7 +137,7 @@ export const VERSE_GLOSS_EXTRA: Record<string, Record<string, G>> = {
     attāti: ['자아라고', 'attā + iti — 연성'],
   },
   'lesson-27': {
-    me: ['나에 의해 / 나의', '대명사 ahaṃ의 단축형, 도구격/소유격'], desitaṃ: ['설해진', '과거분사, 남성 단수 목적격 (dhammaṃ과 짝)'], dhāremi: ['나는 수지한다', '동사 현재, 1인칭 단수'] },
+    me: ['나에 의해 / 나의', '대명사, 1인칭 도구격/소유격'], desitaṃ: ['설해진', '과거분사, 남성 단수 목적격 (dhammaṃ과 짝)'], dhāremi: ['나는 수지한다', '동사 현재, 1인칭 단수'] },
   'lesson-absolute': {
     piṇḍāya: ['탁발을 위해', '남성명사, 단수 여격 (목적)'], caranti: V3('다닌다'),
     bhagavati: ['세존께서 (~하셨을 때)', '-vantu 남성명사, 단수 처소격 (절대 처소격)'],
@@ -150,7 +150,7 @@ export const VERSE_GLOSS_EXTRA: Record<string, Record<string, G>> = {
     anagāriyaṃ: ['집 없는 곳으로', '여성명사, 단수 목적격 (방향)'], pabbajiṃ: ['나는 출가하였다', '동사 과거형, 1인칭 단수'],
   },
   'lesson-iti': {
-    me: ['나에게', '대명사, 여격 (단축형)'], te: ['그', '지시대명사, 남성 복수 주격'],
+    me: ['나에게', '대명사, 1인칭 여격'], te: ['그', '지시대명사, 남성 복수 주격'],
     bhadante: ['존자시여', '호격 (bhante의 다른 꼴)'], nti: ['~라고 (인용 표시)', "iti가 ṃ 뒤에서 줄어든 꼴 ('nti)"],
   },
   'lesson-consonant-stem': {

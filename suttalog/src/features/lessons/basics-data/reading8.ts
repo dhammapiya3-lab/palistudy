@@ -16,7 +16,7 @@ export const READING_DATA8: Record<string, ReadingLessonData> = {
           { word: 'avadhi', meaning: '(그가) 때렸다 (vadhati의 과거형 3인칭 단수 — 주석서: pahari)' },
           { word: 'ajini', meaning: '(그가) 이겼다 (jināti의 과거형 3인칭 단수 — 주석서: ajesi)' },
           { word: 'ahāsi', meaning: '(그가) 빼앗았다 (harati의 과거형 3인칭 단수 — 주석서: avahari)' },
-          { word: 'me', meaning: '나의 (것을) (ahaṃ, 단수 소유격 단축형)' },
+          { word: 'me', meaning: '나의 (것을) (ahaṃ, 단수 소유격)' },
         ],
         translation: '“그가 나를 욕했다, 나를 때렸다, 나를 이겼다, 내 것을 빼앗았다.”',
       },

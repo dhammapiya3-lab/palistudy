@@ -30,7 +30,7 @@ const READING_BASE: Record<string, ReadingLessonData> = {
         pali: 'Evaṃ me sutaṃ —',
         wordByWord: [
           { word: 'Evaṃ', meaning: '이와 같이' },
-          { word: 'me', meaning: '나에 의해 / 나의 (by me / my) — 단축형 me, 단수 도구격/소유격' },
+          { word: 'me', meaning: '나에 의해 / 나의 (by me / my) — me, 단수 도구격/소유격' },
           { word: 'sutaṃ', meaning: '들려진 (heard)' },
         ],
         translation: '이와 같이 나는 들었다 —',

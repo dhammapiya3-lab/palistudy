@@ -12,7 +12,7 @@ export const READING_DATA16: Record<string, ReadingLessonData> = {
         pali: 'Evaṃ me sutaṃ – ekaṃ samayaṃ bhagavā sāvatthiyaṃ viharati jetavane anāthapiṇḍikassa ārāme.',
         wordByWord: [
           { word: 'Evaṃ', meaning: '이와 같이 (불변화사)' },
-          { word: 'me', meaning: '나에 의해 (ahaṃ의 단축형, 단수 도구격)' },
+          { word: 'me', meaning: '나에 의해 (ahaṃ, 단수 도구격)' },
           { word: 'sutaṃ', meaning: '들었다 (과거분사 suta, 중성 단수 주격 — 직역 ‘들려졌다’)' },
           { word: 'ekaṃ', meaning: '한 (eka, 남성 단수 목적격 — samayaṃ을 꾸밈)' },
           { word: 'samayaṃ', meaning: '때에 (samaya, 남성 단수 목적격 — 때를 나타내는 목적격)' },
@@ -163,7 +163,7 @@ export const READING_DATA16: Record<string, ReadingLessonData> = {
       {
         pali: 'Atha kho sā devatā – ‘‘samanuñño me satthā’’ti bhagavantaṃ abhivādetvā padakkhiṇaṃ katvā tatthevantaradhāyīti.',
         wordByWord: [
-          { word: 'me', meaning: '나를 (ahaṃ의 단축형, 단수 소유격 — ‘스승께서 나를 인정하신다’)' },
+          { word: 'me', meaning: '나를 (ahaṃ, 단수 소유격 — ‘스승께서 나를 인정하신다’)' },
           { word: 'padakkhiṇaṃ', meaning: '오른쪽으로 도는 예를 (padakkhiṇa, 중성 단수 목적격)' },
           { word: 'katvā', meaning: '하고서 (karoti의 절대분사)' },
           { word: 'tatthevantaradhāyīti', meaning: '바로 그 자리에서 사라졌다 (tattha + eva + antaradhāyi + iti — antaradhāyati의 과거형 3인칭 단수)' },
