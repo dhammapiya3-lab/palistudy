@@ -39,11 +39,11 @@ export const GRAMMAR_DECL3: Record<string, GrammarLessonData> = {
     title: '-ar 어간 (satthar, pitar, mātar)',
     source: 'Aṅguttara Nikāya 3.64 (AN 3.64)',
     verse: 'anuttaro purisadammasārathi satthā devamanussānaṃ',
-    verseKo: '위없는 분, 길들여야 할 사람을 길들이는 분, 신과 인간의 스승',
+    verseKo: '위없는 분, 길들여야 할 사람을 길들이는 분, 천신과 인간의 스승',
     explanation: [
       { title: '-ar 어간이란', content: '사람을 나타내는 몇몇 낱말은 어간이 -ar로 끝납니다.\nsatthar(스승), pitar(아버지), mātar(어머니), bhātar(형제), kattar(행하는 자)\n주격 단수는 -ā: satthā, pitā, mātā, bhātā' },
       { title: '알아 두면 좋은 꼴', content: '단수 목적격 -āraṃ: satthāraṃ, pitaraṃ, mātaraṃ\n단수 여격·소유격 -u: satthu, pitu, mātu (-uno, -ussa도 씀)\n단수 처소격 -ari: satthari, pitari\n복수 주격 -āro: satthāro, pitaro, mātaro' },
-      { title: 'satthā devamanussānaṃ', content: 'satthā = satthar의 단수 주격 (스승)\ndevamanussānaṃ = deva(신) + manussa(인간)의 복수 소유격 (신과 인간들의)\n→ 신과 인간의 스승 — 부처님의 아홉 가지 덕 가운데 하나' },
+      { title: 'satthā devamanussānaṃ', content: 'satthā = satthar의 단수 주격 (스승)\ndevamanussānaṃ = deva(천신) + manussa(인간)의 복수 소유격 (천신과 인간들의)\n→ 천신과 인간의 스승 — 부처님의 아홉 가지 덕 가운데 하나' },
     ],
     table: {
       headers: ['격', '단수', '복수'],
@@ -63,7 +63,7 @@ export const GRAMMAR_DECL3: Record<string, GrammarLessonData> = {
       { q: 'satthā 의 사전 꼴(어간)은?', options: ['sattha', 'satthar', 'satthā'], answer: 1,
         explain: 'satthā는 -ar 어간 satthar(스승)의 주격 단수예요. 빠알리 프라이머에서처럼 satthu로도 적어요.' },
       { q: 'devamanussānaṃ 의 격과 수는?', options: ['복수 소유격', '단수 목적격', '복수 처소격'], answer: 0,
-        explain: '-ānaṃ은 -a 어간의 복수 여격·소유격. 여기서는 ‘신과 인간들의’.' },
+        explain: '-ānaṃ은 -a 어간의 복수 여격·소유격. 여기서는 ‘천신과 인간들의’.' },
       { q: '‘스승을’(단수 목적격)은?', options: ['satthu', 'satthari', 'satthāraṃ'], answer: 2,
         explain: '-ar 어간 목적격 단수는 -āraṃ. satthu는 여격·소유격, satthari는 처소격이에요.' },
     ],

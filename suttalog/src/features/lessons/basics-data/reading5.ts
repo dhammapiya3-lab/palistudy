@@ -142,9 +142,9 @@ export const READING_DATA5: Record<string, ReadingLessonData> = {
           { word: 'anuttaro', meaning: '위가 없는 (an + uttara, 형용사 남성 단수 주격)' },
           { word: 'purisadammasārathi', meaning: '길들여야 할 사람을 길들이는 분 (purisa + damma + sārathi)' },
           { word: 'satthā', meaning: '스승 (-ar 어간 satthar, 남성 단수 주격)' },
-          { word: 'devamanussānaṃ', meaning: '신과 인간들의 (deva + manussa, 남성 복수 소유격)' },
+          { word: 'devamanussānaṃ', meaning: '천신과 인간들의 (deva + manussa, 남성 복수 소유격)' },
         ],
-        translation: '위없는 분, 길들여야 할 사람을 길들이는 분이시고, 신과 인간들의 스승이시고,',
+        translation: '위없는 분, 길들여야 할 사람을 길들이는 분이시고, 천신과 인간들의 스승이시고,',
       },
       {
         pali: 'buddho bhagavā’ti.',

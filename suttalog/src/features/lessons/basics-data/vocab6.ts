@@ -52,7 +52,7 @@ export const VOCAB_DATA6: Record<string, VocabLessonData> = {
     title: '다섯 갈 곳 (niraya, tiracchānayoni, pettivisaya, manussa, deva)',
     source: 'Majjhima Nikāya 12 사자후 긴 경 — 다섯 갈 곳 (MN 12)',
     sourceVerse: 'Pañca kho imā, sāriputta, gatiyo. Katamā pañca? Nirayo, tiracchānayoni, pettivisayo, manussā, devā.',
-    sourceKo: '사리뿟따여, 갈 곳은 이 다섯이다. 무엇이 다섯인가? 지옥, 축생의 모태, 아귀계, 인간, 신이다.',
+    sourceKo: '사리뿟따여, 갈 곳은 이 다섯이다. 무엇이 다섯인가? 지옥, 축생의 모태, 아귀계, 인간, 천신이다.',
     words: [
       { pali: 'pañca', ko: '다섯', grammar: '수사 (5) — 모든 성에 같은 꼴', pronKo: '빤짜' },
       { pali: 'imā', ko: '이것들은', grammar: '지시대명사 ayaṃ의 여성 복수 주격 — gatiyo에 맞춘 꼴', pronKo: '이마-' },
@@ -62,7 +62,7 @@ export const VOCAB_DATA6: Record<string, VocabLessonData> = {
       { pali: 'tiracchānayoni', ko: '축생의 모태, 동물로 태어남', grammar: '복합어 tiracchāna(축생) + yoni(모태, 태어나는 곳), 여성 단수 주격 — 주석서: 몸을 옆으로(tiriyaṃ) 하고 다니는 것들의 모태', pronKo: '띠랏차-나요-니' },
       { pali: 'pettivisayo', ko: '아귀계, 아귀의 영역', grammar: '복합어 petti(아귀의) + visaya(영역), 남성 단수 주격 — 주석서: 죽어서 저세상에 간 이들(peta)의 영역', pronKo: '뻿띠위사요-' },
       { pali: 'manussā', ko: '인간들', grammar: 'manussa(남성명사)의 복수 주격 — 주석서: 마음(mano)이 높은 이들', pronKo: '마눗사-' },
-      { pali: 'devā', ko: '신들', grammar: 'deva(남성명사)의 복수 주격 — 주석서: 다섯 감각적 즐거움과 제 위력으로 빛나는 이들', pronKo: '데-와-', root: '√div (빛나다)' },
+      { pali: 'devā', ko: '천신들', grammar: 'deva(남성명사)의 복수 주격 — 주석서: 다섯 감각적 즐거움과 제 위력으로 빛나는 이들', pronKo: '데-와-', root: '√div (빛나다)' },
       { pali: 'apāyaṃ', ko: '악처를', grammar: 'apāya(남성명사)의 단수 목적격 — 같은 단락 apāyaṃ duggatiṃ vinipātaṃ nirayaṃ upapajjati. 주석서: 늘어남·행복(aya)이 떠나간 곳', pronKo: '아빠-양' },
       { pali: 'duggatiṃ', ko: '나쁜 곳을', grammar: 'duggati(여성명사, du 나쁜 + gati)의 단수 목적격 — 반대말 sugati 좋은 곳', pronKo: '둑가띵' },
       { pali: 'vinipātaṃ', ko: '떨어지는 곳을', grammar: 'vinipāta(남성명사)의 단수 목적격 — 주석서: 나쁜 짓을 한 이들이 떨어지는 곳', pronKo: '위니빠-땅' },
