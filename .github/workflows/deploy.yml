@@ -19,9 +19,11 @@ permissions:
   pages: write
   id-token: write
 
+# 진행 중인 배포는 끝까지 마친다. 그동안 쌓인 것은 가장 최신 것 하나만 이어서 올린다.
+# (true로 두면 2~3분마다 올릴 때 배포가 하나도 끝나지 않는다 — 2026-12-15)
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
