@@ -79,8 +79,13 @@ def check(lid, C, cmt_path):
                 seen[(C[j]['word'].lower(), C[j].get('label', ''))].append(j)
             # 구절 안에 그 낱말이 여러 번 나오면(삼귀의 둘째·셋째 줄의 saraṇaṃ gacchāmi) 나온 횟수만큼은 겹쳐도 됨
             toks = re.findall(r"[^\s.,;:!?'‘’\"“”—–-]+", norm(o.get('pali') or ''))
+            def times(w):
+                # 여러 낱말 카드(piyehi vippayogo 등)는 낱말 묶음이 구절에 나온 횟수로 셈
+                wt = re.findall(r"[^\s.,;:!?'‘’\"“”—–-]+", norm(w))
+                if len(wt) < 2: return toks.count(norm(w))
+                return sum(1 for a in range(len(toks) - len(wt) + 1) if toks[a:a + len(wt)] == wt)
             for (w, lab), v in seen.items():
-                if len(v) > max(1, toks.count(norm(w))):
+                if len(v) > max(1, times(w)):
                     msgs.append((v[1], w, f'같은 묶음에 같은 카드가 겹침 (단계 {v})'))
             grp = []
     # 해설 원본 단계 번호

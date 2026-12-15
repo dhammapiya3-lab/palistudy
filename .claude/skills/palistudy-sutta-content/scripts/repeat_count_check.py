@@ -24,7 +24,8 @@ for p in sorted(glob.glob('src/features/lessons/lesson-data-*.ts')):
                     w=norm(t['word']); f=t.get('formInVerse'); ff=[f] if isinstance(f,str) else (f or [])
                     keys=set([''.join(w)]+w+[''.join(norm(x)) for x in ff])
                     for k in keys:
-                        if k in need: have[k]+=1
+                        # 'yathā yathā'처럼 한 카드 안에 같은 낱말이 두 번 들면 두 자리로 셈
+                        if k in need: have[k]+=max(1,w.count(k))
                 miss={w:need[w]-have[w] for w in need if need[w]>1 and have[w]>0 and need[w]>have[w] and w!='pe'}
                 if miss: tot+=sum(miss.values()); out.append((i,o['pali'][:60],miss))
             grp=[];split=False
