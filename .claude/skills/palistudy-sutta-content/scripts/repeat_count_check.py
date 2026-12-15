@@ -10,11 +10,13 @@ for p in sorted(glob.glob('src/features/lessons/lesson-data-*.ts')):
     lid=p.split('lesson-data-')[1][:-3]
     if only and lid not in only: continue
     cs=[json.loads(x.strip().rstrip(',')) for x in open(p,encoding='utf-8') if x.strip().startswith('{"type"')]
-    grp=[];tot=0;out=[]
+    grp=[];tot=0;out=[];split=False
     for i,o in enumerate(cs):
+        # '단어 분해' 묶음(원형을 모아 보이는 카드들) 뒤의 구절은 전체 읽기 구절이라 자리 카드가 없음 — 세지 않음(삼귀의 아홉 줄)
+        if o['type']=='intro': split='분해' in o.get('title','')
         if o['type']=='teach': grp.append(o)
         elif o['type']=='verse':
-            if grp:
+            if grp and not split:
                 toks=norm(o['pali']); need=collections.Counter(toks)
                 have=collections.Counter()
                 for t in grp:
@@ -25,7 +27,7 @@ for p in sorted(glob.glob('src/features/lessons/lesson-data-*.ts')):
                         if k in need: have[k]+=1
                 miss={w:need[w]-have[w] for w in need if need[w]>1 and have[w]>0 and need[w]>have[w] and w!='pe'}
                 if miss: tot+=sum(miss.values()); out.append((i,o['pali'][:60],miss))
-            grp=[]
+            grp=[];split=False
     grand+=tot
     print(f'== {lid}: 모자란 반복 {tot}')
     for i,v,m in out[:400]: print(f'  [{i}] {v} → {m}')
