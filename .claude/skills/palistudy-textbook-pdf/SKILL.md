@@ -100,3 +100,13 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
 - 받기 화면(방법 1 — 화면이 복잡해지지 않게, 운영자 결정): 맨 위 한 줄 '☐ 해설 빠알리 원문을 각주로 넣은 판으로 받기'(`shared/TextbookOrigToggle.tsx`). 켜면 아래 모든 받기 단추가 `orig/` 같은 파일을 받고 저장 이름 끝에 ' (원문 각주)'(`shared/textbook-orig.ts`의 `DownloadDir` 컨텍스트). `orig/index.json`이 없으면(빠알리 프라이머) 줄이 나오지 않음. 고른 것은 기기 기록 `palistudy-textbook-orig`='1'.
 - 단순 화면: 교재 화면 첫 줄 '원문 각주판으로 받기, 지금 꺼짐/켜짐 … Enter로 켜기'(`shared/simple/views-textbook.ts`, 같은 기록).
 - 같은 두 과로 견주면 쪽수가 약 27% 늘어난다(103 → 131쪽).
+
+## 경전으로 배우는 한국어 — 빠알리어를 아는 미얀마인용 (2026-12-17)
+
+- 자세한 것: `scripts/kmbook/README.md`. 만들기 `scripts/kmbook/make_kmbook.py`(자료 엮기 `kmbook_data.py`, 모양 `kmbook.css` — 빠알리 글꼴은 `scripts/textbook/fonts/`를 같이 씀).
+- 앱 자료(`textbook-suttalog.json`)의 빠알리·한국어 + `scripts/kmbook/mm/<과 id>.json`의 미얀마어 → 세 판(전체·독송문·경전 읽기). 배포 때 '경전으로 배우는 한국어(미얀마인용) 교재 만들기' 단계(`continue-on-error`)가 `/suttalog/kmbook/`에 만든다.
+- **판마다 PDF와 TXT를 한 쌍으로 만든다**(운영자 결정 2026-12-17) — PDF에서 글을 뽑으면 미얀마 글자가 깨지므로 미얀마어가 바른 TXT를 함께 둔다. 새 판을 더할 때도 TXT를 빼지 않는다.
+- 앱의 구절·낱말 뜻이 바뀌어 미얀마어와 맞지 않으면 교재에 '(확인 필요)'가 나오고 `check.txt`와 배포 기록 '--- 미얀마어 확인 필요'에 목록이 찍힌다. 미얀마어는 `mm/*.json`을 고친다.
+- 미얀마 글꼴: 배포 컴퓨터는 `fonts-noto-core`(Noto Sans Myanmar)를 깐다.
+- 서비스워커: `/suttalog/kmbook/`도 저장하지 않는다(`suttalog/public/sw.js`).
+- 앱 안 받기 화면은 아직 없다(주소로 직접 받음). 만들 때는 시안을 먼저 보이고 단순 화면 짝도 맞춘다.

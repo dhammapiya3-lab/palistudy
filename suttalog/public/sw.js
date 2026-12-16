@@ -39,6 +39,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith('/suttalog/')) return
   // 교재 PDF(/suttalog/textbook/)는 크고 배포마다 새로 만들어지므로 저장하지 않고 늘 서버에서
   if (url.pathname.startsWith('/suttalog/textbook/')) return
+  if (url.pathname.startsWith('/suttalog/kmbook/')) return  // 미얀마인용 한국어 교재(PDF·TXT)도 같음
 
   // 페이지 이동(HTML): 네트워크 우선 → 받으면 앱 셸로 저장, 오프라인이면 저장된 앱 셸
   // (BrowserRouter라 어느 깊은 주소든 같은 index.html로 열림)
