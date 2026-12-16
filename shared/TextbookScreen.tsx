@@ -2,6 +2,8 @@
 // PDF는 배포할 때 자동으로 새로 만들어짐 (scripts/textbook/make_textbook.py → /<앱>/textbook/)
 // 목록 파일(index.json)에 판(날짜)·쪽수·크기가 들어 있음. 머리(뒤로 단추)는 앱마다 넘겨 줌
 import { useEffect, useState, type ReactNode } from 'react'
+import { DownloadDir, ORIG_TAG, loadOrigPref, saveOrigPref, useDownloadDir } from './textbook-orig'
+import OrigToggle from './TextbookOrigToggle'
 
 interface TextbookFile { file: string; pages: number; bytes: number }
 type LessonFile = TextbookFile & { id: string; title: string; group?: string }
@@ -31,9 +33,11 @@ function saveName(appName: string, title: string): string {
   return `${appName} - ${title.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim()}.pdf`
 }
 
+/** href·name은 파일 이름·저장 이름 — 원문 각주판이면 폴더(orig/)와 이름 꼬리를 여기서 붙임 */
 function DownloadLink({ href, name, label }: { href: string; name: string; label: string }) {
+  const dir = useDownloadDir()
   return (
-    <a href={href} download={name} aria-label={label}
+    <a href={dir.base + href} download={dir.tag ? name.replace(/\.pdf$/, `${dir.tag}.pdf`) : name} aria-label={dir.tag ? `${label}, 원문 각주판` : label}
       className="shrink-0 rounded-xl px-3.5 py-2 text-sm font-bold active:scale-95 transition-transform"
       style={{ backgroundColor: 'var(--color-accent)', color: '#fff' }}>
       받기
@@ -50,7 +54,7 @@ function BookCard({ appName, icon, title, info, f, note, tag, sub }: { appName: 
       {note && <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>{note}</p>}
       <div className="flex items-center gap-3 mt-2">
         <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{info} · {f.pages}쪽 · {sizeText(f.bytes)}</p>
-        <DownloadLink href={`${BASE}${f.file}`} name={saveName(appName, title)} label={`${title} 받기, ${f.pages}쪽`} />
+        <DownloadLink href={f.file} name={saveName(appName, title)} label={`${title} 받기, ${f.pages}쪽`} />
       </div>
       {/* 같은 책의 줄인 판 (경전 읽기 → 대념처경 제외, 2026-12-13) */}
       {sub && (
@@ -58,7 +62,7 @@ function BookCard({ appName, icon, title, info, f, note, tag, sub }: { appName: 
           <p className="text-sm font-bold" style={{ wordBreak: 'keep-all' }}>{sub.label}</p>
           <div className="flex items-center gap-3 mt-1">
             <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{sub.f.count}과 · {sub.f.pages}쪽 · {sizeText(sub.f.bytes)}</p>
-            <DownloadLink href={`${BASE}${sub.f.file}`} name={saveName(appName, `${title} (${sub.label})`)} label={`${title} ${sub.label} 판 받기, ${sub.f.pages}쪽`} />
+            <DownloadLink href={sub.f.file} name={saveName(appName, `${title} (${sub.label})`)} label={`${title} ${sub.label} 판 받기, ${sub.f.pages}쪽`} />
           </div>
         </div>
       )}
@@ -94,7 +98,7 @@ function LessonRow({ appName, l, prefix = '' }: { appName: string; l: LessonFile
       <p className="font-bold text-sm" style={{ wordBreak: 'keep-all' }}>{l.title}</p>
       <div className="flex items-center gap-3 mt-1.5">
         <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{l.pages}쪽 · {sizeText(l.bytes)}</p>
-        <DownloadLink href={`${BASE}${l.file}`} name={saveName(appName, prefix + l.title)} label={`${prefix}${l.title} 받기, ${l.pages}쪽`} />
+        <DownloadLink href={l.file} name={saveName(appName, prefix + l.title)} label={`${prefix}${l.title} 받기, ${l.pages}쪽`} />
       </div>
     </li>
   )
@@ -124,8 +128,12 @@ function BasicsLessons({ appName, lessons }: { appName: string; lessons: LessonF
 }
 
 export default function TextbookScreen({ appName, header }: { appName: string; header: (sub: string) => ReactNode }) {
-  const [index, setIndex] = useState<TextbookIndex | null>(null)
+  const [plain, setIndex] = useState<TextbookIndex | null>(null)
+  const [origIndex, setOrigIndex] = useState<TextbookIndex | null>(null)
+  const [orig, setOrig] = useState(loadOrigPref)
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading')
+  const useOrig = orig && !!origIndex
+  const index = useOrig ? origIndex : plain
 
   useEffect(() => {
     let alive = true
@@ -133,6 +141,11 @@ export default function TextbookScreen({ appName, header }: { appName: string; h
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<TextbookIndex> })
       .then(d => { if (alive) { setIndex(d); setState('ok') } })
       .catch(() => { if (alive) setState('error') })
+    // 원문 각주판 목록 — 없으면(프라이머·아직 안 만듦) 맨 위 줄을 보이지 않음
+    fetch(`${BASE}orig/index.json`, { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() as Promise<TextbookIndex> : null))
+      .then(d => { if (alive && d) setOrigIndex(d) })
+      .catch(() => { /* 없어도 됨 */ })
     return () => { alive = false }
   }, [])
 
@@ -149,7 +162,8 @@ export default function TextbookScreen({ appName, header }: { appName: string; h
         )}
 
         {index && (
-          <>
+          <DownloadDir.Provider value={{ base: useOrig ? `${BASE}orig/` : BASE, tag: useOrig ? ORIG_TAG : '' }}>
+            {origIndex && <OrigToggle on={orig} onChange={on => { setOrig(on); saveOrigPref(on) }} />}
             <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>
               앱의 문법 설명·낱말 해설·경전 구절·확인 문제를 책으로 엮었어요. 앱 내용이 바뀌면 교재도 저절로 새로 만들어져요.
             </p>
@@ -166,7 +180,7 @@ export default function TextbookScreen({ appName, header }: { appName: string; h
               {index.lessons.map(l => <LessonRow key={l.id} appName={appName} l={l} />)}
             </ul>
             {index.basics?.lessons?.length ? <BasicsLessons appName={appName} lessons={index.basics.lessons} /> : null}
-          </>
+          </DownloadDir.Provider>
         )}
       </div>
     </div>

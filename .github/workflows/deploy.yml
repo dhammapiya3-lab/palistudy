@@ -91,14 +91,24 @@ jobs:
         continue-on-error: true
         run: |
           (cd suttalog && npx tsx scripts/export-textbook-data.mts ../textbook-suttalog.json)
-          python3 scripts/textbook/make_textbook.py textbook-suttalog.json site/suttalog/textbook --app=suttalog
-          # 전체 교재를 둘로 나눈 판(독송문·경전 읽기) — 같은 자료로 한 권씩
-          python3 scripts/textbook/make_textbook.py textbook-suttalog.json site/suttalog/textbook --app=chant
-          python3 scripts/textbook/make_textbook.py textbook-suttalog.json site/suttalog/textbook --app=read
-          # 경전 읽기에서 대념처경만 뺀 판
-          python3 scripts/textbook/make_textbook.py textbook-suttalog.json site/suttalog/textbook --app=readshort
           (cd suttalog && npx tsx scripts/export-basics-textbook-data.mts ../textbook-basics.json)
-          python3 scripts/textbook/make_textbook.py textbook-basics.json site/suttalog/textbook --app=basics
+          # 한 벌 만들기: 전체(+과마다) · 둘로 나눈 판(독송문·경전 읽기) · 대념처경 제외 · 기초 다지기 — $1 폴더에, $2 는 판 선택(--orig)
+          make_set() {
+            python3 scripts/textbook/make_textbook.py textbook-suttalog.json "$1" --app=suttalog $2
+            python3 scripts/textbook/make_textbook.py textbook-suttalog.json "$1" --app=chant $2
+            python3 scripts/textbook/make_textbook.py textbook-suttalog.json "$1" --app=read $2
+            python3 scripts/textbook/make_textbook.py textbook-suttalog.json "$1" --app=readshort $2
+            python3 scripts/textbook/make_textbook.py textbook-basics.json "$1" --app=basics $2
+          }
+          # 해설 본문판(/suttalog/textbook/)과 원문 각주판(/suttalog/textbook/orig/, 운영자 결정 2026-12-16)을 동시에 만듦 — 시간이 두 배로 늘지 않게
+          make_set site/suttalog/textbook "" > plain.log 2>&1 & p1=$!
+          make_set site/suttalog/textbook/orig --orig > orig.log 2>&1 & p2=$!
+          s1=0; s2=0; wait $p1 || s1=$?; wait $p2 || s2=$?
+          echo '--- 해설 본문판'; grep -v WARNING plain.log || true
+          echo '--- 원문 각주판'; grep -v WARNING orig.log || true
+          # 원문 각주판이 반만 만들어졌으면 받기 화면에 나오지 않게 목록을 지움
+          if [ $s2 -ne 0 ]; then rm -f site/suttalog/textbook/orig/index.json; fi
+          exit $s1
 
       - uses: actions/configure-pages@v5
 

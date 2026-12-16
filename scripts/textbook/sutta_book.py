@@ -34,12 +34,20 @@ class SuttaBook(Book):
     def cmt_html(self, cmts):
         if not cmts:
             return ''
-        items = [(self.inl(c['text']), esc(c.get('src'))) for c in cmts]
+        items = [(self.inl(c['text']), esc(c.get('src')), self.orig_fn(c)) for c in cmts]
         if self.mode == 'footnote':
-            inner = ' '.join(f'{t} <span class="src">({s})</span>' for t, s in items)
+            inner = ' '.join(f'{t} <span class="src">({s})</span>' for t, s, _ in items)
             return f'<span class="fn"><span class="fl">뜻 깊이</span> {inner}</span>'
         return ('<div class="cmt"><div class="cmtl">뜻 깊이 이해하기</div>'
-                + ''.join(f'<div class="ci">{t} <span class="src">({s})</span></div>' for t, s in items) + '</div>')
+                + ''.join(f'<div class="ci">{t} <span class="src">({s})</span>{o}</div>' for t, s, o in items) + '</div>')
+
+    def orig_fn(self, c):
+        """원문 각주판(--orig): 해설의 빠알리 원문을 출처 뒤 각주로 — 머리에 한글 출처·VRI 단락 (운영자 결정 2026-12-13)"""
+        if not getattr(self, 'orig', False) or not c.get('orig'):
+            return ''
+        head = esc(c.get('srcKo') or c.get('src')) + (f' · VRI 단락 {esc(c["para"])}' if c.get('para') else '')
+        body = '<br>'.join(esc(x) for x in c['orig'].split('\n') if x.strip())
+        return f'<span class="fn ofn"><span class="ofh">{head}</span> <span class="pali oft">{body}</span></span>'
 
     def line_head(self, s):
         """구절이 바뀌면 그 구절을 머리줄로 한 번만 보여 줌"""

@@ -9,6 +9,7 @@ import { READING_DATA } from '../src/features/lessons/basics-data/reading.ts'
 import { GRAMMAR_DATA } from '../src/features/lessons/basics-data/grammar.ts'
 import { ALPHABET_DATA } from '../src/features/lessons/basics-data/alphabet.ts'
 import { toHangul } from '../../shared/pali-hangul.ts'
+import { commentarySource } from '../src/features/lessons/commentary-src.ts'
 
 type Step = Record<string, unknown> & { type: string }
 const intro = (description: string): Step => ({ type: 'intro', description })
@@ -31,7 +32,7 @@ function steps(kind: BasicKind, id: string): { source: string; steps: Step[] } |
     const l = READING_DATA[id]
     if (!l) return null
     return { source: l.source, steps: l.segments.flatMap((g): Step[] => [
-      { ...verse(g.pali, g.translation, toHangul(g.pali)), cmt: g.cmt ?? [] },
+      { ...verse(g.pali, g.translation, toHangul(g.pali)), cmt: (g.cmt ?? []).map(c => ({ ...c, srcKo: commentarySource(c.src ?? '') })) }, // srcKo: 원문 각주판 각주 머리
       ...g.wordByWord.map((w): Step => ({ type: 'teach', word: w.word, pronKo: toHangul(w.word), meaning: w.meaning })),
     ]) }
   }

@@ -10,8 +10,13 @@ type TbIndex = { edition: string; full?: TbFile; lessons: TbLesson[]; basics?: T
 
 const TITLE = '교재 PDF 받기'
 const BASE = `${import.meta.env.BASE_URL}textbook/`
-let index: TbIndex | null = null
+let plain: TbIndex | null = null
+let origIndex: TbIndex | null = null
 let state: 'idle' | 'loading' | 'error' = 'idle'
+// 원문 각주판(운영자 결정 2026-12-16) — 첫 줄로 켜고 끔, 켜면 모든 받기가 orig/ 폴더의 같은 파일. 일반 화면과 같은 기록
+const ORIG_KEY = 'palistudy-textbook-orig'
+const origOn = (): boolean => { try { return localStorage.getItem(ORIG_KEY) === '1' } catch { return false } }
+const origActive = (): boolean => origOn() && !!origIndex
 
 /** 바이트 → 낭독기가 읽기 좋은 크기 */
 function sizeSr(bytes: number): string {
@@ -23,19 +28,24 @@ function load(): void {
   state = 'loading'
   fetch(`${BASE}index.json`, { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<TbIndex> })
-    .then(d => { index = d; state = 'idle' })
+    .then(d => { plain = d; state = 'idle' })
     .catch(() => { state = 'error' })
     .finally(() => { if (current()?.title === TITLE) refresh() })
+  fetch(`${BASE}orig/index.json`, { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() as Promise<TbIndex> : null))
+    .then(d => { origIndex = d; if (d && current()?.title === TITLE) refresh() })
+    .catch(() => { /* 원문 각주판이 없는 앱 — 첫 줄을 두지 않음 */ })
 }
 
 /** 파일 받기 — 브라우저의 내려받기로 저장 */
 function save(appName: string, file: string, title: string): void {
   try {
     const a = document.createElement('a')
-    a.href = `${BASE}${file}`
-    a.download = `${appName} - ${title.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim()}.pdf`
+    const orig = origActive()
+    a.href = `${BASE}${orig ? 'orig/' : ''}${file}`
+    a.download = `${appName} - ${title.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim()}${orig ? ' (원문 각주)' : ''}.pdf`
     document.body.appendChild(a); a.click(); a.remove()
-    toast(`${srText(title)} 받기를 시작했습니다. 기기의 내려받기 폴더에 저장됩니다.`)
+    toast(`${srText(title)}${orig ? ' 원문 각주판' : ''} 받기를 시작했습니다. 기기의 내려받기 폴더에 저장됩니다.`)
   } catch {
     toast('받지 못했습니다. 인터넷 연결을 확인해 주세요.')
   }
@@ -54,7 +64,8 @@ function basicsView(appName: string, ls: TbLesson[]): View {
 }
 
 export function textbookView(appName: string): View {
-  if (!index && state === 'idle') load()
+  if (!plain && state === 'idle') load()
+  const index = origActive() ? origIndex : plain
   if (!index) {
     return {
       title: TITLE,
@@ -67,6 +78,15 @@ export function textbookView(appName: string): View {
   return {
     title: TITLE,
     lines: [
+      ...(origIndex ? [{
+        label: `원문 각주판으로 받기, 지금 ${origOn() ? '켜짐' : '꺼짐'}. 켜면 아래 모든 받기가 뜻 깊이 이해하기 해설의 빠알리 원문을 쪽 아래 각주로 넣은 판이 됩니다. Enter로 ${origOn() ? '끄기' : '켜기'}`,
+        html: `원문 각주판으로 받기: ${origOn() ? '켜짐' : '꺼짐'}`,
+        act: () => {
+          const on = !origOn()
+          try { if (on) localStorage.setItem(ORIG_KEY, '1'); else localStorage.removeItem(ORIG_KEY) } catch { /* 무시 */ }
+          refresh(); toast(on ? '원문 각주판으로 받습니다' : '원문 각주 없는 판으로 받습니다')
+        },
+      }] : []),
       { label: `안내: 앱의 문법 설명과 낱말 해설과 경전 구절과 확인 문제를 책으로 엮은 PDF입니다. ${d.edition}. 앱 내용이 바뀌면 교재도 새로 만들어집니다. PDF에 글자가 들어 있어 낭독기로 읽을 수 있지만, 표와 상자가 많아 읽는 차례가 화면과 다를 수 있습니다.` },
       ...(d.full ? [{ label: `전체 교재${d.basics ? ' (기초다지기 미포함)' : ''} 받기, ${d.lessons.length}개 과, ${d.full.pages}쪽, ${sizeSr(d.full.bytes)}`, act: () => save(appName, d.full!.file, '전체 교재') }] : []),
       // 둘로 나눈 판 — 독송문·경전 읽기 (경전으로 배우기만, 2026-12-13)

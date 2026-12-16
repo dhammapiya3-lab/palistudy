@@ -3,6 +3,8 @@
 # 만드는 것: 전체 교재(<앱>-full.pdf) + 과마다 한 파일(<과 id>.pdf) + 목록(index.json, 앱의 '교재 PDF' 화면이 읽음)
 # 운영자 결정(2026-12): 빠알리 프라이머는 '해설 본문판'(낱말 해설을 낱말 아래에)만 올림. --footnote 는 각주판 시험용
 # --only·--no-solo 는 시안 만들 때만 씀
+# --orig: 원문 각주판(운영자 결정 2026-12-16) — 해설 본문판에 '뜻 깊이 이해하기' 해설의 빠알리 원문을 각주로 더함.
+#   배포 때 경전으로 배우기 모든 판을 <출력>/orig/ 에 같은 파일 이름으로 한 벌 더 만듦(받기 화면 맨 위 '원문 각주판으로 받기')
 # --app=basics: 경전으로 배우기 '기초 다지기'를 따로 한 권 + 과별 파일(basics-<과>.pdf)로 — 경전 교재 목록(index.json)의 basics 칸에 더함
 import datetime, json, os, sys
 from weasyprint import HTML
@@ -51,6 +53,9 @@ def full_doc(book, edition, a):
     kind = '해설 본문판' if book.mode == 'inline' else '해설 각주판'
     how = ('낱말마다 문법·원형·꼴·뜻풀이를 낱말 바로 아래 회색 상자에 넣었습니다.' if book.mode == 'inline'
            else '낱말의 문법·원형·꼴·뜻풀이와 경전 구절 해설은 그 쪽 아래 각주로 넣었습니다. 본문만 이어 읽다가 궁금한 곳에서 각주를 보면 됩니다.')
+    if getattr(book, 'orig', False):  # 원문 각주판
+        kind += ' · 원문 각주'
+        how += ' ‘뜻 깊이 이해하기’ 해설의 빠알리 원문은 출처 뒤 번호를 따라 그 쪽 아래 각주로 넣었습니다. 각주 머리에 6차 결집본 쪽수와 VRI 단락 번호를 적었습니다.'
     css = open(os.path.join(HERE, 'textbook.css'), encoding='utf-8').read()
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{a['name']} ({kind})</title>
 <style>{css}</style></head><body class="{book.mode}">
@@ -76,7 +81,8 @@ def solo_doc(book, edition, a):
         book.answers = []
         body = book.lesson(i, l).replace('class="lesson" id="L', 'class="lesson solo" id="S', 1)
         ans = book.answer_part(f'SA{i}') if book.answers else ''
-        parts.append(f'<div class="solo-top">{a['name']} · 앱 교재 · {esc(edition)} · palistudy.dhammadana.kr</div>{body}{ans}')
+        kind = ' · 원문 각주판' if getattr(book, 'orig', False) else ''
+        parts.append(f'<div class="solo-top">{a['name']} · 앱 교재{kind} · {esc(edition)} · palistudy.dhammadana.kr</div>{body}{ans}')
     css = open(os.path.join(HERE, 'textbook.css'), encoding='utf-8').read()
     return (f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{a["name"]}</title>'
             f'<style>{css}@page {{ @bottom-center {{ content: none; }} }}</style></head><body class="{book.mode}">'
@@ -90,6 +96,12 @@ def merge_index(outdir, a, edition, entry):
     idx[a['merge']] = entry
     json.dump(idx, open(ip, 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'{a["name"]}: {entry["count"]}과 → index.json {a["merge"]}')
+
+
+def make_book(a, data, mode, opt):
+    book = a['cls'](data, mode)
+    book.orig = 'orig' in opt  # 원문 각주판 — 뜻 깊이 해설의 빠알리 원문을 각주로
+    return book
 
 
 def main():
@@ -108,7 +120,7 @@ def main():
     os.makedirs(outdir, exist_ok=True)
 
     full_path = os.path.join(outdir, a['full'])
-    full = HTML(string=full_doc(a['cls'](data, mode), edition, a), base_url=HERE).render()
+    full = HTML(string=full_doc(make_book(a, data, mode, opt), edition, a), base_url=HERE).render()
     full.write_pdf(full_path)
     index = {'edition': edition, 'built': now.isoformat(timespec='seconds'),
              'full': {'file': a['full'], 'pages': len(full.pages), 'bytes': os.path.getsize(full_path)},
@@ -120,7 +132,7 @@ def main():
     if 'no-solo' in opt:
         return
 
-    solo = HTML(string=solo_doc(a['cls'](data, mode), edition, a), base_url=HERE).render()
+    solo = HTML(string=solo_doc(make_book(a, data, mode, opt), edition, a), base_url=HERE).render()
     starts = [next(n for n, pg in enumerate(solo.pages) if f'S{i}' in pg.anchors) for i in range(len(data))]
     starts.append(len(solo.pages))
     # 한 파일로 저장한 뒤 쪽 단위로 자름 (PDF를 저장할 때마다 글꼴 처리에 10초쯤 걸려서)
