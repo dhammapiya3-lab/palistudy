@@ -24,7 +24,7 @@ export const READING_DATA9: Record<string, ReadingLessonData> = {
           { word: 'pañcavaggiyā', meaning: '다섯 무리의 (pañca + vaggiya, 남성 복수 주격)' },
           { word: 'bhikkhū', meaning: '비구들은 (bhikkhu, 남성 복수 주격)' },
           { word: 'bhagavato', meaning: '세존의 (bhagavant, 남성 단수 소유격)' },
-          { word: 'bhāsitaṃ', meaning: '말씀을 (bhāsati의 과거분사가 이름씨로, 중성 단수 목적격)' },
+          { word: 'bhāsitaṃ', meaning: '말씀을 (bhāsati의 과거분사가 명사로, 중성 단수 목적격)' },
           { word: 'abhinanduṃ', meaning: '크게 기뻐하였다 (abhinandati의 과거형 3인칭 복수)' },
         ],
         translation: '다섯 비구들은 마음이 흡족하여 세존의 말씀을 크게 기뻐하였다.',

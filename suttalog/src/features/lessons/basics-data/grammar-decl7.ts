@@ -40,7 +40,7 @@ export const GRAMMAR_DECL7: Record<string, GrammarLessonData> = {
     verse: 'Yānīdha bhūtāni samāgatāni, bhummāni vā yāni va antalikkhe;',
     verseKo: '여기 모여든 존재들은 그 누구든, 땅에 사는 것이든 허공에 사는 것이든',
     explanation: [
-      { title: 'ya-(관계)는 성·수에 따라 바뀌어요', content: '‘관계대명사’ 과에서 남성 단수 yo … so를 배웠지요.\n꾸미는 이름씨가 중성 복수면 yāni, 여성이면 yā가 됩니다.\n\nYānīdha bhūtāni (Khp 6)\nyānīdha = yāni + idha\nyāni = ~인 것들은 (중성 복수 주격) — bhūtāni(존재들, 중성 복수)에 맞춤\n\nYā kāci vedanā (SN 22.59)\nyā = ~인 (여성 단수 주격) — vedanā(느낌, 여성)에 맞춤' },
+      { title: 'ya-(관계)는 성·수에 따라 바뀌어요', content: '‘관계대명사’ 과에서 남성 단수 yo … so를 배웠지요.\n꾸미는 명사가 중성 복수면 yāni, 여성이면 yā가 됩니다.\n\nYānīdha bhūtāni (Khp 6)\nyānīdha = yāni + idha\nyāni = ~인 것들은 (중성 복수 주격) — bhūtāni(존재들, 중성 복수)에 맞춤\n\nYā kāci vedanā (SN 22.59)\nyā = ~인 (여성 단수 주격) — vedanā(느낌, 여성)에 맞춤' },
       { title: '다른 격의 ya-', content: 'cittaṃ yassa na kampati (Khp 5)\nyassa = ~의 (단수 소유격): 그 사람의 마음이 흔들리지 않는\n\nYaṃ panāniccaṃ dukkhaṃ vā taṃ sukhaṃ vā (SN 22.59)\nyaṃ … taṃ = 무상한 것, 그것은 (중성 단수 주격)\n\nYasmā ca kho, bhikkhave, rūpaṃ anattā, tasmā … (SN 22.59)\nyasmā … tasmā = ~이기 때문에, 그러므로 (탈격)' },
       { title: 'ka-(의문): 누구·무엇·어떤', content: 'ko hi nātho paro siyā (Dhp 160)\nko = 누가 (남성 단수 주격)\n\nTaṃ kiṃ maññatha (SN 22.59)\nkiṃ = 무엇을, 어떻게 (중성)\n\nKatame dve? (SN 56.11) = 무엇이 둘인가?\nKatamā ca sā, bhikkhave, majjhimā paṭipadā (SN 56.11)\nkatamā = 어떤 (여성) — paṭipadā(길, 여성)에 맞춤\nKatamañca, bhikkhave, dukkhaṃ ariyasaccaṃ? (DN 22)\nkatamaṃ = 어떤 (중성) — saccaṃ(중성)에 맞춤' },
       { title: '-ci · -ci를 붙이면 ‘누구든, 무엇이든’', content: 'ka- 뒤에 ci(또는 cana)를 붙이면 ‘누구든, 어떤 ~이든’이 돼요.\n\nyaṃ kiñci rūpaṃ (SN 22.59) = 어떤 물질이든\nkiñci = kiṃ + ci\n\nbrahmunā vā kenaci vā lokasmiṃ (SN 56.11)\nkenaci = kena + ci: 세상의 그 누구에 의해서도 (도구격)' },
@@ -59,7 +59,7 @@ export const GRAMMAR_DECL7: Record<string, GrammarLessonData> = {
     },
     check: [
       { q: 'Yānīdha bhūtāni 의 yāni 가 중성 복수인 까닭은?', options: ['bhūtāni(중성 복수)에 맞추어서', 'idha와 이어져서', '여성이어서'], answer: 0,
-        explain: '관계대명사는 가리키는 이름씨의 성·수·격을 따라요: bhūtāni → yāni.' },
+        explain: '관계대명사는 가리키는 명사의 성·수·격을 따라요: bhūtāni → yāni.' },
       { q: 'cittaṃ yassa na kampati 의 yassa 는?', options: ['~하는 자가 (주격)', '~하는 자의 (소유격)', '~하는 곳에서 (처소격)'], answer: 1,
         explain: 'yassa는 단수 소유격: 그 사람의 마음이 흔들리지 않는다 (Khp 5).' },
       { q: 'kenaci 의 뜻은?', options: ['누구에 의해서도 (그 누구든)', '왜', '무엇이 둘인가'], answer: 0,

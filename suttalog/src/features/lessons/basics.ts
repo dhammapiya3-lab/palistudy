@@ -106,7 +106,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'grammar', id: 'case-dative', title: '여격의 쓰임 (~을 위해, ~에게)', desc: 'sattānaṃ visuddhiyā · DN 22' },
       { kind: 'grammar', id: 'case-ablative', title: '탈격의 쓰임 (~에서, ~때문에)', desc: 'uddhaṃ pādatalā · DN 22' },
       { kind: 'grammar', id: 'case-gen-loc', title: '소유격·처소격의 쓰임 (~의, ~에서)', desc: 'kurūsu viharati · DN 22' },
-      { kind: 'grammar', id: 'agreement', title: '형용사 일치 (ariyo maggo, majjhimā paṭipadā)', desc: '꾸미는 말은 이름씨를 따라간다 · SN 56.11' },
+      { kind: 'grammar', id: 'agreement', title: '형용사 일치 (ariyo maggo, majjhimā paṭipadā)', desc: '꾸미는 말은 명사를 따라간다 · SN 56.11' },
     ],
   },
   {

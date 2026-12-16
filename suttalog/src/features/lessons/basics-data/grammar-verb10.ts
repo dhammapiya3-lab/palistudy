@@ -39,7 +39,7 @@ export const GRAMMAR_VERB10: Record<string, GrammarLessonData> = {
     verse: 'Evaṃ passaṃ, bhikkhave, sutavā ariyasāvako rūpasmimpi nibbindati',
     verseKo: '비구들이여, 이와 같이 보는 잘 배운 성스러운 제자는 물질에 대해서도 염오한다.',
     explanation: [
-      { title: '-vant: ~을 갖춘, ~한 (사람)', content: '이름씨나 과거분사 뒤에 -vant를 붙이면 ‘~을 갖춘, ~한 (사람)’이 돼요.\n남성 주격 단수는 -vā로 끝나요.\n\nsuta(들은, 배운) + -vant → sutavant → sutavā\n= 들은 것을 갖춘 이, 잘 배운 이\n\nsutavā ariyasāvako (SN 22.12) = 잘 배운 성스러운 제자\npassaṃ = 보는 (passati의 현재분사 짧은 주격, passanto와 같음)' },
+      { title: '-vant: ~을 갖춘, ~한 (사람)', content: '명사나 과거분사 뒤에 -vant를 붙이면 ‘~을 갖춘, ~한 (사람)’이 돼요.\n남성 주격 단수는 -vā로 끝나요.\n\nsuta(들은, 배운) + -vant → sutavant → sutavā\n= 들은 것을 갖춘 이, 잘 배운 이\n\nsutavā ariyasāvako (SN 22.12) = 잘 배운 성스러운 제자\npassaṃ = 보는 (passati의 현재분사 짧은 주격, passanto와 같음)' },
       { title: '반대말 assutavā', content: '부정 접두사 a-를 붙이면 반대말이 돼요.\n\nIdha, bhikkhave, assutavā puthujjano ariyānaṃ adassāvī (MN 1)\n= 비구들이여, 여기 배우지 못한 범부는 성자들을 보지 못하고\nassutavā = a + suta + vant (배우지 못한)\n\n경에서 assutavā puthujjano(배우지 못한 범부)와 sutavā ariyasāvako(잘 배운 성스러운 제자)는 짝을 이뤄 자주 나와요.' },
       { title: '아라한을 그리는 말 vusitavā', content: 'bhikkhu arahaṃ khīṇāsavo vusitavā katakaraṇīyo (MN 1)\n= 번뇌가 다하고, (청정범행을) 다 살아 마치고, 할 일을 다 한 아라한 비구\nvusitavā = vusita(vasati 살다의 과거분사) + vant\n\n격변화는 -ant 어간(bhagavā, bhagavato)과 같아요.\nbhagavā도 -vant로 끝나는 낱말이에요.' },
       { title: '-āvī: ~하는 (사람)', content: 'adassāvī = a + dassāvī (보지 못하는)\n-āvī는 -in 어간처럼 격이 바뀌어요 (‘-in 어간’ 과의 sukhī, sukhino).\n\nariyānaṃ adassāvī (MN 1) = 성자들을 보지 못하는 (이)\nariyānaṃ = ariya의 복수 소유격 (성자들의)' },

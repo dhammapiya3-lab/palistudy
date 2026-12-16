@@ -14,7 +14,7 @@ export const GRAMMAR_DECL8: Record<string, GrammarLessonData> = {
       { title: '주격 = 목적격 (중성의 특징)', content: '‘중성 -a 어간’ 과에서 본 것처럼 중성은 주격과 목적격이 같아요.\n\ncakkhuṃ udapādi (SN 56.11) = 눈이 생겨났다 (주격)\ncakkhunā rūpaṃ disvā (DN 2) = 눈으로 형색을 보고서 (rūpaṃ이 목적격)\n\n복수 주격·목적격은 -ūni: cakkhūni (눈들은, 눈들을)' },
       { title: '중성 -i 어간: aṭṭhi (뼈)', content: '-i 어간 중성도 같은 방식으로 바뀌어요.\n\natthi imasmiṃ kāye … taco, maṃsaṃ nhāru aṭṭhi aṭṭhimiñjaṃ … assu … (DN 22)\n= 이 몸에는 … 피부, 살, 힘줄, 뼈, 골수 … 눈물 … 이 있다\n\naṭṭhi = 뼈 (중성 -i, 단수 주격)\nassu = 눈물 (중성 -u, 단수 주격)\n복수 주격·목적격은 -īni: aṭṭhīni (뼈들)' },
       { title: '여성 -u 어간: dhātu (요소)', content: '여성 -u 어간은 ‘여성 -i·-ī 어간’ 과의 jāti처럼 -yā 하나가 여러 격을 맡아요.\n\natthi imasmiṃ kāye pathavīdhātu āpodhātu tejodhātu vāyodhātū (DN 22)\n= 이 몸에는 땅의 요소, 물의 요소, 불의 요소, 바람의 요소가 있다\n(마지막 vāyodhātū의 ū는 뒤의 ti와 이어지며 길어진 것)\n\ndhātuyā = 요소로, 요소에게, 요소에서, 요소의 (도구격·여격·탈격·소유격·처소격)\n복수 주격: dhātuyo, dhātū' },
-      { title: '부사가 되는 -so', content: 'dhātuso paccavekkhati (DN 22) = 요소별로 살펴본다\n\n-so는 이름씨에 붙어 ‘~별로, ~에 따라’라는 부사를 만들어요. 격변화하지 않습니다.' },
+      { title: '부사가 되는 -so', content: 'dhātuso paccavekkhati (DN 22) = 요소별로 살펴본다\n\n-so는 명사에 붙어 ‘~별로, ~에 따라’라는 부사를 만들어요. 격변화하지 않습니다.' },
     ],
     table: {
       headers: ['격', '중성 cakkhu (눈)', '중성 aṭṭhi (뼈)', '여성 dhātu (요소)'],
