@@ -223,5 +223,6 @@
  {"src": "UdA 0.136", "key": "다른 주석서는 이렇게 풀이한다. 성스러운 상가는 자기와", "spans": [["UdA 0.136", "Yathā ca dhammo, evaṃ ariyasaṅghopi", "tathā gadanato ca tathāgato."]]},
  {"src": "KhpA 0.164", "key": "이 게송에서 예배하는 '상가'는, 자기의 이익을 위해 ", "spans": [["KhpA 0.164", "Yasmā ca saṅghopi", "‘‘tathāgato’’tveva vuccati."]]},
  {"src": "KhpA 0.164", "key": "세상의 이익을 위해 애쓰신 앞선 부처님들이 오셔야 했던", "spans": [["KhpA 0.164", "tattha yasmā buddho yathā lokahitatthāya", "tathā āgatato"]]},
- {"src": "KhpA 0.164", "key": "앞선 부처님들이 가셔야 했던 그대로 가셨기에(gata)", "spans": [["KhpA 0.164", "yathā ca tehi gantabbaṃ", "tathā gatato"]]}
+ {"src": "KhpA 0.164", "key": "앞선 부처님들이 가셔야 했던 그대로 가셨기에(gata)", "spans": [["KhpA 0.164", "yathā ca tehi gantabbaṃ", "tathā gatato"]]},
+ {"src": "SnA 1.279", "key": "그 뜻은 이렇다. 이 세상이든 저 세상이든 천상이든", "spans": [["SnA 1.279", "Tassattho – idampi", "evampettha attho veditabbo."]]}
 ]
