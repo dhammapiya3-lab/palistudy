@@ -62,9 +62,11 @@ table.tb th { background: #f1e9df; font-weight: 700; }
 .pron { font: 9pt "Noto Sans CJK KR"; color: #8a7f72; margin: 0 2.5mm; }
 .mean { font-weight: 400; }
 .wnote { margin: 0.8mm 0 0 4mm; padding: 1.5mm 3mm; background: #f6f3ef; border-radius: 1.5mm; font-size: 8.8pt; line-height: 1.5; }
-.nr { display: flex; }
-.nl { flex: 0 0 11mm; font: 700 8pt "Noto Sans CJK KR"; color: #8a5a3c; padding-top: 0.3mm; }
-.nb { flex: 1; }
+/* 이름표는 왼쪽에 띄우고 글은 들여 씀 — flex 줄은 쪽에서 나뉘지 않아 긴 '꼴' 해설이 통째로 다음 쪽으로 넘어가며 빈 칸이 생겼음 */
+.nr { overflow: visible; }
+.nr::after { content: ""; display: block; clear: both; }
+.nl { float: left; width: 11mm; font: 700 8pt "Noto Sans CJK KR"; color: #8a5a3c; padding-top: 0.3mm; }
+.nb { margin-left: 11mm; }
 .ex { margin: 0.8mm 0 0 4mm; font-size: 9pt; color: #4a423b; }
 .exk { color: #6b625a; }
 
@@ -118,7 +120,7 @@ h2.ssec { font: 700 12pt "Noto Sans CJK KR"; color: #7a3b1d; margin: 7mm 0 1mm; 
 .word.rep .wb { font-weight: 400; }
 .again { font: 7.5pt "Noto Sans CJK KR"; color: #a89c8f; margin-left: 2mm; }
 .cmt { margin: 0.8mm 0 0 4mm; padding: 1.5mm 3mm; border-left: 1.5pt solid #c9a27f; font-size: 8.8pt; line-height: 1.5; }
-.cmtl { font: 700 8pt "Noto Sans CJK KR"; color: #8a5a3c; }
+.cmtl { font: 700 8pt "Noto Sans CJK KR"; color: #8a5a3c; page-break-after: avoid; }  /* 이름표만 쪽 끝에 홀로 남지 않게 */
 .ci { margin: 0.4mm 0; }
 .src { font: 7.5pt "Noto Sans CJK KR"; color: #8a7f72; }
 /* 경전 앱 낱말은 해설이 길어 쪽 중간에서 나뉠 수 있게 (빈 반쪽 막기) — 낱말 줄과 해설 첫 줄은 붙여 둠 */

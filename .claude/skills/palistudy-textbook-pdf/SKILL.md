@@ -78,6 +78,7 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
 - WeasyPrint는 **PDF를 저장할 때마다** 한국어 글꼴 처리에 10초쯤 걸린다. 과마다 따로 그려 저장하면 47과에 10분이 넘는다.
 - 그래서 과별 파일은 **모든 과(과 + 그 과 정답)를 한 문서로 한 번 그려 한 번 저장**한 뒤, 과가 시작하는 쪽(앵커 `S{번호}`)에서 pypdf로 잘라 만든다. `Document.copy(pages).write_pdf()`도 저장마다 느리므로 쓰지 않는다.
 - 각주 번호는 쪽마다가 아니라 과마다 다시 1(`.lesson { counter-reset: footnote }` — `@page`의 counter-reset은 듣지 않음).
+- 해설 상자 줄(`.nr` 이름표·글)에 **flex를 쓰지 않는다** — WeasyPrint는 flex 줄을 쪽에서 나누지 못해, 긴 '꼴' 해설이 통째로 다음 쪽으로 넘어가며 반쪽 넘게 빈 상자가 생겼다(나모 과 등, 2026-12-17 고침: 이름표는 float, 글은 들여쓰기 → 경전 전체 교재 1,785 → 1,717쪽). '뜻 깊이 이해하기' 이름표(`.cmtl`)는 `page-break-after: avoid`로 쪽 끝에 홀로 남지 않게.
 - 과별 파일은 전체 책 글꼴 조각을 함께 가져 한 파일 900KB쯤이다(괜찮음).
 
 ## 6. 올리기
