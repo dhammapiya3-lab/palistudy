@@ -112,3 +112,4 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
 - 미얀마어 검수(2026-12-17): 낱말 표 전체·문법·13과 구절 전부(대념처경 포함)를 봄. 고칠 때 지킬 것 — nirodha(소멸)는 ချုပ်ခြင်း로 통일, 바람(-eyya·assāma)은 «…ပါစေ»(가정 «…လျှင်» 아님), yaṃ/kāci가 사물·느낌을 가리키면 «မည်သည့် … မဆို»(«မည်သူ» 아님), '~에 의해' 행위자는 «…က». 앱 한국어 뜻이 바뀌어 미얀마어를 고칠 때는 `mm/*.json`의 `ko`도 앱과 같게 바꿔야 다음 배포에서 다시 '확인 필요'가 안 뜬다.
 - 서비스워커: `/suttalog/kmbook/`도 저장하지 않는다(`suttalog/public/sw.js`).
 - 앱 안 받기 화면은 아직 없다(주소로 직접 받음). 만들 때는 시안을 먼저 보이고 단순 화면 짝도 맞춘다.
+- 한국어 발음 칸(미얀마 글자, 초안 — 미얀마 분 검토 전, 아직 교재에 넣지 않음): 변환 `scripts/kmbook/kpron.py`(`pron_plain`·`pron_html` 받침 `<span class="coda">`·`hangul_sound` 검토용 한글 소리), 검토 견본 `python3 scripts/kmbook/tools/kpron_sample.py <출력 폴더>`(대응표·1과·9과 첫 문장·질문 5개, PDF+TXT). 검토 답을 받으면 규칙을 고친 뒤 `make_kmbook.py`에 칸을 넣는다.
