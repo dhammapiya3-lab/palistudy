@@ -1,6 +1,7 @@
 # 경전으로 배우기 교재 HTML — 프라이머 Book 을 바탕으로 경전 앱에만 있는 것을 더함
 # · 뜻 깊이 이해하기(cmt, 주석서 해설)  · 이루는 낱말(label)  · 소단원(두 번째 이후 intro)
 # · 같은 과에서 앞에 나온 낱말 카드(반복 카드)는 한 줄로 줄임 — 문법·뜻 해설은 처음 나온 카드에만 (운영자 결정 2026-12-13)
+# · 이루는 낱말 카드의 뜻 해설(뜻 깊이 이해하기) 중 바로 앞 복합어 카드에 같은 글이 있으면 뺌 (운영자 결정 2026-12-17)
 # · 낱말마다 붙은 경전 구절(verseLine)은 구절이 바뀔 때 한 번만 '이 구절의 낱말' 머리줄로
 # · 과 첫머리의 경 제목(제목 카드 + 이루는 낱말 + isTitle 구절)은 '경 제목' 소단원으로
 import html, re
@@ -11,7 +12,7 @@ UI_NOTE = re.compile(r'[^.!?]*(탭해서|눌러서|복습하세요)[^.!?]*[.!?]?
 
 class SuttaBook(Book):
     def lesson(self, idx, l):
-        self.seen, self.cur_line = set(), None
+        self.seen, self.cur_line, self.whole_cmt = set(), None, set()
         l = dict(l, steps=[dict(s) for s in l['steps']])
         intro = next((s for s in l['steps'] if s['type'] == 'intro'), None)
         if intro:
@@ -66,15 +67,22 @@ class SuttaBook(Book):
         line = (f'<span class="pali wb">{esc(s["word"])}</span><span class="pron">{esc(s["pronKo"])}</span>'
                 f'<span class="mean">{esc(s["meaning"])}</span>')
         if key in self.seen:  # 반복 카드 — 한 줄, 해설 없음
+            if not part:  # 복합어가 한 줄이면 해설이 안 보이므로 이루는 낱말에서 빼지 않음
+                self.whole_cmt = set()
             return f'{head}<div class="{cls} rep"><div class="wl">{line}<span class="again">앞에서 배움</span></div></div>'
         self.seen.add(key)
+        cmts = s.get('cmt') or []
+        if part:  # 바로 앞 복합어 카드에 이미 나온 뜻 해설은 뺌
+            cmts = [c for c in cmts if c['text'] not in self.whole_cmt]
+        else:
+            self.whole_cmt = {c['text'] for c in cmts}
         notes = self.note([
             ('문법', esc(s.get('grammar'))),
             ('원형', esc(s.get('baseForm'))),
             ('꼴', self.body(s['formNote']) if s.get('formNote') else ''),
             ('해설', self.body(s['buddhism']) if s.get('buddhism') else ''),
         ])
-        cm = self.cmt_html(s.get('cmt'))
+        cm = self.cmt_html(cmts)
         if self.mode == 'footnote':  # 문법 해설과 뜻 깊이 해설을 각주 하나로 (번호가 붙어 '12'처럼 보이지 않게)
             if notes and cm:
                 notes, cm = notes[:-len('</span>')] + ' ' + cm[len('<span class="fn">'):], ''
