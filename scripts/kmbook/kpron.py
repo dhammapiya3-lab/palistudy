@@ -42,6 +42,7 @@ UI_NOUNS = {'귀의', '정의', '회의', '동의', '주의', '논의', '강의'
 def phon(word):
     """한 낱말(띄어쓰기 단위)의 음절을 소리 나는 대로 바꿈 → [[초성, 중성, 받침], …]"""
     s = [split(c) for c in word]
+    ui = [c == '의' for c in word]                       # 원래 글자가 '의'인 자리(연음으로 초성이 바뀌어도 알 수 있게)
     for i, cur in enumerate(s):
         nxt = s[i + 1] if i + 1 < len(s) else None
         t = cur[2]
@@ -94,7 +95,7 @@ def phon(word):
         elif (n, o) in (('ㄴ', 'ㄹ'), ('ㄹ', 'ㄴ')):        # 유음화: 신라 → 실라
             cur[2], nxt[0] = 'ㄹ', 'ㄹ'
     for i, cur in enumerate(s):                           # ㅢ: 첫 음절 '의' 는 이, 낱말 끝 '의'(조사) 는 에, 그 밖 이
-        if cur[1] == 'ㅢ' and cur[0] == 'ㅇ' and i > 0 and i == len(s) - 1 and word not in UI_NOUNS:
+        if ui[i] and i > 0 and i == len(s) - 1 and word not in UI_NOUNS:   # 괴로움의 → 괴로우메
             cur[1] = 'ㅔ'
         elif cur[1] == 'ㅢ' and i > 0:                      # 둘째 음절 뒤 '의' → 이 (귀의 → 귀이)
             cur[1] = 'ㅣ'

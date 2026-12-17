@@ -45,3 +45,5 @@ tr { page-break-inside: avoid; }
 .toc a { color: inherit; text-decoration: none; }
 .toc a::after { content: leader('.') target-counter(attr(href), page); }
 .front { page-break-after: always; }
+.rom { color: #5b3a22; font-size: 8.5pt; }
+.rom .coda { color: #c0392b; }

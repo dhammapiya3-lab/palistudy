@@ -4,6 +4,7 @@
 #   korean-myanmar-full.pdf/.txt(13과), -chant(독송문 8과), -read(경전 읽기 5과), index.json, check.txt(앱이 바뀌어 미얀마어 확인이 필요한 곳)
 import datetime, html, json, os, sys
 from kmbook_data import build_all, front, HERE
+from kpron import roman_html, roman_plain
 
 EDITIONS = [  # (파일 이름, 판 이름(한국어), 판 이름(미얀마어), 넣을 과 번호)
     ('korean-myanmar-full', '전체', 'အားလုံး', range(1, 14)),
@@ -16,6 +17,8 @@ NOTES = ['빠알리 원문과 한국어 번역, 낱말의 한국어 뜻은 「�
          '쉬운 미얀마어 번역, 낱말의 미얀마어 뜻, 한국어 문법 설명은 AI가 옮긴 것으로 아직 사람의 검토를 거치지 않았습니다.',
          '종교부 번역(ပိဋကတ်တော် မြန်မာပြန်)은 sayadawtejinda/tipitaka 판을 바탕으로 오자를 바로잡은 판(tr46)에서 가져왔습니다.',
          '낱말 표에는 그 과에서 처음 나오는 낱말만 싣고, 같은 과에서 다시 나오면 생략했습니다.',
+         '한국어 발음은 로마자로 소리 나는 대로 적었습니다(국어의 로마자 표기법 글자). 음절은 \'-\'로 나누고 받침은 빨간 글자로 보였습니다. kk·tt·pp·ss·jj는 된소리입니다.',
+         'ကိုရီးယား အသံထွက်ကို ရောမအက္ခရာဖြင့် ကြားရသည့်အတိုင်း ရေးထားသည်။ ‘-’ ဖြင့် အက္ခရာ (syllable) တစ်လုံးစီ ခွဲထားပြီး အနီရောင်စာလုံးသည် အသတ် (받침) ဖြစ်သည်။ kk·tt·pp·ss·jj သည် အသံမာ (된소리) ဖြစ်သည်။',
          '이 PDF에서 글을 복사하면 미얀마 글자가 깨질 수 있습니다. 같은 내용의 TXT 파일을 함께 받아 쓰십시오.']
 e = lambda s: html.escape(s or '')
 br = lambda s: e(s).replace('\n', '<br>')
@@ -37,13 +40,14 @@ def lesson_html(L, i):
         v = b['verse']
         mm = f'<span class="my">{br(v["mm"])}</span>' if v['mm'] else '<span class="miss">(미얀마어 번역 없음 · 확인 필요)</span>'
         h.append(f'<div class="verse"><div class="pali"><span class="k">ပါဠိ</span>{br(v["pali"])}</div>'
-                 f'<div><span class="k">한국어</span>{br(v["ko"])}</div><div><span class="k my">မြန်မာ</span>{mm}</div>'
+                 f'<div><span class="k">한국어</span>{br(v["ko"])}</div>'
+                 f'<div class="rom"><span class="k my">အသံထွက်</span>{"<br>".join(roman_html(x) for x in v["ko"].splitlines())}</div><div><span class="k my">မြန်မာ</span>{mm}</div>'
                  f'<div class="tr"><span class="k my">ပိဋကတ်</span><span class="my">{e(v["tr"])}</span></div></div>')
         if b['words']:
             h.append('<table><tr><th>ပါဠိ</th><th>한국어</th><th class="my">မြန်မာ</th></tr>' + ''.join(
                 f'<tr><td class="p">{e(w["pali"])}</td><td class="ko">{e(w["ko"])}</td>{mmcell(w)}</tr>' for w in b['words']) + '</table>')
-    h.append('<h2>2. 이 과의 한국어 낱말 · <span class="my">ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး</span></h2><table><tr><th>한국어</th><th class="my">မြန်မာ</th><th>ပါဠိ</th></tr>'
-             + ''.join(f'<tr><td class="ko">{e(r["ko"])}</td><td class="my">{e(r["mm"])}</td><td class="p">{e(r["pali"])}</td></tr>' for r in L['vocab']) + '</table>')
+    h.append('<h2>2. 이 과의 한국어 낱말 · <span class="my">ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး</span></h2><table><tr><th>한국어</th><th class="my">အသံထွက်</th><th class="my">မြန်မာ</th><th>ပါဠိ</th></tr>'
+             + ''.join(f'<tr><td class="ko">{e(r["ko"])}</td><td class="rom">{roman_html(r["ko"])}</td><td class="my">{e(r["mm"])}</td><td class="p">{e(r["pali"])}</td></tr>' for r in L['vocab']) + '</table>')
     n = 3
     if L.get('word_order'):
         wo = L['word_order']
@@ -85,11 +89,11 @@ def book_txt(lessons, ed, edition):
             if 'label' in b:
                 t += ['', f'[{b["label"]}]']; continue
             v = b['verse']
-            t += ['', 'ပါဠိ ' + v['pali'], '한국어 ' + v['ko'], 'မြန်မာ ' + (v['mm'] or '(미얀마어 번역 없음 · 확인 필요)'), 'ပိဋကတ် မြန်မာပြန် ' + v['tr']]
+            t += ['', 'ပါဠိ ' + v['pali'], '한국어 ' + v['ko'], 'အသံထွက် ' + ' / '.join(roman_plain(x) for x in v['ko'].splitlines()), 'မြန်မာ ' + (v['mm'] or '(미얀마어 번역 없음 · 확인 필요)'), 'ပိဋကတ် မြန်မာပြန် ' + v['tr']]
             if b['words']:
                 t.append('ပါဠိ\t한국어\tမြန်မာ')
                 t += [f'{w["pali"]}\t{w["ko"]}\t{w["mm"] or "—"}' + (' (확인 필요)' if w['flag'] else '') for w in b['words']]
-        t += ['', '2. 이 과의 한국어 낱말 · ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး', '한국어\tမြန်မာ\tပါဠိ'] + [f'{r["ko"]}\t{r["mm"]}\t{r["pali"]}' for r in L['vocab']]
+        t += ['', '2. 이 과의 한국어 낱말 · ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး', '한국어\tအသံထွက်\tမြန်မာ\tပါဠိ'] + [f'{r["ko"]}\t{roman_plain(r["ko"])}\t{r["mm"]}\t{r["pali"]}' for r in L['vocab']]
         n = 3
         if L.get('word_order'):
             t += ['', f'{n}. 어순 비교 · စကားလုံး အစီအစဉ်'] + [k + '\t' + '\t'.join(c) for k, c in L['word_order']['rows']] + [L['word_order']['note']]
