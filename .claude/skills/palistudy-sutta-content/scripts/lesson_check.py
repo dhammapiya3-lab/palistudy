@@ -13,6 +13,8 @@
       이 검사로 다 못 잡으니, 묶음의 머리 카드 낱말이 원문 꼴 그대로인지 눈으로도 본다
  5. 해설 원본(scripts/commentary/<과>.json)의 단계 번호가 같은 낱말 카드를 가리키는가
     (어긋나면 inject-commentary.py를 돌릴 때 멈추거나 해설이 빠진다)
+ 6. 문법 더 보기(formNote)가 빈 줄로 시작하거나 끝나는가 — 화면에 큰 빈 칸이 생긴다
+    (빈 formNote에 '📌 왜 ○격일까?' 덩이를 '\n\n'과 함께 붙이면 생김, 2026-12-17 대념처경 22장 고침)
 '문법 공부' 묶음(teach 뒤에 teach-grammar가 오는 기초 과: 삼귀의·오계)은 일부러 그렇게 만든 것이라 건너뛴다.
 """
 import json, re, sys
@@ -65,6 +67,9 @@ def check(lid, C, cmt_path):
                 msgs.append((k, o['word'], '경전 속 문장이 바로 뒤 구절과 다름(요약 줄·합친 문장?) → 원문 구절로 바꾸기'))
         elif vl and vl != vt and norm(vl) == norm(vt):
             msgs.append((k, o['word'], '문장부호만 다름 → 구절 원문 그대로'))
+        fn = o.get('formNote') or ''
+        if fn != fn.strip('\n'):
+            msgs.append((k, o['word'], '문법 더 보기가 빈 줄로 시작하거나 끝남 → 앞뒤 빈 줄 지우기'))
         w = norm(form_of(o).split(' / ')[0]).replace(' ', '')
         if w and w not in norm(vt).replace(' ', ''):
             msgs.append((k, o['word'], '낱말이 바로 뒤 구절 안에 없음(경에 없는 카드?)'))
