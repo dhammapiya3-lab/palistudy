@@ -23,7 +23,7 @@
     {
      "pali": "cakka",
      "ko": "바퀴",
-     "mm": "စက်ဘီး၊ စကြာ"
+     "mm": "ဘီး၊ စကြာ"
     },
     {
      "pali": "pavattana",
@@ -626,6 +626,9 @@
    ]
   },
   {
+   "label": "고성제 (dukkha)"
+  },
+  {
    "pali": "“Idaṃ kho pana, bhikkhave, dukkhaṃ ariyasaccaṃ – jātipi dukkhā, jarāpi dukkhā, byādhipi dukkho, maraṇampi dukkhaṃ,",
    "ko": "“비구들이여, 이것이 괴로움의 성스러운 진리이다. 태어남도 괴로움이고, 늙음도괴로움이고, 병듦도 괴로움이고, 죽음도 괴로움이며,",
    "mm": "“ရဟန်းတို့၊ ဤသည်ကား ဆင်းရဲ (ဒုက္ခ) အရိယသစ္စာ ဖြစ်သည်။ မွေးဖွားခြင်းလည်းဆင်းရဲ၊ အိုခြင်းလည်း ဆင်းရဲ၊ နာခြင်းလည်း ဆင်းရဲ၊ သေခြင်းလည်း ဆင်းရဲ ဖြစ်သည်၊",
@@ -992,6 +995,9 @@
      "mm": "တွယ်တာခြင်း"
     }
    ]
+  },
+  {
+   "label": "도성제 (dukkhanirodhagāminī paṭipadā)"
   },
   {
    "pali": "Idaṃ kho pana, bhikkhave, dukkhanirodhagāminī paṭipadā ariyasaccaṃ – ayameva ariyo aṭṭhaṅgiko maggo, seyyathidaṃ – sammādiṭṭhi sammāsaṅkappo sammāvācā sammākammanto sammāājīvo sammāvāyāmo sammāsati sammāsamādhi.",
@@ -2406,7 +2412,7 @@
  "vocab": [
   {
    "ko": "바퀴",
-   "mm": "စက်ဘီး၊ စကြာ",
+   "mm": "ဘီး၊ စကြာ",
    "pali": "cakka"
   },
   {
