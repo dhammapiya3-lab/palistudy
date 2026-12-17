@@ -148,7 +148,35 @@ def pron_html(text):
     return ' '.join('-'.join(a + (f'<span class="coda">{b}</span>' if b else '') for a, b in w) for w in pron(text))
 
 
+# 로마자(국어의 로마자 표기법 글자, 소리 나는 대로 — 된소리도 kk·tt·pp·ss·jj로 적음)
+R_ON = {'ㄱ': 'g', 'ㄲ': 'kk', 'ㅋ': 'k', 'ㄴ': 'n', 'ㄷ': 'd', 'ㄸ': 'tt', 'ㅌ': 't', 'ㄹ': 'r', 'ㅁ': 'm', 'ㅂ': 'b', 'ㅃ': 'pp',
+        'ㅍ': 'p', 'ㅅ': 's', 'ㅆ': 'ss', 'ㅇ': '', 'ㅈ': 'j', 'ㅉ': 'jj', 'ㅊ': 'ch', 'ㅎ': 'h'}
+R_V = {'ㅏ': 'a', 'ㅐ': 'ae', 'ㅑ': 'ya', 'ㅒ': 'yae', 'ㅓ': 'eo', 'ㅔ': 'e', 'ㅕ': 'yeo', 'ㅖ': 'ye', 'ㅗ': 'o', 'ㅘ': 'wa', 'ㅙ': 'wae',
+       'ㅚ': 'oe', 'ㅛ': 'yo', 'ㅜ': 'u', 'ㅝ': 'wo', 'ㅞ': 'we', 'ㅟ': 'wi', 'ㅠ': 'yu', 'ㅡ': 'eu', 'ㅢ': 'ui', 'ㅣ': 'i'}
+R_CODA = {'ㄱ': 'k', 'ㄷ': 't', 'ㅂ': 'p', 'ㄴ': 'n', 'ㅁ': 'm', 'ㅇ': 'ng', 'ㄹ': 'l', '': ''}
+
+
+def roman(text):
+    """글 → [낱말, …], 낱말 = [(음절, 받침), …] (로마자). ㄹㄹ 은 l-l"""
+    out = []
+    for w in text.split():
+        h = ''.join(c for c in w if is_hangul(c))
+        if not h:
+            continue
+        s = phon(h)
+        out.append([((('l' if o == 'ㄹ' and i and s[i - 1][2] == 'ㄹ' else R_ON[o]) + R_V[v]), R_CODA[t]) for i, (o, v, t) in enumerate(s)])
+    return out
+
+
+def roman_plain(text):
+    return ' '.join('-'.join(a + b for a, b in w) for w in roman(text))
+
+
+def roman_html(text):
+    return ' '.join('-'.join(a + (f'<span class="coda">{b}</span>' if b else '') for a, b in w) for w in roman(text))
+
+
 if __name__ == '__main__':
     import sys
     for line in (sys.argv[1:] or ['저는 붓다께 귀의합니다.', '저 세존께 경배드립니다.', '같이 좋아요 축하합니다 신라 심리 의사의 시계']):
-        print(line, '→', pron_plain(line))
+        print(line, '→', pron_plain(line), '|', roman_plain(line))

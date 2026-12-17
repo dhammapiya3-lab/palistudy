@@ -1,10 +1,14 @@
 # 발음 칸(한국어 발음을 미얀마 글자로) 검토용 견본 PDF + TXT 만들기 — 미얀마 분께 보내 검토받는 용도
-# 사용: python3 tools/kpron_sample.py <출력 폴더>
+# 사용: python3 tools/kpron_sample.py <출력 폴더> [--roman]   (--roman: 미얀마 글자 대신 로마자로 적은 견본 — 두 방식 견주기용)
 # 내용: 읽는 법 → 대응표(자음·모음·받침·소리 바뀜) → 1과 나모땃사 → 9과 첫 문장 → 검토 질문 5개(답 쓰는 칸)
 import html, json, os, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-from kpron import pron_html, pron_plain, hangul_sound
+import kpron
+from kpron import hangul_sound
+ROMAN = '--roman' in sys.argv
+pron_html = kpron.roman_html if ROMAN else kpron.pron_html
+pron_plain = kpron.roman_plain if ROMAN else kpron.pron_plain
 
 e = html.escape
 TITLE_MM = 'ကိုရီးယား အသံထွက်ကို မြန်မာအက္ခရာဖြင့် ရေးခြင်း — နမူနာ (စစ်ဆေးပေးရန်)'
@@ -44,10 +48,38 @@ QUESTIONS = [
     ('ㄱ·ㄲ·ㅋ ကို ဂ·က·ခ၊ ㄷ·ㄸ·ㅌ ကို ဒ·တ·ထ၊ ㅅ·ㅆ ကို ဆ·စ၊ ㄹ ကို လ ဖြင့် ရေးထားပါသည်။ ကိုရီးယားအသံနှင့် မကိုက်ညီသော အက္ခရာ ရှိပါသလား။',
      '자음 대응(ㄱㄲㅋ=ဂကခ, ㄷㄸㅌ=ဒတထ, ㅅㅆ=ဆစ, ㄹ=လ) 가운데 한국어 소리와 맞지 않는 것이 있나요?'),
 ]
+R_TITLE_MM = 'ကိုရီးယား အသံထွက်ကို ရိုမန်အက္ခရာဖြင့် ရေးခြင်း — နမူနာ (စစ်ဆေးပေးရန်)'
+R_TITLE_KO = '한국어 발음을 로마자로 적기 — 견본 (검토 부탁)'
+R_INTRO = [
+    ('ဤစာရွက်တွင် ကိုရီးယားစကား၏ အသံထွက်ကို ရိုမန်အက္ခရာ (အင်္ဂလိပ်စာလုံး) ဖြင့် ရေးပြထားပါသည်။ '
+     'ကိုရီးယားနိုင်ငံ၏ တရားဝင် ရိုမန်အက္ခရာ ရေးနည်း၏ စာလုံးများကို သုံးထားပြီး ပြောသည့်အသံအတိုင်း ရေးထားပါသည်။ '
+     'ဤရေးနည်းမှာ မူကြမ်းသာ ဖြစ်သဖြင့် ဖတ်ကြည့်ပြီး နောက်ဆုံးစာမျက်နှာရှိ မေးခွန်း ၅ ခုကို ဖြေပေးစေလိုပါသည်။',
+     '한국어 발음을 로마자로 적어 보았습니다. 국어의 로마자 표기법 글자를 쓰되 소리 나는 대로(된소리도) 적었습니다. 읽어 보시고 마지막 쪽의 질문 5개에 답해 주십시오.'),
+]
+R_HOW = [
+    HOW[0], HOW[1],
+    ('အနီရောင် စာလုံး (k t p n m ng l) သည် ကိုရီးယား ဗျည်းအဆုံးသတ် (받침) ဖြစ်ပါသည်။ ဥပမာ ha<span class="coda">m</span>၊ bu<span class="coda">t</span>။',
+     '빨간 글자는 받침입니다(ha<span class="coda">m</span> = 함, bu<span class="coda">t</span> = 붇).'),
+    ('eo (ㅓ) ကို မြန်မာ “အော” နှင့် ဆင်တူစွာ၊ eu (ㅡ) ကို “အု” နှင့် ဆင်တူစွာ ဖတ်ပါ။ kk·tt·pp·ss·jj သည် အသံမာ၊ k·t·p·ch သည် လေသံ ဖြစ်ပါသည်။',
+     'eo는 ‘어’, eu는 ‘으’입니다. kk tt pp ss jj는 된소리, k t p ch는 거센소리입니다.'),
+]
+R_QUESTIONS = [
+    QUESTIONS[0],
+    ('eo (ㅓ)၊ eu (ㅡ)၊ ae (ㅐ) ကဲ့သို့ သရ နှစ်လုံးတွဲ ရေးထားသည်များကို ဖတ်ရလွယ်ပါသလား။ မှားဖတ်လွယ်သည်များ ရှိပါသလား။',
+     'eo(ㅓ), eu(ㅡ), ae(ㅐ)처럼 두 글자로 적은 모음이 읽기 쉬운가요? 잘못 읽기 쉬운 것이 있나요?'),
+    ('g·kk·k၊ d·tt·t၊ b·pp·p၊ j·jj·ch ကဲ့သို့ ဗျည်း သုံးမျိုးကို ခွဲခြားဖတ်နိုင်ပါသလား။',
+     'g·kk·k, d·tt·t, b·pp·p, j·jj·ch 세 갈래 자음을 구별해 읽을 수 있나요?'),
+    ('ㄹ ကို သရရှေ့တွင် r၊ အဆုံးတွင် l ဟု ရေးထားပါသည်။ (ဥပမာ 아라한 a-ra-han၊ 말 mal) ရှုပ်ထွေးပါသလား။',
+     'ㄹ을 모음 앞에서는 r, 받침에서는 l로 적었습니다(아라한 a-ra-han, 말 mal). 헷갈리나요?'),
+    ('မြန်မာအက္ခရာဖြင့် ရေးထားသော နမူနာနှင့် နှိုင်းယှဉ်လျှင် မည်သည့်နည်းက ဖတ်ရလွယ်ပြီး ကိုရီးယားအသံနှင့် ပိုနီးစပ်ပါသနည်း။ အကြောင်းရင်းကိုလည်း ရေးပေးပါ။',
+     '미얀마 글자로 적은 견본과 견주면 어느 쪽이 읽기 쉽고 한국어 소리에 더 가깝나요? 까닭도 적어 주십시오.'),
+]
+if ROMAN:
+    TITLE_MM, TITLE_KO, INTRO, HOW, QUESTIONS = R_TITLE_MM, R_TITLE_KO, R_INTRO, R_HOW, R_QUESTIONS
 CSS = '''@page { size: 182mm 257mm; margin: 16mm 15mm; @bottom-center { content: counter(page); font-size: 8pt; color: #8a7f74; } }
 html { font-family: "Noto Serif CJK KR", "Noto Sans Myanmar", serif; font-size: 10pt; line-height: 1.6; color: #2b2622; }
 .my { font-family: "Noto Sans Myanmar", sans-serif; line-height: 2; }
-.pr { font-family: "Noto Sans Myanmar", sans-serif; font-size: 12pt; line-height: 2; color: #1f3d6b; }
+.pr { font-family: "Noto Sans", "Noto Sans Myanmar", sans-serif; font-size: 12pt; line-height: 2; color: #1f3d6b; }
 .coda { color: #c0281d; }
 h1 { font-size: 14pt; color: #7a4a2a; border-bottom: 1.5pt solid #c9a27e; padding-bottom: 2mm; }
 h1 .my { font-size: 12pt; display: block; }
@@ -70,8 +102,11 @@ def prow(word):
     return f'<td>{e(word)}</td><td class="ko">[{e(hangul_sound(word))}]</td><td class="pr">{pron_html(word)}</td>'
 
 
+COL = '로마자' if ROMAN else 'မြန်မာ'
+
+
 def table(rows, head):
-    return (f'<table><tr><th>{head}</th><th class="my">မြန်မာ</th><th>보기</th><th>소리</th><th class="my">အသံထွက်</th></tr>'
+    return (f'<table><tr><th>{head}</th><th class="my">{COL}</th><th>보기</th><th>소리</th><th class="my">အသံထွက်</th></tr>'
             + ''.join(f'<tr><td><b>{e(k)}</b></td><td class="pr">{mm}</td>{prow(w)}</tr>' for k, mm, w in rows) + '</table>')
 
 
@@ -88,9 +123,14 @@ def main():
     from kpron import ONSET, SIGN, VOW, CODA
     load = lambda n: json.load(open(os.path.join(HERE, 'mm', n + '.json'), encoding='utf-8'))
     namo, sn = load('namo'), load('sn45-8')
-    cons = [(k, ONSET[k], w) for k, w in CONS]
-    vows = [(k, pron_plain(w)[1:] if VOW[k][0] == '' else pron_plain(w), w) for k, w in VOWS]
-    fins = [(k, CODA[k], w) for k, w in FINS]
+    if ROMAN:
+        cons = [(k, kpron.R_ON[k] or '—', w) for k, w in CONS]
+        vows = [(k, kpron.R_V[k], w) for k, w in VOWS]
+        fins = [(k, kpron.R_CODA[k], w) for k, w in FINS]
+    else:
+        cons = [(k, ONSET[k], w) for k, w in CONS]
+        vows = [(k, pron_plain(w)[1:] if VOW[k][0] == '' else pron_plain(w), w) for k, w in VOWS]
+        fins = [(k, CODA[k], w) for k, w in FINS]
     first = '이와 같이 나는 들었다.'
     first_mm = sn['verses'][1]['mm'].split('။')[0] + '။'  # 교재의 쉬운 미얀마어 번역 첫 문장
     h = [f'<h1>{TITLE_KO}<span class="my">{TITLE_MM}</span></h1>']
@@ -113,12 +153,12 @@ def main():
     h.append('<p class="my">အခြား သတိပြုမိသည်များ ရှိပါက လွတ်လပ်စွာ ရေးပေးပါ။ ကျေးဇူးတင်ပါသည်။</p><p class="ko">그 밖에 눈에 띈 점도 자유롭게 적어 주십시오. 고맙습니다.</p>')
     doc = f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{TITLE_KO}</title><style>{CSS}</style></head><body>{"".join(h)}</body></html>'
     from weasyprint import HTML
-    base = os.path.join(out, '한국어 발음 미얀마 글자 표기 견본')
+    base = os.path.join(out, '한국어 발음 로마자 표기 견본' if ROMAN else '한국어 발음 미얀마 글자 표기 견본')
     HTML(string=doc).write_pdf(base + '.pdf')
     # TXT 짝(PDF에서 글을 뽑으면 미얀마 글자가 깨지므로)
     strip = lambda s: s.replace('<span class="coda">', '').replace('</span>', '')
     t = [TITLE_KO, TITLE_MM, ''] + [x for a, b in INTRO for x in (a, b)] + ['', '읽는 법 · ဖတ်နည်း']
-    t += [f'{i}. {strip(a)}\n   {b}' for i, (a, b) in enumerate(HOW, 1)]
+    t += [f'{i}. {strip(a)}\n   {strip(b)}' for i, (a, b) in enumerate(HOW, 1)]
     for name, rows in (('1. 자음', cons), ('2. 모음', vows), ('3. 받침', fins)):
         t += ['', name] + [f'{k}\t{m}\t{w}\t[{hangul_sound(w)}]\t{pron_plain(w)}' for k, m, w in rows]
     t += ['', '4. 소리가 바뀌는 곳'] + [f'{r}\t{w}\t[{hangul_sound(w)}]\t{pron_plain(w)}' for r, w in CHANGES]
