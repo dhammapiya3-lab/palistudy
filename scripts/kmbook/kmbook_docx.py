@@ -1,8 +1,8 @@
 # 「경전으로 배우는 한국어」 Word(.docx) 판 — make_kmbook.py 가 PDF·TXT 와 함께 부름 (운영자 결정 2026-12-19)
-# docx 에는 글꼴이 들어가지 않으므로 글자 종류마다 글꼴 이름만 정한다:
-#   미얀마어 Pyidaungsu(미얀마 정부 표준 글꼴, 없으면 Word 가 Myanmar Text 등으로 바꿔 보임), 한국어 맑은 고딕, 빠알리·로마자 Times New Roman
+# 미얀마어는 글꼴을 docx 안에 넣는다(embed_myanmar_font) — 운영자 컴퓨터에서 Pyidaungsu 이름만 정했을 때 미얀마 글자가 깨짐(2026-12-19).
+#   미얀마어 Noto Sans Myanmar(fonts/, OFL — 넣어 퍼뜨려도 됨), 한국어 맑은 고딕, 빠알리·로마자 Times New Roman(이름만)
 # 모양은 PDF(kmbook.css)와 비슷하게: B5 쪽, 구절은 회색 바탕 표, 받침 빨간 글자, 종교부 번역 작은 회색 글씨
-import re
+import os, re, uuid, zipfile, shutil
 from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -12,7 +12,7 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 from kpron import roman
 
-F_MM, F_KO, F_LAT = 'Pyidaungsu', 'Malgun Gothic', 'Times New Roman'
+F_MM, F_KO, F_LAT = 'Noto Sans Myanmar', 'Malgun Gothic', 'Times New Roman'
 BROWN, GREY, RED, DARK = RGBColor(0x7a, 0x4a, 0x2a), RGBColor(0x8a, 0x7f, 0x74), RGBColor(0xc0, 0x39, 0x2b), RGBColor(0x2b, 0x26, 0x22)
 SEG = re.compile(r'([\u1000-\u109F\uA9E0-\uA9FF\uAA60-\uAA7F]+(?:[\s\u200b]+[\u1000-\u109F\uA9E0-\uA9FF\uAA60-\uAA7F]+)*)')
 
@@ -98,7 +98,8 @@ def table(doc, widths_mm, header=None, rows=(), head_fill='EFE6DA'):
     b = OxmlElement('w:tblBorders')
     for side in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
         e = OxmlElement(f'w:{side}'); e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '4'); e.set(qn('w:color'), 'E2D8CC'); b.append(e)
-    tblpr.append(b)
+    nxt = next((e for e in tblpr if e.tag in {qn('w:shd'), qn('w:tblLayout'), qn('w:tblCellMar'), qn('w:tblLook')}), None)
+    nxt.addprevious(b) if nxt is not None else tblpr.append(b)   # 스키마 순서: tblBorders 는 tblLook 등보다 앞
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
 
@@ -192,3 +193,61 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit):
     doc.core_properties.title = f'{t_ko} · {ed[1]}'
     doc.core_properties.author = '혜통, 담마삐야'
     doc.save(path)
+    embed_myanmar_font(path)
+
+
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
+
+
+def _obfuscate(data, key):
+    # ECMA-376 17.8.1: GUID 글자(괄호·줄표 뺀 32자리)를 뒤에서부터 두 자리씩 읽은 16바이트로 앞 32바이트를 XOR
+    h = key.strip('{}').replace('-', '')
+    k = [int(h[30 - 2 * i:32 - 2 * i], 16) for i in range(16)]
+    b = bytearray(data)
+    for i in range(32):
+        b[i] ^= k[i % 16]
+    return bytes(b)
+
+
+def embed_myanmar_font(path):
+    """Noto Sans Myanmar 보통·굵게를 docx 안에 넣음(word/fonts/*.odttf + fontTable + settings embedTrueTypeFonts)"""
+    faces = [('embedRegular', 'NotoSansMyanmar-Regular.ttf'), ('embedBold', 'NotoSansMyanmar-Bold.ttf')]
+    tmp = path + '.tmp'
+    with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
+        names = zin.namelist()
+        embeds, rels = '', ''
+        for n, (tag, fn) in enumerate(faces, 1):
+            key = '{' + str(uuid.uuid4()).upper() + '}'
+            with open(os.path.join(FONT_DIR, fn), 'rb') as f:
+                zout.writestr(f'word/fonts/font{n}.odttf', _obfuscate(f.read(), key))
+            embeds += f'<w:{tag} r:id="rIdF{n}" w:fontKey="{key}"/>'
+            rels += (f'<Relationship Id="rIdF{n}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/font" '
+                     f'Target="fonts/font{n}.odttf"/>')
+        font_el = (f'<w:font w:name="{F_MM}"><w:charset w:val="00"/><w:family w:val="swiss"/><w:pitch w:val="variable"/>{embeds}</w:font>')
+        for name in names:
+            data = zin.read(name)
+            if name == '[Content_Types].xml':
+                t = data.decode('utf-8')
+                if 'Extension="odttf"' not in t:
+                    t = t.replace('<Default ', '<Default Extension="odttf" ContentType="application/vnd.openxmlformats-officedocument.obfuscatedFont"/><Default ', 1)
+                data = t.encode('utf-8')
+            elif name == 'word/fontTable.xml':
+                t = data.decode('utf-8')
+                t = re.sub(r'<w:font w:name="' + re.escape(F_MM) + r'">.*?</w:font>', '', t, flags=re.S)
+                if 'xmlns:r=' not in t:
+                    t = t.replace('<w:fonts ', '<w:fonts xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ', 1)
+                t = t.replace('</w:fonts>', font_el + '</w:fonts>')
+                data = t.encode('utf-8')
+            elif name == 'word/settings.xml':
+                t = data.decode('utf-8')
+                t = re.sub(r'<w:zoom(?![^>]*w:percent)', '<w:zoom w:percent="100"', t)   # python-docx 틀에 빠진 필수 속성
+                if 'embedTrueTypeFonts' not in t:
+                    # 스키마 순서: zoom 뒤, proofState 등 앞
+                    t = (re.sub(r'(<w:zoom\b[^>]*/>)', r'\1<w:embedTrueTypeFonts/>', t, count=1) if '<w:zoom' in t
+                         else re.sub(r'(<w:settings[^>]*>)', r'\1<w:embedTrueTypeFonts/>', t, count=1))
+                data = t.encode('utf-8')
+            zout.writestr(name, data)
+        zout.writestr('word/_rels/fontTable.xml.rels',
+                      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rels + '</Relationships>')
+    shutil.move(tmp, path)
