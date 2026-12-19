@@ -19,7 +19,7 @@ APPS = {
                    order='과 안의 차례(문법·낱말·경전 구절)는 앱과 같습니다.',
                    base='바탕 교재: Lily de Silva, 『Pali Primer』(VRI) · 백도수 편역, 『빠알리 프라이머』(고요한소리, 2024). 앱의 용어·번역은 백도수 교재와 똑같지 않으며, 경전 읽기 문법은 앱에서 새로 더한 것입니다.'),
     'suttalog': dict(name='경전으로 배우기', en='Learning Pāḷi through the Suttas', full='suttalog-full.pdf', cls=SuttaBook,
-                     order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
+                     order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. 같은 과 앞 카드에 이미 나온 ‘뜻 깊이 이해하기’ 해설은 되풀이하지 않고 ‘→ 앞 ○○ 해설 참고 (쪽)’으로 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
                      base='원문: 6차 결집본(VRI, Chaṭṭha Saṅgāyana) 삼장. 해설: 같은 판의 주석서·복주석서.'),
     # 경전 교재를 둘로 나눈 판 — 같은 자료(textbook-suttalog.json)에서 학습맵 묶음으로 골라 한 권씩(운영자 결정 2026-12-13)
     'chant': dict(name='경전으로 배우기 · 독송문', cover='경전으로 배우기<br>독송문', en='Learning Pāḷi through the Suttas · Chanting Texts',
@@ -32,7 +32,7 @@ APPS = {
                       full='suttalog-read-short.pdf', cls=SuttaBook, pick='경전 읽기', skip='mn10', merge='readShort', solo=False),
     'basics': dict(name='경전으로 배우기 · 기초 다지기', cover='경전으로 배우기<br>기초 다지기', en='Learning Pāḷi through the Suttas · Foundations', full='suttalog-basics.pdf',
                    cls=BasicsBook, groups=True, merge='basics', prefix='basics-',
-                   order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다.',
+                   order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. 같은 과 앞 카드에 이미 나온 ‘뜻 깊이 이해하기’ 해설은 되풀이하지 않고 ‘→ 앞 ○○ 해설 참고 (쪽)’으로 적었습니다.',
                    base='경전 13과 교재(‘경전으로 배우기’ 전체 교재)와 따로 낸 책입니다. 원문: 6차 결집본(VRI) 삼장. 해설: 같은 판의 주석서·복주석서.'),
 }
 for _k, _what in (('chant', '독송문(예불 때 외우는 글 8과)'), ('read', '경전 읽기(경 5과)'), ('readshort', '경전 읽기 가운데 대념처경을 뺀 경 4과')):  # 나머지(설명·모양)는 경전 교재와 같게
@@ -84,9 +84,14 @@ def solo_doc(book, edition, a):
         kind = ' · 원문 각주판' if getattr(book, 'orig', False) else ''
         parts.append(f'<div class="solo-top">{a['name']} · 앱 교재{kind} · {esc(edition)} · palistudy.dhammadana.kr</div>{body}{ans}')
     css = open(os.path.join(HERE, 'textbook.css'), encoding='utf-8').read()
+    if getattr(book, 'solo_pages', False):  # 경전 교재: 과마다 1쪽부터 쪽 번호 (과마다 이름 붙은 쪽 묶음의 첫 쪽에서 다시 셈)
+        css += '@page :first { @bottom-center { content: counter(page); } } @page :nth(1 of solo) { counter-reset: page 1; }'
+        body = ''.join(f'<div class="solo-unit">{p}</div>' for p in parts)
+    else:  # 프라이머: 과별 파일은 쪽 번호 없음
+        css += '@page { @bottom-center { content: none; } }'
+        body = '<div class="solo-break"></div>'.join(parts)
     return (f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{a["name"]}</title>'
-            f'<style>{css}@page {{ @bottom-center {{ content: none; }} }}</style></head><body class="{book.mode}">'
-            + '<div class="solo-break"></div>'.join(parts) + '</body></html>')
+            f'<style>{css}</style></head><body class="{book.mode}">{body}</body></html>')
 
 
 def merge_index(outdir, a, edition, entry):

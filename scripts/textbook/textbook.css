@@ -141,3 +141,7 @@ h1.pt { font: 700 22pt "Noto Sans CJK KR"; color: #2b2622; margin-top: 4mm; }
 
 /* 원문 각주판: 뜻 깊이 해설의 빠알리 원문 각주 */
 .ofh { font: 700 7pt "Noto Sans CJK KR"; color: #8a5a3c; }
+.solo-unit { page: solo; page-break-before: always; }
+.cref { color: #6f655a; }  /* 앞 카드 해설 참고 줄 — 쪽수는 그릴 때 채움 */
+a.pref { color: inherit; text-decoration: none; }
+a.pref::after { content: target-counter(attr(href url), page); }
