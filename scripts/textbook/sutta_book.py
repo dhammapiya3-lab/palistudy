@@ -1,6 +1,7 @@
 # 경전으로 배우기 교재 HTML — 프라이머 Book 을 바탕으로 경전 앱에만 있는 것을 더함
 # · 뜻 깊이 이해하기(cmt, 주석서 해설)  · 이루는 낱말(label)  · 소단원(두 번째 이후 intro)
 # · 같은 과에서 앞에 나온 낱말 카드(반복 카드)는 한 줄로 줄임 — 문법·뜻 해설은 처음 나온 카드에만 (운영자 결정 2026-12-13)
+#   그 줄에 처음 나온 쪽 '앞에서 배움 (N쪽)' (운영자 결정 2026-12-19)
 # · 이루는 낱말 카드의 뜻 해설(뜻 깊이 이해하기) 중 바로 앞 복합어 카드에 같은 글이 있으면 뺌 (운영자 결정 2026-12-17)
 # · 같은 과에서 앞 카드에 이미 나온 뜻 해설은 '→ 앞 ○○ 해설 참고 (N쪽)' 한 줄로 — 쪽수는 그릴 때 자동 (운영자 결정 2026-12-19)
 # · 낱말마다 붙은 경전 구절(verseLine)은 구절이 바뀔 때 한 번만 '이 구절의 낱말' 머리줄로
@@ -15,7 +16,7 @@ class SuttaBook(Book):
     solo_pages = True  # 과별 파일에도 쪽 번호(과 첫 쪽이 1쪽) — 참고 쪽수를 찾을 수 있게
 
     def lesson(self, idx, l):
-        self.seen, self.cur_line, self.whole_cmt = set(), None, set()
+        self.seen, self.cur_line, self.whole_cmt = {}, None, set()  # seen: 낱말 → 처음 카드 자리
         self.lidx, self.cmt_at = idx, {}  # 뜻 해설 글 → (처음 나온 카드 자리, 낱말)
         l = dict(l, steps=[dict(s) for s in l['steps']])
         intro = next((s for s in l['steps'] if s['type'] == 'intro'), None)
@@ -87,11 +88,13 @@ class SuttaBook(Book):
         tag = f'<span class="ptag">{esc(s["label"])}</span>' if part else ''
         line = (f'<span class="pali wb">{esc(s["word"])}</span><span class="pron">{esc(s["pronKo"])}</span>'
                 f'<span class="mean">{esc(s["meaning"])}</span>')
-        if key in self.seen:  # 반복 카드 — 한 줄, 해설 없음
+        if key in self.seen:  # 반복 카드 — 한 줄, 해설 없음, 처음 나온 쪽수 (운영자 결정 2026-12-19)
             if not part:  # 복합어가 한 줄이면 해설이 안 보이므로 이루는 낱말에서 빼지 않음
                 self.whole_cmt = set()
-            return f'{head}<div class="{cls} rep"><div class="wl">{line}<span class="again">앞에서 배움</span></div></div>'
-        self.seen.add(key)
+            return (f'{head}<div class="{cls} rep"><div class="wl">{line}<span class="again">앞에서 배움 '
+                    f'(<a class="pref" href="#{self.seen[key]}"></a>쪽)</span></div></div>')
+        wid = f'w{self.lidx}_{len(self.seen)}'
+        self.seen[key] = wid
         cmts = s.get('cmt') or []
         if part:  # 바로 앞 복합어 카드에 이미 나온 뜻 해설은 뺌
             cmts = [c for c in cmts if c['text'] not in self.whole_cmt]
@@ -107,8 +110,8 @@ class SuttaBook(Book):
         if self.mode == 'footnote':  # 문법 해설과 뜻 깊이 해설을 각주 하나로 (번호가 붙어 '12'처럼 보이지 않게)
             if notes and cm:
                 notes, cm = notes[:-len('</span>')] + ' ' + cm[len('<span class="fn">'):], ''
-            return f'{head}<div class="{cls}">{tag}<div class="wl">{line}{notes}{cm}</div></div>'
-        return f'{head}<div class="{cls}">{tag}<div class="wl">{line}</div>{notes}{cm}</div>'
+            return f'{head}<div class="{cls}" id="{wid}">{tag}<div class="wl">{line}{notes}{cm}</div></div>'
+        return f'{head}<div class="{cls}" id="{wid}">{tag}<div class="wl">{line}</div>{notes}{cm}</div>'
 
     def verse(self, s):
         self.cur_line = None

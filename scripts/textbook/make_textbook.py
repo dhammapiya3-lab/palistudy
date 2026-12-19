@@ -21,7 +21,7 @@ APPS = {
                    order='과 안의 차례(문법·낱말·경전 구절)는 앱과 같습니다.',
                    base='바탕 교재: Lily de Silva, 『Pali Primer』(VRI) · 백도수 편역, 『빠알리 프라이머』(고요한소리, 2024). 앱의 용어·번역은 백도수 교재와 똑같지 않으며, 경전 읽기 문법은 앱에서 새로 더한 것입니다.'),
     'suttalog': dict(name='경전으로 배우기', en='Learning Pāḷi through the Suttas', full='suttalog-full.pdf', cls=SuttaBook,
-                     order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. 같은 과 앞 카드에 이미 나온 ‘뜻 깊이 이해하기’ 해설은 되풀이하지 않고 ‘→ 앞 ○○ 해설 참고 (쪽)’으로 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
+                     order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움 (쪽)’으로 처음 나온 쪽을 적었습니다. 같은 과 앞 카드에 이미 나온 ‘뜻 깊이 이해하기’ 해설은 되풀이하지 않고 ‘→ 앞 ○○ 해설 참고 (쪽)’으로 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
                      base='원문: 6차 결집본(VRI, Chaṭṭha Saṅgāyana) 삼장. 해설: 같은 판의 주석서·복주석서.'),
     'primerbrief': dict(name='빠알리 프라이머', cover='빠알리 프라이머<br><span style="font-size:60%">간략판</span>', en='Pāḷi Primer · Concise Edition',
                         full='primer-brief.pdf', cls=Book, brief=True, merge='brief', solo=False),
@@ -36,7 +36,7 @@ APPS = {
                       full='suttalog-read-short.pdf', cls=SuttaBook, pick='경전 읽기', skip='mn10', merge='readShort', solo=False),
     'basics': dict(name='경전으로 배우기 · 기초 다지기', cover='경전으로 배우기<br>기초 다지기', en='Learning Pāḷi through the Suttas · Foundations', full='suttalog-basics.pdf',
                    cls=BasicsBook, groups=True, merge='basics', prefix='basics-',
-                   order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. 같은 과 앞 카드에 이미 나온 ‘뜻 깊이 이해하기’ 해설은 되풀이하지 않고 ‘→ 앞 ○○ 해설 참고 (쪽)’으로 적었습니다.',
+                   order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움 (쪽)’으로 처음 나온 쪽을 적었습니다. 같은 과 앞 카드에 이미 나온 ‘뜻 깊이 이해하기’ 해설은 되풀이하지 않고 ‘→ 앞 ○○ 해설 참고 (쪽)’으로 적었습니다.',
                    base='경전 13과 교재(‘경전으로 배우기’ 전체 교재)와 따로 낸 책입니다. 원문: 6차 결집본(VRI) 삼장. 해설: 같은 판의 주석서·복주석서.'),
 }
 APPS['primerbrief'] = {**APPS['primer'], **APPS['primerbrief']}
