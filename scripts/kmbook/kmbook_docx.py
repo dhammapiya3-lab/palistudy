@@ -14,6 +14,9 @@ from kpron import roman
 
 F_MM, F_KO, F_LAT = 'Noto Sans Myanmar', 'Malgun Gothic', 'Times New Roman'
 BROWN, GREY, RED, DARK = RGBColor(0x7a, 0x4a, 0x2a), RGBColor(0x8a, 0x7f, 0x74), RGBColor(0xc0, 0x39, 0x2b), RGBColor(0x2b, 0x26, 0x22)
+WC = 'https://getartcraft.com/apps/wordcraft'
+DOCX_NOTE_MM = f'ဤဖိုင်ကို 한워드 (Hancom Office) ဖြင့် ဖွင့်ပါက မြန်မာစာလုံးများ ပျက်ပါသည်။ MS Word သို့မဟုတ် WordCraft ({WC}) ကို အသုံးပြုပါ။'
+DOCX_NOTE_KO = f'한워드(한컴오피스)는 미얀마어 글자가 깨집니다. MS 워드나 워드크래프트(WordCraft — {WC})를 이용해 주세요.'
 SEG = re.compile(r'([\u1000-\u109F\uA9E0-\uA9FF\uAA60-\uAA7F]+(?:[\s\u200b]+[\u1000-\u109F\uA9E0-\uA9FF\uAA60-\uAA7F]+)*)')
 
 
@@ -131,6 +134,13 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit):
     p = doc.add_paragraph(); p.alignment = 1
     add_lines(p, f'{edition} 판\n' + credit.replace('<br>', '\n'), size=9, color=GREY)
     p.add_run().add_break(WD_BREAK.PAGE)
+
+    # 여는 프로그램 안내 — 한워드는 미얀마 글자를 깨뜨림(운영자 요청 2026-12-19, 도서관 /my/learn/ 받기 칸에도 같은 글)
+    t = doc.add_table(rows=1, cols=1); c = t.rows[0].cells[0]; c.width = Mm(W); shade(c, 'FDF3E3')
+    p = c.paragraphs[0]; spacing(p, 2, 2)
+    add(p, DOCX_NOTE_MM, size=9.5, bold=True, color=RGBColor(0x8a, 0x4b, 0x0f)); p.add_run().add_break()
+    add(p, DOCX_NOTE_KO, size=9.5, bold=True, color=RGBColor(0x8a, 0x4b, 0x0f))
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
     # 일러두기
     heading(doc, '일러두기 · ဖတ်ရှုရန်', 2)
