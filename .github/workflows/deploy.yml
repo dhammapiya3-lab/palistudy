@@ -111,12 +111,13 @@ jobs:
           exit $s1
 
       # 경전으로 배우는 한국어(빠알리어를 아는 미얀마인용) — 앱 내용 + scripts/kmbook/mm/ 미얀마어 → /suttalog/kmbook/
-      # 판마다 PDF와 TXT 한 쌍(PDF에서 글을 뽑으면 미얀마 글자가 깨져서 TXT를 함께 둠), check.txt = 앱이 바뀌어 미얀마어 확인이 필요한 곳
+      # 판마다 PDF·TXT·DOCX(DOCX는 2026-12-19부터, 미얀마 글자를 Word에서 바로 복사·고칠 수 있게)(PDF에서 글을 뽑으면 미얀마 글자가 깨져서 TXT를 함께 둠), check.txt = 앱이 바뀌어 미얀마어 확인이 필요한 곳
       # 앱 내용(위 단계의 textbook-suttalog.json)이나 미얀마어 파일을 고쳐 올리면 다시 만들어짐. 실패해도 사이트 배포는 계속함
       - name: 경전으로 배우는 한국어(미얀마인용) 교재 만들기
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq fonts-noto-core > /dev/null
+          pip install -q python-docx==1.2.0
           test -f textbook-suttalog.json || (cd suttalog && npx tsx scripts/export-textbook-data.mts ../textbook-suttalog.json)
           python3 scripts/kmbook/make_kmbook.py textbook-suttalog.json site/suttalog/kmbook 2>&1 | grep -v WARNING
           echo '--- 미얀마어 확인 필요'; cat site/suttalog/kmbook/check.txt

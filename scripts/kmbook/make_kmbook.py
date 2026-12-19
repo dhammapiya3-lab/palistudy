@@ -1,7 +1,7 @@
 # 「경전으로 배우는 한국어」(빠알리어를 아는 미얀마인용) PDF + TXT 만들기 — 배포할 때 자동 실행(.github/workflows/deploy.yml)
 # 사용: python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> [--only=chant]
 # 만드는 것(판마다 PDF와 TXT 한 쌍 — PDF에서 글을 뽑으면 미얀마 글자가 깨지므로 미얀마어가 바른 TXT를 함께 둠, 운영자 결정 2026-12-17):
-#   korean-myanmar-full.pdf/.txt(13과), -chant(독송문 8과), -read(경전 읽기 5과), index.json, check.txt(앱이 바뀌어 미얀마어 확인이 필요한 곳)
+#   korean-myanmar-full.pdf/.txt/.docx(13과, docx 는 2026-12-19부터), -chant(독송문 8과), -read(경전 읽기 5과), index.json, check.txt(앱이 바뀌어 미얀마어 확인이 필요한 곳)
 import datetime, html, json, os, sys
 from kmbook_data import build_all, front, HERE
 from kpron import roman_html, roman_plain
@@ -125,9 +125,17 @@ def main():
         HTML(string=book_html(ls, ed, edition), base_url=HERE + '/').write_pdf(pdf)
         with open(txt, 'w', encoding='utf-8') as f:
             f.write(book_txt(ls, ed, edition))
+        try:  # Word 판(운영자 결정 2026-12-19) — 실패해도 PDF·TXT 는 그대로
+            from kmbook_docx import book_docx
+            book_docx(os.path.join(out, ed[0] + '.docx'), ls, ed, edition, front(), NOTES, T_MM, T_KO, CREDIT)
+            has_docx = True
+        except Exception as ex:
+            print('docx 만들기 실패:', ex); has_docx = False
         pages = len(PdfReader(pdf).pages)
         idx['books'].append({'key': ed[0], 'title': ed[1], 'pdf': ed[0] + '.pdf', 'txt': ed[0] + '.txt', 'pages': pages,
                              'bytes': os.path.getsize(pdf), 'lessons': [L['no'] for L in ls]})
+        if has_docx:
+            idx['books'][-1]['docx'] = ed[0] + '.docx'
         print(f'{T_KO} · {ed[1]}: {pages}쪽')
     with open(os.path.join(out, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump(idx, f, ensure_ascii=False)

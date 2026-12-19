@@ -1,0 +1,194 @@
+# 「경전으로 배우는 한국어」 Word(.docx) 판 — make_kmbook.py 가 PDF·TXT 와 함께 부름 (운영자 결정 2026-12-19)
+# docx 에는 글꼴이 들어가지 않으므로 글자 종류마다 글꼴 이름만 정한다:
+#   미얀마어 Pyidaungsu(미얀마 정부 표준 글꼴, 없으면 Word 가 Myanmar Text 등으로 바꿔 보임), 한국어 맑은 고딕, 빠알리·로마자 Times New Roman
+# 모양은 PDF(kmbook.css)와 비슷하게: B5 쪽, 구절은 회색 바탕 표, 받침 빨간 글자, 종교부 번역 작은 회색 글씨
+import re
+from docx import Document
+from docx.enum.section import WD_SECTION
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_BREAK
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Mm, Pt, RGBColor
+from kpron import roman
+
+F_MM, F_KO, F_LAT = 'Pyidaungsu', 'Malgun Gothic', 'Times New Roman'
+BROWN, GREY, RED, DARK = RGBColor(0x7a, 0x4a, 0x2a), RGBColor(0x8a, 0x7f, 0x74), RGBColor(0xc0, 0x39, 0x2b), RGBColor(0x2b, 0x26, 0x22)
+SEG = re.compile(r'([\u1000-\u109F\uA9E0-\uA9FF\uAA60-\uAA7F]+(?:[\s\u200b]+[\u1000-\u109F\uA9E0-\uA9FF\uAA60-\uAA7F]+)*)')
+
+
+def _fonts(run, name, ea=None):
+    run.font.name = name
+    rpr = run._element.get_or_add_rPr()
+    rf = rpr.find(qn('w:rFonts'))
+    if rf is None:
+        rf = OxmlElement('w:rFonts'); rpr.insert(0, rf)
+    for a in ('w:ascii', 'w:hAnsi', 'w:cs'):
+        rf.set(qn(a), name)
+    rf.set(qn('w:eastAsia'), ea or name)
+
+
+def add(p, text, size=None, bold=False, color=None, italic=False):
+    """글을 글자 종류(미얀마어 / 그 밖)로 나눠 run 마다 맞는 글꼴을 줌"""
+    for i, part in enumerate(SEG.split(text or '')):
+        if not part:
+            continue
+        r = p.add_run(part)
+        _fonts(r, F_MM) if i % 2 else _fonts(r, F_LAT, F_KO)
+        if size: r.font.size = Pt(size)
+        if bold: r.bold = True
+        if italic: r.italic = True
+        if color is not None: r.font.color.rgb = color
+    return p
+
+
+def add_lines(p, text, **kw):
+    for j, line in enumerate((text or '').split('\n')):
+        if j:
+            p.add_run().add_break()
+        add(p, line, **kw)
+
+
+def add_roman(p, text, size=9):
+    for j, line in enumerate((text or '').split('\n')):
+        if j:
+            p.add_run().add_break()
+        for k, w in enumerate(roman(line)):
+            if k:
+                add(p, ' ', size=size)
+            for n, (syl, coda) in enumerate(w):
+                add(p, ('-' if n else '') + syl, size=size, color=BROWN)
+                if coda:
+                    add(p, coda, size=size, color=RED)
+
+
+def shade(cell, fill):
+    tcpr = cell._element.get_or_add_tcPr()
+    sh = OxmlElement('w:shd'); sh.set(qn('w:val'), 'clear'); sh.set(qn('w:color'), 'auto'); sh.set(qn('w:fill'), fill)
+    tcpr.append(sh)
+
+
+def spacing(p, before=0, after=2, line=None):
+    pf = p.paragraph_format
+    pf.space_before, pf.space_after = Pt(before), Pt(after)
+    if line: pf.line_spacing = line
+
+
+def table(doc, widths_mm, header=None, rows=(), head_fill='EFE6DA'):
+    t = doc.add_table(rows=0, cols=len(widths_mm))
+    t.style = 'Table Grid'
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+    for col, w in zip(t.columns, widths_mm):
+        col.width = Mm(w)
+    def row(vals, head=False):
+        cells = t.add_row().cells
+        for c, v, w in zip(cells, vals, widths_mm):
+            c.width = Mm(w)
+            p = c.paragraphs[0]; spacing(p, 0, 0)
+            if callable(v):
+                v(p)
+            else:
+                add(p, v, size=8.5, bold=head)
+            if head: shade(c, head_fill)
+    if header: row(header, True)
+    for r in rows: row(r)
+    # 표 테두리를 옅게
+    tblpr = t._element.tblPr
+    b = OxmlElement('w:tblBorders')
+    for side in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+        e = OxmlElement(f'w:{side}'); e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '4'); e.set(qn('w:color'), 'E2D8CC'); b.append(e)
+    tblpr.append(b)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    return t
+
+
+def heading(doc, text, level):
+    p = doc.add_heading(level=level)
+    add(p, text, size={0: 24, 1: 15, 2: 11.5}[level], bold=True, color=BROWN if level < 2 else RGBColor(0x5b, 0x3a, 0x22))
+    p.paragraph_format.keep_with_next = True
+    return p
+
+
+def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit):
+    doc = Document()
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Mm(182), Mm(257)
+    sec.top_margin, sec.bottom_margin, sec.left_margin, sec.right_margin = Mm(20), Mm(18), Mm(16), Mm(16)
+    st = doc.styles['Normal']
+    st.font.size = Pt(9.5); st.font.color.rgb = DARK
+    _fonts(type('R', (), {'font': st.font, '_element': st.element})(), F_LAT, F_KO)
+    for name in ('Heading 1', 'Heading 2', 'Title'):
+        doc.styles[name].font.color.rgb = BROWN
+    W = 150  # 본문 너비(mm)
+
+    # 표지
+    for _ in range(6): doc.add_paragraph()
+    for txt, size, col in ((t_mm, 17, BROWN), (t_ko, 24, DARK), (f'{ed[1]} · {ed[2]}', 14, BROWN)):
+        p = doc.add_paragraph(); p.alignment = 1; spacing(p, 4, 4); add(p, txt, size=size, bold=size == 24, color=col)
+    for _ in range(6): doc.add_paragraph()
+    p = doc.add_paragraph(); p.alignment = 1
+    add_lines(p, f'{edition} 판\n' + credit.replace('<br>', '\n'), size=9, color=GREY)
+    p.add_run().add_break(WD_BREAK.PAGE)
+
+    # 일러두기
+    heading(doc, '일러두기 · ဖတ်ရှုရန်', 2)
+    add(doc.add_paragraph(), fr['intro_mm'])
+    table(doc, [50, 60, 40], ['ပါဠိ ဝိဘတ်', 'မြန်မာ (နိဿယ)', '한국어 조사'], fr['case_table'])
+    for x in notes:
+        p = doc.add_paragraph(); spacing(p, 0, 2); add(p, '· ' + x, size=8.5, color=RGBColor(0x4b, 0x43, 0x3c))
+    heading(doc, '차례 · မာတိကာ', 2)
+    for L in lessons:
+        p = doc.add_paragraph(); spacing(p, 0, 1); add(p, f'제{L["no"]}과 {L["title_ko"]} · {L["title_mm"]}')
+
+    for L in lessons:
+        doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+        heading(doc, f'제{L["no"]}과 {L["title_ko"]} · {L["title_mm"]}', 1)
+        p = doc.add_paragraph(); add(p, L['source_line'], size=8.5, color=GREY)
+        heading(doc, '1. 경전 구절과 낱말 · ပါဠိတော်နှင့် စကားလုံး', 2)
+        for b in L['blocks']:
+            if 'label' in b:
+                p = doc.add_paragraph(); spacing(p, 6, 1); p.paragraph_format.keep_with_next = True
+                add(p, b['label'], size=10, bold=True, color=BROWN); continue
+            v = b['verse']
+            rows = [('ပါဠိ', lambda p, v=v: add_lines(p, v['pali'], bold=True)),
+                    ('한국어', lambda p, v=v: add_lines(p, v['ko'])),
+                    ('အသံထွက်', lambda p, v=v: add_roman(p, v['ko'])),
+                    ('မြန်မာ', (lambda p, v=v: add_lines(p, v['mm'])) if v['mm'] else (lambda p: add(p, '(미얀마어 번역 없음 · 확인 필요)', color=RED))),
+                    ('ပိဋကတ်', lambda p, v=v: add(p, v['tr'], size=8, color=GREY))]
+            t = doc.add_table(rows=0, cols=2); t.autofit = False
+            t.columns[0].width, t.columns[1].width = Mm(22), Mm(W - 22)
+            for k, fn in rows:
+                c = t.add_row().cells
+                c[0].width, c[1].width = Mm(22), Mm(W - 22)
+                for x in c: shade(x, 'FAF6F0')
+                p0 = c[0].paragraphs[0]; spacing(p0, 0, 0); add(p0, k, size=7.5, color=GREY)
+                p1 = c[1].paragraphs[0]; spacing(p1, 0, 0); fn(p1)
+            doc.add_paragraph().paragraph_format.space_after = Pt(1)
+            if b['words']:
+                table(doc, [50, 45, 55], ['ပါဠိ', '한국어', 'မြန်မာ'],
+                      [(lambda p, w=w: add(p, w['pali'], size=8.5, bold=True), w['ko'],
+                        (lambda p, w=w: (add(p, w['mm'] or '—', size=8.5), w['flag'] and add(p, ' (확인 필요)', size=7, color=RED))))
+                       for w in b['words']])
+        heading(doc, '2. 이 과의 한국어 낱말 · ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး', 2)
+        table(doc, [32, 38, 45, 35], ['한국어', 'အသံထွက်', 'မြန်မာ', 'ပါဠိ'],
+              [(r['ko'], (lambda p, r=r: add_roman(p, r['ko'], 8.5)), r['mm'], (lambda p, r=r: add(p, r['pali'], size=8.5, bold=True))) for r in L['vocab']])
+        n = 3
+        if L.get('word_order'):
+            wo = L['word_order']
+            heading(doc, f'{n}. 어순 비교 · စကားလုံး အစီအစဉ်', 2)
+            cols = max(len(c) for _, c in wo['rows']) + 1
+            table(doc, [W / cols] * cols, None, [[k] + list(c) + [''] * (cols - 1 - len(c)) for k, c in wo['rows']])
+            add(doc.add_paragraph(), wo['note'], size=8.5)
+            n += 1
+        heading(doc, f'{n}. 한국어 문법 · ကိုရီးယား သဒ္ဒါ', 2)
+        for g in L['grammar']:
+            p = doc.add_paragraph(); spacing(p, 5, 1); p.paragraph_format.keep_with_next = True
+            add(p, f'{g["no"]} {g["title"]} — {g["mm"]}', bold=True)
+            p = doc.add_paragraph(); spacing(p, 0, 1); p.paragraph_format.keep_with_next = True; add(p, g['body'])
+            t = doc.add_table(rows=1, cols=1); c = t.rows[0].cells[0]; c.width = Mm(W); shade(c, 'FAF6F0')
+            p = c.paragraphs[0]; spacing(p, 0, 0); add(p, f'예 · ဥပမာ — {g["example"]}', size=8.5)
+            doc.add_paragraph().paragraph_format.space_after = Pt(1)
+    doc.core_properties.title = f'{t_ko} · {ed[1]}'
+    doc.core_properties.author = '혜통, 담마삐야'
+    doc.save(path)
