@@ -114,7 +114,10 @@ def heading(doc, text, level):
     return p
 
 
-def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit):
+def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit, sent=None):
+    import kmbook_sent_docx as SD   # 문장마다 풀이(운영자 요청 2026-12-20) — 여기서 불러야 서로 부르기가 꼬이지 않음
+    from kmbook_sent import load as load_sent
+    sent = sent or load_sent()
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Mm(182), Mm(257)
@@ -146,13 +149,14 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit):
     heading(doc, '일러두기 · ဖတ်ရှုရန်', 2)
     add(doc.add_paragraph(), fr['intro_mm'])
     table(doc, [50, 60, 40], ['ပါဠိ ဝိဘတ်', 'မြန်မာ (နိဿယ)', '한국어 조사'], fr['case_table'])
-    for x in notes:
+    for x in notes + [SD.LINK_NOTE]:
         p = doc.add_paragraph(); spacing(p, 0, 2); add(p, '· ' + x, size=8.5, color=RGBColor(0x4b, 0x43, 0x3c))
     heading(doc, '차례 · မာတိကာ', 2)
     for L in lessons:
         p = doc.add_paragraph(); spacing(p, 0, 1); add(p, f'제{L["no"]}과 {L["title_ko"]} · {L["title_mm"]}')
 
-    for L in lessons:
+    for li, L in enumerate(lessons):
+        ctx = SD.ctx_of(L, li, sent)
         doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
         heading(doc, f'제{L["no"]}과 {L["title_ko"]} · {L["title_mm"]}', 1)
         p = doc.add_paragraph(); add(p, L['source_line'], size=8.5, color=GREY)
@@ -162,6 +166,9 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit):
                 p = doc.add_paragraph(); spacing(p, 6, 1); p.paragraph_format.keep_with_next = True
                 add(p, b['label'], size=10, bold=True, color=BROWN); continue
             v = b['verse']
+            st = SD.verse_status(ctx, v['ko'])
+            if st and st[0] == 'same' and not b['words']:   # 앞 구절과 같은 구절(후렴 등) → 줄여 보임
+                SD.same_verse(doc, v, st[1], W); continue
             rows = [('ပါဠိ', lambda p, v=v: add_lines(p, v['pali'], bold=True)),
                     ('한국어', lambda p, v=v: add_lines(p, v['ko'])),
                     ('အသံထွက်', lambda p, v=v: add_roman(p, v['ko'])),
@@ -169,18 +176,21 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit):
                     ('ပိဋကတ်', lambda p, v=v: add(p, v['tr'], size=8, color=GREY))]
             t = doc.add_table(rows=0, cols=2); t.autofit = False
             t.columns[0].width, t.columns[1].width = Mm(22), Mm(W - 22)
-            for k, fn in rows:
+            for j, (k, fn) in enumerate(rows):
                 c = t.add_row().cells
                 c[0].width, c[1].width = Mm(22), Mm(W - 22)
                 for x in c: shade(x, 'FAF6F0')
                 p0 = c[0].paragraphs[0]; spacing(p0, 0, 0); add(p0, k, size=7.5, color=GREY)
                 p1 = c[1].paragraphs[0]; spacing(p1, 0, 0); fn(p1)
+                if j == 0 and st: SD.verse_bookmark(p1, ctx, v['ko'])
             doc.add_paragraph().paragraph_format.space_after = Pt(1)
             if b['words']:
                 table(doc, [50, 45, 55], ['ပါဠိ', '한국어', 'မြန်မာ'],
                       [(lambda p, w=w: add(p, w['pali'], size=8.5, bold=True), w['ko'],
                         (lambda p, w=w: (add(p, w['mm'] or '—', size=8.5), w['flag'] and add(p, ' (확인 필요)', size=7, color=RED))))
                        for w in b['words']])
+            if st and st[0] == 'sents':
+                SD.sents(doc, ctx, st[1], W)
         heading(doc, '2. 이 과의 한국어 낱말 · ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး', 2)
         table(doc, [32, 38, 45, 35], ['한국어', 'အသံထွက်', 'မြန်မာ', 'ပါဠိ'],
               [(r['ko'], (lambda p, r=r: add_roman(p, r['ko'], 8.5)), r['mm'], (lambda p, r=r: add(p, r['pali'], size=8.5, bold=True))) for r in L['vocab']])
@@ -200,6 +210,7 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit):
             t = doc.add_table(rows=1, cols=1); c = t.rows[0].cells[0]; c.width = Mm(W); shade(c, 'FAF6F0')
             p = c.paragraphs[0]; spacing(p, 0, 0); add(p, f'예 · ဥပမာ — {g["example"]}', size=8.5)
             doc.add_paragraph().paragraph_format.space_after = Pt(1)
+        SD.stars(doc, ctx, W)
     doc.core_properties.title = f'{t_ko} · {ed[1]}'
     doc.core_properties.author = '혜통, 담마삐야'
     doc.save(path)

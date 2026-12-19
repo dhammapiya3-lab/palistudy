@@ -151,7 +151,7 @@ def main():
             f.write(book_txt(ls, ed, edition))
         try:  # Word 판(운영자 결정 2026-12-19) — 실패해도 PDF·TXT 는 그대로
             from kmbook_docx import book_docx
-            book_docx(os.path.join(out, ed[0] + '.docx'), ls, ed, edition, front(), NOTES, T_MM, T_KO, CREDIT)
+            book_docx(os.path.join(out, ed[0] + '.docx'), ls, ed, edition, front(), NOTES, T_MM, T_KO, CREDIT, SENT)
             has_docx = True
         except Exception as ex:
             print('docx 만들기 실패:', ex); has_docx = False

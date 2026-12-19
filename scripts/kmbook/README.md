@@ -24,7 +24,7 @@
 
 ## 문장마다 풀이 (2026-12-20)
 
-구절 아래 한국어 문장마다 대역·로마자·처음 나온 낱말·문법·☆ 외울 문장 (dhammadana.kr/my/talk/ 방식). 자료 `sent/`, 그리기 `kmbook_sent_html.py`, 쓰기 `tools/sent_import.py`, 검사·남은 문장 `tools/sent_todo.py`. 자세한 것은 스킬 palistudy-textbook-pdf.
+구절 아래 한국어 문장마다 대역·로마자·처음 나온 낱말·문법·☆ 외울 문장 (dhammadana.kr/my/talk/ 방식). 자료 `sent/`, 그리기 PDF `kmbook_sent_html.py` · Word `kmbook_sent_docx.py`(쪽 번호 대신 누르면 가는 '↗' 링크), 쓰기 `tools/sent_import.py`, 검사·남은 문장 `tools/sent_todo.py`. TXT 의 '문장마다 풀이 — 제N과' 덩어리는 도서관 /my/learn/ 과 화면(dhammadana `public/assets/kmbook.js`)이 읽어 구절 아래 접힌 칸으로 보임 — 덩어리 모양을 바꾸면 그쪽도 고친다. 자세한 것은 스킬 palistudy-textbook-pdf.
 
 ## 무엇을 어디서 가져오나
 

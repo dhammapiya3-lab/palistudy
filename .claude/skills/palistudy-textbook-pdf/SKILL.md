@@ -116,7 +116,8 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
   - 자료 `scripts/kmbook/sent/<과 id>.json`(문장) + `sent/_vocab.json`(낱말 사전 — 같은 낱말은 책 전체에서 품사·뜻 하나, 소리 같고 뜻 다른 낱말은 '취하다¹·취하다²') + `sent/_grammar.json`(문법 — 같은 이름 = 같은 설명). 다른 과에 같은 문장이 있으면 그 자료를 함께 씀(오계 ↔ 팔계).
   - 쓰는 법: 짧은 글 꼴(`tools/sent_import.py` 머리 설명 — `=== 과 id`, `@V`, `@G`, `# 문장`, `P: M: N: V: G: T: *`)로 쓰고 `python3 tools/sent_import.py <글 파일>` → `python3 tools/sent_todo.py <textbook-suttalog.json> --check`(문제 0이어야 함; 대역 조각을 이으면 문장과 같은지·미얀마어 칸 한글·사전에 없는 낱말·문법) → `sent_todo.py <json> <과 id>`로 남은 문장 보기.
   - 미얀마어 말투는 교재 기존대로 문어체(…သည်). AI 초안·검토 전.
-  - TXT에는 과마다 '문장마다 풀이 — 제N과 …' 덩어리를 따로 둠(도서관 /my/learn/ 읽개는 '제N과'로 시작하지 않는 덩어리를 건너뛰므로 사이트는 그대로). Word(docx) 판에는 아직 넣지 않음.
+  - TXT에는 과마다 '문장마다 풀이 — 제N과 …' 덩어리를 따로 둠. 도서관 /my/learn/ 과 화면(dhammadana 저장소 `public/assets/kmbook.js` parseSents·verseSents)이 이 덩어리를 읽어 구절마다 접힌 '문장마다 풀이 (N)'로 보임(2026-12-20) — **이 덩어리 모양(줄 첫머리 `ပါဠိ\t`·`① `·`■ `·'(앞에서 설명)'·`☆ ` 등)을 바꾸면 kmbook.js 도 함께 고친다**.
+  - Word(docx) 판에도 들어감(2026-12-20, `kmbook_sent_docx.py` — kmbook_docx.py 가 부름): 차례·줄이는 규칙은 PDF와 같고, Word는 쪽 번호를 미리 알 수 없어 '○쪽' 대신 누르면(Ctrl+클릭) 앞 자리로 가는 링크 '↗'(책갈피 `km_s…`·`km_g…`·`km_v…` + 안쪽 링크), 일러두기 끝에 그 안내 한 줄(`LINK_NOTE`). 대역은 2칸 표, 낱말은 2칸 표, ☆ 외울 문장은 과 끝 노란 상자. 검사: 책갈피 이름이 겹치지 않는지·링크마다 책갈피가 있는지·문장 수가 TXT와 같은지(2026-12-20 전체판 665 = 665, 링크 556개 모두 있음).
 - **이용 조건**(운영자 요청 2026-12-20): 교재 자료는 CC BY-NC-SA 4.0 — 표지(`CREDIT`)와 일러두기(`LICENSE_MM`·`LICENSE_KO`)에 넣어 PDF·TXT·DOCX 모두에 들어감. 새 판을 만들 때도 빼지 않는다.
 - 미얀마 글꼴: 배포 컴퓨터는 `fonts-noto-core`(Noto Sans Myanmar)를 깐다.
 - 미얀마어 검수(2026-12-17): 낱말 표 전체·문법·13과 구절 전부(대념처경 포함)를 봄. 고칠 때 지킬 것 — nirodha(소멸)는 ချုပ်ခြင်း로 통일, 바람(-eyya·assāma)은 «…ပါစေ»(가정 «…လျှင်» 아님), yaṃ/kāci가 사물·느낌을 가리키면 «မည်သည့် … မဆို»(«မည်သူ» 아님), '~에 의해' 행위자는 «…က». 앱 한국어 뜻이 바뀌어 미얀마어를 고칠 때는 `mm/*.json`의 `ko`도 앱과 같게 바꿔야 다음 배포에서 다시 '확인 필요'가 안 뜬다.
