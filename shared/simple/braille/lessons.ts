@@ -171,7 +171,7 @@ export const B_LESSONS: BLesson[] = [
       { pali: 'Buddhaṃ saraṇaṃ gacchāmi.', meaning: '저는 붓다께 귀의합니다.' },
       { pali: 'Dhammaṃ saraṇaṃ gacchāmi.', meaning: '저는 담마에 귀의합니다.' },
       { pali: 'Saṅghaṃ saraṇaṃ gacchāmi.', meaning: '저는 상가에 귀의합니다.' },
-      { pali: 'Pāṇātipātā veramaṇī sikkhāpadaṃ samādiyāmi.', meaning: '살아있는 생명을 죽이지 않는 계를 받들겠습니다.' },
+      { pali: 'Pāṇātipātā veramaṇī sikkhāpadaṃ samādiyāmi.', meaning: '살아 있는 생명을 죽이지 않는 계를 받들겠습니다.' },
       { pali: 'Adinnādānā veramaṇī sikkhāpadaṃ samādiyāmi.', meaning: '주지 않은 것을 취하지 않는 계를 받들겠습니다.' },
       { pali: 'Kāmesu micchācārā veramaṇī sikkhāpadaṃ samādiyāmi.', meaning: '감각적 욕망들에서 삿된 행을 하지 않는 계를 받들겠습니다.' },
       { pali: 'Musāvādā veramaṇī sikkhāpadaṃ samādiyāmi.', meaning: '거짓말하지 않는 계를 받들겠습니다.' },
