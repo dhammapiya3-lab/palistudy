@@ -171,7 +171,6 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit, sent=No
                 SD.same_verse(doc, v, st[1], W); continue
             rows = [('ပါဠိ', lambda p, v=v: add_lines(p, v['pali'], bold=True)),
                     ('한국어', lambda p, v=v: add_lines(p, v['ko'])),
-                    ('အသံထွက်', lambda p, v=v: add_roman(p, v['ko'])),
                     ('မြန်မာ', (lambda p, v=v: add_lines(p, v['mm'])) if v['mm'] else (lambda p: add(p, '(미얀마어 번역 없음 · 확인 필요)', color=RED))),
                     ('ပိဋကတ်', lambda p, v=v: add(p, v['tr'], size=8, color=GREY))]
             t = doc.add_table(rows=0, cols=2); t.autofit = False

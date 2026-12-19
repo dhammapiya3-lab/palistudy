@@ -124,5 +124,5 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
 - 쪽 나누기(2026-12-19): 구절 상자는 쪽에서 나눠도 되게 두고(통째로 avoid면 긴 구절 앞쪽이 빔), 낱말 표는 칸 너비 고정(미얀마어가 길면 한국어 칸이 글자 하나 폭으로 줄었음). 자세한 것 `scripts/kmbook/README.md`.
 - 서비스워커: `/suttalog/kmbook/`도 저장하지 않는다(`suttalog/public/sw.js`).
 - 앱 안 받기 화면은 아직 없다(주소로 직접 받음). 만들 때는 시안을 먼저 보이고 단순 화면 짝도 맞춘다.
-- 한국어 발음 칸은 **로마자**로 넣었다(운영자 결정 2026-12-17): 구절 한국어 줄 아래 'အသံထွက်' 줄과 과 낱말 표 발음 칸, `kpron.roman_html`/`roman_plain`. 아래 미얀마 글자 표기는 옛 초안(쓰지 않음):
+- 한국어 발음 칸은 **로마자**로 넣었다(운영자 결정 2026-12-17): 과 낱말 표 발음 칸과 문장마다 풀이(문장마다 'အသံထွက်' 줄) — **경전 구절 상자의 긴 'အသံထွက်' 줄은 뺐다**(운영자 요청 2026-12-20, PDF·Word·TXT·도서관 화면 모두 — 문장마다 풀이와 겹침), `kpron.roman_html`/`roman_plain`. 아래 미얀마 글자 표기는 옛 초안(쓰지 않음):
 - (옛 초안) 한국어 발음 칸(미얀마 글자): 변환 `scripts/kmbook/kpron.py`(`pron_plain`·`pron_html` 받침 `<span class="coda">`·`hangul_sound` 검토용 한글 소리), 검토 견본 `python3 scripts/kmbook/tools/kpron_sample.py <출력 폴더>`(대응표·1과·9과 첫 문장·질문 5개, PDF+TXT; `--roman`이면 로마자 견본 — `kpron.roman_plain`). 검토 답을 받으면 규칙을 고친 뒤 `make_kmbook.py`에 칸을 넣는다.

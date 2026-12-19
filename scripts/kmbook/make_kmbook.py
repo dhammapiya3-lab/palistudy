@@ -61,7 +61,7 @@ def lesson_html(L, i):
         mm = f'<span class="my">{br(v["mm"])}</span>' if v['mm'] else '<span class="miss">(미얀마어 번역 없음 · 확인 필요)</span>'
         h.append(f'<div class="verse"{vid}><div class="pali"><span class="k">ပါဠိ</span>{br(v["pali"])}</div>'
                  f'<div><span class="k">한국어</span>{br(v["ko"])}</div>'
-                 f'<div class="rom"><span class="k my">အသံထွက်</span>{"<br>".join(roman_html(x) for x in v["ko"].splitlines())}</div><div><span class="k my">မြန်မာ</span>{mm}</div>'
+                 f'<div><span class="k my">မြန်မာ</span>{mm}</div>'
                  f'<div class="tr"><span class="k my">ပိဋကတ်</span><span class="my">{e(v["tr"])}</span></div></div>')
         if b['words']:
             h.append('<table class="w"><tr><th>ပါဠိ</th><th>한국어</th><th class="my">မြန်မာ</th></tr>' + ''.join(
@@ -112,7 +112,7 @@ def book_txt(lessons, ed, edition):
             if 'label' in b:
                 t += ['', f'[{b["label"]}]']; continue
             v = b['verse']
-            t += ['', 'ပါဠိ ' + v['pali'], '한국어 ' + v['ko'], 'အသံထွက် ' + ' / '.join(roman_plain(x) for x in v['ko'].splitlines()), 'မြန်မာ ' + (v['mm'] or '(미얀마어 번역 없음 · 확인 필요)'), 'ပိဋကတ် မြန်မာပြန် ' + v['tr']]
+            t += ['', 'ပါဠိ ' + v['pali'], '한국어 ' + v['ko'], 'မြန်မာ ' + (v['mm'] or '(미얀마어 번역 없음 · 확인 필요)'), 'ပိဋကတ် မြန်မာပြန် ' + v['tr']]
             if b['words']:
                 t.append('ပါဠိ\t한국어\tမြန်မာ')
                 t += [f'{w["pali"]}\t{w["ko"]}\t{w["mm"] or "—"}' + (' (확인 필요)' if w['flag'] else '') for w in b['words']]
