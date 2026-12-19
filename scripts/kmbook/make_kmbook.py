@@ -7,6 +7,7 @@ from kmbook_data import build_all, front, HERE
 from kpron import roman_html, roman_plain
 from kmbook_sent import load as load_sent
 from kmbook_sent_html import Ctx, verse_status, verse_anchor, same_html, sents_html, stars_html, lesson_txt
+import kmbook_ex as EX
 
 SENT = load_sent()  # 문장마다 풀이 자료 (sent/, 운영자 요청 2026-12-20)
 
@@ -82,6 +83,7 @@ def lesson_html(L, i):
         h.append(f'<div class="gram"><div class="h">{e(g["no"])} {e(g["title"])} — <span class="my">{e(g["mm"])}</span></div>'
                  f'<div class="my">{e(g["body"])}</div><div class="ex">예 · <span class="my">ဥပမာ</span> — {e(g["example"])}</div></div>')
     h.append(stars_html(ctx))
+    h.append(EX.html_(L, EX.make(L, SENT[0].get(L['id'], {}), SENT[1], SENT[0]['*'])))
     return '\n'.join(h) + '</section>'
 
 
@@ -125,6 +127,7 @@ def book_txt(lessons, ed, edition):
         for g in L['grammar']:
             t += ['', f'{g["no"]} {g["title"]} — {g["mm"]}', g['body'], f'예 · ဥပမာ — {g["example"]}']
         t += lesson_txt(L, SENT[0].get(L['id'], {}), SENT[1], SENT[2], SENT[0]['*'])
+        t += EX.txt(L, EX.make(L, SENT[0].get(L['id'], {}), SENT[1], SENT[0]['*']))
     return '\n'.join(t) + '\n'
 
 
@@ -161,8 +164,56 @@ def main():
         if has_docx:
             idx['books'][-1]['docx'] = ed[0] + '.docx'
         print(f'{T_KO} · {ed[1]}: {pages}쪽')
+    if not only:
+        idx['lessons'] = solo_files(lessons, out, edition)
     with open(os.path.join(out, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump(idx, f, ensure_ascii=False)
+
+
+def solo_files(lessons, out, edition):
+    """과마다 따로 받을 파일 (운영자 요청 2026-12-20 — '경전으로 배우기' 교재처럼): PDF·TXT·Word.
+    PDF 는 모든 과를 한 문서로 한 번 그린 뒤(과마다 1쪽부터 쪽 번호) 과가 시작하는 쪽에서 나눔 — 과마다 따로 그리면 글꼴을 매번 읽느라 오래 걸림."""
+    from weasyprint import HTML
+    from pypdf import PdfReader, PdfWriter
+    css = open(os.path.join(HERE, 'kmbook.css'), encoding='utf-8').read() + (
+        '.solo-unit { page: solo; page-break-before: always; } .solo-unit .lesson { page-break-before: auto; } .solo-top { font-size: 8pt; color: #8a7f74; margin-bottom: 4mm; }'
+        '@page :nth(1 of solo) { counter-reset: page 1; }')
+    body = ''.join(f'<div class="solo-unit"><div class="solo-top">{T_KO} · <span class="my">{T_MM}</span> · {edition} 판 · dhammadana.kr/my/learn/</div>'
+                   f'{lesson_html(L, i)}</div>' for i, L in enumerate(lessons))
+    doc = HTML(string=f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>',
+               base_url=HERE + '/').render()
+    starts = {}
+    for n, pg in enumerate(doc.pages):
+        for a in pg.anchors:
+            if a.startswith('L') and a[1:].isdigit() and int(a[1:]) not in starts:
+                starts[int(a[1:])] = n
+    tmp = os.path.join(out, '_solo.pdf'); doc.write_pdf(tmp)
+    rd, res = PdfReader(tmp), []
+    order = sorted(starts.items(), key=lambda x: x[1])
+    for j, (i, a) in enumerate(order):
+        b = order[j + 1][1] if j + 1 < len(order) else len(rd.pages)
+        L = lessons[i]; base = f'korean-myanmar-lesson-{L["no"]:02d}'
+        w = PdfWriter()
+        for k in range(a, b):
+            w.add_page(rd.pages[k])
+        w.add_metadata({'/Title': f'{T_KO} · 제{L["no"]}과 {L["title_ko"]}', '/Author': '혜통, 담마삐야'})
+        with open(os.path.join(out, base + '.pdf'), 'wb') as f:
+            w.write(f)
+        ed = (base, f'제{L["no"]}과', f'သင်ခန်းစာ {L["no"]}', [L['no']])
+        with open(os.path.join(out, base + '.txt'), 'w', encoding='utf-8') as f:
+            f.write(book_txt([L], ed, edition))
+        e = {'no': L['no'], 'id': L['id'], 'title_ko': L['title_ko'], 'title_my': L['title_mm'], 'pdf': base + '.pdf', 'txt': base + '.txt',
+             'pages': b - a, 'bytes': os.path.getsize(os.path.join(out, base + '.pdf'))}
+        try:
+            from kmbook_docx import book_docx
+            book_docx(os.path.join(out, base + '.docx'), [L], ed, edition, front(), NOTES, T_MM, T_KO, CREDIT, SENT)
+            e['docx'] = base + '.docx'
+        except Exception as ex:
+            print('과별 docx 실패:', L['no'], ex)
+        res.append(e)
+    os.remove(tmp)
+    print(f'과별 파일: {len(res)}과')
+    return sorted(res, key=lambda x: x['no'])
 
 
 if __name__ == '__main__':

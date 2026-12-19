@@ -53,6 +53,26 @@ def load():
     return by, _load('_vocab.json', {}), _load('_grammar.json', {})
 
 
+REP_MY = 'ရှေ့မှာ လေ့လာခဲ့ပြီး'          # 다시 나온 낱말 표시 (「법문집으로 배우는 한국어」 tl_learned 와 같은 말)
+REP_TXT = '↩ ' + REP_MY + ' (앞에서 배움)'   # TXT 셋째 줄 — 사이트 kmbook.js 가 이 줄로 '다시 나온 낱말'을 알아봄
+
+
+def words(d):
+    """문장의 모든 낱말 (운영자 요청 2026-12-20 — 겹치더라도 문장마다 다시): 손 풀이 v + 다시 나온 낱말 va(tools/sent_repeat.py),
+    문장 속 자리 차례 → [(기본형, 문장 속 꼴, 이 문장 풀이 또는 '')]"""
+    ko, out = d['ko'], []
+    for v in d.get('v', []):
+        out.append((v[0], v[1], v[2] if len(v) > 2 and v[2] else ''))
+    for v in d.get('va', []):
+        out.append((v[0], v[1], ''))
+
+    def at(w):
+        f = re.split(r'\s*=|\s*[,/·…]', w[1])[0].strip()
+        i = ko.find(f) if f else -1
+        return i if i >= 0 else 10 ** 6
+    return sorted(out, key=at)
+
+
 def base_rom(b):
     """낱말 기본형에서 발음을 낼 부분 (뒤의 '²'·'(…)' 구분 표시 빼기)"""
     return re.sub(r'[\s¹²³⁴]*(\(.*\))?$', '', b)

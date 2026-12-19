@@ -5,7 +5,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 from kmbook_docx import add, add_roman, shade, spacing, BROWN, GREY, RED
-from kmbook_sent import ns, POS_MY, base_rom
+from kmbook_sent import ns, POS_MY, base_rom, words, REP_MY
 from kmbook_sent_html import Ctx, verse_status, verse_anchor, short, _gname
 
 INK = RGBColor(0x4b, 0x43, 0x3c)
@@ -129,20 +129,28 @@ def sents(doc, ctx, ss, W):
         p = para(doc, 0, 1, keep=True); add(p, d.get('mm', ''), size=9.5)
         sub(doc, '① 대역', 'နိဿယ')
         grid(doc, [48, W - 51], [(lambda p, c, x=x: add(p, x, size=9), lambda p, c, m=m: add(p, m, size=9)) for x, m in d['nis']], 'FDFBF7')
-        vs = [v for v in d.get('v', []) if v[0] not in ctx.words]
-        if vs:
-            sub(doc, f'② 처음 나온 낱말 ({len(vs)})', 'ဝေါဟာရ')
+        ws = words(d)
+        if ws:
+            sub(doc, f'② 낱말 ({len(ws)})', 'ဝေါဟာရ')
             rows = []
-            for v in vs:
-                ctx.words.add(v[0])
-                pos, mean, expl = ctx.vocab[v[0]]
-                expl = v[2] if len(v) > 2 and v[2] else expl
-                def left(p, c, v=v, pos=pos):
-                    add(p, v[0], size=9.5, bold=True); p.add_run().add_break(); add_roman(p, base_rom(v[0]), 8)
+            for b, form, ex in ws:
+                pos, mean, expl = ctx.vocab[b]
+                if b in ctx.words:      # 다시 나온 낱말 — 한 줄 + 처음 자리로 가는 ↗
+                    def left(p, c, b=b):
+                        add(p, b, size=9, bold=True); add(p, '  ', size=8); add_roman(p, base_rom(b), 7.5)
+                    def right(p, c, mean=mean, form=form, a=ctx.words[b]):
+                        add(p, mean, size=8.5, bold=True, color=RGBColor(0x5b, 0x3a, 0x22)); add(p, ' · ' + form + '  (' + REP_MY + ' ', size=8, color=INK)
+                        link(p, a, '↗', 8); add(p, ')', size=8, color=INK)
+                    rows.append((left, right)); continue
+                ctx.n += 1
+                wa = ctx.words[b] = f'w{ctx.li}-{ctx.n}'
+                def left(p, c, b=b, pos=pos, wa=wa):
+                    bookmark(p, wa)
+                    add(p, b, size=9.5, bold=True); p.add_run().add_break(); add_roman(p, base_rom(b), 8)
                     p.add_run().add_break(); add(p, f'{pos} · {POS_MY[pos]}', size=7.5, color=GREY)
-                def right(p, c, mean=mean, v=v, expl=expl):
+                def right(p, c, mean=mean, form=form, expl=ex or expl):
                     add(p, mean, size=9, bold=True, color=RGBColor(0x5b, 0x3a, 0x22)); p.add_run().add_break()
-                    add(p, v[1], size=8.3, color=INK); p.add_run().add_break(); add(p, expl, size=8.3, color=INK)
+                    add(p, form, size=8.3, color=INK); p.add_run().add_break(); add(p, expl, size=8.3, color=INK)
                 rows.append((left, right))
             grid(doc, [38, W - 41], rows)
         if d.get('g'):

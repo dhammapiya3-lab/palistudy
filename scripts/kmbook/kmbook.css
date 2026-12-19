@@ -92,3 +92,23 @@ table.vc .ex { font-size: 8.3pt; color: #4b433c; line-height: 1.8; }
 a.pref { color: inherit; text-decoration: none; }
 a.pref::after { content: target-counter(attr(href), page) "쪽"; }
 .my a.pref::after { content: "စာမျက်နှာ " target-counter(attr(href), page); }
+/* 다시 나온 낱말 — 한 줄 (2026-12-20) */
+table.vc tr.rep td { padding: 0.6mm 1.5mm; font-size: 8.5pt; }
+table.vc tr.rep .rom { font-size: 7.3pt; }
+table.vc tr.rep .form { display: inline; margin: 0; }
+table.vc tr.rep .to { color: #8a7f74; font-size: 7.8pt; }
+/* 연습 문제 (2026-12-20) */
+.ex { margin-top: 6mm; padding: 3mm 4mm; border: 0.4mm solid #c9a27e; border-radius: 2mm; background: #fffdf8; break-inside: auto; }
+.ex h2 { margin-top: 0; }
+.ex .exh { font-weight: 700; color: #5b3a22; margin: 3mm 0 1mm; break-after: avoid; }
+.ex ol.exq { margin: 0 0 0 5mm; padding: 0; }
+.ex ol.exq li { margin: 1.6mm 0; break-inside: avoid; }
+.ex .rom { font-size: 7.8pt; color: #8a7f74; }
+.ex .opts { display: flex; flex-wrap: wrap; gap: 1mm 5mm; margin-top: 0.8mm; font-size: 9pt; }
+.ex .hint { font-size: 8.3pt; color: #6b6158; }
+.ex .exm { margin: 1mm 0 2mm 2mm; break-inside: avoid; }
+.ex table.exmt { width: 100%; margin-top: 1mm; border-collapse: collapse; }
+.ex table.exmt td { vertical-align: top; width: 50%; padding: 0 2mm; border: none; }
+.ex table.exmt ol { margin: 0 0 0 5mm; padding: 0; } .ex table.exmt li { margin: 1mm 0; }
+.ex table.exmt div { margin: 1mm 0; }
+.ex .exa { margin-top: 3mm; padding: 2mm 3mm; background: #f4ede3; font-size: 8.5pt; line-height: 1.8; break-inside: avoid; }

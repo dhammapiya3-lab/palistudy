@@ -210,6 +210,8 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit, sent=No
             p = c.paragraphs[0]; spacing(p, 0, 0); add(p, f'예 · ဥပမာ — {g["example"]}', size=8.5)
             doc.add_paragraph().paragraph_format.space_after = Pt(1)
         SD.stars(doc, ctx, W)
+        import kmbook_ex as EX
+        EX.docx_(doc, L, EX.make(L, sent[0].get(L['id'], {}), sent[1], sent[0]['*']), W)
     doc.core_properties.title = f'{t_ko} · {ed[1]}'
     doc.core_properties.author = '혜통, 담마삐야'
     doc.save(path)

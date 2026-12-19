@@ -66,3 +66,4 @@ python3 scripts/kmbook/make_kmbook.py /tmp/textbook-suttalog.json /tmp/kmout --o
     y 모음: ㅇ→ယ, ㄴ→ည, ㅅ→ရှ, ㄱㄲㅋ→ဂြ ကြ ခြ(ㅈ 계열과 겹치지 않게 — 검토 질문 4), 그 밖 ျ. w 모음: ㅇ→ဝ, 그 밖 ွ. '의': 둘째 음절 뒤는 이, 낱말 끝(조사)은 에(귀의·정의 같은 명사 빼고).
   - 검토 견본: `python3 tools/kpron_sample.py <출력 폴더>` → 「한국어 발음 미얀마 글자 표기 견본」 PDF+TXT.
   - 로마자 견본(두 방식 견주기용, 2026-12-17): `python3 tools/kpron_sample.py <출력 폴더> --roman` → 「한국어 발음 로마자 표기 견본」. `kpron.roman_plain`·`roman_html` — 국어의 로마자 표기법 글자, 소리 나는 대로(된소리 kk·tt·pp·ss·jj도 적음, 표준 표기와 다름), ㄹㄹ=l-l. 질문 5는 미얀마 글자 견본과 견주기.
+- 2026-12-20 **문장마다 모든 낱말·연습 문제·과마다 파일·풀이 한자 빼기**(운영자 요청): `tools/sent_repeat.py --write`(문장마다 앞에서 나온 낱말 va — sent/*.json 을 고치면 다시 돌림), `kmbook_ex.py`(과 끝 연습 문제 — 낱말 뜻·조사·대역 맞추기, 문제+정답), `make_kmbook.py solo_files`(korean-myanmar-lesson-NN.pdf·docx·txt + index.json lessons). 낱말 풀이의 한자는 빼고 빠알리·음절 뜻(미얀마어)으로. 자세한 것은 스킬 palistudy-textbook-pdf.
