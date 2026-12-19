@@ -13,6 +13,7 @@
 - **판마다 PDF와 TXT를 한 쌍으로 만든다**(운영자 결정 2026-12-17). PDF에서 글을 뽑으면 미얀마 글자가 깨지므로, 미얀마어가 바른 TXT를 늘 함께 둔다.
 - **Word(.docx) 판도 만든다**(운영자 결정 2026-12-19, `kmbook_docx.py`, python-docx). Word에서는 미얀마 글자를 깨지지 않게 복사·고칠 수 있어 검토 받기에도 쓴다. **미얀마어 글꼴 Noto Sans Myanmar(보통·굵게, `fonts/`, OFL)를 docx 안에 넣는다** — 처음(이름만 Pyidaungsu)에는 운영자 컴퓨터 Word에서 미얀마 글자가 깨졌음(2026-12-19). 한국어 Malgun Gothic, 빠알리·로마자 Times New Roman은 이름만. **한워드(한컴오피스)는 미얀마 글자를 깨뜨림**(운영자 확인 2026-12-19 — 글꼴 세 가지 모두 깨짐, 프로그램 한계) → docx 첫 쪽(일러두기 위)에 'MS Word나 WordCraft(getartcraft.com/apps/wordcraft)를 쓰라'는 미얀마어·한국어 안내 상자(`DOCX_NOTE_MM`·`DOCX_NOTE_KO`), 도서관 /my/learn/ 받기 칸에도 같은 글. docx가 실패해도 PDF·TXT는 그대로 만들고, `index.json` 판마다 `docx` 칸은 만들어졌을 때만 있다.
   - 이 작업 공간(클라우드)에서 손으로 만들 때는 미얀마 글꼴이 없으면 PDF 미얀마 글자가 깨진다(2026-12-19 그런 파일을 운영자께 드린 일이 있음). 먼저 Noto Sans Myanmar를 깔고(`fc-list | grep -i myanmar`로 확인) 만든다. docx 확인은 LibreOffice로 PDF로 바꿔 보되 fontconfig에서 Pyidaungsu → Noto Sans Myanmar로 바꿔 보이게 한다.
+- **이용 조건 CC BY-NC-SA 4.0**(운영자 요청 2026-12-20): 표지 끝 줄 '이용 조건 · အသုံးပြုခွင့်: CC BY-NC-SA 4.0 (주소)'(`CREDIT`)과 일러두기 마지막 두 줄(`LICENSE_MM`·`LICENSE_KO` — 미얀마어·한국어, 종교부 번역은 그 번역의 저작권을 따른다는 줄 포함)이 PDF·TXT·DOCX 모두에 들어간다. TXT 일러두기 줄은 도서관 /my/learn/ 일러두기에도 그대로 보인다.
 - `check.txt`: 앱이 바뀌어 미얀마어를 확인해야 하는 곳(낱말 뜻이 바뀜·새 낱말·새 구절·한국어 번역이 바뀜). 배포 기록에도 찍힌다.
 - `index.json`: 판 이름·쪽 수·크기·만든 날.
 

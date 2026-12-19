@@ -117,6 +117,7 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
   - 쓰는 법: 짧은 글 꼴(`tools/sent_import.py` 머리 설명 — `=== 과 id`, `@V`, `@G`, `# 문장`, `P: M: N: V: G: T: *`)로 쓰고 `python3 tools/sent_import.py <글 파일>` → `python3 tools/sent_todo.py <textbook-suttalog.json> --check`(문제 0이어야 함; 대역 조각을 이으면 문장과 같은지·미얀마어 칸 한글·사전에 없는 낱말·문법) → `sent_todo.py <json> <과 id>`로 남은 문장 보기.
   - 미얀마어 말투는 교재 기존대로 문어체(…သည်). AI 초안·검토 전.
   - TXT에는 과마다 '문장마다 풀이 — 제N과 …' 덩어리를 따로 둠(도서관 /my/learn/ 읽개는 '제N과'로 시작하지 않는 덩어리를 건너뛰므로 사이트는 그대로). Word(docx) 판에는 아직 넣지 않음.
+- **이용 조건**(운영자 요청 2026-12-20): 교재 자료는 CC BY-NC-SA 4.0 — 표지(`CREDIT`)와 일러두기(`LICENSE_MM`·`LICENSE_KO`)에 넣어 PDF·TXT·DOCX 모두에 들어감. 새 판을 만들 때도 빼지 않는다.
 - 미얀마 글꼴: 배포 컴퓨터는 `fonts-noto-core`(Noto Sans Myanmar)를 깐다.
 - 미얀마어 검수(2026-12-17): 낱말 표 전체·문법·13과 구절 전부(대념처경 포함)를 봄. 고칠 때 지킬 것 — nirodha(소멸)는 ချုပ်ခြင်း로 통일, 바람(-eyya·assāma)은 «…ပါစေ»(가정 «…လျှင်» 아님), yaṃ/kāci가 사물·느낌을 가리키면 «မည်သည့် … မဆို»(«မည်သူ» 아님), '~에 의해' 행위자는 «…က». 앱 한국어 뜻이 바뀌어 미얀마어를 고칠 때는 `mm/*.json`의 `ko`도 앱과 같게 바꿔야 다음 배포에서 다시 '확인 필요'가 안 뜬다.
 - 쪽 나누기(2026-12-19): 구절 상자는 쪽에서 나눠도 되게 두고(통째로 avoid면 긴 구절 앞쪽이 빔), 낱말 표는 칸 너비 고정(미얀마어가 길면 한국어 칸이 글자 하나 폭으로 줄었음). 자세한 것 `scripts/kmbook/README.md`.
