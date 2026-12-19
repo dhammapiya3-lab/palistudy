@@ -2,6 +2,8 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <!-- 카카오톡 안 브라우저로 열면 휴대폰 기본 브라우저로 바로 옮김 (카톡 안에서는 공부 기록이 따로 저장되고 구글 로그인도 막힘) -->
+    <script>if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#000000" />
