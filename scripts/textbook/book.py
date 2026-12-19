@@ -98,7 +98,7 @@ class Book:
 
     def grammar(self, s):
         detail = ''
-        if s.get('detail'):
+        if s.get('detail') and not getattr(self, 'brief', False):  # 간략판은 '자세히 알아보기'를 뺌
             detail = (f'<span class="fn">{self.inl(s["detail"])}</span>' if self.mode == 'footnote'
                       else f'<div class="gdetail"><div class="gdl">자세히 알아보기</div>{fmt(s["detail"])}</div>')
         title = esc(s['title'])

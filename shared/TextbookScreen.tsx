@@ -18,6 +18,8 @@ interface TextbookIndex {
   read?: TextbookFile & { count: number }
   /** 경전 읽기에서 대념처경만 뺀 판 — 경전 읽기 카드 안 둘째 줄(2026-12-13) */
   readShort?: TextbookFile & { count: number }
+  /** 빠알리 프라이머 전체 교재 간략판 — 문법 '자세히 알아보기'를 뺀 한 권, 전체 교재 카드 안 둘째 줄(2026-12-19) */
+  brief?: TextbookFile & { count: number }
 }
 
 const BASE = `${import.meta.env.BASE_URL}textbook/`
@@ -46,7 +48,7 @@ function DownloadLink({ href, name, label }: { href: string; name: string; label
 }
 
 /** 한 권 받기 카드 (전체 교재·기초 다지기 교재) */
-function BookCard({ appName, icon, title, info, f, note, tag, sub }: { appName: string; icon: string; title: string; info: string; f: TextbookFile; note?: string; tag?: string; sub?: { label: string; f: TextbookFile & { count: number } } }) {
+function BookCard({ appName, icon, title, info, f, note, tag, sub }: { appName: string; icon: string; title: string; info: string; f: TextbookFile; note?: string; tag?: string; sub?: { label: string; note?: string; f: TextbookFile & { count: number } } }) {
   return (
     <div className="rounded-2xl p-4 card-shadow mb-3"
       style={{ backgroundColor: 'var(--color-surface)', border: '1.5px solid var(--color-border)' }}>
@@ -59,10 +61,10 @@ function BookCard({ appName, icon, title, info, f, note, tag, sub }: { appName: 
       {/* 같은 책의 줄인 판 (경전 읽기 → 대념처경 제외, 2026-12-13) */}
       {sub && (
         <div className="mt-3 pt-3" style={{ borderTop: '1px dashed var(--color-border)' }}>
-          <p className="text-sm font-bold" style={{ wordBreak: 'keep-all' }}>{sub.label}</p>
+          <p className="text-sm font-bold" style={{ wordBreak: 'keep-all' }}>{sub.label}{sub.note && <span className="font-normal text-xs" style={{ color: 'var(--color-text-secondary)' }}> ({sub.note})</span>}</p>
           <div className="flex items-center gap-3 mt-1">
             <p className="flex-1 min-w-0 text-xs" style={{ color: 'var(--color-text-secondary)' }}>{sub.f.count}과 · {sub.f.pages}쪽 · {sizeText(sub.f.bytes)}</p>
-            <DownloadLink href={sub.f.file} name={saveName(appName, `${title} (${sub.label})`)} label={`${title} ${sub.label} 판 받기, ${sub.f.pages}쪽`} />
+            <DownloadLink href={sub.f.file} name={saveName(appName, `${title} (${sub.label})`)} label={`${title} ${sub.label}${sub.label.endsWith('판') ? '' : ' 판'}${sub.note ? `, ${sub.note}` : ''} 받기, ${sub.f.pages}쪽`} />
           </div>
         </div>
       )}
@@ -77,7 +79,9 @@ function FullBookGroup({ appName, index, full }: { appName: string; index: Textb
   const parts = [index.chant && { icon: '🙏', title: '독송문 교재', f: index.chant },
     index.read && { icon: '📜', title: '경전 읽기 교재', f: index.read, sub: index.readShort && { label: '대념처경 제외', f: index.readShort } }]
     .filter(Boolean) as { icon: string; title: string; f: TextbookFile & { count: number }; sub?: { label: string; f: TextbookFile & { count: number } } }[]
-  const card = <BookCard appName={appName} icon="📕" title="전체 교재" info={`${index.lessons.length}과`} f={full} tag={tag} />
+  // 프라이머 간략판 — 카드 안 점선 아래 둘째 줄 (경전 읽기 '대념처경 제외'와 같은 모양)
+  const brief = index.brief && { label: '간략판', note: '문법의 자세히 알아보기 제외', f: index.brief }
+  const card = <BookCard appName={appName} icon="📕" title="전체 교재" info={`${index.lessons.length}과`} f={full} tag={tag} sub={brief || undefined} />
   if (!parts.length) return card
   return (
     <div className="mb-3">

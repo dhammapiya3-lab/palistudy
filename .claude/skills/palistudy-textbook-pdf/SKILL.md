@@ -13,6 +13,7 @@ description: "palistudy 앱 내용(과·낱말·문법·경전 구절·확인 �
 - 빠알리 프라이머는 **해설 본문판** 하나만 올린다: 낱말의 문법·원형·꼴·뜻풀이를 낱말 바로 아래 회색 상자에.
   - 각주판(해설을 쪽 아래 각주로)도 시안으로 비교한 뒤 본문판으로 정했다. 각주판은 `--footnote`로 시험만 할 수 있다.
   - 과 맨 앞의 큰 문법 설명(teach-grammar)은 어느 판이든 본문에 둔다. 각주로 보내면 본문에 남는 것이 거의 없다.
+  - **전체 교재 간략판**(운영자 결정 2026-12-19): 문법 설명의 '자세히 알아보기'(`detail`)를 뺀 한 권 `primer-brief.pdf`(`--app=primerbrief`, `Book.brief`, 약 300쪽 — 전체 약 360쪽). 과별 파일은 만들지 않음(과마다 받기는 그대로 — 자세히 알아보기 포함). primer 다음에 돌려 index.json `brief` 칸에 더함. 받기 화면은 '📕 전체 교재' 카드 안 점선 아래 '간략판 (문법의 자세히 알아보기 제외)' 줄, 저장 이름 '빠알리 프라이머 - 전체 교재 (간략판).pdf'. 단순 화면은 '전체 교재 받기' 다음 줄 '전체 교재 중 문법의 자세히 알아보기를 뺀 간략판 받기'.
 - 책의 짜임: 표지 → 일러두기(바탕 교재·이용 조건 CC BY-NC-SA 4.0·의견 메일) → 차례(쪽 번호) → 과 → **정답과 풀이**(책 끝).
 - 과 안의 차례는 앱과 같다. 확인 문제는 과 끝에 모으고, 정답·풀이는 책 끝(과별 파일은 그 과 끝).
 - 앱의 '더 알아보기'(단계의 `more`)는 테두리 상자 '더 알아보기 · (이름)'.
@@ -35,7 +36,7 @@ description: "palistudy 앱 내용(과·낱말·문법·경전 구절·확인 �
 | 앱 과 내용 → JSON | `primer/scripts/export-textbook-data.mts` (`lesson-sources.ts`의 모든 과를 열어 단계 목록 그대로), `suttalog/scripts/export-textbook-data.mts` (경전 13과, 학습맵 순서), `suttalog/scripts/export-basics-textbook-data.mts` (기초 다지기, 단계 모양을 경전 과와 같게) |
 | 단계 → 책 HTML | `scripts/textbook/book.py` (`Book` 클래스: `lesson`·`teach`·`verse`·`grammar`·`speak`·`exercise`·`answer_part`, 설명 글 `fmt`), `scripts/textbook/sutta_book.py` (`SuttaBook` — 경 제목·소단원·뜻 깊이·이루는 낱말·반복 낱말 한 줄·낱말 순서 맞추기 문제), `scripts/textbook/basics_book.py` (`BasicsBook` — 묶음 쪽·예문 한 번·칸 이름 바꾸기) |
 | 모양 | `scripts/textbook/textbook.css` (B5, 색·글꼴·상자·각주) |
-| HTML → PDF, 나누기, 목록 | `scripts/textbook/make_textbook.py --app=primer|suttalog|chant|read|readshort|basics`(basics는 한 권 + 과별 파일을 만들어 이미 있는 index.json의 `basics` 칸에 더함 — 경전 단계 다음에 돌림) (`full_doc` 전체 책, `solo_doc` 과별; 시안용 `--only=과id,…`·`--no-solo`) |
+| HTML → PDF, 나누기, 목록 | `scripts/textbook/make_textbook.py --app=primer|primerbrief|suttalog|chant|read|readshort|basics`(basics는 한 권 + 과별 파일을 만들어 이미 있는 index.json의 `basics` 칸에 더함 — 경전 단계 다음에 돌림) (`full_doc` 전체 책, `solo_doc` 과별; 시안용 `--only=과id,…`·`--no-solo`) |
 | 빠알리 글꼴 | `scripts/textbook/fonts/` Noto Serif latin·latin-ext woff2 (OFL, `LICENSE-NotoSerif.txt`) |
 | 배포 때 실행 | `.github/workflows/deploy.yml` '빠알리 프라이머 교재 PDF 만들기'·'경전으로 배우기 교재 PDF 만들기' (둘 다 `continue-on-error: true`) |
 | 앱 받기 화면 | 본체 `shared/TextbookScreen.tsx`(두 앱 공용, 앱 이름·머리를 받음). 프라이머 `primer/src/features/review/Textbook.tsx`(`#/review/textbook`)·카드 `ReviewTools.tsx`; 경전 `suttalog/src/features/review/Textbook.tsx`(`/review/textbook`)·카드 `TextbookCard.tsx`(복습 `Review.tsx` 맨 위) |

@@ -5,6 +5,8 @@
 # --only·--no-solo 는 시안 만들 때만 씀
 # --orig: 원문 각주판(운영자 결정 2026-12-16) — 해설 본문판에 '뜻 깊이 이해하기' 해설의 빠알리 원문을 각주로 더함.
 #   배포 때 경전으로 배우기 모든 판을 <출력>/orig/ 에 같은 파일 이름으로 한 벌 더 만듦(받기 화면 맨 위 '원문 각주판으로 받기')
+# --app=primerbrief: 빠알리 프라이머 전체 교재 간략판(운영자 결정 2026-12-19) — 문법 설명의 '자세히 알아보기'(근거 자료)를 뺀 한 권.
+#   과별 파일은 만들지 않고 primer 목록(index.json)의 brief 칸에 더함 — primer 다음에 돌림
 # --app=basics: 경전으로 배우기 '기초 다지기'를 따로 한 권 + 과별 파일(basics-<과>.pdf)로 — 경전 교재 목록(index.json)의 basics 칸에 더함
 import datetime, json, os, sys
 from weasyprint import HTML
@@ -21,6 +23,8 @@ APPS = {
     'suttalog': dict(name='경전으로 배우기', en='Learning Pāḷi through the Suttas', full='suttalog-full.pdf', cls=SuttaBook,
                      order='과 안의 차례(낱말 → 경전 구절)는 앱과 같습니다. 낱말 앞의 색 띠는 그 낱말이 나오는 구절입니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. 같은 과 앞 카드에 이미 나온 ‘뜻 깊이 이해하기’ 해설은 되풀이하지 않고 ‘→ 앞 ○○ 해설 참고 (쪽)’으로 적었습니다. ‘뜻 깊이 이해하기’는 6차 결집본(VRI) 주석서·복주석서에 근거한 해설입니다.',
                      base='원문: 6차 결집본(VRI, Chaṭṭha Saṅgāyana) 삼장. 해설: 같은 판의 주석서·복주석서.'),
+    'primerbrief': dict(name='빠알리 프라이머', cover='빠알리 프라이머<br><span style="font-size:60%">간략판</span>', en='Pāḷi Primer · Concise Edition',
+                        full='primer-brief.pdf', cls=Book, brief=True, merge='brief', solo=False),
     # 경전 교재를 둘로 나눈 판 — 같은 자료(textbook-suttalog.json)에서 학습맵 묶음으로 골라 한 권씩(운영자 결정 2026-12-13)
     'chant': dict(name='경전으로 배우기 · 독송문', cover='경전으로 배우기<br>독송문', en='Learning Pāḷi through the Suttas · Chanting Texts',
                   full='suttalog-chant.pdf', cls=SuttaBook, pick='독송문 먼저', merge='chant', solo=False),
@@ -35,6 +39,7 @@ APPS = {
                    order='앱 학습맵의 기초 다지기 과를 묶음(알파벳·발음 → 기초 단어 → 경전 독해 → 문장 구조 → 격변화 → 동사 활용) 차례대로 실었습니다. 과마다 경전 구절을 먼저 싣고 그 낱말·문법을 이어 실었습니다. 같은 과에서 앞에 나온 낱말은 한 줄로 줄이고 ‘앞에서 배움’이라고 적었습니다. 같은 과 앞 카드에 이미 나온 ‘뜻 깊이 이해하기’ 해설은 되풀이하지 않고 ‘→ 앞 ○○ 해설 참고 (쪽)’으로 적었습니다.',
                    base='경전 13과 교재(‘경전으로 배우기’ 전체 교재)와 따로 낸 책입니다. 원문: 6차 결집본(VRI) 삼장. 해설: 같은 판의 주석서·복주석서.'),
 }
+APPS['primerbrief'] = {**APPS['primer'], **APPS['primerbrief']}
 for _k, _what in (('chant', '독송문(예불 때 외우는 글 8과)'), ('read', '경전 읽기(경 5과)'), ('readshort', '경전 읽기 가운데 대념처경을 뺀 경 4과')):  # 나머지(설명·모양)는 경전 교재와 같게
     APPS[_k] = {**APPS['suttalog'], **APPS[_k],
                 'base': f"‘경전으로 배우기’ 전체 교재에서 {_what}만 따로 엮은 책입니다. 과 번호는 앱과 같습니다. " + APPS['suttalog']['base']}
@@ -53,6 +58,9 @@ def full_doc(book, edition, a):
     kind = '해설 본문판' if book.mode == 'inline' else '해설 각주판'
     how = ('낱말마다 문법·원형·꼴·뜻풀이를 낱말 바로 아래 회색 상자에 넣었습니다.' if book.mode == 'inline'
            else '낱말의 문법·원형·꼴·뜻풀이와 경전 구절 해설은 그 쪽 아래 각주로 넣었습니다. 본문만 이어 읽다가 궁금한 곳에서 각주를 보면 됩니다.')
+    if getattr(book, 'brief', False):  # 간략판
+        kind += ' · 간략판'
+        how += ' 이 간략판에는 문법 설명의 ‘자세히 알아보기’(문법서·주석서 근거 자료)를 넣지 않았습니다. 근거까지 보려면 전체 교재나 과마다 받는 파일을 보세요.'
     if getattr(book, 'orig', False):  # 원문 각주판
         kind += ' · 원문 각주'
         how += ' ‘뜻 깊이 이해하기’ 해설의 빠알리 원문은 출처 뒤 번호를 따라 그 쪽 아래 각주로 넣었습니다. 각주 머리에 6차 결집본 쪽수와 VRI 단락 번호를 적었습니다.'
@@ -105,6 +113,7 @@ def merge_index(outdir, a, edition, entry):
 
 def make_book(a, data, mode, opt):
     book = a['cls'](data, mode)
+    book.brief = bool(a.get('brief'))  # 간략판 — 문법 '자세히 알아보기'를 뺌
     book.orig = 'orig' in opt  # 원문 각주판 — 뜻 깊이 해설의 빠알리 원문을 각주로
     return book
 

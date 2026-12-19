@@ -84,6 +84,8 @@ jobs:
           pip install -q weasyprint==70.0 pypdf==6.17.0
           (cd primer && npx tsx scripts/export-textbook-data.mts ../textbook-primer.json)
           python3 scripts/textbook/make_textbook.py textbook-primer.json site/primer/textbook
+          # 간략판(문법 '자세히 알아보기' 뺀 전체 교재 한 권, 2026-12-19) — 위 목록(index.json)의 brief 칸에 더함
+          python3 scripts/textbook/make_textbook.py textbook-primer.json site/primer/textbook --app=primerbrief
 
       # 경전으로 배우기 교재 PDF — 경전 13과 해설 본문판 → /suttalog/textbook/ + 기초 다지기는 따로 한 권·과마다(suttalog-basics.pdf·basics-*.pdf, 목록 index.json의 basics 칸)
       # 글꼴·프로그램은 위 단계에서 깔았음. 실패해도 사이트 배포는 계속함
