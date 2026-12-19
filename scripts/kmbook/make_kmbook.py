@@ -5,6 +5,10 @@
 import datetime, html, json, os, sys
 from kmbook_data import build_all, front, HERE
 from kpron import roman_html, roman_plain
+from kmbook_sent import load as load_sent
+from kmbook_sent_html import Ctx, verse_status, verse_anchor, same_html, sents_html, stars_html, lesson_txt
+
+SENT = load_sent()  # 문장마다 풀이 자료 (sent/, 운영자 요청 2026-12-20)
 
 EDITIONS = [  # (파일 이름, 판 이름(한국어), 판 이름(미얀마어), 넣을 과 번호)
     ('korean-myanmar-full', '전체', 'အားလုံး', range(1, 14)),
@@ -32,20 +36,27 @@ def mmcell(w):
 
 
 def lesson_html(L, i):
+    ctx = Ctx(i, SENT[0].get(L['id'], {}), SENT[1], SENT[2], SENT[0]['*'])
     h = [f'<section class="lesson" id="L{i}"><h1>제{L["no"]}과 {e(L["title_ko"])} · <span class="my">{e(L["title_mm"])}</span></h1>',
          f'<div class="src my">{e(L["source_line"])}</div>', '<h2>1. 경전 구절과 낱말 · <span class="my">ပါဠိတော်နှင့် စကားလုံး</span></h2>']
     for b in L['blocks']:
         if 'label' in b:
             h.append(f'<div class="label">{e(b["label"])}</div>'); continue
         v = b['verse']
+        st = verse_status(ctx, v['ko'])
+        if st and st[0] == 'same' and not b['words']:   # 앞 구절과 같은 구절(후렴 등) → 줄여 보임
+            h.append(same_html(v['pali'], v['ko'], st[1])); continue
+        vid = f' id="{verse_anchor(ctx, v["ko"])}"' if st else ''
         mm = f'<span class="my">{br(v["mm"])}</span>' if v['mm'] else '<span class="miss">(미얀마어 번역 없음 · 확인 필요)</span>'
-        h.append(f'<div class="verse"><div class="pali"><span class="k">ပါဠိ</span>{br(v["pali"])}</div>'
+        h.append(f'<div class="verse"{vid}><div class="pali"><span class="k">ပါဠိ</span>{br(v["pali"])}</div>'
                  f'<div><span class="k">한국어</span>{br(v["ko"])}</div>'
                  f'<div class="rom"><span class="k my">အသံထွက်</span>{"<br>".join(roman_html(x) for x in v["ko"].splitlines())}</div><div><span class="k my">မြန်မာ</span>{mm}</div>'
                  f'<div class="tr"><span class="k my">ပိဋကတ်</span><span class="my">{e(v["tr"])}</span></div></div>')
         if b['words']:
             h.append('<table class="w"><tr><th>ပါဠိ</th><th>한국어</th><th class="my">မြန်မာ</th></tr>' + ''.join(
                 f'<tr><td class="p">{e(w["pali"])}</td><td class="ko">{e(w["ko"])}</td>{mmcell(w)}</tr>' for w in b['words']) + '</table>')
+        if st and st[0] == 'sents':
+            h.append(sents_html(ctx, st[1]))
     h.append('<h2>2. 이 과의 한국어 낱말 · <span class="my">ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး</span></h2><table class="v"><tr><th>한국어</th><th class="my">အသံထွက်</th><th class="my">မြန်မာ</th><th>ပါဠိ</th></tr>'
              + ''.join(f'<tr><td class="ko">{e(r["ko"])}</td><td class="rom">{roman_html(r["ko"])}</td><td class="my">{e(r["mm"])}</td><td class="p">{e(r["pali"])}</td></tr>' for r in L['vocab']) + '</table>')
     n = 3
@@ -59,6 +70,7 @@ def lesson_html(L, i):
     for g in L['grammar']:
         h.append(f'<div class="gram"><div class="h">{e(g["no"])} {e(g["title"])} — <span class="my">{e(g["mm"])}</span></div>'
                  f'<div class="my">{e(g["body"])}</div><div class="ex">예 · <span class="my">ဥပမာ</span> — {e(g["example"])}</div></div>')
+    h.append(stars_html(ctx))
     return '\n'.join(h) + '</section>'
 
 
@@ -101,6 +113,7 @@ def book_txt(lessons, ed, edition):
         t += ['', f'{n}. 한국어 문법 · ကိုရီးယား သဒ္ဒါ']
         for g in L['grammar']:
             t += ['', f'{g["no"]} {g["title"]} — {g["mm"]}', g['body'], f'예 · ဥပမာ — {g["example"]}']
+        t += lesson_txt(L, SENT[0].get(L['id'], {}), SENT[1], SENT[2], SENT[0]['*'])
     return '\n'.join(t) + '\n'
 
 

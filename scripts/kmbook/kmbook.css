@@ -54,3 +54,41 @@ tr { page-break-inside: avoid; }
 .front { page-break-after: always; }
 .rom { color: #5b3a22; font-size: 8.5pt; }
 .rom .coda { color: #c0392b; }
+/* 문장마다 풀이 (2026-12-20 — dhammadana.kr/my/talk/ 방식) */
+.sents { margin: 2mm 0 4mm; }
+.sub0 { font-weight: 700; color: #7a4a2a; font-size: 9.5pt; margin: 3mm 0 0; page-break-after: avoid; }
+.sent { border-top: 1.2pt solid #c9a27e; margin: 3mm 0 2mm; padding-top: 2mm; }
+.sh { font-weight: 700; color: #7a4a2a; font-size: 10.5pt; page-break-after: avoid; }
+.sh .of { color: #a89a8c; font-weight: 400; font-size: 8.5pt; }
+.star { margin-left: 3mm; background: #fff1c9; color: #8a5a00; font-size: 8pt; padding: 0.3mm 2mm; border-radius: 2mm; }
+.pl { color: #6b625a; font-style: italic; font-size: 8.8pt; margin: 1mm 0; page-break-after: avoid; }
+.sent > .ko { font-size: 12pt; font-weight: 700; margin: 1mm 0; line-height: 1.5; page-break-after: avoid; }
+.sent > .rom { margin: 0.5mm 0; padding-left: 15mm; text-indent: -15mm; }
+.sent > .rom .k, .st .rom .k { display: inline-block; width: 15mm; text-indent: 0; color: #8a7f74; font-size: 7.5pt; }
+.mm { margin: 1mm 0 2mm; font-size: 9.5pt; }
+.sub { font-weight: 700; color: #5b3a22; font-size: 9pt; margin: 3mm 0 1mm; page-break-after: avoid; }
+.nis { line-height: 1.2; }
+.ch { display: inline-block; vertical-align: top; border: 0.5pt solid #e2d0bc; border-radius: 1.2mm; background: #fffdf9; margin: 0 1mm 1.2mm 0; padding: 0.6mm 1.6mm; }
+.ch .a { display: block; font-weight: 700; font-size: 9.5pt; }
+.ch .b { display: block; font-size: 8pt; color: #5b3a22; line-height: 1.7; }
+table.vc { table-layout: fixed; } table.vc td.w { width: 26%; }
+table.vc td { padding: 1.2mm 1.5mm; }
+table.vc .pos { font-size: 7.5pt; color: #8a7f74; } table.vc .rom { font-size: 7.8pt; }
+table.vc .mean { font-weight: 700; color: #5b3a22; }
+table.vc .form { font-size: 8.3pt; color: #4b433c; margin: 0.3mm 0; }
+table.vc .ex { font-size: 8.3pt; color: #4b433c; line-height: 1.8; }
+.gram[id] { border-left: 2.5pt solid #d8b894; padding-left: 2mm; margin: 2mm 0; page-break-inside: auto; }
+.gram[id] .h { page-break-after: avoid; }
+.gram[id] .my { font-size: 8.8pt; }
+.gref, .sref { font-size: 8.8pt; margin: 1mm 0; padding-left: 2.5mm; }
+.gref .to, .sref .to { color: #8a7f74; font-size: 8pt; }
+.nt { background: #f3efe9; font-size: 8.3pt; padding: 1.2mm 2mm; margin: 2.5mm 0 1mm; }
+.stars { border: 1pt solid #e8c66a; background: #fffaea; padding: 2.5mm 3mm; margin: 6mm 0 4mm; }
+.sh2 { font-weight: 700; color: #8a5a00; margin-bottom: 1.5mm; }
+.st { margin: 1.5mm 0 2.5mm; page-break-inside: avoid; } .st .ko { font-weight: 700; font-size: 10.5pt; } .st .my { font-size: 9pt; }
+.vsame .pali, .vsame div { color: #6b625a; }
+.same { border: 1pt dashed #c9a27e; padding: 2mm 3mm; margin: 1mm 0 3mm; color: #5b3a22; font-weight: 700; page-break-inside: avoid; }
+.same .my { font-weight: 400; font-size: 9pt; margin-top: 1mm; }
+a.pref { color: inherit; text-decoration: none; }
+a.pref::after { content: target-counter(attr(href), page) "쪽"; }
+.my a.pref::after { content: "စာမျက်နှာ " target-counter(attr(href), page); }

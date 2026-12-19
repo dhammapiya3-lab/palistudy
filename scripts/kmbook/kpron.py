@@ -90,6 +90,8 @@ def phon(word):
                 cur[2], nxt[0] = {'ㄱ': 'ㅇ', 'ㄷ': 'ㄴ', 'ㅂ': 'ㅁ'}[n], 'ㄴ'
             elif o in TENSE:                               # 경음화: 붓다 → 붇따
                 nxt[0] = TENSE[o]
+        elif t in ('ㄼ', 'ㄾ') and o in TENSE:             # 짧게 → 짤께, 넓다 → 널따
+            nxt[0] = TENSE[o]
         elif n in ('ㅁ', 'ㅇ') and o == 'ㄹ':              # 심리 → 심니
             nxt[0] = 'ㄴ'
         elif (n, o) in (('ㄴ', 'ㄹ'), ('ㄹ', 'ㄴ')):        # 유음화: 신라 → 실라

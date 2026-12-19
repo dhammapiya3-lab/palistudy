@@ -21,6 +21,10 @@
 - 구절 상자(`.verse`)는 쪽에서 나눠도 된다(`orphans/widows: 2`, 빠알리 줄 뒤만 붙임). 예전에는 상자 전체를 `page-break-inside: avoid`로 두어, 대념처경처럼 긴 구절이 통째로 다음 쪽으로 밀리고 앞쪽에 제목만 남은 빈 면이 55곳 생겼다(경전 읽기판 331 → 276쪽).
 - 낱말 표는 칸 너비를 고정한다(`table.w`·`table.v`·`table.c`, `table-layout: fixed`). 고정하지 않으면 미얀마어 뜻이 띄어쓰기 없이 길 때 한국어 칸이 글자 하나 폭으로 줄었다.
 
+## 문장마다 풀이 (2026-12-20)
+
+구절 아래 한국어 문장마다 대역·로마자·처음 나온 낱말·문법·☆ 외울 문장 (dhammadana.kr/my/talk/ 방식). 자료 `sent/`, 그리기 `kmbook_sent_html.py`, 쓰기 `tools/sent_import.py`, 검사·남은 문장 `tools/sent_todo.py`. 자세한 것은 스킬 palistudy-textbook-pdf.
+
 ## 무엇을 어디서 가져오나
 
 | 내용 | 어디서 | 고치는 곳 |
