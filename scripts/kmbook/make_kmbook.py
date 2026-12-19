@@ -44,9 +44,9 @@ def lesson_html(L, i):
                  f'<div class="rom"><span class="k my">အသံထွက်</span>{"<br>".join(roman_html(x) for x in v["ko"].splitlines())}</div><div><span class="k my">မြန်မာ</span>{mm}</div>'
                  f'<div class="tr"><span class="k my">ပိဋကတ်</span><span class="my">{e(v["tr"])}</span></div></div>')
         if b['words']:
-            h.append('<table><tr><th>ပါဠိ</th><th>한국어</th><th class="my">မြန်မာ</th></tr>' + ''.join(
+            h.append('<table class="w"><tr><th>ပါဠိ</th><th>한국어</th><th class="my">မြန်မာ</th></tr>' + ''.join(
                 f'<tr><td class="p">{e(w["pali"])}</td><td class="ko">{e(w["ko"])}</td>{mmcell(w)}</tr>' for w in b['words']) + '</table>')
-    h.append('<h2>2. 이 과의 한국어 낱말 · <span class="my">ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး</span></h2><table><tr><th>한국어</th><th class="my">အသံထွက်</th><th class="my">မြန်မာ</th><th>ပါဠိ</th></tr>'
+    h.append('<h2>2. 이 과의 한국어 낱말 · <span class="my">ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး</span></h2><table class="v"><tr><th>한국어</th><th class="my">အသံထွက်</th><th class="my">မြန်မာ</th><th>ပါဠိ</th></tr>'
              + ''.join(f'<tr><td class="ko">{e(r["ko"])}</td><td class="rom">{roman_html(r["ko"])}</td><td class="my">{e(r["mm"])}</td><td class="p">{e(r["pali"])}</td></tr>' for r in L['vocab']) + '</table>')
     n = 3
     if L.get('word_order'):
@@ -72,7 +72,7 @@ def book_html(lessons, ed, edition):
 <div class="cover"><div class="t-mm">{T_MM}</div><div class="t-ko">{T_KO}</div><div class="ed">{ed[1]} · <span class="my">{ed[2]}</span></div>
 <div class="meta">{edition} 판<br>{CREDIT}</div></div>
 <div class="front"><h2>일러두기 · <span class="my">ဖတ်ရှုရန်</span></h2><p class="my">{e(fr["intro_mm"])}</p>
-<table><tr><th class="my">ပါဠိ ဝိဘတ်</th><th class="my">မြန်မာ (နိဿယ)</th><th>한국어 조사</th></tr>{cases}</table>
+<table class="c"><tr><th class="my">ပါဠိ ဝိဘတ်</th><th class="my">မြန်မာ (နိဿယ)</th><th>한국어 조사</th></tr>{cases}</table>
 <ul class="note">{"".join(f"<li>{e(x)}</li>" for x in NOTES)}</ul>
 <h2>차례 · <span class="my">မာတိကာ</span></h2><ul class="toc">{toc}</ul></div>
 {body}</body></html>'''

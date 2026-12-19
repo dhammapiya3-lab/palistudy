@@ -21,7 +21,9 @@ h1 { string-set: lesson content(text); font-size: 15pt; color: #7a4a2a; border-b
 .src { color: #8a7f74; font-size: 8.5pt; margin-bottom: 4mm; }
 h2 { font-size: 11.5pt; color: #5b3a22; margin: 6mm 0 2mm; page-break-after: avoid; }
 .label { font-weight: 700; color: #7a4a2a; margin: 5mm 0 1mm; font-size: 10pt; page-break-after: avoid; }
-.verse { border-left: 3pt solid #c9a27e; background: #faf6f0; padding: 2mm 3mm; margin: 3mm 0 1.5mm; page-break-inside: avoid; }
+.verse { border-left: 3pt solid #c9a27e; background: #faf6f0; padding: 2mm 3mm; margin: 3mm 0 1.5mm; orphans: 2; widows: 2; }
+/* 긴 구절(대념처경 등)은 쪽에서 나눠야 한다 — 상자 전체를 avoid로 두면 통째로 다음 쪽으로 밀려 앞쪽이 비었음(2026-12-19). 줄 안에서도 나눌 수 있게 하고 쪽 끝·첫머리에 두 줄 이상 남김 */
+.verse > div.pali { page-break-after: avoid; }
 .verse div { margin: 0.6mm 0; padding-left: 15mm; text-indent: -15mm; }
 .verse div .k { text-indent: 0; }
 .verse .k { display: inline-block; width: 15mm; color: #8a7f74; font-size: 7.5pt; vertical-align: top; }
@@ -30,10 +32,15 @@ h2 { font-size: 11.5pt; color: #5b3a22; margin: 6mm 0 2mm; page-break-after: avo
 .verse .tr .k { width: 15mm; }
 .miss { color: #b4442c; }
 table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; font-size: 8.5pt; }
+/* 칸 너비 고정 — 미얀마어 뜻이 길면 한국어 칸이 글자 하나 폭으로 줄었음(2026-12-19) */
+table.w, table.v, table.c { table-layout: fixed; }
+table.w th:nth-child(1) { width: 30%; } table.w th:nth-child(2) { width: 28%; }
+table.v th:nth-child(1) { width: 22%; } table.v th:nth-child(2) { width: 22%; } table.v th:nth-child(4) { width: 22%; }
+table.c th:nth-child(1) { width: 25%; } table.c th:nth-child(2) { width: 45%; }
+td { overflow-wrap: break-word; }
 th { background: #efe6da; font-weight: 700; text-align: left; padding: 0.8mm 1.5mm; }
 td { border-bottom: 0.4pt solid #e2d8cc; padding: 0.8mm 1.5mm; vertical-align: top; }
-td.p { width: 32%; font-weight: 700; }
-td.ko { width: 30%; }
+td.p { font-weight: 700; }
 tr { page-break-inside: avoid; }
 .flag { color: #b4442c; font-size: 7pt; }
 .order td { text-align: center; }
