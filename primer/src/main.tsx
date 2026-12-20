@@ -26,7 +26,7 @@ applyTheme(useStore.getState().theme)
 // 예전 판에 저장된 진도를 새 형식으로 정리
 normalizeProgress()
 
-// 새 배포 확인 — 강제 새로고침 없이 '새 버전' 안내만
+// 새 배포 확인 — 안내 띠 없이, 공부를 방해하지 않는 때(앱을 열 때·화면이 가려졌을 때) 조용히 적용
 startVersionCheck()
 
 if (!toSimple) createRoot(document.getElementById('root')!).render(

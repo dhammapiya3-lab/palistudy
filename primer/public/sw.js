@@ -19,7 +19,7 @@ self.addEventListener('install', (event) => {
   )
 })
 
-// 앱에서 '새 버전 — 새로고침'을 누르면 바로 켜짐
+// 앱이 조용히 새 판을 적용할 때(앱을 열 때·화면이 가려졌을 때) 바로 켜짐
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting()
 })
