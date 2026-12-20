@@ -113,3 +113,10 @@ table.vc tr.rep .to { color: #8a7f74; font-size: 7.8pt; }
 .ex table.exmt ol { margin: 0 0 0 5mm; padding: 0; } .ex table.exmt li { margin: 1mm 0; }
 .ex table.exmt div { margin: 1mm 0; }
 .ex .exa { margin-top: 3mm; padding: 2mm 3mm; background: #f4ede3; font-size: 8.5pt; line-height: 1.8; break-inside: avoid; }
+/* 마디 (대념처경 — 운영자 결정 2026-12-20) */
+.part { margin: 9mm 0 2mm; padding: 2.5mm 4mm; background: #7a4a2a; color: #fff; border-radius: 2mm; font-size: 12pt; font-weight: 700; line-height: 1.5; page-break-after: avoid; }
+.part .my { font-size: 9.5pt; font-weight: 400; color: #f4e6d6; }
+.part .of { float: right; font-size: 9pt; font-weight: 400; color: #f4e6d6; margin-top: 1mm; }
+.ex.expart { border-top: 1.2pt dashed #c9a27e; margin-top: 6mm; padding-top: 1mm; }
+.toc-p { margin: 0 0 1mm 6mm; padding: 0; font-size: 8.5pt; color: #5b3a22; }
+.toc-p li { margin: 0.6mm 0; }

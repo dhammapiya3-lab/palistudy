@@ -55,17 +55,17 @@ def lesson_sents(L, data, pool):
     return out
 
 
-def make(L, data, vocab, pool=None):
-    """→ {'mean': [...], 'part': [...], 'match': {...}|None}"""
+def make(L, data, vocab, pool=None, skip=(), seed=None):
+    """→ {'mean': [...], 'part': [...], 'match': {...}|None}. skip = 앞 마디에서 이미 나온 낱말(뜻 고르기에서 뺌)"""
     ss = lesson_sents(L, data, pool or {})
     if not ss:
         return None
-    R = random.Random(L['id'])
+    R = random.Random(seed or L['id'])
     # [1] 낱말 뜻
     first, seen = [], set()
     for d in ss:
         for b, form, ex in words(d):
-            if b in seen or b not in vocab or vocab[b][0] in SKIP_POS:
+            if b in seen or b in skip or b not in vocab or vocab[b][0] in SKIP_POS:
                 continue
             seen.add(b); first.append(b)
     main = [b for b in first if vocab[b][0] in ('명사', '동사', '형용사', '부사', '고유명사') and len(base_rom(b)) >= 2]
@@ -156,6 +156,27 @@ def make(L, data, vocab, pool=None):
     return {'mean': mean, 'part': part, 'match': match}
 
 
+def make_parts(L, data, vocab, pool=None):
+    """과 전체 연습 문제 → [(마디|None, 문제)]. 마디가 있는 과(대념처경, 운영자 결정 2026-12-20)는 마디마다 따로 —
+    뜻 고르기는 앞 마디에서 나온 낱말을 빼고 그 마디에서 처음 나온 낱말로"""
+    from kmbook_data import split_parts
+    if not L.get('parts'):
+        return [(None, make(L, data, vocab, pool))]
+    out, seen = [], set()
+    for part, blocks in split_parts(L):
+        sub = dict(L, blocks=blocks)
+        out.append((part, make(sub, data, vocab, pool, skip=set(seen), seed=f"{L['id']}-{part['n']}")))
+        for d in lesson_sents(sub, data, pool or {}):
+            seen.update(b for b, form, ex in words(d))
+    return out
+
+
+def part_label(part):
+    """'마디 1 · 서문과 호흡' / 'အပိုင်း ၁ · …'"""
+    my_no = str(part['n']).translate(str.maketrans('0123456789', '၀၁၂၃၄၅၆၇၈၉'))
+    return f"마디 {part['n']} · {part['ko']}", f"အပိုင်း {my_no} · {part['mm']}"
+
+
 def answers(ex):
     a = []
     if ex['mean']:
@@ -176,11 +197,13 @@ def secs(ex):
     return out
 
 
-def txt(L, ex):
-    """TXT 덩어리 — 사이트 kmbook.js 가 읽음(Q: 문제·힌트·보기 넷·=정답 번호, M/O/P: 대역 맞추기)"""
+def txt(L, ex, part=None):
+    """TXT 덩어리 — 사이트 kmbook.js 가 읽음(Q: 문제·힌트·보기 넷·=정답 번호, M/O/P: 대역 맞추기).
+    마디 문제는 머리줄에 '· 마디 N/M ·' — 사이트가 그 마디 구절 바로 아래에 보임"""
     if not ex:
         return []
-    t = ['', '=' * 40, f'연습 문제 — 제{L["no"]}과 {L["title_ko"]} · {T_EX[1]}']
+    pm = f' · 마디 {part["n"]}/{part["of"]} {part["ko"]}' if part else ''
+    t = ['', '=' * 40, f'연습 문제 — 제{L["no"]}과 {L["title_ko"]}{pm} · {T_EX[1]}']
     for n, (k, (ko, my)) in enumerate(secs(ex), 1):
         t += ['', f'[{n}] {ko} · {my}']
         if k == 'mean':
@@ -198,11 +221,12 @@ def _e(s):
     return html.escape(s or '')
 
 
-def html_(L, ex):
-    """PDF 용 — 과 끝에 문제, 그 아래 정답 상자"""
+def html_(L, ex, part=None):
+    """PDF 용 — 과 끝(마디가 있으면 마디 끝)에 문제, 그 아래 정답 상자"""
     if not ex:
         return ''
-    h = [f'<div class="ex"><h2>✎ {T_EX[0]} · <span class="my">{T_EX[1]}</span></h2>']
+    pm = f' — 마디 {part["n"]}' if part else ''
+    h = [f'<div class="ex{" expart" if part else ""}"><h2>✎ {T_EX[0]}{pm} · <span class="my">{T_EX[1]}</span></h2>']
     for n, (k, (ko, my)) in enumerate(secs(ex), 1):
         h.append(f'<div class="exh">[{n}] {ko} · <span class="my">{my}</span></div><ol class="exq">')
         if k == 'mean':
@@ -223,13 +247,13 @@ def html_(L, ex):
     return ''.join(h)
 
 
-def docx_(doc, L, ex, W):
+def docx_(doc, L, ex, W, part=None):
     """Word 판 — PDF 와 같은 차례(문제 → 정답 상자)"""
     if not ex:
         return
     from docx.shared import Mm, RGBColor
     from kmbook_docx import add, shade, spacing, heading, BROWN, GREY
-    heading(doc, f'✎ {T_EX[0]} · {T_EX[1]}', 2)
+    heading(doc, f'✎ {T_EX[0]}{" — 마디 " + str(part["n"]) if part else ""} · {T_EX[1]}', 2)
     for n, (k, (ko, my)) in enumerate(secs(ex), 1):
         p = doc.add_paragraph(); spacing(p, 4, 1); p.paragraph_format.keep_with_next = True
         add(p, f'[{n}] {ko} · {my}', size=9.5, bold=True, color=BROWN)

@@ -94,7 +94,17 @@ def lesson_html(L, i):
     ctx = Ctx(i, SENT[0].get(L['id'], {}), SENT[1], SENT[2], SENT[0]['*'])
     h = [f'<section class="lesson" id="L{i}"><h1>제{L["no"]}과 {e(L["title_ko"])} · <span class="my">{e(L["title_mm"])}</span></h1>',
          f'<div class="src my">{e(L["source_line"])}</div>', '<h2>1. 경전 구절과 낱말 · <span class="my">ပါဠိတော်နှင့် စကားလုံး</span></h2>']
+    exs = EX.make_parts(L, SENT[0].get(L['id'], {}), SENT[1], SENT[0]['*'])
+    exd = {p['n']: x for p, x in exs if p}
+    cur = None
     for b in L['blocks']:
+        if 'part' in b:   # 마디 (대념처경 — 운영자 결정 2026-12-20): 앞 마디 연습 문제 → 마디 제목
+            if cur:
+                h.append(EX.html_(L, exd.get(cur['n']), cur))
+            cur = b['part']
+            ko, my = EX.part_label(cur)
+            h.append(f'<div class="part" id="L{i}-P{cur["n"]}"><span class="of">{cur["n"]} / {cur["of"]}</span>{e(ko)}<br><span class="my">{e(my)}</span></div>')
+            continue
         if 'label' in b:
             h.append(f'<div class="label">{e(b["label"])}</div>'); continue
         v = b['verse']
@@ -112,6 +122,8 @@ def lesson_html(L, i):
                 f'<tr><td class="p">{e(w["pali"])}</td><td class="ko">{e(w["ko"])}</td>{mmcell(w)}</tr>' for w in b['words']) + '</table>')
         if st and st[0] == 'sents':
             h.append(sents_html(ctx, st[1]))
+    if cur:
+        h.append(EX.html_(L, exd.get(cur['n']), cur))
     h.append('<h2>2. 이 과의 한국어 낱말 · <span class="my">ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး</span></h2><table class="v"><tr><th>한국어</th><th class="my">အသံထွက်</th><th class="my">မြန်မာ</th><th>ပါဠိ</th></tr>'
              + ''.join(f'<tr><td class="ko">{e(r["ko"])}</td><td class="rom">{roman_html(r["ko"])}</td><td class="my">{e(r["mm"])}</td><td class="p">{e(r["pali"])}</td></tr>' for r in L['vocab']) + '</table>')
     n = 3
@@ -126,7 +138,8 @@ def lesson_html(L, i):
         h.append(f'<div class="gram"><div class="h">{e(g["no"])} {e(g["title"])} — <span class="my">{e(g["mm"])}</span></div>'
                  f'<div class="my">{e(g["body"])}</div><div class="ex">예 · <span class="my">ဥပမာ</span> — {e(g["example"])}</div></div>')
     h.append(stars_html(ctx))
-    h.append(EX.html_(L, EX.make(L, SENT[0].get(L['id'], {}), SENT[1], SENT[0]['*'])))
+    if not L.get('parts'):
+        h.append(EX.html_(L, exs[0][1]))
     return '\n'.join(h) + '</section>'
 
 
@@ -135,7 +148,9 @@ def book_html(lessons, ed, edition):
     intro, notes, credit = var_front(fr)
     vlab = f' · {VARIANTS[VAR][0]} · <span class="my">{VARIANTS[VAR][1]}</span>' if VAR else ''
     css = open(os.path.join(HERE, 'kmbook.css'), encoding='utf-8').read()
-    toc = ''.join(f'<li><a href="#L{i}">제{L["no"]}과 {e(L["title_ko"])} · <span class="my">{e(L["title_mm"])}</span></a></li>' for i, L in enumerate(lessons))
+    toc = ''.join(f'<li><a href="#L{i}">제{L["no"]}과 {e(L["title_ko"])} · <span class="my">{e(L["title_mm"])}</span></a></li>'
+                  + (('<ul class="toc toc-p">' + ''.join(f'<li><a href="#L{i}-P{p["n"]}">{e(EX.part_label(p)[0])}</a></li>' for p in L['parts']) + '</ul>') if L.get('parts') else '')
+                  for i, L in enumerate(lessons))
     cases = ''.join(f'<tr><td class="p">{e(a)}</td><td class="my">{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in fr['case_table'])
     body = ''.join(lesson_html(L, i) for i, L in enumerate(lessons))
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{T_KO} · {ed[1]}{' · ' + VARIANTS[VAR][0] if VAR else ''}</title><style>{css}</style></head><body>
@@ -156,6 +171,9 @@ def book_txt(lessons, ed, edition):
     for L in lessons:
         t += ['', '=' * 40, f'제{L["no"]}과 {L["title_ko"]} · {L["title_mm"]}', L['source_line'], '', '1. 경전 구절과 낱말 · ပါဠိတော်နှင့် စကားလုံး']
         for b in L['blocks']:
+            if 'part' in b:   # 사이트 kmbook.js 가 '【마디 N/M · …】' 줄을 읽어 마디 제목·마디 연습 문제 자리로 씀
+                p = b['part']
+                t += ['', f'【마디 {p["n"]}/{p["of"]} · {p["ko"]} · {EX.part_label(p)[1]}】']; continue
             if 'label' in b:
                 t += ['', f'[{b["label"]}]']; continue
             v = b['verse']
@@ -172,7 +190,8 @@ def book_txt(lessons, ed, edition):
         for g in L['grammar']:
             t += ['', f'{g["no"]} {g["title"]} — {g["mm"]}', g['body'], f'예 · ဥပမာ — {g["example"]}']
         t += lesson_txt(L, SENT[0].get(L['id'], {}), SENT[1], SENT[2], SENT[0]['*'])
-        t += EX.txt(L, EX.make(L, SENT[0].get(L['id'], {}), SENT[1], SENT[0]['*']))
+        for part, ex in EX.make_parts(L, SENT[0].get(L['id'], {}), SENT[1], SENT[0]['*']):
+            t += EX.txt(L, ex, part)
     return '\n'.join(t) + '\n'
 
 

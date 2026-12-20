@@ -11,6 +11,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 from kpron import roman
+import kmbook_ex as EX
 
 F_MM, F_KO, F_LAT = 'Noto Sans Myanmar', 'Malgun Gothic', 'Times New Roman'
 BROWN, GREY, RED, DARK = RGBColor(0x7a, 0x4a, 0x2a), RGBColor(0x8a, 0x7f, 0x74), RGBColor(0xc0, 0x39, 0x2b), RGBColor(0x2b, 0x26, 0x22)
@@ -154,6 +155,9 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit, sent=No
     heading(doc, '차례 · မာတိကာ', 2)
     for L in lessons:
         p = doc.add_paragraph(); spacing(p, 0, 1); add(p, f'제{L["no"]}과 {L["title_ko"]} · {L["title_mm"]}')
+        for pt in L.get('parts', []):   # 마디 (운영자 결정 2026-12-20)
+            p = doc.add_paragraph(); spacing(p, 0, 0); p.paragraph_format.left_indent = Mm(6)
+            add(p, EX.part_label(pt)[0], size=8.5, color=BROWN)
 
     for li, L in enumerate(lessons):
         ctx = SD.ctx_of(L, li, sent)
@@ -161,7 +165,20 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit, sent=No
         heading(doc, f'제{L["no"]}과 {L["title_ko"]} · {L["title_mm"]}', 1)
         p = doc.add_paragraph(); add(p, L['source_line'], size=8.5, color=GREY)
         heading(doc, '1. 경전 구절과 낱말 · ပါဠိတော်နှင့် စကားလုံး', 2)
+        exs = EX.make_parts(L, sent[0].get(L['id'], {}), sent[1], sent[0]['*'])
+        exd, cur = {pt['n']: x for pt, x in exs if pt}, None
         for b in L['blocks']:
+            if 'part' in b:   # 마디: 앞 마디 연습 문제 → 마디 제목 띠
+                if cur:
+                    EX.docx_(doc, L, exd.get(cur['n']), W, cur)
+                cur = b['part']
+                ko, my = EX.part_label(cur)
+                t = doc.add_table(rows=1, cols=1); c = t.rows[0].cells[0]; c.width = Mm(W); shade(c, '7A4A2A')
+                p = c.paragraphs[0]; spacing(p, 2, 0); p.paragraph_format.keep_with_next = True
+                add(p, f'{ko}   ({cur["n"]} / {cur["of"]})', size=12, bold=True, color=RGBColor(0xff, 0xff, 0xff))
+                p = c.add_paragraph(); spacing(p, 0, 2); add(p, my, size=9.5, color=RGBColor(0xf4, 0xe6, 0xd6))
+                doc.add_paragraph().paragraph_format.space_after = Pt(1)
+                continue
             if 'label' in b:
                 p = doc.add_paragraph(); spacing(p, 6, 1); p.paragraph_format.keep_with_next = True
                 add(p, b['label'], size=10, bold=True, color=BROWN); continue
@@ -190,6 +207,8 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit, sent=No
                        for w in b['words']])
             if st and st[0] == 'sents':
                 SD.sents(doc, ctx, st[1], W)
+        if cur:
+            EX.docx_(doc, L, exd.get(cur['n']), W, cur)
         heading(doc, '2. 이 과의 한국어 낱말 · ဤသင်ခန်းစာ၏ ကိုရီးယား စကားလုံး', 2)
         table(doc, [32, 38, 45, 35], ['한국어', 'အသံထွက်', 'မြန်မာ', 'ပါဠိ'],
               [(r['ko'], (lambda p, r=r: add_roman(p, r['ko'], 8.5)), r['mm'], (lambda p, r=r: add(p, r['pali'], size=8.5, bold=True))) for r in L['vocab']])
@@ -210,8 +229,8 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit, sent=No
             p = c.paragraphs[0]; spacing(p, 0, 0); add(p, f'예 · ဥပမာ — {g["example"]}', size=8.5)
             doc.add_paragraph().paragraph_format.space_after = Pt(1)
         SD.stars(doc, ctx, W)
-        import kmbook_ex as EX
-        EX.docx_(doc, L, EX.make(L, sent[0].get(L['id'], {}), sent[1], sent[0]['*']), W)
+        if not L.get('parts'):
+            EX.docx_(doc, L, exs[0][1], W)
     doc.core_properties.title = f'{t_ko} · {ed[1]}'
     doc.core_properties.author = '혜통, 담마삐야'
     doc.save(path)

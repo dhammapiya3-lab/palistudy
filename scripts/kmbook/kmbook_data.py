@@ -45,6 +45,9 @@ def build_lesson(app_lesson, check):
            'source_line': mm['source_line'], 'blocks': [], 'vocab': mm['vocab'],
            'word_order': mm.get('word_order'), 'grammar': mm['grammar']}
     where = f"제{app_lesson['no']}과 {title}"
+    # 마디 (운영자 결정 2026-12-20 — 대념처경처럼 긴 과를 과 번호는 그대로 두고 과 안에서 마디로 나눔, 마디마다 연습 문제. 마디별 PDF 는 만들지 않음)
+    parts = {p['at']: p for p in mm.get('parts', [])}
+    out['parts'] = [{'n': i + 1, 'of': len(parts), 'ko': p['ko'], 'mm': p['mm']} for i, p in enumerate(mm.get('parts', []))]
     seen, pend = set(), []
     for s in app_lesson['steps']:
         if s.get('type') == 'teach' and s.get('word'):
@@ -71,11 +74,28 @@ def build_lesson(app_lesson, check):
             elif ns(v.get('ko')) != ns(s.get('translation')):
                 check.append(f"{where} · 구절 「{s['pali'][:50]}…」 — 앱의 한국어 번역이 바뀜. 쉬운 미얀마어가 새 번역과 맞는지 확인 필요")
             if k in labels:
+                if labels[k] in parts:
+                    out['blocks'].append({'part': out['parts'][list(parts).index(labels[k])]})
                 out['blocks'].append({'label': labels[k]})
             out['blocks'].append({'verse': {'pali': s['pali'], 'ko': s.get('translation', ''),
                                             'mm': v['mm'], 'tr': v['tr']}, 'words': pend})
             pend = []
+    if parts and sum('part' in b for b in out['blocks']) != len(parts):
+        check.append(f"{where} · 마디 {len(parts)}개 중 일부의 시작 소제목을 못 찾음 — mm/{lid}.json parts 의 at 확인 필요")
     return out
+
+
+def split_parts(L):
+    """마디가 있는 과 → [(마디, 그 마디의 블록들)]. 첫 마디 앞의 블록(경 제목)은 첫 마디에 붙임. 마디가 없으면 [(None, 모든 블록)]"""
+    if not L.get('parts'):
+        return [(None, L['blocks'])]
+    res, head = [], []
+    for b in L['blocks']:
+        if 'part' in b:
+            res.append((b['part'], head + [])); head = []
+            continue
+        (res[-1][1] if res else head).append(b)
+    return res
 
 
 def build_all(app_json):
