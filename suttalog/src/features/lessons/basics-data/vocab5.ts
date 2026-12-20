@@ -37,7 +37,7 @@ export const VOCAB_DATA5: Record<string, VocabLessonData> = {
       { pali: 'muditā', ko: '함께 기뻐함(喜)', grammar: '여성명사 (-ā 어간) — 남의 좋은 일을 기뻐하는 마음. muditāsahagatena 함께 기뻐함이 함께한', pronKo: '무디따-' },
       { pali: 'upekkhā', ko: '평온(捨)', grammar: '여성명사 (-ā 어간) — upekkhāsahagatena 평온이 함께한', pronKo: '우뻭카-' },
       { pali: 'mettāsahagatena', ko: '자애가 함께한', grammar: '복합어 mettā + sahagata(~이 함께한), 중성 단수 도구격 — cetasā를 꾸밈', pronKo: '멧따-사하가떼-나' },
-      { pali: 'cetasā', ko: '마음으로', grammar: 'cetas(중성명사, -as 어간)의 단수 도구격 — manasā와 같은 꼴', pronKo: '쩨-따사-' },
+      { pali: 'cetasā', ko: '마음으로', grammar: 'cetas(남성/중성명사, -as 어간)의 단수 도구격 — manasā와 같은 꼴', pronKo: '쩨-따사-' },
       { pali: 'disaṃ', ko: '방향을', grammar: 'disā(여성명사)의 단수 목적격 — ekaṃ disaṃ 한 방향을', pronKo: '디상' },
       { pali: 'pharitvā', ko: '가득 채우고, 두루 퍼뜨리고', grammar: 'pharati(가득 채우다)의 절대분사', pronKo: '파리뜨와-' },
       { pali: 'appamāṇena', ko: '한량없는', grammar: '형용사 appamāṇa (a 없음 + pamāṇa 한계), 중성 단수 도구격 — cetasā를 꾸밈', pronKo: '압빠마-네-나' },

@@ -21,7 +21,7 @@ export const READING_DATA7: Record<string, ReadingLessonData> = {
       {
         pali: 'Manasā ce paduṭṭhena, bhāsati vā karoti vā;',
         wordByWord: [
-          { word: 'Manasā', meaning: '마음으로 (-as 어간 mano, 중성 단수 도구격)' },
+          { word: 'Manasā', meaning: '마음으로 (-as 어간 mano, 남성/중성 단수 도구격)' },
           { word: 'ce', meaning: '만약 ~라면' },
           { word: 'paduṭṭhena', meaning: '타락한, 더럽혀진 (paduṭṭha, pa + dussati의 과거분사, 중성 단수 도구격 — manasā를 꾸밈 · 자동사라 능동 (목갈라나 문법 5.59))' },
           { word: 'bhāsati', meaning: '말한다 (3인칭 단수 현재)' },
@@ -49,7 +49,7 @@ export const READING_DATA7: Record<string, ReadingLessonData> = {
       {
         pali: 'Manasā ce pasannena, bhāsati vā karoti vā;',
         wordByWord: [
-          { word: 'Manasā', meaning: '마음으로 (중성 단수 도구격)' },
+          { word: 'Manasā', meaning: '마음으로 (남성/중성 단수 도구격)' },
           { word: 'ce', meaning: '만약 ~라면' },
           { word: 'pasannena', meaning: '깨끗한, 맑은 (pasanna, pa + sīdati의 과거분사, 중성 단수 도구격 — manasā를 꾸밈 · 자동사라 능동 (목갈라나 문법 5.59))' },
           { word: 'bhāsati', meaning: '말한다' },

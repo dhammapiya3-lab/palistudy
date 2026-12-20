@@ -41,13 +41,14 @@ export const GRAMMAR_DECL4: Record<string, GrammarLessonData> = {
     verseKo: '만약 더럽혀진 마음으로 말하거나 행동하면',
     explanation: [
       { title: '-as 어간이란', content: 'mano(마음)의 원래 어간은 manas입니다.\n주격은 -o로 끝나 남성 -a 어간처럼 보이지만, 몇몇 격에 -as- 가 드러나요.\n\n같은 무리: ceto(마음, cetas), vaco(말, vacas), tapo(고행, tapas), yaso(명성, yasas), tejo(불, 위력, tejas), siro(머리, siras)' },
+      { title: '남성일까, 중성일까?', content: '문헌마다 달라요.\n· 『삿다니띠』(1154년, 미얀마): mano를 오로지 남성으로 봐요. \'mano anicco, mano dukkho\'처럼 남성 서술어와 쓰인 경전 예가 근거예요 (빠다말라 134쪽). 중성 꾸밈말이 붙은 예(dukkhaṃ vaco, avanataṃ siro)는 \'성 바뀜(liṅgavipallāsa)\'으로 풀어요 (135쪽).\n· 『아비다나빠디삐까』(12세기, 스리랑카) 152게송: \'Cittaṃ ceto mano nitthī\' — nitthī(여성이 아님)는 남성·중성 두 성을 뜻해요. 미얀마 『삼장 빠알리-미얀마 사전』도 남성·중성 둘 다로 적어요.\n· 상윳따 니까야 주석서(SN 1.24 해설, 1권 49쪽)는 산문에서 mano를 중성으로 다뤄요: \'kataraṃ taṃ mano … etaṃ mano na nivāretabbaṃ\'.\n· 사람(manussa)이라는 말의 풀이에서도: \'Mano ussannamassāti manusso\'(『아비다나빠디삐까 복주석서』 164쪽), \'mano ussannaṃ etesanti manussā\'(『아비담맛타위바위니 띠까』 162쪽) — ussannaṃ(높은)이 중성 꼴이에요.\n· 그래서 이 앱의 낱말 카드는 꾸밈말·서술어로 성이 드러나면 그 성을(Mano āditto → 남성), 드러나지 않으면 \'남성/중성\'으로 적어요.\n\n참고 — 언어학의 설명(빠알리 문헌의 설명은 아님): 이 무리 낱말(manas·cetas·vacas·tapas·tejas·siras·yasas·tamas)은 산스끄리뜨에서 모두 중성 -as 명사였어요. 빠알리어에서 끝소리 -as가 -o로 바뀌어 남성 주격(dhammo·puriso)과 꼴이 같아지자 점점 남성처럼 쓰였고, 옛 중성 쓰임이 paramaṃ tapo(Dhp 184) 같은 표현에 남았어요. 문법서가 \'성 바뀜\'이라 부르는 현상은 역사로 보면 남성으로 넘어가는 중에 남은 중성의 흔적이에요.' },
       { title: 'Manasā ce paduṭṭhena', content: 'Manasā = 마음으로 (manas 단수 도구격 -asā)\nce = 만약 ~이면\npaduṭṭhena = 더럽혀진 (paduṭṭha 단수 도구격 — manasā를 꾸밈)\nbhāsati vā karoti vā = 말하거나 행동하거나\n\n※ 형용사 paduṭṭhena는 -a 어간 꼴(-ena)이지만 같은 도구격이라 manasā와 짝이 돼요.' },
       { title: '-as 꼴이 드러나는 곳', content: '도구격 -asā: manasā, cetasā, vacasā, sirasā, tejasā\n여격·소유격 -aso: manaso, cetaso\n처소격 -asi: manasi (manasi karoti → 마음에 잡도리하다, 주의를 기울이다)\n\n그 밖의 격과 복수는 대개 -a 어간처럼 변해요(manena, mane, manā …).' },
     ],
     table: {
       headers: ['격', '단수', '복수'],
       rows: [
-        ['주격', 'mano, manaṃ', 'manā'],
+        ['주격', 'mano', 'manā'],
         ['목적격', 'mano, manaṃ', 'mane'],
         ['도구격', 'manasā, manena', 'manehi'],
         ['여격·소유격', 'manaso, manassa', 'manānaṃ'],
