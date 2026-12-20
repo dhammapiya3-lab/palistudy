@@ -1,7 +1,7 @@
 # 「경전으로 배우는 한국어」(빠알리어를 아는 미얀마인용) PDF + TXT 만들기 — 배포할 때 자동 실행(.github/workflows/deploy.yml)
 # 사용: python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> [--only=chant]
 # 만드는 것(판마다 PDF와 TXT 한 쌍 — PDF에서 글을 뽑으면 미얀마 글자가 깨지므로 미얀마어가 바른 TXT를 함께 둠, 운영자 결정 2026-12-17):
-#   korean-myanmar-full.pdf/.txt/.docx(13과, docx 는 2026-12-19부터), -chant(독송문 8과), -read(경전 읽기 5과), index.json, check.txt(앱이 바뀌어 미얀마어 확인이 필요한 곳)
+#   korean-myanmar-full.pdf/.txt/.docx(13과, docx 는 2026-12-19부터), -chant(독송문 8과), -read(경전 읽기 5과), -read-no-mn10(경전 읽기에서 대념처경 뺀 4과, 2026-12-20), index.json, check.txt(앱이 바뀌어 미얀마어 확인이 필요한 곳)
 import datetime, html, json, os, sys
 from kmbook_data import build_all, front, HERE
 from kpron import roman_html, roman_plain
@@ -15,6 +15,8 @@ EDITIONS = [  # (파일 이름, 판 이름(한국어), 판 이름(미얀마어),
     ('korean-myanmar-full', '전체', 'အားလုံး', range(1, 14)),
     ('korean-myanmar-chant', '독송문', 'ဘုရားဝတ်ပြုစာ', range(1, 9)),
     ('korean-myanmar-read', '경전 읽기', 'သုတ်ဖတ်ခြင်း', range(9, 14)),
+    # 경전 읽기에서 대념처경(과 id mn10 — 아주 길어서)을 뺀 판 (운영자 요청 2026-12-20). 다섯째 칸 = 뺄 과 id
+    ('korean-myanmar-read-no-mn10', '경전 읽기 (대념처경 제외)', 'သုတ်ဖတ်ခြင်း (မဟာသတိပဋ္ဌာနသုတ် မပါ)', range(9, 14), ('mn10',)),
 ]
 T_MM, T_KO = 'ပါဠိတော်ဖြင့် ကိုရီးယားဘာသာလေ့လာခြင်း', '경전으로 배우는 한국어'
 LIC_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
@@ -147,7 +149,7 @@ def main():
     for ed in EDITIONS:
         if only and not ed[0].endswith(only):
             continue
-        ls = [L for L in lessons if L['no'] in ed[3]]
+        ls = [L for L in lessons if L['no'] in ed[3] and L['id'] not in (ed[4] if len(ed) > 4 else ())]
         pdf, txt = os.path.join(out, ed[0] + '.pdf'), os.path.join(out, ed[0] + '.txt')
         HTML(string=book_html(ls, ed, edition), base_url=HERE + '/').write_pdf(pdf)
         with open(txt, 'w', encoding='utf-8') as f:

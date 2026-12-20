@@ -9,6 +9,9 @@
 | 전체 13과 | `korean-myanmar-full.pdf` | `korean-myanmar-full.txt` · `.docx` |
 | 독송문 8과 | `korean-myanmar-chant.pdf` | `korean-myanmar-chant.txt` · `.docx` |
 | 경전 읽기 5과 | `korean-myanmar-read.pdf` | `korean-myanmar-read.txt` · `.docx` |
+| 경전 읽기 4과 (대념처경 제외) | `korean-myanmar-read-no-mn10.pdf` | `korean-myanmar-read-no-mn10.txt` · `.docx` |
+
+- 대념처경 제외판(운영자 요청 2026-12-20): `EDITIONS` 다섯째 칸에 뺄 과 id(`mn10`)를 적는다. 도서관 /my/learn/ 받기 칸은 dhammadana 저장소 `tools/my_site.mjs` `kmbook()`에서 판 목록을 그린다(포함 관계: 전체 ⊃ 독송문·경전 읽기 ⊃ 대념처경 제외).
 
 - **판마다 PDF와 TXT를 한 쌍으로 만든다**(운영자 결정 2026-12-17). PDF에서 글을 뽑으면 미얀마 글자가 깨지므로, 미얀마어가 바른 TXT를 늘 함께 둔다.
 - **Word(.docx) 판도 만든다**(운영자 결정 2026-12-19, `kmbook_docx.py`, python-docx). Word에서는 미얀마 글자를 깨지지 않게 복사·고칠 수 있어 검토 받기에도 쓴다. **미얀마어 글꼴 Noto Sans Myanmar(보통·굵게, `fonts/`, OFL)를 docx 안에 넣는다** — 처음(이름만 Pyidaungsu)에는 운영자 컴퓨터 Word에서 미얀마 글자가 깨졌음(2026-12-19). 한국어 Malgun Gothic, 빠알리·로마자 Times New Roman은 이름만. **한워드(한컴오피스)는 미얀마 글자를 깨뜨림**(운영자 확인 2026-12-19 — 글꼴 세 가지 모두 깨짐, 프로그램 한계) → docx 첫 쪽(일러두기 위)에 'MS Word나 WordCraft(getartcraft.com/apps/wordcraft)를 쓰라'는 미얀마어·한국어 안내 상자(`DOCX_NOTE_MM`·`DOCX_NOTE_KO`), 도서관 /my/learn/ 받기 칸에도 같은 글. docx가 실패해도 PDF·TXT는 그대로 만들고, `index.json` 판마다 `docx` 칸은 만들어졌을 때만 있다.

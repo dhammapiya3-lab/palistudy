@@ -108,7 +108,7 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
 ## 경전으로 배우는 한국어 — 빠알리어를 아는 미얀마인용 (2026-12-17)
 
 - 자세한 것: `scripts/kmbook/README.md`. 만들기 `scripts/kmbook/make_kmbook.py`(자료 엮기 `kmbook_data.py`, 모양 `kmbook.css` — 빠알리 글꼴은 `scripts/textbook/fonts/`를 같이 씀).
-- 앱 자료(`textbook-suttalog.json`)의 빠알리·한국어 + `scripts/kmbook/mm/<과 id>.json`의 미얀마어 → 세 판(전체·독송문·경전 읽기). 배포 때 '경전으로 배우는 한국어(미얀마인용) 교재 만들기' 단계(`continue-on-error`)가 `/suttalog/kmbook/`에 만든다.
+- 앱 자료(`textbook-suttalog.json`)의 빠알리·한국어 + `scripts/kmbook/mm/<과 id>.json`의 미얀마어 → 네 판(전체·독송문·경전 읽기·경전 읽기에서 대념처경 뺀 판 `korean-myanmar-read-no-mn10` — 운영자 요청 2026-12-20, `EDITIONS` 다섯째 칸 = 뺄 과 id). 배포 때 '경전으로 배우는 한국어(미얀마인용) 교재 만들기' 단계(`continue-on-error`)가 `/suttalog/kmbook/`에 만든다.
 - **판마다 PDF와 TXT를 한 쌍으로 만든다**(운영자 결정 2026-12-17) — PDF에서 글을 뽑으면 미얀마 글자가 깨지므로 미얀마어가 바른 TXT를 함께 둔다. 새 판을 더할 때도 TXT를 빼지 않는다.
 - **Word(.docx) 판도 함께 만든다**(운영자 결정 2026-12-19): `scripts/kmbook/kmbook_docx.py`(python-docx, 미얀마어 글꼴 Noto Sans Myanmar를 `scripts/kmbook/fonts/`에서 docx 안에 넣음 — 이름만 정하면 Word에서 깨짐). 배포 단계에서 `pip install python-docx`. 손으로 만들 때는 미얀마 글꼴부터 깔고 확인한다(없으면 PDF 미얀마 글자가 깨짐). 한워드(한컴오피스)는 docx 미얀마 글자를 어떤 글꼴로도 깨뜨리므로(프로그램 한계 — 2026-12-19 확인) docx 첫 쪽에 'MS Word·WordCraft를 쓰라'는 미얀마어·한국어 안내 상자를 둔다(`DOCX_NOTE_MM`·`DOCX_NOTE_KO`).
 - 앱의 구절·낱말 뜻이 바뀌어 미얀마어와 맞지 않으면 교재에 '(확인 필요)'가 나오고 `check.txt`와 배포 기록 '--- 미얀마어 확인 필요'에 목록이 찍힌다. 미얀마어는 `mm/*.json`을 고친다.
