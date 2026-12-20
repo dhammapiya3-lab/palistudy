@@ -38,7 +38,7 @@ description: "palistudy 앱 내용(과·낱말·문법·경전 구절·확인 �
 | 모양 | `scripts/textbook/textbook.css` (B5, 색·글꼴·상자·각주) |
 | HTML → PDF, 나누기, 목록 | `scripts/textbook/make_textbook.py --app=primer|primerbrief|suttalog|chant|read|readshort|basics`(basics는 한 권 + 과별 파일을 만들어 이미 있는 index.json의 `basics` 칸에 더함 — 경전 단계 다음에 돌림) (`full_doc` 전체 책, `solo_doc` 과별; 시안용 `--only=과id,…`·`--no-solo`) |
 | 빠알리 글꼴 | `scripts/textbook/fonts/` Noto Serif latin·latin-ext woff2 (OFL, `LICENSE-NotoSerif.txt`) |
-| 배포 때 실행 | `.github/workflows/deploy.yml` '빠알리 프라이머 교재 PDF 만들기'·'경전으로 배우기 교재 PDF 만들기' (둘 다 `continue-on-error: true`) |
+| 배포 때 실행 | `.github/workflows/deploy.yml` '빠알리 프라이머 교재 PDF 만들기'·'경전으로 배우기 교재 PDF 만들기' (둘 다 `continue-on-error: true`) — 바뀌지 않은 교재는 `scripts/textbook/reuse_prev.py`로 사이트 파일을 다시 씀(6절) |
 | 앱 받기 화면 | 본체 `shared/TextbookScreen.tsx`(두 앱 공용, 앱 이름·머리를 받음). 프라이머 `primer/src/features/review/Textbook.tsx`(`#/review/textbook`)·카드 `ReviewTools.tsx`; 경전 `suttalog/src/features/review/Textbook.tsx`(`/review/textbook`)·카드 `TextbookCard.tsx`(복습 `Review.tsx` 맨 위) |
 | 단순 화면 짝 | `shared/simple/views-textbook.ts`(`textbookView(appName)`), 두 앱이 `startSimple`에 `textbook: true` |
 
@@ -85,7 +85,12 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
 ## 6. 올리기
 
 - 배포 작업이 자동으로 만든다. 올린 뒤 `gh run view <번호> --log | grep -E "교재 자료|전체 교재|과별 교재"`로 '전체 교재: N쪽', '과별 교재: 47개'를 확인한다. 다른 대화가 곧이어 올리면 앞 배포는 cancelled — 마지막 배포만 보면 된다.
-- **배포는 50분 안팎 걸린다**(교재 PDF 여러 벌을 함께 만들기 때문). 사용자에게 미리 알리고, 끝날 때까지 기다려 결과를 확인한다.
+- **바뀐 교재만 새로 만든다**(운영자 요청 2026-12-20, `scripts/textbook/reuse_prev.py`). 세 묶음 — 프라이머 교재(`textbook-primer.json` + `scripts/textbook/`), 경전 교재(`textbook-suttalog.json`·`textbook-basics.json` + `scripts/textbook/`, 원문 각주판 `orig/` 포함), 미얀마인용 교재(`textbook-suttalog.json` + `scripts/kmbook/` + `scripts/textbook/fonts/`) — 마다 재료의 지문을 계산해, 사이트 `<폴더>/build-stamp.json`의 지문과 같으면 새로 만들지 않고 사이트 파일을 내려받아 그대로 쓴다(파일마다 sha256 대조, 하나라도 못 받거나 다르면 새로 만듦). 새로 만든 뒤 `stamp`로 지문·파일 목록을 적는다(경전 교재는 본문판·원문 각주판이 둘 다 성공했을 때만). 글꼴·프로그램 설치는 새로 만들 때만(`scripts/textbook/install_tools.sh`, `km`이면 미얀마 글꼴·python-docx까지).
+  - 앱 자료 JSON은 같은 내용이면 늘 똑같이 나온다(2026-12-20 확인) — **export 스크립트에 만든 시각 같은 값을 넣지 않는다.** 넣으면 매번 새로 만들게 된다.
+  - 다시 쓴 교재의 표지·index.json '○월 ○일 판'은 처음 만든 날 그대로(내용이 그날 것이므로).
+  - 재료가 같아도 모두 새로 만들고 싶으면(배포 컴퓨터 글꼴·weasyprint 판을 바꿨을 때 등) `reuse_prev.py`의 `REV` 값을 바꿔 올린다. `scripts/textbook/` 안 파일(이 스크립트 포함)을 고치면 프라이머·경전 교재는 저절로 새로 만들어진다.
+  - 배포 기록에서 '바뀌지 않음 → 사이트 교재 다시 씀' / '재료가 바뀜 → 새로 만듦'으로 어느 쪽인지 본다.
+- **교재를 새로 만들면 배포는 50분 안팎 걸린다**(교재 PDF 여러 벌을 함께 만들기 때문, 앱 내용이 바뀐 경우). 앱 화면만 고쳤으면 교재를 다시 쓰므로 훨씬 빠르다. 사용자에게 미리 알리고, 끝날 때까지 기다려 결과를 확인한다.
 - **배포하기 전에 '앞에서 배움 (N쪽)'·'→ 앞 ○○ 해설 참고 (N쪽)'의 참고 쪽수가 맞는지 확인한다.** 손으로 만든 PDF(4절)에서 몇 곳을 골라 적힌 쪽에 정말 그 낱말·해설이 처음 나오는지 본다. 과별 파일은 과 첫 쪽이 1쪽이라 전체 교재와 쪽수가 다르다.
 - 작업 공간에서는 사이트(palistudy.dhammadana.kr)에 들어갈 수 없다. 실제 휴대폰에서 받아지는지는 확인하지 못했다고 구분해 알린다.
 - 앱 화면(카드·목록)을 바꿀 때는 먼저 시안을 보여 고르게 하고, 단순 화면 짝도 함께 맞춘다(palistudy-work-routine).

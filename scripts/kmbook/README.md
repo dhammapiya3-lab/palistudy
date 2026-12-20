@@ -1,6 +1,6 @@
 # 경전으로 배우는 한국어 (빠알리어를 아는 미얀마인용 교재)
 
-「경전으로 배우기」 13개 과로 한국어를 배우는 PDF 교재. 사이트에 올릴 때마다(`.github/workflows/deploy.yml`) 저절로 다시 만들어진다.
+「경전으로 배우기」 13개 과로 한국어를 배우는 PDF 교재. 사이트에 올릴 때마다(`.github/workflows/deploy.yml`) 저절로 다시 만들어진다 — 단 앱 자료(`textbook-suttalog.json`)·이 폴더·`scripts/textbook/fonts/`가 그대로면 새로 만들지 않고 사이트의 파일을 다시 쓴다(`scripts/textbook/reuse_prev.py`, 2026-12-20).
 
 ## 받는 곳 (사이트 `/suttalog/kmbook/`)
 
