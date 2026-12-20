@@ -134,7 +134,7 @@ jobs:
           IN="textbook-suttalog.json scripts/kmbook scripts/textbook/fonts"
           if ! python3 scripts/textbook/reuse_prev.py fetch site/suttalog/kmbook $IN; then
             scripts/textbook/install_tools.sh km
-            # 번역 하나만 실은 판 4개 PDF(쉬운 번역만·종교부 번역만, 운영자 요청 2026-12-20)를 본판과 동시에 만든 뒤 index.json 에 합침
+            # 번역 하나만 실은 판 4개 PDF(쉬운 번역만·종교성 번역만, 운영자 요청 2026-12-20)를 본판과 동시에 만든 뒤 index.json 에 합침
             K=site/suttalog/kmbook; mkdir -p $K
             python3 scripts/kmbook/make_kmbook.py textbook-suttalog.json $K --variant=easy > km-easy.log 2>&1 & p1=$!
             python3 scripts/kmbook/make_kmbook.py textbook-suttalog.json $K --variant=pitaka > km-pitaka.log 2>&1 & p2=$!

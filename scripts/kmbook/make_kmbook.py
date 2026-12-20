@@ -1,6 +1,6 @@
 # 「경전으로 배우는 한국어」(빠알리어를 아는 미얀마인용) PDF + TXT 만들기 — 배포할 때 자동 실행(.github/workflows/deploy.yml)
 # 사용: python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> [--only=chant]
-#       python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> --variant=easy|pitaka  (번역 하나만 실은 판 4개·과마다 PDF — variant-*.json)
+#       python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> --variant=easy|pitaka  (번역 하나만 실은 판 4개·과마다 PDF·Word·TXT — variant-*.json)
 #       python3 make_kmbook.py --merge <출력 폴더>  (variant-*.json 을 index.json 의 variants 로 합침)
 # 만드는 것(판마다 PDF와 TXT 한 쌍 — PDF에서 글을 뽑으면 미얀마 글자가 깨지므로 미얀마어가 바른 TXT를 함께 둠, 운영자 결정 2026-12-17):
 #   korean-myanmar-full.pdf/.txt/.docx(13과, docx 는 2026-12-19부터), -chant(독송문 8과), -read(경전 읽기 5과), -read-no-mn10(경전 읽기에서 대념처경 뺀 4과, 2026-12-20), index.json, check.txt(앱이 바뀌어 미얀마어 확인이 필요한 곳)
@@ -31,22 +31,22 @@ LICENSE_MM = (f'အသုံးပြုခွင့် — ဤစာအုပ�
               'ပူးတွဲဖော်ပြထားသော သာသနာရေးဝန်ကြီးဌာန၏ ပိဋကတ်တော် မြန်မာပြန်သည် ၎င်း၏ မူပိုင်ခွင့်အတိုင်း ဖြစ်ပါသည်။')
 LICENSE_KO = (f'이용 조건 — 이 교재는 크리에이티브 커먼즈 저작자표시-비영리-동일조건변경허락 4.0 국제 라이선스(CC BY-NC-SA 4.0, {LIC_URL}deed.ko)로 나눕니다. '
               f'출처(「{T_KO}」, dhammadana.kr/my/learn)를 밝히면 영리 목적이 아닌 곳에 자유롭게 복사·배포하고 고쳐 쓸 수 있으며, 고친 자료도 같은 라이선스로 나누어야 합니다. '
-              '함께 실은 종교부 미얀마어 번역(ပိဋကတ်တော် မြန်မာပြန်)은 그 번역의 저작권을 따릅니다.')
+              '함께 실은 종교성 미얀마어 번역(ပိဋကတ်တော် မြန်မာပြန်)은 그 번역의 저작권을 따릅니다.')
 NOTES = ['빠알리 원문과 한국어 번역, 낱말의 한국어 뜻은 「경전으로 배우기」 앱과 같습니다(앱을 고치면 교재도 저절로 바뀝니다).',
          '쉬운 미얀마어 번역, 낱말의 미얀마어 뜻, 한국어 문법 설명은 AI가 옮긴 것으로 아직 사람의 검토를 거치지 않았습니다.',
-         '종교부 번역(ပိဋကတ်တော် မြန်မာပြန်)은 sayadawtejinda/tipitaka 판을 바탕으로 오자를 바로잡은 판(tr46)에서 가져왔습니다.',
+         '종교성 번역(ပိဋကတ်တော် မြန်မာပြန်)은 sayadawtejinda/tipitaka 판을 바탕으로 오자를 바로잡은 판(tr46)에서 가져왔습니다.',
          '낱말 표에는 그 과에서 처음 나오는 낱말만 싣고, 같은 과에서 다시 나오면 생략했습니다.',
          '한국어 발음은 로마자로 소리 나는 대로 적었습니다(국어의 로마자 표기법 글자). 음절은 \'-\'로 나누고 받침은 빨간 글자로 보였습니다. kk·tt·pp·ss·jj는 된소리입니다.',
          'ကိုရီးယား အသံထွက်ကို ရောမအက္ခရာဖြင့် ကြားရသည့်အတိုင်း ရေးထားသည်။ ‘-’ ဖြင့် အက္ခရာ (syllable) တစ်လုံးစီ ခွဲထားပြီး အနီရောင်စာလုံးသည် အသတ် (받침) ဖြစ်သည်။ kk·tt·pp·ss·jj သည် အသံမာ (된소리) ဖြစ်သည်။',
          '이 PDF에서 글을 복사하면 미얀마 글자가 깨질 수 있습니다. 같은 내용의 TXT 파일을 함께 받아 쓰십시오.',
          LICENSE_MM, LICENSE_KO]
-# 번역 하나만 실은 PDF 판 (운영자 요청 2026-12-20 — 사이트 용량 때문에 판 4개의 PDF만, Word·TXT·과마다 파일은 두 번역 함께 그대로)
-# easy = 쉬운 미얀마어 번역(한국어 대조 번역)만, pitaka = 종교부 번역만. 문장마다 풀이(대역·낱말·문법)는 두 판 모두 그대로(운영자 결정)
+# 번역 하나만 실은 판 (운영자 요청 2026-12-20 PDF, 2026-12-21 Word·TXT 도 — 판 4개와 과마다)
+# easy = 쉬운 미얀마어 번역(한국어 대조 번역)만, pitaka = 종교성 번역만. 문장마다 풀이(대역·낱말·문법)는 두 판 모두 그대로(운영자 결정)
 VARIANTS = {
     'easy': ('쉬운 미얀마어 번역만', 'လွယ်ကူသော မြန်မာပြန်သာ',
-             '이 판에는 종교부 번역(ပိဋကတ် မြန်မာပြန်)을 싣지 않았습니다. 두 번역을 함께 실은 판은 dhammadana.kr/my/learn 에서 받을 수 있습니다.',
+             '이 판에는 종교성 번역(ပိဋကတ် မြန်မာပြန်)을 싣지 않았습니다. 두 번역을 함께 실은 판은 dhammadana.kr/my/learn 에서 받을 수 있습니다.',
              'ဤမူတွင် ပိဋကတ် မြန်မာပြန် (သာသနာရေးဝန်ကြီးဌာန) ကို မထည့်ထားပါ။ ဘာသာပြန် နှစ်မျိုးလုံး ပါသော မူကို dhammadana.kr/my/learn တွင် ရယူနိုင်ပါသည်။'),
-    'pitaka': ('종교부 번역만', 'ပိဋကတ် မြန်မာပြန်သာ',
+    'pitaka': ('종교성 번역만', 'ပိဋကတ် မြန်မာပြန်သာ',
                '이 판에는 구절마다의 쉬운 미얀마어 번역을 싣지 않았습니다(문장마다 풀이 안의 미얀마어는 그대로). 두 번역을 함께 실은 판은 dhammadana.kr/my/learn 에서 받을 수 있습니다.',
                'ဤမူတွင် အပိုဒ်တိုင်း၏ လွယ်ကူသော မြန်မာ ဘာသာပြန်ကို မထည့်ထားပါ (ဝါကျ တစ်ကြောင်းချင်း ရှင်းလင်းချက်ထဲရှိ မြန်မာစာများမှာမူ ပါဝင်ပါသည်)။ ဘာသာပြန် နှစ်မျိုးလုံး ပါသော မူကို dhammadana.kr/my/learn တွင် ရယူနိုင်ပါသည်။'),
 }
@@ -55,7 +55,7 @@ _EASY_ITEM = 'မြန်မာ (ကိုရီးယား ဘာသာပြ
 _TR_ITEM = '၊ ပိဋကတ် မြန်မာပြန် (သာသနာရေးဝန်ကြီးဌာန၏ ပိဋကတ်တော် မြန်မာပြန်) တို့'
 _TR_PA = 'ပိဋကတ် မြန်မာပြန်တွင် “ပ” ဖြင့် အကျဉ်းချုံးထားသော နေရာများကို ထိုအတိုင်း ဖော်ပြထားသည်။ '
 _LIC_TR = (' ပူးတွဲဖော်ပြထားသော သာသနာရေးဝန်ကြီးဌာန၏ ပိဋကတ်တော် မြန်မာပြန်သည် ၎င်း၏ မူပိုင်ခွင့်အတိုင်း ဖြစ်ပါသည်။',
-           ' 함께 실은 종교부 미얀마어 번역(ပိဋကတ်တော် မြန်မာပြန်)은 그 번역의 저작권을 따릅니다.')
+           ' 함께 실은 종교성 미얀마어 번역(ပိဋကတ်တော် မြန်မာပြန်)은 그 번역의 저작권을 따릅니다.')
 
 
 def cut(s, part, rep=''):
@@ -70,13 +70,21 @@ def var_front(fr):
     if VAR == 'easy':
         intro = cut(cut(intro, _TR_ITEM, ' တို့'), _TR_PA)
         notes = [cut(n, _LIC_TR[0]) if n == LICENSE_MM else cut(n, _LIC_TR[1]) if n == LICENSE_KO else n
-                 for n in notes if not n.startswith('종교부 번역(')]
+                 for n in notes if not n.startswith('종교성 번역(')]
         credit = cut(credit, '<br>ပိဋကတ်တော် မြန်မာပြန် — သာသနာရေးဝန်ကြီးဌာန')
     elif VAR == 'pitaka':
         intro = cut(intro, _EASY_ITEM)
     if VAR:
         notes = [VARIANTS[VAR][2], VARIANTS[VAR][3]] + notes
     return intro, notes, credit
+
+
+def docx_front():
+    """Word 판에 줄 (일러두기 자료, 안내 줄) — 본판은 그대로, 번역 하나 판은 var_front 로 고친 것"""
+    fr = front()
+    if not VAR:
+        return fr, NOTES
+    return dict(fr, intro_mm=var_front(fr)[0]), var_front(fr)[1]
 
 
 e = lambda s: html.escape(s or '')
@@ -165,9 +173,11 @@ def book_html(lessons, ed, edition):
 
 def book_txt(lessons, ed, edition):
     fr = front()
-    t = [f'{T_MM}\n{T_KO} · {ed[1]} · {ed[2]}\n{edition} 판\n' + CREDIT.replace('<br>', '\n'), '',
-         '일러두기 · ဖတ်ရှုရန်', fr['intro_mm'], 'ပါဠိ ဝိဘတ်\tမြန်မာ (နိဿယ)\t한국어 조사']
-    t += ['\t'.join(r) for r in fr['case_table']] + ['· ' + x for x in NOTES]
+    intro, notes, credit = var_front(fr)   # 번역 하나 판이면 그 판에 맞춘 일러두기 (운영자 요청 2026-12-21 — Word·TXT 도 번역별로)
+    vlab = f' · {VARIANTS[VAR][0]} · {VARIANTS[VAR][1]}' if VAR else ''
+    t = [f'{T_MM}\n{T_KO} · {ed[1]} · {ed[2]}{vlab}\n{edition} 판\n' + credit.replace('<br>', '\n'), '',
+         '일러두기 · ဖတ်ရှုရန်', intro, 'ပါဠိ ဝိဘတ်\tမြန်မာ (နိဿယ)\t한국어 조사']
+    t += ['\t'.join(r) for r in fr['case_table']] + ['· ' + x for x in notes]
     for L in lessons:
         t += ['', '=' * 40, f'제{L["no"]}과 {L["title_ko"]} · {L["title_mm"]}', L['source_line'], '', '1. 경전 구절과 낱말 · ပါဠိတော်နှင့် စကားလုံး']
         for b in L['blocks']:
@@ -177,7 +187,11 @@ def book_txt(lessons, ed, edition):
             if 'label' in b:
                 t += ['', f'[{b["label"]}]']; continue
             v = b['verse']
-            t += ['', 'ပါဠိ ' + v['pali'], '한국어 ' + v['ko'], 'မြန်မာ ' + (v['mm'] or '(미얀마어 번역 없음 · 확인 필요)'), 'ပိဋကတ် မြန်မာပြန် ' + v['tr']]
+            t += ['', 'ပါဠိ ' + v['pali'], '한국어 ' + v['ko']]
+            if VAR != 'pitaka':
+                t.append('မြန်မာ ' + (v['mm'] or '(미얀마어 번역 없음 · 확인 필요)'))
+            if VAR != 'easy':
+                t.append('ပိဋကတ် မြန်မာပြန် ' + v['tr'])
             if b['words']:
                 t.append('ပါဠိ\t한국어\tမြန်မာ')
                 t += [f'{w["pali"]}\t{w["ko"]}\t{w["mm"] or "—"}' + (' (확인 필요)' if w['flag'] else '') for w in b['words']]
@@ -211,7 +225,7 @@ def main():
     lessons, check = build_all(src)
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     edition = f'{now.year}년 {now.month}월 {now.day}일'
-    if var:  # --variant=easy|pitaka — 번역 하나만 실은 PDF 만 (배포에서 본판과 함께 동시에 돌림)
+    if var:  # --variant=easy|pitaka — 번역 하나만 실은 PDF·Word·TXT (배포에서 본판과 함께 동시에 돌림)
         from kmbook_variant import variant_pdfs
         return variant_pdfs(lessons, out, edition, var)
     with open(os.path.join(out, 'check.txt'), 'w', encoding='utf-8') as f:
@@ -228,7 +242,7 @@ def main():
             f.write(book_txt(ls, ed, edition))
         try:  # Word 판(운영자 결정 2026-12-19) — 실패해도 PDF·TXT 는 그대로
             from kmbook_docx import book_docx
-            book_docx(os.path.join(out, ed[0] + '.docx'), ls, ed, edition, front(), NOTES, T_MM, T_KO, CREDIT, SENT)
+            book_docx(os.path.join(out, ed[0] + '.docx'), ls, ed, edition, *docx_front(), T_MM, T_KO, var_front(front())[2], SENT)
             has_docx = True
         except Exception as ex:
             print('docx 만들기 실패:', ex); has_docx = False
@@ -257,7 +271,7 @@ def solo_files(lessons, out, edition):
              'pages': pages, 'bytes': size}
         try:
             from kmbook_docx import book_docx
-            book_docx(os.path.join(out, base + '.docx'), [L], ed, edition, front(), NOTES, T_MM, T_KO, CREDIT, SENT)
+            book_docx(os.path.join(out, base + '.docx'), [L], ed, edition, *docx_front(), T_MM, T_KO, var_front(front())[2], SENT)
             e['docx'] = base + '.docx'
         except Exception as ex:
             print('과별 docx 실패:', L['no'], ex)

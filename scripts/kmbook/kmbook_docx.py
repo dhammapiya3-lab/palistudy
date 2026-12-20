@@ -1,8 +1,8 @@
 # 「경전으로 배우는 한국어」 Word(.docx) 판 — make_kmbook.py 가 PDF·TXT 와 함께 부름 (운영자 결정 2026-12-19)
 # 미얀마어는 글꼴을 docx 안에 넣는다(embed_myanmar_font) — 운영자 컴퓨터에서 Pyidaungsu 이름만 정했을 때 미얀마 글자가 깨짐(2026-12-19).
 #   미얀마어 Noto Sans Myanmar(fonts/, OFL — 넣어 퍼뜨려도 됨), 한국어 맑은 고딕, 빠알리·로마자 Times New Roman(이름만)
-# 모양은 PDF(kmbook.css)와 비슷하게: B5 쪽, 구절은 회색 바탕 표, 받침 빨간 글자, 종교부 번역 작은 회색 글씨
-import os, re, uuid, zipfile, shutil
+# 모양은 PDF(kmbook.css)와 비슷하게: B5 쪽, 구절은 회색 바탕 표, 받침 빨간 글자, 종교성 번역 작은 회색 글씨
+import os, re, sys, uuid, zipfile, shutil
 from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -190,6 +190,8 @@ def book_docx(path, lessons, ed, edition, fr, notes, t_mm, t_ko, credit, sent=No
                     ('한국어', lambda p, v=v: add_lines(p, v['ko'])),
                     ('မြန်မာ', (lambda p, v=v: add_lines(p, v['mm'])) if v['mm'] else (lambda p: add(p, '(미얀마어 번역 없음 · 확인 필요)', color=RED))),
                     ('ပိဋကတ်', lambda p, v=v: add(p, v['tr'], size=8, color=GREY))]
+            var = getattr(sys.modules.get('make_kmbook') or sys.modules.get('__main__'), 'VAR', None)  # 번역 하나 판 (운영자 요청 2026-12-21)
+            rows = [r for r in rows if not (var == 'easy' and r[0] == 'ပိဋကတ်' or var == 'pitaka' and r[0] == 'မြန်မာ')]
             t = doc.add_table(rows=0, cols=2); t.autofit = False
             t.columns[0].width, t.columns[1].width = Mm(22), Mm(W - 22)
             for j, (k, fn) in enumerate(rows):

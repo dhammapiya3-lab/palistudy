@@ -11,13 +11,13 @@
 | 경전 읽기 5과 | `korean-myanmar-read.pdf` | `korean-myanmar-read.txt` · `.docx` |
 | 경전 읽기 4과 (대념처경 제외) | `korean-myanmar-read-no-mn10.pdf` | `korean-myanmar-read-no-mn10.txt` · `.docx` |
 
-- **번역 하나만 실은 PDF 판**(운영자 요청 2026-12-20 — 도서관 /my/learn/ '미얀마어 번역' 고르기 A안): 판 4개마다 `<판>-easy.pdf`(쉬운 미얀마어 번역만 — 구절 상자의 종교부 줄·일러두기 종교부 설명·만든 이 줄·라이선스 종교부 문장을 뺌)·`<판>-pitaka.pdf`(종교부 번역만 — 구절 상자의 쉬운 번역 줄·일러두기 쉬운 번역 항목을 뺌). **PDF 만**(사이트 용량 — 사이트가 이미 766MB, GitHub 한도 1GB; Word·TXT 는 두 번역 함께 그대로, 운영자 결정). **과마다 PDF 도 번역별로**(운영자 요청 2026-12-20 — 도서관 위쪽 고르기 하나로 판·과마다 받기가 함께 바뀜): `korean-myanmar-lesson-NN-easy.pdf`·`-pitaka.pdf`(머리에 판 이름), 과마다 PDF 만들기는 본판과 함께 `kmbook_solo.py` solo_pdfs, index.json `lessons[].variants.easy|pitaka` — 두 판 합쳐 약 46MB 늘어남. 문장마다 풀이(대역·낱말·문법·문장 미얀마어)는 두 판 모두 그대로(운영자 결정). `make_kmbook.py --variant=easy|pitaka`(`kmbook_variant.py`, 판 이름·안내 줄·일러두기 고치기는 `make_kmbook.py` VARIANTS·var_front — 일러두기 글(mm/_front.json·NOTES·LICENSE)을 바꾸면 var_front 가 찾는 글도 맞출 것, 못 찾으면 멈춤) → `variant-*.json` → `make_kmbook.py --merge <폴더>` 가 index.json 판마다 `variants.easy|pitaka {pdf, pages, bytes}` 로 합침. 배포 때 본판과 두 판을 동시에 돌림(deploy.yml).
+- **번역 하나만 실은 PDF 판**(운영자 요청 2026-12-20 — 도서관 /my/learn/ '미얀마어 번역' 고르기 A안): 판 4개마다 `<판>-easy.pdf`(쉬운 미얀마어 번역만 — 구절 상자의 종교성 줄·일러두기 종교성 설명·만든 이 줄·라이선스 종교성 문장을 뺌)·`<판>-pitaka.pdf`(종교성 번역만 — 구절 상자의 쉬운 번역 줄·일러두기 쉬운 번역 항목을 뺌). 처음엔 PDF 만이었으나(사이트 용량 — 사이트가 이미 766MB, GitHub 한도 1GB) **Word·TXT 도 번역별로**(운영자 요청 2026-12-21 — 판 4개·과마다 모두 `<판>-easy.docx|txt`·`korean-myanmar-lesson-NN-easy.docx|txt` 등, `kmbook_variant.word_txt`, index.json `variants.easy|pitaka` 에 `txt`·`docx` 칸, 도서관 my.js 가 Word·TXT 단추 주소도 바꿈; Word·TXT 판의 일러두기·표지·만든 이 줄도 var_front 로 고침). 두 번역 함께 판 TXT(`korean-myanmar-full.txt`)는 도서관 과 화면이 읽으므로 그대로 둔다. **과마다 PDF 도 번역별로**(운영자 요청 2026-12-20 — 도서관 위쪽 고르기 하나로 판·과마다 받기가 함께 바뀜): `korean-myanmar-lesson-NN-easy.pdf`·`-pitaka.pdf`(머리에 판 이름), 과마다 PDF 만들기는 본판과 함께 `kmbook_solo.py` solo_pdfs, index.json `lessons[].variants.easy|pitaka` — 두 판 합쳐 약 46MB 늘어남. 문장마다 풀이(대역·낱말·문법·문장 미얀마어)는 두 판 모두 그대로(운영자 결정). `make_kmbook.py --variant=easy|pitaka`(`kmbook_variant.py`, 판 이름·안내 줄·일러두기 고치기는 `make_kmbook.py` VARIANTS·var_front — 일러두기 글(mm/_front.json·NOTES·LICENSE)을 바꾸면 var_front 가 찾는 글도 맞출 것, 못 찾으면 멈춤) → `variant-*.json` → `make_kmbook.py --merge <폴더>` 가 index.json 판마다 `variants.easy|pitaka {pdf, pages, bytes, txt, docx}` 로 합침. 배포 때 본판과 두 판을 동시에 돌림(deploy.yml).
 - 대념처경 제외판(운영자 요청 2026-12-20): `EDITIONS` 다섯째 칸에 뺄 과 id(`mn10`)를 적는다. 도서관 /my/learn/ 받기 칸은 dhammadana 저장소 `tools/my_site.mjs` `kmbook()`에서 판 목록을 그린다(포함 관계: 전체 ⊃ 독송문·경전 읽기 ⊃ 대념처경 제외).
 
 - **판마다 PDF와 TXT를 한 쌍으로 만든다**(운영자 결정 2026-12-17). PDF에서 글을 뽑으면 미얀마 글자가 깨지므로, 미얀마어가 바른 TXT를 늘 함께 둔다.
 - **Word(.docx) 판도 만든다**(운영자 결정 2026-12-19, `kmbook_docx.py`, python-docx). Word에서는 미얀마 글자를 깨지지 않게 복사·고칠 수 있어 검토 받기에도 쓴다. **미얀마어 글꼴 Noto Sans Myanmar(보통·굵게, `fonts/`, OFL)를 docx 안에 넣는다** — 처음(이름만 Pyidaungsu)에는 운영자 컴퓨터 Word에서 미얀마 글자가 깨졌음(2026-12-19). 한국어 Malgun Gothic, 빠알리·로마자 Times New Roman은 이름만. **한워드(한컴오피스)는 미얀마 글자를 깨뜨림**(운영자 확인 2026-12-19 — 글꼴 세 가지 모두 깨짐, 프로그램 한계) → docx 첫 쪽(일러두기 위)에 'MS Word나 WordCraft(getartcraft.com/apps/wordcraft)를 쓰라'는 미얀마어·한국어 안내 상자(`DOCX_NOTE_MM`·`DOCX_NOTE_KO`), 도서관 /my/learn/ 받기 칸에도 같은 글. docx가 실패해도 PDF·TXT는 그대로 만들고, `index.json` 판마다 `docx` 칸은 만들어졌을 때만 있다.
   - 이 작업 공간(클라우드)에서 손으로 만들 때는 미얀마 글꼴이 없으면 PDF 미얀마 글자가 깨진다(2026-12-19 그런 파일을 운영자께 드린 일이 있음). 먼저 Noto Sans Myanmar를 깔고(`fc-list | grep -i myanmar`로 확인) 만든다. docx 확인은 LibreOffice로 PDF로 바꿔 보되 fontconfig에서 Pyidaungsu → Noto Sans Myanmar로 바꿔 보이게 한다.
-- **이용 조건 CC BY-NC-SA 4.0**(운영자 요청 2026-12-20): 표지 끝 줄 '이용 조건 · အသုံးပြုခွင့်: CC BY-NC-SA 4.0 (주소)'(`CREDIT`)과 일러두기 마지막 두 줄(`LICENSE_MM`·`LICENSE_KO` — 미얀마어·한국어, 종교부 번역은 그 번역의 저작권을 따른다는 줄 포함)이 PDF·TXT·DOCX 모두에 들어간다. TXT 일러두기 줄은 도서관 /my/learn/ 일러두기에도 그대로 보인다.
+- **이용 조건 CC BY-NC-SA 4.0**(운영자 요청 2026-12-20): 표지 끝 줄 '이용 조건 · အသုံးပြုခွင့်: CC BY-NC-SA 4.0 (주소)'(`CREDIT`)과 일러두기 마지막 두 줄(`LICENSE_MM`·`LICENSE_KO` — 미얀마어·한국어, 종교성 번역은 그 번역의 저작권을 따른다는 줄 포함)이 PDF·TXT·DOCX 모두에 들어간다. TXT 일러두기 줄은 도서관 /my/learn/ 일러두기에도 그대로 보인다.
 - `check.txt`: 앱이 바뀌어 미얀마어를 확인해야 하는 곳(낱말 뜻이 바뀜·새 낱말·새 구절·한국어 번역이 바뀜). 배포 기록에도 찍힌다.
 - `index.json`: 판 이름·쪽 수·크기·만든 날. 판마다 `variants`(번역 하나만 실은 PDF — 아래).
 
@@ -35,7 +35,7 @@
 | 내용 | 어디서 | 고치는 곳 |
 |---|---|---|
 | 빠알리 원문 · 한국어 번역 · 낱말 한국어 뜻 | 앱 과 자료(`suttalog/src/features/lessons/lesson-data-*.ts`) | 앱을 고치면 교재도 따라 바뀜 |
-| 쉬운 미얀마어 · 종교부 번역 · 낱말 미얀마어 뜻 · 한국어 낱말 표 · 어순 비교 · 한국어 문법 | `mm/<과 id>.json` | 이 파일을 직접 고침 |
+| 쉬운 미얀마어 · 종교성 번역 · 낱말 미얀마어 뜻 · 한국어 낱말 표 · 어순 비교 · 한국어 문법 | `mm/<과 id>.json` | 이 파일을 직접 고침 |
 | 일러두기 미얀마어 · 격 대조표 | `mm/_front.json` | 이 파일을 직접 고침 |
 
 - 낱말 미얀마어 뜻은 (빠알리 낱말, 한국어 뜻)이 같은 것을 찾아 붙인다. 앱에서 한국어 뜻만 바뀌면 예전 미얀마어 뜻을 쓰고 '(확인 필요)'를 붙인다. 아예 없으면 '—'.
@@ -57,9 +57,9 @@ python3 scripts/kmbook/make_kmbook.py /tmp/textbook-suttalog.json /tmp/kmout --o
 - 2026-12-17 첫판 PDF를 만든 작업 폴더가 없어져, 그 PDF에서 글자를 되살린 txt로 미얀마어를 다시 뽑았다(`tools/parse_restored_txt.py`, 한 번 쓰는 도구).
   깨진 글자(◌) 7곳은 손으로 고쳤다. PDF 줄바꿈 때문에 낱말 사이 띄어쓰기가 빠진 곳이 남아 있을 수 있다.
 - 2026-12-17 AI 검수: 낱말 2,689개·문법·일러두기 전부와 대념처경 밖 12과 구절을 읽고, 뜻이 틀린 낱말(dantā '이'→ဤ, yakanaṃ '간'→ကြွသော 등 PDF 되살리기 때 생긴 것)·check.txt 8곳·용어 통일을 고침. 대념처경 구절은 일부만 봄.
-- 2026-12-17 대념처경 구절 158개 쉬운 미얀마어 검수 마침: saṅghāṭi를 ဒုကုဋ်으로(«သင်္ကန်း» 두 번 겹쳤던 것), 심념처 anuttara 인용을 앞말과 같게. PDF 줄바꿈으로 붙은 낱말 176곳 띄움(같은 경에서 띄어 쓴 꼴이 훨씬 많은 것만, 글자는 그대로). 종교부 번역(`tr`)은 손대지 않음.
+- 2026-12-17 대념처경 구절 158개 쉬운 미얀마어 검수 마침: saṅghāṭi를 ဒုကုဋ်으로(«သင်္ကန်း» 두 번 겹쳤던 것), 심념처 anuttara 인용을 앞말과 같게. PDF 줄바꿈으로 붙은 낱말 176곳 띄움(같은 경에서 띄어 쓴 꼴이 훨씬 많은 것만, 글자는 그대로). 종교성 번역(`tr`)은 손대지 않음.
 - 2026-12-17 발음 칸 밖 전체 재검수(고칠 곳 0까지 3회): 문법 예문을 앱 번역과 맞춤(불타오름 경 ④ -(으)면 → -(으)면서, 자애경·축복경·무아상경 예문), 나모 ① 머리말의 한국어 “그” → “ထို”, cakka «စက်ဘီး»(자전거) → «ဘီး», 성자 여덟 «ရှစ်ယောက်» → «ရှစ်ပါး», 낱말 뜻 12곳, 앱에서 바뀐 yathā·idha 뜻 넣음.
-  종교부 번역 칸에 PDF 되살리기 때 섞여 든 한국어·한자 마디 이름 9곳(③ 코, 해탈 4단계, 道聖諦 …)을 지움(번역 글은 그대로, 원본 sayadawtejinda/tipitaka와 대조).
+  종교성 번역 칸에 PDF 되살리기 때 섞여 든 한국어·한자 마디 이름 9곳(③ 코, 해탈 4단계, 道聖諦 …)을 지움(번역 글은 그대로, 원본 sayadawtejinda/tipitaka와 대조).
   마디 이름 정리: 한두 개만 있던 것(축복경·자애경·보배경 게송, 삼귀의 '단어 분해')은 지우고, 사성제(초전법륜경·대념처경 고성제·도성제)·불타오름 경 ③~⑥·무아상경은 빠짐없이, 한자 이름은 한글로.
   대념처경에서 말씀이 다음 마디로 이어지는 곳은 한국어처럼 닫는 따옴표를 뺌(20곳).
 - 쉬운 미얀마어 번역, 낱말 미얀마어 뜻, 문법 설명은 **AI 번역 · 검토 전**. 배포 전 미얀마 스님·신도 검토 필요.
