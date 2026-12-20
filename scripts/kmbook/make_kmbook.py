@@ -1,6 +1,6 @@
 # 「경전으로 배우는 한국어」(빠알리어를 아는 미얀마인용) PDF + TXT 만들기 — 배포할 때 자동 실행(.github/workflows/deploy.yml)
 # 사용: python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> [--only=chant]
-#       python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> --variant=easy|pitaka  (번역 하나만 실은 판 4개 PDF — variant-*.json)
+#       python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> --variant=easy|pitaka  (번역 하나만 실은 판 4개·과마다 PDF — variant-*.json)
 #       python3 make_kmbook.py --merge <출력 폴더>  (variant-*.json 을 index.json 의 variants 로 합침)
 # 만드는 것(판마다 PDF와 TXT 한 쌍 — PDF에서 글을 뽑으면 미얀마 글자가 깨지므로 미얀마어가 바른 TXT를 함께 둠, 운영자 결정 2026-12-17):
 #   korean-myanmar-full.pdf/.txt/.docx(13과, docx 는 2026-12-19부터), -chant(독송문 8과), -read(경전 읽기 5과), -read-no-mn10(경전 읽기에서 대념처경 뺀 4과, 2026-12-20), index.json, check.txt(앱이 바뀌어 미얀마어 확인이 필요한 곳)
@@ -226,39 +226,16 @@ def main():
 
 
 def solo_files(lessons, out, edition):
-    """과마다 따로 받을 파일 (운영자 요청 2026-12-20 — '경전으로 배우기' 교재처럼): PDF·TXT·Word.
-    PDF 는 모든 과를 한 문서로 한 번 그린 뒤(과마다 1쪽부터 쪽 번호) 과가 시작하는 쪽에서 나눔 — 과마다 따로 그리면 글꼴을 매번 읽느라 오래 걸림."""
-    from weasyprint import HTML
-    from pypdf import PdfReader, PdfWriter
-    css = open(os.path.join(HERE, 'kmbook.css'), encoding='utf-8').read() + (
-        '.solo-unit { page: solo; page-break-before: always; } .solo-unit .lesson { page-break-before: auto; } .solo-top { font-size: 8pt; color: #8a7f74; margin-bottom: 4mm; }'
-        '@page :nth(1 of solo) { counter-reset: page 1; }')
-    body = ''.join(f'<div class="solo-unit"><div class="solo-top">{T_KO} · <span class="my">{T_MM}</span> · {edition} 판 · dhammadana.kr/my/learn/</div>'
-                   f'{lesson_html(L, i)}</div>' for i, L in enumerate(lessons))
-    doc = HTML(string=f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>',
-               base_url=HERE + '/').render()
-    starts = {}
-    for n, pg in enumerate(doc.pages):
-        for a in pg.anchors:
-            if a.startswith('L') and a[1:].isdigit() and int(a[1:]) not in starts:
-                starts[int(a[1:])] = n
-    tmp = os.path.join(out, '_solo.pdf'); doc.write_pdf(tmp)
-    rd, res = PdfReader(tmp), []
-    order = sorted(starts.items(), key=lambda x: x[1])
-    for j, (i, a) in enumerate(order):
-        b = order[j + 1][1] if j + 1 < len(order) else len(rd.pages)
-        L = lessons[i]; base = f'korean-myanmar-lesson-{L["no"]:02d}'
-        w = PdfWriter()
-        for k in range(a, b):
-            w.add_page(rd.pages[k])
-        w.add_metadata({'/Title': f'{T_KO} · 제{L["no"]}과 {L["title_ko"]}', '/Author': '혜통, 담마삐야'})
-        with open(os.path.join(out, base + '.pdf'), 'wb') as f:
-            w.write(f)
+    """과마다 따로 받을 파일 (운영자 요청 2026-12-20 — '경전으로 배우기' 교재처럼): PDF·TXT·Word. PDF 는 kmbook_solo.solo_pdfs"""
+    from kmbook_solo import solo_pdfs
+    res = []
+    for i, base, pages, size in solo_pdfs(lessons, out, edition):
+        L = lessons[i]
         ed = (base, f'제{L["no"]}과', f'သင်ခန်းစာ {L["no"]}', [L['no']])
         with open(os.path.join(out, base + '.txt'), 'w', encoding='utf-8') as f:
             f.write(book_txt([L], ed, edition))
         e = {'no': L['no'], 'id': L['id'], 'title_ko': L['title_ko'], 'title_my': L['title_mm'], 'pdf': base + '.pdf', 'txt': base + '.txt',
-             'pages': b - a, 'bytes': os.path.getsize(os.path.join(out, base + '.pdf'))}
+             'pages': pages, 'bytes': size}
         try:
             from kmbook_docx import book_docx
             book_docx(os.path.join(out, base + '.docx'), [L], ed, edition, front(), NOTES, T_MM, T_KO, CREDIT, SENT)
@@ -266,7 +243,6 @@ def solo_files(lessons, out, edition):
         except Exception as ex:
             print('과별 docx 실패:', L['no'], ex)
         res.append(e)
-    os.remove(tmp)
     print(f'과별 파일: {len(res)}과')
     return sorted(res, key=lambda x: x['no'])
 
