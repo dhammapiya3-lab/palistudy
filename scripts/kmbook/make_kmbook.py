@@ -1,5 +1,7 @@
 # 「경전으로 배우는 한국어」(빠알리어를 아는 미얀마인용) PDF + TXT 만들기 — 배포할 때 자동 실행(.github/workflows/deploy.yml)
 # 사용: python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> [--only=chant]
+#       python3 make_kmbook.py <textbook-suttalog.json> <출력 폴더> --variant=easy|pitaka  (번역 하나만 실은 판 4개 PDF — variant-*.json)
+#       python3 make_kmbook.py --merge <출력 폴더>  (variant-*.json 을 index.json 의 variants 로 합침)
 # 만드는 것(판마다 PDF와 TXT 한 쌍 — PDF에서 글을 뽑으면 미얀마 글자가 깨지므로 미얀마어가 바른 TXT를 함께 둠, 운영자 결정 2026-12-17):
 #   korean-myanmar-full.pdf/.txt/.docx(13과, docx 는 2026-12-19부터), -chant(독송문 8과), -read(경전 읽기 5과), -read-no-mn10(경전 읽기에서 대념처경 뺀 4과, 2026-12-20), index.json, check.txt(앱이 바뀌어 미얀마어 확인이 필요한 곳)
 import datetime, html, json, os, sys
@@ -38,6 +40,45 @@ NOTES = ['빠알리 원문과 한국어 번역, 낱말의 한국어 뜻은 「�
          'ကိုရီးယား အသံထွက်ကို ရောမအက္ခရာဖြင့် ကြားရသည့်အတိုင်း ရေးထားသည်။ ‘-’ ဖြင့် အက္ခရာ (syllable) တစ်လုံးစီ ခွဲထားပြီး အနီရောင်စာလုံးသည် အသတ် (받침) ဖြစ်သည်။ kk·tt·pp·ss·jj သည် အသံမာ (된소리) ဖြစ်သည်။',
          '이 PDF에서 글을 복사하면 미얀마 글자가 깨질 수 있습니다. 같은 내용의 TXT 파일을 함께 받아 쓰십시오.',
          LICENSE_MM, LICENSE_KO]
+# 번역 하나만 실은 PDF 판 (운영자 요청 2026-12-20 — 사이트 용량 때문에 판 4개의 PDF만, Word·TXT·과마다 파일은 두 번역 함께 그대로)
+# easy = 쉬운 미얀마어 번역(한국어 대조 번역)만, pitaka = 종교부 번역만. 문장마다 풀이(대역·낱말·문법)는 두 판 모두 그대로(운영자 결정)
+VARIANTS = {
+    'easy': ('쉬운 미얀마어 번역만', 'လွယ်ကူသော မြန်မာပြန်သာ',
+             '이 판에는 종교부 번역(ပိဋကတ် မြန်မာပြန်)을 싣지 않았습니다. 두 번역을 함께 실은 판은 dhammadana.kr/my/learn 에서 받을 수 있습니다.',
+             'ဤမူတွင် ပိဋကတ် မြန်မာပြန် (သာသနာရေးဝန်ကြီးဌာန) ကို မထည့်ထားပါ။ ဘာသာပြန် နှစ်မျိုးလုံး ပါသော မူကို dhammadana.kr/my/learn တွင် ရယူနိုင်ပါသည်။'),
+    'pitaka': ('종교부 번역만', 'ပိဋကတ် မြန်မာပြန်သာ',
+               '이 판에는 구절마다의 쉬운 미얀마어 번역을 싣지 않았습니다(문장마다 풀이 안의 미얀마어는 그대로). 두 번역을 함께 실은 판은 dhammadana.kr/my/learn 에서 받을 수 있습니다.',
+               'ဤမူတွင် အပိုဒ်တိုင်း၏ လွယ်ကူသော မြန်မာ ဘာသာပြန်ကို မထည့်ထားပါ (ဝါကျ တစ်ကြောင်းချင်း ရှင်းလင်းချက်ထဲရှိ မြန်မာစာများမှာမူ ပါဝင်ပါသည်)။ ဘာသာပြန် နှစ်မျိုးလုံး ပါသော မူကို dhammadana.kr/my/learn တွင် ရယူနိုင်ပါသည်။'),
+}
+VAR = None  # 지금 만드는 판 (None = 두 번역 함께)
+_EASY_ITEM = 'မြန်မာ (ကိုရီးယား ဘာသာပြန်နှင့်ကိုက်ညီအောင် ရေးထားသော လွယ်ကူသော မြန်မာ ဘာသာပြန်)၊ '
+_TR_ITEM = '၊ ပိဋကတ် မြန်မာပြန် (သာသနာရေးဝန်ကြီးဌာန၏ ပိဋကတ်တော် မြန်မာပြန်) တို့'
+_TR_PA = 'ပိဋကတ် မြန်မာပြန်တွင် “ပ” ဖြင့် အကျဉ်းချုံးထားသော နေရာများကို ထိုအတိုင်း ဖော်ပြထားသည်။ '
+_LIC_TR = (' ပူးတွဲဖော်ပြထားသော သာသနာရေးဝန်ကြီးဌာန၏ ပိဋကတ်တော် မြန်မာပြန်သည် ၎င်း၏ မူပိုင်ခွင့်အတိုင်း ဖြစ်ပါသည်။',
+           ' 함께 실은 종교부 미얀마어 번역(ပိဋကတ်တော် မြန်မာပြန်)은 그 번역의 저작권을 따릅니다.')
+
+
+def cut(s, part, rep=''):
+    """일러두기 글에서 한 판에 맞지 않는 말을 뺌 — 글이 바뀌어 못 찾으면 멈춤(틀린 일러두기가 나가지 않게)"""
+    assert part in s, f'일러두기에서 못 찾음: {part[:30]}'
+    return s.replace(part, rep)
+
+
+def var_front(fr):
+    """판에 맞춘 일러두기 첫 글·안내 줄·만든 이 줄"""
+    intro, notes, credit = fr['intro_mm'], list(NOTES), CREDIT
+    if VAR == 'easy':
+        intro = cut(cut(intro, _TR_ITEM, ' တို့'), _TR_PA)
+        notes = [cut(n, _LIC_TR[0]) if n == LICENSE_MM else cut(n, _LIC_TR[1]) if n == LICENSE_KO else n
+                 for n in notes if not n.startswith('종교부 번역(')]
+        credit = cut(credit, '<br>ပိဋကတ်တော် မြန်မာပြန် — သာသနာရေးဝန်ကြီးဌာန')
+    elif VAR == 'pitaka':
+        intro = cut(intro, _EASY_ITEM)
+    if VAR:
+        notes = [VARIANTS[VAR][2], VARIANTS[VAR][3]] + notes
+    return intro, notes, credit
+
+
 e = lambda s: html.escape(s or '')
 br = lambda s: e(s).replace('\n', '<br>')
 
@@ -62,10 +103,10 @@ def lesson_html(L, i):
             h.append(same_html(v['pali'], v['ko'], st[1])); continue
         vid = f' id="{verse_anchor(ctx, v["ko"])}"' if st else ''
         mm = f'<span class="my">{br(v["mm"])}</span>' if v['mm'] else '<span class="miss">(미얀마어 번역 없음 · 확인 필요)</span>'
-        h.append(f'<div class="verse"{vid}><div class="pali"><span class="k">ပါဠိ</span>{br(v["pali"])}</div>'
-                 f'<div><span class="k">한국어</span>{br(v["ko"])}</div>'
-                 f'<div><span class="k my">မြန်မာ</span>{mm}</div>'
-                 f'<div class="tr"><span class="k my">ပိဋကတ်</span><span class="my">{e(v["tr"])}</span></div></div>')
+        mm_row = '' if VAR == 'pitaka' else f'<div><span class="k my">မြန်မာ</span>{mm}</div>'
+        tr_row = '' if VAR == 'easy' else f'<div class="tr"><span class="k my">ပိဋကတ်</span><span class="my">{e(v["tr"])}</span></div>'
+        h.append(f'<div class="verse{" v-" + VAR if VAR else ""}"{vid}><div class="pali"><span class="k">ပါဠိ</span>{br(v["pali"])}</div>'
+                 f'<div><span class="k">한국어</span>{br(v["ko"])}</div>{mm_row}{tr_row}</div>')
         if b['words']:
             h.append('<table class="w"><tr><th>ပါဠိ</th><th>한국어</th><th class="my">မြန်မာ</th></tr>' + ''.join(
                 f'<tr><td class="p">{e(w["pali"])}</td><td class="ko">{e(w["ko"])}</td>{mmcell(w)}</tr>' for w in b['words']) + '</table>')
@@ -91,16 +132,18 @@ def lesson_html(L, i):
 
 def book_html(lessons, ed, edition):
     fr = front()
+    intro, notes, credit = var_front(fr)
+    vlab = f' · {VARIANTS[VAR][0]} · <span class="my">{VARIANTS[VAR][1]}</span>' if VAR else ''
     css = open(os.path.join(HERE, 'kmbook.css'), encoding='utf-8').read()
     toc = ''.join(f'<li><a href="#L{i}">제{L["no"]}과 {e(L["title_ko"])} · <span class="my">{e(L["title_mm"])}</span></a></li>' for i, L in enumerate(lessons))
     cases = ''.join(f'<tr><td class="p">{e(a)}</td><td class="my">{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in fr['case_table'])
     body = ''.join(lesson_html(L, i) for i, L in enumerate(lessons))
-    return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{T_KO} · {ed[1]}</title><style>{css}</style></head><body>
+    return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{T_KO} · {ed[1]}{' · ' + VARIANTS[VAR][0] if VAR else ''}</title><style>{css}</style></head><body>
 <div class="cover"><div class="t-mm">{T_MM}</div><div class="t-ko">{T_KO}</div><div class="ed">{ed[1]} · <span class="my">{ed[2]}</span></div>
-<div class="meta">{edition} 판<br>{CREDIT}</div></div>
-<div class="front"><h2>일러두기 · <span class="my">ဖတ်ရှုရန်</span></h2><p class="my">{e(fr["intro_mm"])}</p>
+{f'<div class="ed var">{vlab[3:]}</div>' if VAR else ''}<div class="meta">{edition} 판<br>{credit}</div></div>
+<div class="front"><h2>일러두기 · <span class="my">ဖတ်ရှုရန်</span></h2><p class="my">{e(intro)}</p>
 <table class="c"><tr><th class="my">ပါဠိ ဝိဘတ်</th><th class="my">မြန်မာ (နိဿယ)</th><th>한국어 조사</th></tr>{cases}</table>
-<ul class="note">{"".join(f"<li>{e(x)}</li>" for x in NOTES)}</ul>
+<ul class="note">{"".join(f"<li>{e(x)}</li>" for x in notes)}</ul>
 <h2>차례 · <span class="my">မာတိကာ</span></h2><ul class="toc">{toc}</ul></div>
 {body}</body></html>'''
 
@@ -133,15 +176,25 @@ def book_txt(lessons, ed, edition):
     return '\n'.join(t) + '\n'
 
 
+def opt(name):
+    return next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith(f'--{name}=')), None)
+
+
 def main():
     from weasyprint import HTML
     from pypdf import PdfReader
     src, out = sys.argv[1], sys.argv[2]
-    only = next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith('--only=')), None)
+    if src == '--merge':  # make_kmbook.py --merge <출력 폴더>
+        from kmbook_variant import merge_variants
+        return merge_variants(out)
+    only, var = opt('only'), opt('variant')
     os.makedirs(out, exist_ok=True)
     lessons, check = build_all(src)
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     edition = f'{now.year}년 {now.month}월 {now.day}일'
+    if var:  # --variant=easy|pitaka — 번역 하나만 실은 PDF 만 (배포에서 본판과 함께 동시에 돌림)
+        from kmbook_variant import variant_pdfs
+        return variant_pdfs(lessons, out, edition, var)
     with open(os.path.join(out, 'check.txt'), 'w', encoding='utf-8') as f:
         f.write(f'{edition} 판 · 미얀마어 확인이 필요한 곳 {len(check)}개\n' + '\n'.join(check) + '\n')
     print(f'미얀마어 확인 필요: {len(check)}곳')

@@ -15,6 +15,7 @@ html { font-family: PaliA, PaliB, "Noto Serif CJK KR", "Noto Sans Myanmar", "Pad
 .cover .t-mm { font-family: "Noto Sans Myanmar", "Padauk", sans-serif; font-size: 17pt; color: #7a4a2a; }
 .cover .t-ko { font-size: 24pt; font-weight: 700; margin: 6mm 0 3mm; }
 .cover .ed { font-size: 14pt; color: #7a4a2a; }
+.cover .ed.var { margin-top: 3mm; font-size: 12pt; border: 1px solid #c9a98c; border-radius: 3mm; padding: 1.5mm 4mm; display: inline-block; }
 .cover .meta { margin-top: 40mm; font-size: 9pt; color: #6b625a; line-height: 1.9; }
 h1 { string-set: lesson content(text); font-size: 15pt; color: #7a4a2a; border-bottom: 1.5pt solid #c9a27e; padding-bottom: 2mm; margin: 0 0 1mm; }
 .lesson { page-break-before: always; }

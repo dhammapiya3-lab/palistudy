@@ -11,6 +11,7 @@
 | 경전 읽기 5과 | `korean-myanmar-read.pdf` | `korean-myanmar-read.txt` · `.docx` |
 | 경전 읽기 4과 (대념처경 제외) | `korean-myanmar-read-no-mn10.pdf` | `korean-myanmar-read-no-mn10.txt` · `.docx` |
 
+- **번역 하나만 실은 PDF 판**(운영자 요청 2026-12-20 — 도서관 /my/learn/ '미얀마어 번역' 고르기 A안): 판 4개마다 `<판>-easy.pdf`(쉬운 미얀마어 번역만 — 구절 상자의 종교부 줄·일러두기 종교부 설명·만든 이 줄·라이선스 종교부 문장을 뺌)·`<판>-pitaka.pdf`(종교부 번역만 — 구절 상자의 쉬운 번역 줄·일러두기 쉬운 번역 항목을 뺌). **PDF 만**(사이트 용량 — 사이트가 이미 766MB, GitHub 한도 1GB; Word·TXT·과마다 파일은 두 번역 함께 그대로, 운영자 결정). 문장마다 풀이(대역·낱말·문법·문장 미얀마어)는 두 판 모두 그대로(운영자 결정). `make_kmbook.py --variant=easy|pitaka`(`kmbook_variant.py`, 판 이름·안내 줄·일러두기 고치기는 `make_kmbook.py` VARIANTS·var_front — 일러두기 글(mm/_front.json·NOTES·LICENSE)을 바꾸면 var_front 가 찾는 글도 맞출 것, 못 찾으면 멈춤) → `variant-*.json` → `make_kmbook.py --merge <폴더>` 가 index.json 판마다 `variants.easy|pitaka {pdf, pages, bytes}` 로 합침. 배포 때 본판과 두 판을 동시에 돌림(deploy.yml).
 - 대념처경 제외판(운영자 요청 2026-12-20): `EDITIONS` 다섯째 칸에 뺄 과 id(`mn10`)를 적는다. 도서관 /my/learn/ 받기 칸은 dhammadana 저장소 `tools/my_site.mjs` `kmbook()`에서 판 목록을 그린다(포함 관계: 전체 ⊃ 독송문·경전 읽기 ⊃ 대념처경 제외).
 
 - **판마다 PDF와 TXT를 한 쌍으로 만든다**(운영자 결정 2026-12-17). PDF에서 글을 뽑으면 미얀마 글자가 깨지므로, 미얀마어가 바른 TXT를 늘 함께 둔다.
@@ -18,7 +19,7 @@
   - 이 작업 공간(클라우드)에서 손으로 만들 때는 미얀마 글꼴이 없으면 PDF 미얀마 글자가 깨진다(2026-12-19 그런 파일을 운영자께 드린 일이 있음). 먼저 Noto Sans Myanmar를 깔고(`fc-list | grep -i myanmar`로 확인) 만든다. docx 확인은 LibreOffice로 PDF로 바꿔 보되 fontconfig에서 Pyidaungsu → Noto Sans Myanmar로 바꿔 보이게 한다.
 - **이용 조건 CC BY-NC-SA 4.0**(운영자 요청 2026-12-20): 표지 끝 줄 '이용 조건 · အသုံးပြုခွင့်: CC BY-NC-SA 4.0 (주소)'(`CREDIT`)과 일러두기 마지막 두 줄(`LICENSE_MM`·`LICENSE_KO` — 미얀마어·한국어, 종교부 번역은 그 번역의 저작권을 따른다는 줄 포함)이 PDF·TXT·DOCX 모두에 들어간다. TXT 일러두기 줄은 도서관 /my/learn/ 일러두기에도 그대로 보인다.
 - `check.txt`: 앱이 바뀌어 미얀마어를 확인해야 하는 곳(낱말 뜻이 바뀜·새 낱말·새 구절·한국어 번역이 바뀜). 배포 기록에도 찍힌다.
-- `index.json`: 판 이름·쪽 수·크기·만든 날.
+- `index.json`: 판 이름·쪽 수·크기·만든 날. 판마다 `variants`(번역 하나만 실은 PDF — 아래).
 
 ## 쪽 나누기·표 모양 (2026-12-19)
 
