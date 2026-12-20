@@ -9,6 +9,7 @@ import { applyTheme } from './utils/theme'
 import { adminFromUrl } from './utils/admin'
 import { applySavedFonts } from './utils/ui-font'
 import { simpleRedirect } from './shared/simple-mode'
+import { startUpdateCheck } from './shared/update-check'
 
 adminFromUrl()
 
@@ -40,30 +41,10 @@ window.addEventListener('suttalog-synced', applySavedDisplayPrefs)
 // 다크 모드(밝게/어둡게/휴대폰 설정 따르기)
 applyTheme()
 
-// 서비스워커 — 같은 빌드에서는 같은 주소(?v=빌드시각)로 등록해 캐시를 유지.
-// 강제 새로고침은 하지 않음: 새 빌드는 앱을 닫았다 다시 열 때 자연스럽게 적용됨.
-if ('serviceWorker' in navigator) {
-  if (__BUILD_TIME__ === 'dev') {
-    // 개발 중: 등록하지 않고, 남아 있는 이 앱의 서비스워커·캐시만 정리
-    navigator.serviceWorker.getRegistrations().then(regs => {
-      regs.filter(r => r.scope.includes('/suttalog/')).forEach(r => r.unregister())
-    })
-    if (window.caches) {
-      caches.keys().then(keys => keys.filter(k => k.startsWith('suttalog-')).forEach(k => caches.delete(k)))
-    }
-  } else {
-    window.addEventListener('load', () => {
-      // 새 버전 서비스워커가 자리 잡으면 한 번 새로고침해 최신 화면을 보여 줌 (진도는 저장되어 있음)
-      const hadController = !!navigator.serviceWorker.controller
-      let reloaded = false
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (hadController && !reloaded) { reloaded = true; window.location.reload() }
-      })
-      navigator.serviceWorker.register(`/suttalog/sw.js?v=${__BUILD_TIME__}`, { scope: '/suttalog/' })
-        .catch(e => console.warn('서비스워커 등록 실패', e))
-    })
-  }
-}
+// 새 판 적용 — 두 앱 공용(shared/update-check.ts): 안내 띠 없이, 공부 화면이 아닐 때
+// 앱을 막 열었을 때·화면이 가려졌을 때 조용히 새로고침 (운영자 결정 2026-12-20)
+// 공부 화면 = 낱말·문법·경전 학습(/learn/), 과 공부(/lesson/), 독송문 외우기(/recite/), 경 전체(/full/), 낱말 복습
+startUpdateCheck(/\/(learn|lesson|lesson-complete|recite|full)(\/|$)|\/review\/words/)
 
 if (!toSimple) createRoot(document.getElementById('root')!).render(
   <StrictMode>

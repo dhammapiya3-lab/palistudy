@@ -1,12 +1,14 @@
-// 새 배포 적용 — 안내 띠 없이 조용히 (운영자 결정 2026-12-20, 경전으로 배우기와 같은 방식)
-// 예전에는 '새 버전이 있어요' 띠를 띄웠는데, 휴대폰 앱은 잘 닫히지 않아 열 때마다 띠가 다시 나왔음.
-// 이제 새 판이 준비되면 공부를 방해하지 않는 때에만 저절로 새로고침한다:
+// 새 배포 적용 — 두 앱 공용, 안내 띠 없이 조용히 (운영자 결정 2026-12-20)
+// 예전 빠알리 프라이머는 '새 버전이 있어요' 띠를 띄웠는데, 휴대폰 앱은 잘 닫히지 않아 열 때마다 띠가 다시 나왔고,
+// 경전으로 배우기는 새 판을 받자마자(공부 중이어도) 새로고침했음. 이제 두 앱 모두 공부를 방해하지 않는 때에만 적용:
 //  ① 앱을 막 열었을 때(아직 아무것도 하지 않았을 때)  ② 다른 앱으로 넘어가 화면이 가려졌을 때
-// 학습 화면(/learn/)이거나 글을 쓰는 중이면 미루고 다음 기회에 적용한다. 진도는 저장되어 있다.
+// 공부 화면이거나 글을 쓰는 중이면 미루고 다음 기회에 적용한다. 진도는 저장되어 있다.
+// 새 판인지는 앱마다 version.json(빌드 때 앱 파일 내용 지문 — scripts/vite-version.ts)으로 안다.
 
 const CHECK_INTERVAL = 10 * 60 * 1000 // 10분마다
 const START_WINDOW = 4000 // 앱을 연 뒤 이 시간 안에 새 판이 준비되면 바로 적용
 const BASE = import.meta.env.BASE_URL || '/'
+let studyPaths: RegExp = /\/learn\// // 새로고침하지 않을 공부 화면 주소 (앱마다 넘김)
 
 let currentVersion: string | null = null
 let updateReady = false
@@ -17,7 +19,7 @@ const startedAt = Date.now()
 /** 지금 새로고침해도 공부를 방해하지 않는지 */
 function safeToReload(): boolean {
   const here = window.location.pathname + window.location.hash
-  if (/\/learn\//.test(here)) return false // 학습 화면 한가운데
+  if (studyPaths.test(here)) return false // 공부 화면 한가운데
   const el = document.activeElement as HTMLInputElement | HTMLTextAreaElement | null
   const typing = !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') && !!el.value
   return !typing // 내 서재 붙여넣기·메모 등 쓰는 중이면 미룸
@@ -74,10 +76,17 @@ function applyUpdate() {
   }
 }
 
-/** 앱 시작 시 호출 — 서비스워커 등록 + 새 판 확인 */
-export function startVersionCheck() {
+/** 앱 시작 시 호출 — 서비스워커 등록 + 새 판 확인. study = 새로고침하지 않을 공부 화면 주소 */
+export function startUpdateCheck(study: RegExp) {
+  studyPaths = study
+  if ('serviceWorker' in navigator && import.meta.env.DEV) {
+    // 개발 중: 등록하지 않고, 남아 있는 이 앱의 서비스워커만 정리
+    navigator.serviceWorker.getRegistrations()
+      .then(regs => regs.filter(r => r.scope.endsWith(BASE)).forEach(r => r.unregister()))
+      .catch(() => {})
+  }
   if ('serviceWorker' in navigator && !import.meta.env.DEV) {
-    navigator.serviceWorker.register(`${BASE}sw.js`).then(reg => {
+    navigator.serviceWorker.register(`${BASE}sw.js`, { scope: BASE }).then(reg => {
       registration = reg
       if (reg.waiting && navigator.serviceWorker.controller) setReady()
       reg.addEventListener('updatefound', () => {

@@ -1,21 +1,25 @@
 // 경전으로 배우기 서비스워커
-// - 캐시 버전: main.tsx가 빌드 시각(__BUILD_TIME__)을 ?v= 로 넘김 → 같은 빌드에서는 늘 같은 주소라
-//   서비스워커가 다시 설치되지 않고 캐시가 유지됨. 새 배포 때만 새 캐시를 만들고 옛것을 지움.
+// - 캐시 버전: 빌드할 때 __BUILD_VERSION__ 자리에 배포 번호(앱 파일 내용 지문)가 들어감
+//   (scripts/vite-version.ts) → 앱이 실제로 바뀐 배포에서만 새 서비스워커·새 캐시가 생김 (2026-12-20)
+// - 새 판은 바로 켜지지 않고 기다림 — 앱(shared/update-check.ts)이 공부를 방해하지 않는 때에 켬
 // - 같은 주소의 다른 앱(빠알리 프라이머) 캐시는 건드리지 않음('suttalog-' 접두사만 다룸).
 
-const params = new URL(self.location.href).searchParams
-const CACHE_VERSION = params.get('v') || 'v1'
+const CACHE_VERSION = '__BUILD_VERSION__'
 const CACHE_NAME = `suttalog-${CACHE_VERSION}`
 const SHELL_URL = '/suttalog/'
 // 음성 파일(mp3)은 배포와 상관없이 유지 — 녹음을 통째로 다시 만들면 이름 끝 번호를 올려 예전 소리를 지움
 const AUDIO_CACHE = 'suttalog-audio-v2' // 2026-11-05 빠알리 프라이머와 같은 목소리(텔루구어 남성) 녹음으로 바꿈
 
-// 설치 — 앱 첫 화면(HTML)을 미리 담아 둠. waiting 상태로 머물고 다음 방문 때 적용(강제 새로고침 없음).
+// 설치 — 앱 첫 화면(HTML)을 미리 담아 둠. 바로 켜지지 않고 기다림(공부 중 화면이 바뀌지 않게)
 self.addEventListener('install', event => {
-  self.skipWaiting() // 새 배포를 바로 적용(다음 방문까지 기다리지 않음)
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.add(new Request(SHELL_URL, { cache: 'reload' }))).catch(() => {})
   )
+})
+
+// 앱이 '지금 적용해도 괜찮다'고 알리면 바로 켜짐 (앱을 막 열었을 때·화면이 가려졌을 때)
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting()
 })
 
 // 활성화 — 이전 버전 캐시 삭제(음성 캐시는 유지)
@@ -39,6 +43,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith('/suttalog/')) return
   // 교재 PDF(/suttalog/textbook/)는 크고 배포마다 새로 만들어지므로 저장하지 않고 늘 서버에서
   if (url.pathname.startsWith('/suttalog/textbook/')) return
+  if (url.pathname === '/suttalog/version.json') return // 새 판 확인용 파일은 항상 서버에서
   if (url.pathname.startsWith('/suttalog/kmbook/')) return  // 미얀마인용 한국어 교재(PDF·TXT)도 같음
 
   // 페이지 이동(HTML): 네트워크 우선 → 받으면 앱 셸로 저장, 오프라인이면 저장된 앱 셸

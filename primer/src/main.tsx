@@ -4,7 +4,7 @@ import { HashRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
 import './shared/install-prompt' // 홈 화면에 추가 신호를 앱 시작 때 붙잡아 둠
-import { startVersionCheck } from './utils/version-check'
+import { startUpdateCheck } from './shared/update-check'
 import { applyFontSize } from './utils/font-size'
 import { applyTheme } from './utils/theme'
 import { useStore } from './store/useStore'
@@ -27,7 +27,7 @@ applyTheme(useStore.getState().theme)
 normalizeProgress()
 
 // 새 배포 확인 — 안내 띠 없이, 공부를 방해하지 않는 때(앱을 열 때·화면이 가려졌을 때) 조용히 적용
-startVersionCheck()
+startUpdateCheck(/\/learn\//) // 학습 화면에서는 새로고침하지 않음
 
 if (!toSimple) createRoot(document.getElementById('root')!).render(
   <StrictMode>
