@@ -13,8 +13,9 @@ import { GRAMMAR_DATA } from '../src/features/lessons/basics-data/grammar.ts'
 import { ALPHABET_DATA } from '../src/features/lessons/basics-data/alphabet.ts'
 
 type Step = IndexSource['steps'][number]
-const verse = (pali: string, translation: string, raw: number): Step =>
-  ({ type: 'verse', pali: pali.replace(/\n/g, ' '), translation: translation.replace(/\n/g, ' '), raw })
+// cmt: 뜻 깊이 이해하기 — 찾기에서 해설로도 찾히게
+const verse = (pali: string, translation: string, raw: number, cmt?: unknown): Step =>
+  ({ type: 'verse', pali: pali.replace(/\n/g, ' '), translation: translation.replace(/\n/g, ' '), raw, cmt })
 
 /** 기초 다지기 과 하나 → 찾기용 단계 목록 (자료가 없으면 null) */
 function basicSteps(kind: string, id: string): Step[] | null {
@@ -30,7 +31,7 @@ function basicSteps(kind: string, id: string): Step[] | null {
     const l = READING_DATA[id]
     if (!l) return null
     return l.segments.flatMap((g, i): Step[] => [
-      verse(g.pali, g.translation, i),
+      verse(g.pali, g.translation, i, g.cmt),
       ...g.wordByWord.map((w): Step => ({ type: 'teach', word: w.word, meaning: w.meaning, raw: i })),
     ])
   }
@@ -41,7 +42,7 @@ function basicSteps(kind: string, id: string): Step[] | null {
       verse(l.verse, l.verseKo, 0),
       // 과 이름도 문법 설명으로 찾히게 (예: '처소격 절대구')
       { type: 'teach-grammar', title: l.title, example: l.verse.split('\n')[0], raw: 0 },
-      ...l.explanation.map((e, i): Step => ({ type: 'teach-grammar', title: e.title, example: l.verse.split('\n')[0], raw: i + 1 })),
+      ...l.explanation.map((e, i): Step => ({ type: 'teach-grammar', title: e.title, example: l.verse.split('\n')[0], explanation: e.content, raw: i + 1 })),
     ]
   }
   if (kind === 'alphabet') {

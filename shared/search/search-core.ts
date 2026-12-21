@@ -9,7 +9,9 @@ export interface Loc { app: AppId; lessonId: string; raw: number; title: string 
 export interface WordHit { word: string; meaning: string; pronKo: string; grammar: string; base: string; locs: Loc[]; score: number }
 export interface LineHit { pali: string; ko: string; name: string; loc: Loc; score: number }
 export interface GramHit { title: string; example: string; loc: Loc; score: number }
-export interface SearchResult { words: WordHit[]; lines: LineHit[]; grammar: GramHit[] }
+/** 해설에서 찾은 곳 — 찾은 말 앞뒤 글(snip)과 그 안에서 칠할 자리(mark) */
+export interface NoteHit { head: string; meaning: string; snip: string; mark: [number, number]; loc: Loc; score: number }
+export interface SearchResult { words: WordHit[]; lines: LineHit[]; grammar: GramHit[]; notes: NoteHit[] }
 
 const FILES: Record<AppId, string> = { primer: '/primer/search-index.json', sutta: '/suttalog/search-index.json' }
 const cache: Partial<Record<AppId, Promise<SearchIndex | null>>> = {}
@@ -41,15 +43,59 @@ const best = (...rs: number[]) => {
   return ok.length ? Math.min(...ok) : -1
 }
 
-const MAX_WORDS = 60, MAX_LINES = 40, MAX_GRAM = 20
+const MAX_WORDS = 60, MAX_LINES = 40, MAX_GRAM = 20, MAX_NOTES = 40
+
+/** 해설 글 맞추기용 — 글자 하나를 꼭 한 칸으로 바꿈(로마자 부호만 없애고 한글은 그대로)
+ *  그래서 바꾼 글의 n번째 칸이 원래 글의 n번째 글자와 같음 */
+const charCache = new Map<string, string>()
+function foldChar(c: string): string {
+  let f = charCache.get(c)
+  if (f === undefined) {
+    if (c.length > 1) f = '\uFFFF' // 그림 글자 등은 한 칸으로
+    else {
+      const x = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/.test(c) ? foldPali(c) : c.toLowerCase()
+      f = x.length === 1 ? x : c
+    }
+    charCache.set(c, f)
+  }
+  return f
+}
+function foldChars(s: string): string {
+  let out = ''
+  for (const c of s) {
+    const k = c.charCodeAt(0)
+    // 한글 글자는 그대로 (가장 흔해서 빠른 길로)
+    out += k >= 0xAC00 && k <= 0xD7A3 ? c : foldChar(c)
+  }
+  return out
+}
+/** 자료마다 바꾼 해설 글을 한 번만 만들어 둠 (글자를 칠 때마다 다시 만들지 않게) */
+const foldedNotes = new WeakMap<SearchIndex, string[]>()
+function notesFolded(idx: SearchIndex): string[] {
+  let f = foldedNotes.get(idx)
+  if (!f) { f = (idx.notes ?? []).map(n => foldChars(n[2])); foldedNotes.set(idx, f) }
+  return f
+}
+const NOTE_SIDE = 36
+
+/** 해설 글에서 찾은 자리(at, 글자 수 n) 앞뒤만 잘라 냄 */
+function snippet(text: string, at: number, n: number): { snip: string; mark: [number, number] } {
+  const chars = Array.from(text)
+  const from = Math.max(0, at - NOTE_SIDE), to = Math.min(chars.length, at + n + NOTE_SIDE)
+  const head = (from > 0 ? '…' : '') + chars.slice(from, at).join('')
+  const hit = chars.slice(at, at + n).join('')
+  const tail = chars.slice(at + n, to).join('') + (to < chars.length ? '…' : '')
+  return { snip: head + hit + tail, mark: [head.length, head.length + hit.length] }
+}
 
 /** 자료에서 찾기 — 낱말은 같은 꼴·같은 뜻을 하나로 묶고 나오는 곳을 모음 */
 export function searchIndexes(indexes: SearchIndex[], query: string): SearchResult {
   const qp = foldPali(query.trim())
   const qk = foldKo(query.trim())
-  const res: SearchResult = { words: [], lines: [], grammar: [] }
+  const res: SearchResult = { words: [], lines: [], grammar: [], notes: [] }
   if (!qp && !qk) return res
   const byKey = new Map<string, WordHit>()
+  const seenNote = new Set<string>()
   for (const idx of indexes) {
     const title = (id: string) => idx.lessons[id] || id
     for (const [w, m, p, g, b, l, r] of idx.words) {
@@ -70,11 +116,27 @@ export function searchIndexes(indexes: SearchIndex[], query: string): SearchResu
       const s = best(t.includes(query.trim()) ? 2 : -1, foldPali(ex).includes(qp) && qp ? 3 : -1)
       if (s >= 0) res.grammar.push({ title: t, example: ex, loc: { app: idx.app, lessonId: l, raw: r, title: title(l) }, score: s })
     }
+    // 해설 — 두 글자 이상일 때만 (한 글자는 너무 많이 걸림)
+    const qn = foldChars(query.trim())
+    if (qn.length >= 2) {
+      const folded = notesFolded(idx)
+      ;(idx.notes ?? []).forEach(([h, m, text, l, r], i) => {
+        if (res.notes.length >= MAX_NOTES) return
+        const at = folded[i].indexOf(qn)
+        if (at < 0) return
+        // 여러 과에 똑같이 실린 해설(같은 낱말·같은 글)은 처음 나온 곳 하나만
+        const key = `${h}\u0000${text}`
+        if (seenNote.has(key)) return
+        seenNote.add(key)
+        res.notes.push({ head: h, meaning: m, ...snippet(text, at, qn.length), loc: { app: idx.app, lessonId: l, raw: r, title: title(l) }, score: 5 })
+      })
+    }
   }
   const byScore = <T extends { score: number }>(a: T, b: T) => a.score - b.score
   res.words = [...byKey.values()].sort((a, b) => byScore(a, b) || a.word.length - b.word.length).slice(0, MAX_WORDS)
   res.lines = res.lines.sort(byScore).slice(0, MAX_LINES)
   res.grammar = res.grammar.sort(byScore).slice(0, MAX_GRAM)
+  res.notes = res.notes.slice(0, MAX_NOTES)
   return res
 }
 

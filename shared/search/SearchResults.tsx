@@ -1,6 +1,6 @@
-// 찾기 결과 카드 — 낱말(나오는 곳 모음)·구절·문법 설명
+// 찾기 결과 카드 — 낱말(나오는 곳 모음)·구절·문법 설명·해설
 import { useState } from 'react'
-import { APP_NAME, matchRange, type AppId, type GramHit, type LineHit, type Loc, type WordHit } from './search-core'
+import { APP_NAME, matchRange, type AppId, type GramHit, type LineHit, type Loc, type NoteHit, type WordHit } from './search-core'
 
 const PALI = { fontFamily: 'var(--font-pali)' }
 const SUB = { color: 'var(--color-text-secondary)' }
@@ -92,6 +92,22 @@ export function GramCard({ hit, app, onGo }: GoProps & { hit: GramHit }) {
         <p className="text-sm font-semibold" style={{ color: 'var(--color-primary)' }}>{placeName(hit.loc, app)}</p>
         <p className="text-base mt-1 font-semibold">{hit.title}</p>
         {hit.example && <p className="text-sm mt-1 whitespace-pre-line line-clamp-3" style={{ ...SUB, ...PALI }}>{hit.example}</p>}
+      </button>
+    </li>
+  )
+}
+
+/** 해설에서 찾은 곳 — 낱말(또는 제목)과 찾은 말 앞뒤 글 */
+export function NoteCard({ hit, app, onGo }: GoProps & { hit: NoteHit }) {
+  const [a, b] = hit.mark
+  return (
+    <li>
+      <button onClick={() => onGo(hit.loc)} className="w-full text-left rounded-2xl p-3.5 active:scale-[0.99]" style={CARD}>
+        <p className="text-sm font-semibold" style={{ color: 'var(--color-primary)' }}>{placeName(hit.loc, app)}</p>
+        <p className="text-base mt-1 break-words"><span className="font-semibold" style={PALI}>{hit.head}</span>{hit.meaning && <span style={SUB}> · {hit.meaning}</span>}</p>
+        <p className="text-sm mt-1 break-words" style={SUB}>
+          {hit.snip.slice(0, a)}<mark style={{ backgroundColor: 'var(--color-accent-light)', color: 'inherit', borderRadius: 3 }}>{hit.snip.slice(a, b)}</mark>{hit.snip.slice(b)}
+        </p>
       </button>
     </li>
   )

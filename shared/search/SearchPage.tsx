@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { loadIndex, locHref, searchIndexes, type AppId, type Loc, type Scope } from './search-core'
 import type { SearchIndex } from './build-index'
 import { clearRecent, pushRecent, readRecent, readScope, saveScope } from './search-prefs'
-import { GramCard, LineCard, WordCard } from './SearchResults'
+import { GramCard, LineCard, NoteCard, WordCard } from './SearchResults'
 
 interface Props {
   app: AppId
@@ -16,7 +16,7 @@ interface Props {
   initialQuery?: string
 }
 
-type Tab = 'all' | 'words' | 'lines' | 'grammar'
+type Tab = 'all' | 'words' | 'lines' | 'grammar' | 'notes'
 const APP_BASE: Record<AppId, string> = { primer: '/primer', sutta: '/suttalog' }
 const OTHER: Record<AppId, AppId> = { primer: 'sutta', sutta: 'primer' }
 const CHIP = 'rounded-full px-3.5 py-2 text-sm'
@@ -61,10 +61,10 @@ export default function SearchPage({ app, goInApp, onBack, onSpeak, initialQuery
     else window.location.assign(href)
   }
 
-  const counts = result ? { words: result.words.length, lines: result.lines.length, grammar: result.grammar.length } : null
-  const total = counts ? counts.words + counts.lines + counts.grammar : 0
+  const counts = result ? { words: result.words.length, lines: result.lines.length, grammar: result.grammar.length, notes: result.notes.length } : null
+  const total = counts ? counts.words + counts.lines + counts.grammar + counts.notes : 0
   const show = (t: Tab) => tab === 'all' || tab === t
-  const TABS: [Tab, string][] = [['all', '전체'], ['words', '낱말'], ['lines', '구절'], ['grammar', '문법']]
+  const TABS: [Tab, string][] = [['all', '전체'], ['words', '낱말'], ['lines', '구절'], ['grammar', '문법'], ['notes', '해설']]
   const chipStyle = (on: boolean) => on
     ? { backgroundColor: 'var(--color-primary)', color: '#fff', border: '1px solid var(--color-primary)' }
     : { backgroundColor: 'var(--color-surface)', color: 'var(--color-text)', border: '1px solid var(--color-border)' }
@@ -87,7 +87,7 @@ export default function SearchPage({ app, goInApp, onBack, onSpeak, initialQuery
       {!shownQ.trim() && (
         <div className="flex flex-col gap-5 mt-3">
           <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-            ā·ṃ 같은 부호 없이 쳐도, 한글 발음(둑카)이나 뜻(괴로움)으로 쳐도 찾아요.
+            ā·ṃ 같은 부호 없이 쳐도, 한글 발음(둑카)이나 뜻(괴로움)으로 쳐도 찾아요. 문법 설명·뜻 깊이 이해하기 같은 해설 글에서도 찾아요.
           </p>
           {recent.length > 0 && (
             <section>
@@ -117,7 +117,7 @@ export default function SearchPage({ app, goInApp, onBack, onSpeak, initialQuery
           <p className="text-sm mb-2" role="status" aria-live="polite">
             {!indexes ? '찾기 자료를 받는 중…'
               : total === 0 ? '찾은 것이 없어요. 부호를 빼거나 낱말 앞부분만 쳐 보세요.'
-              : `낱말 ${counts!.words} · 구절 ${counts!.lines} · 문법 ${counts!.grammar}개를 찾았어요`}
+              : `낱말 ${counts!.words} · 구절 ${counts!.lines} · 문법 ${counts!.grammar} · 해설 ${counts!.notes}개를 찾았어요`}
           </p>
           {total > 0 && (
             <div className="flex gap-1.5 mb-3 flex-wrap">
@@ -147,6 +147,14 @@ export default function SearchPage({ app, goInApp, onBack, onSpeak, initialQuery
               {tab === 'all' && <h2 className="text-sm font-bold mb-2">문법</h2>}
               <ul className="flex flex-col gap-2">
                 {result.grammar.map(h => <GramCard key={`${h.loc.app}-${h.loc.lessonId}-${h.loc.raw}`} hit={h} app={app} onGo={go} />)}
+              </ul>
+            </section>
+          )}
+          {result && show('notes') && result.notes.length > 0 && (
+            <section className="mb-4">
+              {tab === 'all' && <h2 className="text-sm font-bold mb-2">해설</h2>}
+              <ul className="flex flex-col gap-2">
+                {result.notes.map(h => <NoteCard key={`${h.loc.app}-${h.loc.lessonId}-${h.loc.raw}-${h.mark[0]}`} hit={h} app={app} onGo={go} />)}
               </ul>
             </section>
           )}

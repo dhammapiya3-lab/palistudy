@@ -8,6 +8,8 @@ export type IdxWord = [string, string, string, string, string, string, number]
 export type IdxLine = [string, string, string, number, string]
 /** 문법 설명: [제목, 예문, 과 id, 단계 번호] */
 export type IdxGram = [string, string, string, number]
+/** 해설: [낱말·제목, 뜻, 해설 글(문법 설명·뜻 깊이 이해하기 등), 과 id, 단계 번호] */
+export type IdxNote = [string, string, string, string, number]
 
 export interface SearchIndex {
   app: 'primer' | 'sutta'
@@ -16,6 +18,8 @@ export interface SearchIndex {
   words: IdxWord[]
   lines: IdxLine[]
   grammar: IdxGram[]
+  /** 해설 글 — 예전 자료에는 없을 수 있음 */
+  notes?: IdxNote[]
 }
 
 type LooseStep = { type: string } & Record<string, unknown>
@@ -29,20 +33,42 @@ function shortGrammar(g: string): string {
   return first.length > 70 ? first.slice(0, 68) + '…' : first
 }
 
+type Cmt = { text?: unknown }
+/** 카드 한 장의 해설 글 — 문법 칸 둘째 줄부터·문법 설명·불교 해설·뜻 깊이 이해하기(우리말 풀이만) */
+function noteText(s: LooseStep): string {
+  const parts: string[] = []
+  if (s.type === 'teach') {
+    parts.push(str(s.grammar).split('\n').slice(1).join('\n'), str(s.formNote), str(s.buddhism))
+  } else if (s.type === 'teach-grammar') {
+    parts.push(str(s.explanation), str(s.detail))
+  }
+  if (Array.isArray(s.cmt)) parts.push(...(s.cmt as Cmt[]).map(c => str(c?.text)))
+  // 줄바꿈·겹친 빈칸은 한 칸으로 (찾기 결과에는 앞뒤 글만 한 줄로 보임)
+  return parts.map(t => t.trim()).filter(Boolean).join(' ').replace(/\s+/g, ' ')
+}
+
 /**
  * 과 목록 → 찾기 자료
  * @param lineKinds 구절로 칠 단계 종류 (경전 앱: verse, 프라이머: verse·speak)
  * @param lineName 구절 이름 앞말 ('구절' / '문장')
  */
 export function buildSearchIndex(app: SearchIndex['app'], sources: IndexSource[], lineKinds: string[], lineName: string): SearchIndex {
-  const idx: SearchIndex = { app, lessons: {}, words: [], lines: [], grammar: [] }
+  const idx: SearchIndex = { app, lessons: {}, words: [], lines: [], grammar: [], notes: [] }
   for (const src of sources) {
     idx.lessons[src.id] = src.title
     const seen = new Set<string>()
+    const seenNote = new Set<string>()
     let lineNo = 0
     src.steps.forEach((s, at) => {
       // 단계 번호: 단계에 raw가 있으면 그것(기초 다지기 과), 없으면 목록 자리
       const raw = typeof s.raw === 'number' ? s.raw : at
+      // 해설 — 같은 과에서 같은 글은 한 번만 (되풀이 카드)
+      const note = noteText(s)
+      if (note && !seenNote.has(note)) {
+        seenNote.add(note)
+        const head = str(s.word).trim() || str(s.title).trim() || str(s.pali).trim().split('\n')[0]
+        idx.notes!.push([head, str(s.meaning).trim() || str(s.translation).trim(), note, src.id, raw])
+      }
       if (s.type === 'teach') {
         const w = str(s.word).trim(), m = str(s.meaning).trim()
         if (!w) return

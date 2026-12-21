@@ -7,7 +7,7 @@ import { pushRecent, readRecent, readScope, saveScope } from '../search/search-p
 import type { Line, View } from './listbox'
 import { current, open, pick, refresh } from './listbox'
 import type { SimpleApp } from './data'
-import { gramLine, lineLine, setFindApp, wordLine } from './find-views'
+import { gramLine, lineLine, noteLine, setFindApp, wordLine } from './find-views'
 
 const OTHER: Record<AppId, AppId> = { primer: 'sutta', sutta: 'primer' }
 const Q_KEY = 'palistudy-simple-find-q'
@@ -53,13 +53,13 @@ function toResults(): void {
   if (at >= 0) { if (q.trim()) pushRecent(q); pick(at, true) }
 }
 
-function count(r: SearchResult): number { return r.words.length + r.lines.length + r.grammar.length }
+function count(r: SearchResult): number { return r.words.length + r.lines.length + r.grammar.length + r.notes.length }
 
 function statusText(): string {
   if (!indexes) return '찾기 자료를 받는 중입니다.'
-  if (!q.trim() || !result) return '두 앱의 낱말 카드, 경전 구절, 문법 설명에서 찾습니다. 빠알리 낱말은 부호 없이 써도 되고, 한글 발음이나 뜻으로도 찾습니다. 찾을 말을 넣으면 아래에 결과가 나오고, 아래 화살표로 결과에 들어갑니다.'
+  if (!q.trim() || !result) return '두 앱의 낱말 카드, 경전 구절, 문법 설명, 해설 글에서 찾습니다. 빠알리 낱말은 부호 없이 써도 되고, 한글 발음이나 뜻으로도 찾습니다. 찾을 말을 넣으면 아래에 결과가 나오고, 아래 화살표로 결과에 들어갑니다.'
   if (!count(result)) return '찾은 것이 없습니다. 낱말의 앞부분만 쓰거나 뜻으로 찾아 보세요.'
-  const parts = [result.words.length && `낱말 ${result.words.length}개`, result.lines.length && `구절 ${result.lines.length}개`, result.grammar.length && `문법 ${result.grammar.length}개`].filter(Boolean)
+  const parts = [result.words.length && `낱말 ${result.words.length}개`, result.lines.length && `구절 ${result.lines.length}개`, result.grammar.length && `문법 ${result.grammar.length}개`, result.notes.length && `해설 ${result.notes.length}개`].filter(Boolean)
   return `${parts.join(', ')}를 찾았습니다. 아래 화살표로 결과에 들어갑니다.`
 }
 
@@ -75,7 +75,7 @@ function findView(): View {
   const noFocus = !fresh && !!result && count(result) > 0
   fresh = false
   const hits: Line[] = result
-    ? [...result.words.map(wordLine), ...result.lines.map(lineLine), ...result.grammar.map(gramLine)].map(l => ({ ...l, cls: 'hit' }))
+    ? [...result.words.map(wordLine), ...result.lines.map(lineLine), ...result.grammar.map(gramLine), ...result.notes.map(noteLine)].map(l => ({ ...l, cls: 'hit' }))
     : []
   const recent = q.trim() ? [] : readRecent().map(r => ({ label: `최근 찾은 말: ${r}`, act: () => { setInput(r); void run(r, true) } }))
   return {

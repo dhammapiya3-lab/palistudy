@@ -1,6 +1,6 @@
-// 단순 화면 찾기 결과 — 결과 줄(낱말·구절·문법) · 낱말 결과 화면 · 그 자리로 가기
+// 단순 화면 찾기 결과 — 결과 줄(낱말·구절·문법·해설) · 낱말 결과 화면 · 그 자리로 가기
 // 다른 앱의 자리는 그 앱 단순 화면 주소(?find=과&step=단계)로 넘어가서 같은 자리를 엶(goToStep)
-import { APP_NAME, type GramHit, type LineHit, type Loc, type WordHit } from '../search/search-core'
+import { APP_NAME, type GramHit, type LineHit, type Loc, type NoteHit, type WordHit } from '../search/search-core'
 import type { Line, View } from './listbox'
 import { esc, open, toast } from './listbox'
 import { loadPack, partName, type LessonPack, type SimpleApp } from './data'
@@ -99,6 +99,17 @@ export function gramLine(h: GramHit): Line {
     label: `문법: ${srText(h.title)}, ${placeSr(h.loc)}`,
     html: `문법: ${esc(h.title)} — ${placeHtml(h.loc)}`,
     ...(h.example ? { item: { pali: h.example } } : {}),
+    act: () => goTo(h.loc),
+  }
+}
+
+/** 해설 결과 줄 — 찾은 말 앞뒤 글을 읽어 주고, Enter로 그 낱말 카드(또는 설명)로 */
+export function noteLine(h: NoteHit): Line {
+  const head = h.head ? `${paliName(h.head)}${h.meaning ? `, ${srText(h.meaning, false)}` : ''}` : ''
+  return {
+    label: `해설: ${head}${head ? '. ' : ''}${srText(h.snip)}. ${placeSr(h.loc)}`,
+    html: `해설: ${esc(h.head)}${h.meaning ? ` · ${esc(h.meaning)}` : ''} — ${esc(h.snip)} — ${placeHtml(h.loc)}`,
+    ...(h.head ? { item: { pali: h.head } } : {}),
     act: () => goTo(h.loc),
   }
 }
