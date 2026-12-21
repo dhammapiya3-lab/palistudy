@@ -3,6 +3,7 @@ interface QuoteCardProps {
   quote: {
     pali: string
     ko: string
+    src?: string
   }
 }
 
@@ -25,6 +26,11 @@ export default function QuoteCard({ quote }: QuoteCardProps) {
             &ldquo;{quote.pali}&rdquo;
           </p>
           <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{quote.ko}</p>
+          {quote.src && (
+            <p className="text-xs text-right mt-1.5" style={{ color: 'var(--color-text-tertiary)' }}>
+              <span className="sr-only">출처: </span><span aria-hidden="true">— </span>{quote.src}
+            </p>
+          )}
         </div>
       </div>
     </div>

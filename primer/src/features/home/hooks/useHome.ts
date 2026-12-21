@@ -18,14 +18,15 @@ function daysSince(date: string | null): number {
   return Math.round((new Date(ty, tm - 1, td).getTime() - then) / 86400000)
 }
 
+// 오늘의 게송 — src: 출처(한글만, 6차 결집본에서 확인)
 export const QUOTES = [
-  { pali: 'Dhammaṃ care sucaritaṃ', ko: '법을 잘 실천하라' },
-  { pali: 'Appamādo amatapadaṃ', ko: '방일하지 않음이 불사의 길' },
-  { pali: 'Attā hi attano nātho', ko: '자기 자신이 자신의 의지처' },
-  { pali: 'Sabbe saṅkhārā aniccā', ko: '모든 형성된 것은 무상하다' },
-  { pali: 'Khantī paramaṃ tapo', ko: '인내는 최상의 고행이다' },
-  { pali: 'Manoseṭṭhā manomayā', ko: '마음이 앞서고, 마음이 만든다' },
-  { pali: 'Saddhā dutiyā purisassa hoti', ko: '믿음은 사람의 동반자이다' },
+  { pali: 'Dhammaṃ care sucaritaṃ', ko: '법을 잘 실천하라', src: '법구경 169' },
+  { pali: 'Appamādo amatapadaṃ', ko: '방일하지 않음이 불사의 길', src: '법구경 21' },
+  { pali: 'Attā hi attano nātho', ko: '자기 자신이 자신의 의지처', src: '법구경 160' },
+  { pali: 'Sabbe saṅkhārā aniccā', ko: '모든 형성된 것은 무상하다', src: '법구경 277' },
+  { pali: 'Khantī paramaṃ tapo', ko: '인내는 최상의 고행이다', src: '법구경 184' },
+  { pali: 'Manoseṭṭhā manomayā', ko: '마음이 앞서고, 마음이 만든다', src: '법구경 1' },
+  { pali: 'Saddhā dutiyā purisassa hoti', ko: '믿음은 사람의 동반자이다', src: '상윳따 니까야 1:59' },
 ]
 
 export function getGreetingInfo() {
