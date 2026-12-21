@@ -42,6 +42,12 @@ export default function TeachGrammarStep({ step }: TeachGrammarStepProps) {
   )
 }
 
+/** 가운뎃점(·) 뒤에 줄바꿈 자리(<wbr>)를 넣음 — 'manas·cetas·…'가 낱말 중간보다 점 뒤에서 먼저 끊기게. 복사한 글에는 아무것도 더해지지 않음 */
+function breakAtDots(text: string) {
+  const parts = text.split('·')
+  return parts.map((p, i) => (i < parts.length - 1 ? <span key={i}>{p}·<wbr /></span> : <span key={i}>{p}</span>))
+}
+
 /** 설명 상자 — '•' 또는 '- '로 시작하는 줄은 목록 점으로 보여 줌 */
 function ExplanationBox({ text }: { text: string }) {
   return (
@@ -61,10 +67,11 @@ function ExplanationBox({ text }: { text: string }) {
                 className="shrink-0 w-1.5 h-1.5 rounded-full mt-2"
                 style={{ backgroundColor: 'var(--color-primary)' }}
               />
-              <span>{line.replace(/^(?:- |•)\s*/, '')}</span>
+              {/* min-w-0 + anywhere: 'manas·cetas·…'처럼 빈칸 없는 긴 줄도 상자 안에서 줄을 바꿈 */}
+              <span className="min-w-0 [overflow-wrap:anywhere]">{breakAtDots(line.replace(/^(?:- |•)\s*/, ''))}</span>
             </>
           ) : (
-            <span>{line}</span>
+            <span className="min-w-0 [overflow-wrap:anywhere]">{breakAtDots(line)}</span>
           )}
         </p>
       ))}
