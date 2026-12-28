@@ -215,7 +215,7 @@ L['correlative'] = ('상관 구문 (ya … ta …)', 'yathā…tathā · yasmā�
     teach('yasmā', '~이기 때문에', '❔', '관계 대명사 탈격 (부사적)', 'ya-'),
     teach('tasmā', '그러므로', '✅', '지시 대명사 탈격 (부사적)', 'ta-'),
     verse('Yathā yathā vā panassa kāyo paṇihito hoti, tathā tathā naṃ pajānāti.', '그의 몸이 어떤 자세로 놓여 있든, 그대로 그것을 분명히 안다.', ['Yathā', 'tathā'], '대념처경(MN 10)\nyathā yathā … tathā tathā … = 어떻게 ~하든 그대로'),
-    verse('Yasmā ca kho, bhikkhave, rūpaṃ anattā, tasmā rūpaṃ ābādhāya saṃvattati.', '비구들이여, 물질은 자아가 아니기 때문에, 그러므로 물질은 괴로움으로 이끈다.', ['Yasmā', 'tasmā'], '무아상경(SN 22.59)\nyasmā … tasmā … = ~이기 때문에, 그러므로'),
+    verse('Yasmā ca kho, bhikkhave, rūpaṃ anattā, tasmā rūpaṃ ābādhāya saṃvattati.', '비구들이여, 물질은 자아가 아니기 때문에, 그러므로 물질은 괴롭힘으로 이어진다.', ['Yasmā', 'tasmā'], '무아상경(SN 22.59)\nyasmā … tasmā … = ~이기 때문에, 그러므로'),
     quiz('"yasmā … tasmā …"의 뜻은?', ['~이기 때문에, 그러므로', '~하는 곳에, 거기에', '~할 때, 그때', '~하는 대로, 그렇게'], 0, '탈격 (이유)', 'yasmā(때문에) … tasmā(그러므로)'),
     quiz('"yathā"와 짝을 이루는 말은?', ['tathā', 'tasmā', 'tattha', 'tadā'], 0, '~하는 대로 … 그렇게', 'yathā … tathā … (~하는 대로 그렇게)'),
     quiz('"yattha … tattha …"의 뜻은?', ['~하는 곳에, 거기에', '~할 때, 그때', '~이기 때문에, 그러므로', '~하는 만큼, 그만큼'], 0, '-ttha = 장소', 'yattha(~하는 곳에) … tattha(거기에)'),
