@@ -279,7 +279,7 @@ P3 = [
  ('ratana','buddhaseṭṭho',[K('buddha'),('seṭṭho','최고인, 가장 뛰어난','형용사, 단수 주격 — buddhaseṭṭho의 끝 낱말','seṭṭha (최고)')]),
  ('ratana','samādhimānantarikaṃ',[K('samādhiṃ'),K('ānantarikaṃ')]),
  ('ratana','mahapphalāni',[K('mahā'),('phalāni','결실','중성명사, 복수 주격 — mahapphalāni의 끝 낱말','phala (결실)')]),
- ('ratana','gotamasāsanamhi',[K('gotama'),('sāsanamhi','가르침에','중성명사, 단수 처소격 — gotamasāsanamhi의 끝 낱말','sāsana (가르침)')]),
+ ('ratana','gotamasāsanamhi',[K('gotama'),('sāsanamhi','가르침에서, 교법에서','중성명사, 단수 처소격 — gotamasāsanamhi의 끝 낱말','sāsana (가르침)')]),
  ('ratana','pathavissito',[K('pathavi'),('sito','의지한','과거분사, 단수 주격 — pathavissito의 끝 낱말','sita (의지한)')]),
  ('ratana','asampakampiyo',[('sampakampiyo','흔들릴 수 있는','미래수동분사, 단수 주격 — asampakampiyo의 끝 낱말','sampakampiya (흔들릴 수 있는)')]),
  ('ratana','Tathūpamaṃ',[K('tathā'),('upamaṃ','비유','여성명사가 복합어 끝 낱말로 쓰임, 남성 단수 목적격 — Tathūpamaṃ의 끝 낱말','upamā (비유)')]),
