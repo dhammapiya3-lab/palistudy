@@ -34,7 +34,7 @@ export const READING_DATA9: Record<string, ReadingLessonData> = {
         wordByWord: [
           { word: 'Imasmiñca', meaning: '그리고 이 (imasmiṃ + ca, 중성 단수 처소격)' },
           { word: 'pana', meaning: '그런데, 또한' },
-          { word: 'veyyākaraṇasmiṃ', meaning: '설명이 (veyyākaraṇa, 중성 단수 처소격)' },
+          { word: 'veyyākaraṇasmiṃ', meaning: '상세한 설명이, 게송 없는 산문 설법이 [설해질 때] (veyyākaraṇa, 중성 단수 처소격)' },
           { word: 'bhaññamāne', meaning: '설해지고 있을 때 (bhaññati의 현재분사, 중성 단수 처소격 — 처소격 절대구)' },
           { word: 'pañcavaggiyānaṃ', meaning: '다섯 무리의 (남성 복수 소유격)' },
           { word: 'bhikkhūnaṃ', meaning: '비구들의 (남성 복수 소유격)' },
