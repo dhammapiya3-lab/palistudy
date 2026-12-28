@@ -12,7 +12,7 @@ export const GRAMMAR_SENTENCE11: Record<string, GrammarLessonData> = {
       { title: 'sace: 만약 ~라면', content: 'sace는 ce와 뜻이 같지만 문장 맨 앞에 와요.\n(ce는 Manasā ce paduṭṭhena처럼 둘째 자리에 와요.)\n\nSace bhāyatha dukkhassa\n= 만약 + (그대들이) 두려워한다 + 괴로움을\nbhāyati(두려워하다)는 두려운 대상을 소유격(dukkhassa)으로 받아요.\n\nsace vo dukkhamappiyaṃ\n= 만약 + 그대들에게 + 괴로움이 싫다 (dukkhaṃ appiyaṃ, 동사 없는 문장)' },
       { title: '조건 뒤에 오는 말', content: 'Mākattha pāpakaṃ kammaṃ\n= mā + akattha → 짓지 마라 (금지 mā + 과거형, 2인칭 복수)\n\nāvi vā yadi vā raho = 드러나게든 숨어서든\n조심! 여기 yadi vā는 ‘만약’이 아니라 ‘또는’이에요. vā … yadi vā는 ‘~든 ~든’입니다.' },
       { title: 'no ce: 만약 ~하지 않는다면', content: 'Sace ākaṅkhatha, bhuñjatha, no ce tumhe bhuñjissatha … (MN 3)\n→ 원한다면 먹어라. 만약 그대들이 먹지 않는다면 …\n\nno ce = no(아니) + ce(만약) → 만약 ~하지 않으면' },
-      { title: '사실과 반대되는 조건: -issa', content: 'Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya (SN 22.59)\n→ 비구들이여, 만약 물질이 자아라면 물질은 병고로 이어지지 않을 것이다\n\nabhavissa(있었다면)는 조건법이라는 동사 꼴이에요. ce·sace 없이도 ‘만약 ~라면(실제로는 아니지만)’을 나타내요. 뒤에는 원망형(saṃvatteyya)이 짝으로 옵니다.' },
+      { title: '사실과 반대되는 조건: -issa', content: 'Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya (SN 22.59)\n→ 비구들이여, 만약 물질이 자아라면 물질은 괴롭힘으로 이어지지 않을 것이다\n\nabhavissa(있었다면)는 조건법이라는 동사 꼴이에요. ce·sace 없이도 ‘만약 ~라면(실제로는 아니지만)’을 나타내요. 뒤에는 원망형(saṃvatteyya)이 짝으로 옵니다.' },
     ],
     table: {
       headers: ['표현', '예', '뜻'],

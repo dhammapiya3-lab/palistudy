@@ -37,12 +37,12 @@ export const GRAMMAR_SENTENCE10: Record<string, GrammarLessonData> = {
     title: '이유와 목적 (yasmā … tasmā, kissa hetu, atthāya)',
     source: 'Saṃyutta Nikāya 22.59 (SN 22.59)',
     verse: 'Yasmā ca kho, bhikkhave, rūpaṃ anattā, tasmā rūpaṃ ābādhāya saṃvattati',
-    verseKo: '비구들이여, 물질은 자아가 아니기 때문에 병고로 이어진다',
+    verseKo: '비구들이여, 물질은 자아가 아니기 때문에 괴롭힘으로 이어진다',
     explanation: [
-      { title: 'yasmā … tasmā: ~이기 때문에, 그러므로', content: 'yasmā는 관계대명사 ya-의 탈격, tasmā는 ta-의 탈격이에요.\n탈격은 ‘~에서, ~때문에’를 나타내지요.\n\nYasmā … rūpaṃ anattā = 물질은 자아가 아니기 때문에\ntasmā rūpaṃ ābādhāya saṃvattati = 그러므로 물질은 병고로 이어진다\n\nca kho는 ‘그런데, 실로’ 하고 앞 문장과 이어 주는 말이에요.' },
+      { title: 'yasmā … tasmā: ~이기 때문에, 그러므로', content: 'yasmā는 관계대명사 ya-의 탈격, tasmā는 ta-의 탈격이에요.\n탈격은 ‘~에서, ~때문에’를 나타내지요.\n\nYasmā … rūpaṃ anattā = 물질은 자아가 아니기 때문에\ntasmā rūpaṃ ābādhāya saṃvattati = 그러므로 물질은 괴롭힘으로 이어진다\n\nca kho는 ‘그런데, 실로’ 하고 앞 문장과 이어 주는 말이에요.' },
       { title: 'tasmā 혼자서: 그러므로', content: 'tasmā만 따로 나와 앞에서 한 말을 이유로 받기도 해요.\n\nTasmātiha, bhikkhave (SN 22.59)\n= tasmā + iha → 그러므로 여기서, 비구들이여\n\n경전에서 결론을 말할 때 아주 자주 나옵니다.' },
       { title: '이유를 묻기: Taṃ kissa hetu?', content: 'Taṃ kissa hetu? (MN 1)\n= taṃ(그것은) + kissa(무엇의, ki-의 소유격) + hetu(원인)\n→ 그것은 무엇 때문인가?\n\n부처님이 이렇게 스스로 묻고 바로 이유를 대답하시는 경우가 많아요.' },
-      { title: '목적: 여격 -āya (~을 위하여)', content: 'caratha, bhikkhave, cārikaṃ bahujanahitāya bahujanasukhāya (DN 14)\n→ 비구들이여, 많은 사람의 이익을 위하여, 많은 사람의 행복을 위하여 유행을 떠나라\n\nhitāya, sukhāya, atthāya의 -āya는 여격이에요. ‘~을 위하여’라는 목적을 나타냅니다.\nābādhāya saṃvattati도 같아요: 병고로(병고를 향해) 이어진다.' },
+      { title: '목적: 여격 -āya (~을 위하여)', content: 'caratha, bhikkhave, cārikaṃ bahujanahitāya bahujanasukhāya (DN 14)\n→ 비구들이여, 많은 사람의 이익을 위하여, 많은 사람의 행복을 위하여 유행을 떠나라\n\nhitāya, sukhāya, atthāya의 -āya는 여격이에요. ‘~을 위하여’라는 목적을 나타냅니다.\nābādhāya saṃvattati도 같아요: 괴롭힘으로(괴롭힘을 향해) 이어진다.' },
     ],
     table: {
       headers: ['표현', '나누어 보기', '뜻'],

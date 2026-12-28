@@ -13,7 +13,7 @@ export const GRAMMAR_VERB7: Record<string, GrammarLessonData> = {
       { title: '사람에 따라 바뀌는 꼴', content: '3인칭 복수 -eyyuṃ\nNa ca khuddamācare kiñci, yena viññū pare upavadeyyuṃ (Khp 9)\nupavadeyyuṃ = (다른 지혜로운 이들이) 나무랄 만한\nācare = ācareyya의 짧은 꼴: 행하지 말아야 한다\n\n2인칭 단수 -eyyāsi\nIdha tvaṃ, mahānāma, tathāgataṃ anussareyyāsi (AN 11.11)\n= 마하나마여, 그대는 여래를 거듭 새겨야 한다\n\natthi(있다)의 원망형은 siyā\nko hi nātho paro siyā (Dhp 160) = 다른 누가 의지처가 되겠는가' },
       { title: 'ce: 만약 ~라면', content: 'ce는 문장 둘째 자리에 와서 ‘만약 ~라면’을 나타내요.\n\nManasā ce paduṭṭhena, bhāsati vā karoti vā (Dhp 1)\n= 만약 타락한 마음으로 말하거나 행하면\n\nAttānañce piyaṃ jaññā, rakkheyya naṃ surakkhitaṃ (Dhp 157)\n= 만약 자기를 사랑스럽다고 안다면, 그를 잘 보호해야 한다\njaññā = jānāti(알다)의 원망형, rakkheyya = 보호해야 한다' },
       { title: 'yathā … evaṃ: ~하듯이, 그와 같이', content: 'Mātā yathā … anurakkhe (Khp 9) = 어머니가 … 보호하듯이\nEvampi … bhāvaye (Khp 9) = 그와 같이 … 닦아야 한다\nyathā가 앞의 비유를, evaṃ이 뒤의 가르침을 엮어요.' },
-      { title: '사실과 다른 가정: abhavissa', content: 'Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya (SN 22.59)\n= 만약 이 물질이 자아라면, 이 물질은 병에 걸리지 않을 것이다\n\nabhavissa = bhavati의 조건법: (실제로는 아니지만) ~였다면\nsaṃvatteyya = 원망형: ~하게 될 것이다\n→ 물질은 자아가 아니라는 것을 보여 주는 말투예요.' },
+      { title: '사실과 다른 가정: abhavissa', content: 'Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya (SN 22.59)\n= 만약 이 물질이 자아라면, 이 물질은 괴롭힘으로 이어지지 않을 것이다\n\nabhavissa = bhavati의 조건법: (실제로는 아니지만) ~였다면\nsaṃvatteyya = 원망형: ~하게 될 것이다\n→ 물질은 자아가 아니라는 것을 보여 주는 말투예요.' },
     ],
     table: {
       headers: ['꼴', '사람', '예', '뜻'],

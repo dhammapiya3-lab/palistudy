@@ -12,7 +12,7 @@ export const GRAMMAR_SENTENCE8: Record<string, GrammarLessonData> = {
       { title: '앞 과 돌아보기', content: '‘연성’ 과에서 dukkhamanveti = dukkhaṃ + anveti를 배웠어요.\n경전에는 이렇게 붙은 낱말이 아주 많아요. 몇 가지 규칙만 알면 대부분 나눌 수 있어요.' },
       { title: '① 모음 + 모음: 앞 모음이 빠진다', content: 'na + etaṃ → netaṃ (이것은 ~아니다)\nna + eso → neso\n‘netaṃ mama, nesohamasmi, na meso attā’ (SN 35.1)\n\natthi + āvuso → atthāvuso (Vin Mahāvagga) = 벗이여, 있습니다\npana + idaṃ → panidaṃ (SN 56.11)\n\n앞 모음이 빠지면서 뒤 모음이 길어지기도 해요.\nca + ahaṃ → cāhaṃ: tassa cāhaṃ bhagavato dhammaṃ rocemi (Vin Mahāvagga)' },
       { title: '② ṃ + 모음: m 또는 d로 바뀐다', content: 'ṃ 뒤에 모음이 오면 m으로 바뀌어 이어져요.\nevaṃ + etaṃ → evametaṃ (SN 35.1)\nahaṃ + asmi → ahamasmi\n\nyaṃ, taṃ은 원래 꼴 yad, tad로 돌아가기도 해요.\nyaṃ + aniccaṃ → yadaniccaṃ\ntaṃ + anattā → tadanattā (SN 35.1)' },
-      { title: '③ 소리를 끼워 넣는다', content: '모음 둘이 부딪칠 때 사이에 y·v 같은 소리를 넣기도 해요.\n\nna + idaṃ → nayidaṃ (y를 넣음)\nnayidaṃ rūpaṃ ābādhāya saṃvatteyya (SN 22.59) = 이 물질은 병에 걸리지 않을 것이다\n\n(i)ti + eva → tveva (i가 v로 바뀜)\n‘aññāsikoṇḍañño’ tveva nāmaṃ ahosi (SN 56.11) = ‘안냐시꼰단냐’라는 바로 그 이름이 생겼다' },
+      { title: '③ 소리를 끼워 넣는다', content: '모음 둘이 부딪칠 때 사이에 y·v 같은 소리를 넣기도 해요.\n\nna + idaṃ → nayidaṃ (y를 넣음)\nnayidaṃ rūpaṃ ābādhāya saṃvatteyya (SN 22.59) = 이 물질은 괴롭힘으로 이어지지 않을 것이다\n\n(i)ti + eva → tveva (i가 v로 바뀜)\n‘aññāsikoṇḍañño’ tveva nāmaṃ ahosi (SN 56.11) = ‘안냐시꼰단냐’라는 바로 그 이름이 생겼다' },
       { title: '나누는 요령: nesohamasmi', content: '긴 덩어리는 뒤에서부터 아는 낱말을 떼어 보세요.\n\nnesohamasmi\n→ … asmi (나는 ~이다)\n→ … aham + asmi (ahaṃ의 ṃ이 m으로: ②)\n→ neso + ahaṃ + asmi\n→ na + eso + ahaṃ + asmi (모음 탈락: ①)\n= 이것은 내가 아니다' },
     ],
     table: {
