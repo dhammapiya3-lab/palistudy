@@ -58,6 +58,7 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
   - **번역(뜻 칸 포함)에만 적용한다.** '문법 더 보기'와 '뜻 깊이 이해하기'에는 적용하지 않는다(운영자 결정 2026-12-27) — 이 지침 때문에 그곳의 풀이 차례나 글을 바꾸지 않고, 주석서의 여러 풀이를 원래대로 둔다.
   - 예: 보배경 buddhaseṭṭho — KhpA 0.151 'buddho ca so seṭṭho cāti buddhaseṭṭho'(주된 풀이: 붓다이면서 으뜸인 분), 'anubuddhapaccekabuddhasutabuddhakhyesu vā buddhesu seṭṭho'(보충 풀이: 여러 붓다 가운데 으뜸) → 뜻 '최상이신 붓다', 번역 '최상이신 붓다께서 칭찬하신 …'(예전 '붓다 중 최고', '붓다 가운데 최고이신 분께서').
   - 예(2026-12-27 운영자 결정, 종교성 미얀마어 번역과 대조): 보배경 diṭṭhapadassa '열반의 경지를 본 자'(KhpA diṭṭhanibbānapadassa; 예전 '길을 본 자'), 무아상경·불타오름 경 nāparaṃ itthattāya '이러한 상태를 위해 더 할 일은 없다'(MA 1.185 주된 풀이; 예전 '이 상태로 [돌아올 일은]'은 보충 풀이 쪽), 대념처경 anatthakāmā … '손해를 바라는 자, 불이익을 바라는 자, 불편을 바라는 자, 속박에서 벗어나지 못하길 바라는 자'(위방가 주석서 anatthaṃ kāmenti; 예전 '이익을 원하지 않는 자 …'), 제4선 upekkhāsatipārisuddhiṃ은 도 분별경·대념처경 모두 '평온으로 마음챙김이 청정한'(청정도론 upekkhāya janitasatiyā pārisuddhiṃ; 예전 대념처경 '평온과 마음챙김의 청정함이 있는'), 초전법륜경 upasamāya '(번뇌의) 가라앉음'(SA kilesūpasamatthāya; '평온'은 upekkhā에만 씀). 구절 번역이 낱말 카드 뜻과 어긋나지 않는지도 함께 본다.
+  - 예(2026-12-28 운영자 결정): 대념처경 parimukhaṃ '명상주제를 향하여'(카드 뜻 '면전에, 명상주제를 향하여'), ñāyassa adhigamāya '성스러운 도를 얻기 위해'(카드 뜻 '성스러운 도의, 바른 방법의'), yāvadeva ñāṇamattāya paṭissatimattāya '오직 앎과 마음챙김을 키우기 위해서', 무아상경·불타오름 경·초전법륜경 veyyākaraṇasmiṃ bhaññamāne '이 (게송 없는) 상세한 설명이 설해지고 있을 때'(카드 뜻 '상세한 설명이, 게송 없는 산문 설법이'), 보배경 yadatthi kiñci '그리고 거기에 딸린 무엇이든'. 자애경 abhisamecca '꿰뚫어 알고자 하는 이'는 그대로 둔다.
 
 ## 2. 낱말 카드
 

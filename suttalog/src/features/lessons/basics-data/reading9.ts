@@ -43,7 +43,7 @@ export const READING_DATA9: Record<string, ReadingLessonData> = {
           { word: 'cittāni', meaning: '마음들이 (citta, 중성 복수 주격)' },
           { word: 'vimucciṃsūti', meaning: '해탈하였다 (vimucciṃsu + iti, 과거형 3인칭 복수)' },
         ],
-        translation: '그리고 이 설명이 설해지고 있을 때, 다섯 비구들의 마음은 집착 없이 번뇌들로부터 해탈하였다.',
+        translation: '그리고 이 (게송 없는) 상세한 설명이 설해지고 있을 때, 다섯 비구들의 마음은 집착 없이 번뇌들로부터 해탈하였다.',
       },
       {
         pali: 'Idamavoca bhagavā. Na te bhikkhū bhagavato bhāsitaṃ abhinandunti.',

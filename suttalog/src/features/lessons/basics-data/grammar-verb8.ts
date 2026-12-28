@@ -7,7 +7,7 @@ export const GRAMMAR_VERB8: Record<string, GrammarLessonData> = {
     title: '과거형 더 보기 (udapādi, ahosi, addasā, nisīdiṃsu)',
     source: 'Saṃyutta Nikāya 56.11 초전법륜경 (SN 56.11) · SN 45.5 · SN 35.1 · Vin Mahāvagga',
     verse: 'Imasmiñca pana veyyākaraṇasmiṃ bhaññamāne āyasmato koṇḍaññassa virajaṃ vītamalaṃ dhammacakkhuṃ udapādi',
-    verseKo: '이 설명이 설해지고 있을 때, 꼰단냐 존자에게 티 없고 때 없는 법의 눈이 생겨났다.',
+    verseKo: '이 (게송 없는) 상세한 설명이 설해지고 있을 때, 꼰단냐 존자에게 티 없고 때 없는 법의 눈이 생겨났다.',
     explanation: [
       { title: '앞 과 돌아보기', content: '‘과거형’ 과에서 avoca(말했다), āmantesi(불렀다)를 배웠어요.\n경전 이야기 부분은 거의 과거형으로 이어져요. 이번 과에서는 자주 나오는 꼴을 더 모아 봐요.\n\n과거형은 앞에 a-가 붙는 일이 많아요: bhāsati → abhāsi (말했다)' },
       { title: '3인칭 단수 ① -i', content: 'dhammacakkhuṃ udapādi (SN 56.11) = 법의 눈이 생겨났다\nudapādi ← uppajjati (생겨나다)\n\nimaṃ dhammapariyāyaṃ abhāsi (Vin Mahāvagga) = 이 법문을 말했다\nrājagahaṃ piṇḍāya pāvisi (Vin Mahāvagga) = 탁발하러 라자가하에 들어갔다\nāyasmatā assajinā saddhiṃ sammodi (Vin Mahāvagga) = 앗사지 존자와 인사를 나누었다' },
