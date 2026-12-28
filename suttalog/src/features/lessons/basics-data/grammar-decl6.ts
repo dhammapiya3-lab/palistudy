@@ -7,11 +7,11 @@ export const GRAMMAR_DECL6: Record<string, GrammarLessonData> = {
     title: '목적격의 쓰임 (~을, ~로, ~동안)',
     source: 'Khuddakapāṭha 1 (Khp 1) · Khp 5 · MN 1 · SN 22.59 · SN 22.43',
     verse: 'Buddhaṃ saraṇaṃ gacchāmi.',
-    verseKo: '붓다께 귀의합니다. (붓다를 귀의처로 갑니다)',
+    verseKo: '부처님께 귀의합니다. (붓다를 귀의처로 갑니다)',
     explanation: [
       { title: '목적격의 모양', content: '남성 -a 어간: 단수 -aṃ, 복수 -e\nbuddhaṃ, maggaṃ / pañcavaggiye\n\n중성 -a 어간: 단수 -aṃ, 복수 -āni\nrūpaṃ, saraṇaṃ / verāni\n\n여성 -ā 어간: 단수 -aṃ, 복수 -ā\nvedanaṃ\n\n-u 어간 남성 복수: -ū\nbhikkhū' },
       { title: '① 하는 일을 받는 것 (~을)', content: 'Tatra kho bhagavā bhikkhū āmantesi (MN 1)\n= 거기서 세존께서 비구들을 부르셨다\nbhikkhū = 비구들을 (bhikkhu의 복수 목적격)\n\nTatra kho bhagavā pañcavaggiye bhikkhū āmantesi (SN 56.11)\n= 거기서 세존께서 다섯 비구들을 부르셨다\npañcavaggiye = 다섯 무리인 (bhikkhū를 꾸밈, 같은 목적격)' },
-      { title: '② 가는 곳 (~로)', content: 'gacchati(가다) 같은 움직이는 동사와 함께 가는 곳을 나타내요.\n\nBuddhaṃ saraṇaṃ gacchāmi (Khp 1)\nsaraṇaṃ = 귀의처로 (가는 곳)\nBuddhaṃ = 붓다를 (귀의처가 누구인지 덧붙인 말)\n→ 붓다를 귀의처로 갑니다 = 붓다께 귀의합니다\n\nSabbattha sotthiṃ gacchanti (Khp 5)\nsotthiṃ = 평안으로 (sotthi의 목적격)\n→ 어디서나 평안에 이른다' },
+      { title: '② 가는 곳 (~로)', content: 'gacchati(가다) 같은 움직이는 동사와 함께 가는 곳을 나타내요.\n\nBuddhaṃ saraṇaṃ gacchāmi (Khp 1)\nsaraṇaṃ = 귀의처로 (가는 곳)\nBuddhaṃ = 붓다를 (귀의처가 누구인지 덧붙인 말)\n→ 붓다를 귀의처로 갑니다 = 부처님께 귀의합니다\n\nSabbattha sotthiṃ gacchanti (Khp 5)\nsotthiṃ = 평안으로 (sotthi의 목적격)\n→ 어디서나 평안에 이른다' },
       { title: '③ 때 (~에, ~동안)', content: '때를 나타낼 때도 목적격을 써요.\n\nEkaṃ samayaṃ bhagavā bārāṇasiyaṃ viharati (SN 22.59)\nekaṃ samayaṃ = 한때 (eka + samaya의 목적격)\n→ 한때 세존께서 바라나시에 머무셨다' },
       { title: '④ 어떻게 (부사처럼)', content: '중성 단수 목적격 -aṃ은 동사를 꾸미는 부사로 자주 쓰여요.\n\nsukhaṃ viharati (SN 22.43)\n= 행복하게 머문다 (sukha의 목적격)\n\nDutiyampi buddhaṃ saraṇaṃ gacchāmi (Khp 1)\ndutiyampi = dutiyaṃ + pi: 두 번째로도 (dutiya의 목적격)' },
     ],

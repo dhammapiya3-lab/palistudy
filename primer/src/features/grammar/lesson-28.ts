@@ -35,8 +35,8 @@ export const LESSON_28: StepWithoutId[] = [
   { type: 'quiz', question: '10. Te bhikkhū amhākaṃ ovādaṃ karonti.', options: ['그 비구들은 우리의 훈계를 따른다', '그 비구들은 너희의 훈계를 따른다', '우리 비구들은 그들에게 훈계를 한다', '나의 비구들은 그들을 훈계한다'], answer: 0, hint: 'te = 그(지시대명사 복수), amhākaṃ = 우리의(소유격), ovādaṃ karoti = 훈계를 따르다' },
 
   // === 경전 구절 ===
-  { type: 'verse', pali: 'Buddhaṃ saraṇaṃ gacchāmi\nDhammaṃ saraṇaṃ gacchāmi\nSaṅghaṃ saraṇaṃ gacchāmi', pronKo: '붓당 사라낭 갓차-미\n담망 사라낭 갓차-미\n상강 사라낭 갓차-미', translation: '나는 붓다께 귀의합니다\n나는 담마에 귀의합니다\n나는 상가에 귀의합니다', highlight: ['gacchāmi'], note: 'gacchāmi = (ahaṃ) gacchāmi — 1인칭 단수 동사에 주어 ahaṃ 생략 가능' },
+  { type: 'verse', pali: 'Buddhaṃ saraṇaṃ gacchāmi\nDhammaṃ saraṇaṃ gacchāmi\nSaṅghaṃ saraṇaṃ gacchāmi', pronKo: '붓당 사라낭 갓차-미\n담망 사라낭 갓차-미\n상강 사라낭 갓차-미', translation: '(나는) 부처님께 귀의합니다\n(나는) 가르침(법)에 귀의합니다\n(나는) 승가에 귀의합니다', highlight: ['gacchāmi'], note: 'gacchāmi = (ahaṃ) gacchāmi — 1인칭 단수 동사에 주어 ahaṃ 생략 가능' },
 
   // === 마무리 ===
-  { type: 'speak', pali: 'Buddhaṃ saraṇaṃ gacchāmi', pronKo: '붓당 사라낭 갓차-미', translation: '저는 붓다께 귀의합니다.' },
+  { type: 'speak', pali: 'Buddhaṃ saraṇaṃ gacchāmi', pronKo: '붓당 사라낭 갓차-미', translation: '부처님께 귀의합니다.' },
 ]

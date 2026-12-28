@@ -7,7 +7,7 @@ export const VOCAB_DATA2: Record<string, VocabLessonData> = {
     title: '서수 (paṭhama, dutiya, tatiya …)',
     source: 'Khuddakapāṭha 1 삼귀의 (Khp 1)',
     sourceVerse: 'Dutiyampi Buddhaṃ saraṇaṃ gacchāmi.\nDutiyampi Dhammaṃ saraṇaṃ gacchāmi.\nDutiyampi Saṅghaṃ saraṇaṃ gacchāmi.',
-    sourceKo: '두 번째로 붓다께 귀의합니다.\n두 번째로 담마에 귀의합니다.\n두 번째로 상가에 귀의합니다.',
+    sourceKo: '두 번째로 부처님께 귀의합니다.\n두 번째로 가르침(법)에 귀의합니다.\n두 번째로 승가에 귀의합니다.',
     words: [
       { pali: 'paṭhama', ko: '첫째의, 첫 번째', grammar: '서수(형용사) — paṭhamaṃ jhānaṃ 초선 (SN 45.8)', pronKo: '빠타마' },
       { pali: 'dutiya', ko: '둘째의, 두 번째', grammar: '서수(형용사) — dutiyaṃ jhānaṃ 제2선', pronKo: '두띠야' },

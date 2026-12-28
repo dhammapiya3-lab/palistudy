@@ -36,7 +36,7 @@ export const MILESTONES: Record<string, Milestone> = {
   verb: {
     key: 'verb', short: '동사 활용', badge: '🙏', title: '동사 활용을 모두 배웠어요',
     pali: 'Buddhaṃ saraṇaṃ gacchāmi.',
-    ko: '저는 붓다께 귀의합니다.',
+    ko: '부처님께 귀의합니다.',
     explain: 'Buddhaṃ·saraṇaṃ은 목적격, gacchāmi는 1인칭 단수 현재 — 이제 이 세 낱말의 문법을 모두 압니다.',
     sutta: { title: '삼귀의', url: suttaLessonUrl('trisarana') },
   },

@@ -168,9 +168,9 @@ export const B_LESSONS: BLesson[] = [
     pairs: [],
     notes: ['saraṇaṃ의 ṇa는 수표 뒤 a처럼 보여 숫자 1로 읽기 쉽습니다. 낱말 가운데 있으니 ṇ입니다.'],
     words: [
-      { pali: 'Buddhaṃ saraṇaṃ gacchāmi.', meaning: '저는 붓다께 귀의합니다.' },
-      { pali: 'Dhammaṃ saraṇaṃ gacchāmi.', meaning: '저는 담마에 귀의합니다.' },
-      { pali: 'Saṅghaṃ saraṇaṃ gacchāmi.', meaning: '저는 상가에 귀의합니다.' },
+      { pali: 'Buddhaṃ saraṇaṃ gacchāmi.', meaning: '부처님께 귀의합니다.' },
+      { pali: 'Dhammaṃ saraṇaṃ gacchāmi.', meaning: '가르침(법)에 귀의합니다.' },
+      { pali: 'Saṅghaṃ saraṇaṃ gacchāmi.', meaning: '승가에 귀의합니다.' },
       { pali: 'Pāṇātipātā veramaṇī sikkhāpadaṃ samādiyāmi.', meaning: '살아 있는 생명을 죽이지 않는 계를 지니겠습니다.' },
       { pali: 'Adinnādānā veramaṇī sikkhāpadaṃ samādiyāmi.', meaning: '주지 않은 것을 가지지 않는 계를 지니겠습니다.' },
       { pali: 'Kāmesu micchācārā veramaṇī sikkhāpadaṃ samādiyāmi.', meaning: '삿된 음행을 하지 않는 계를 지니겠습니다.' },
