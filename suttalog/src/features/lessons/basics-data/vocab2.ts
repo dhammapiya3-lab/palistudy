@@ -23,7 +23,7 @@ export const VOCAB_DATA2: Record<string, VocabLessonData> = {
     title: '오온 (rūpa, vedanā, saññā, saṅkhāra, viññāṇa)',
     source: 'Saṃyutta Nikāya 22.59 무아의 특징경 (SN 22.59)',
     sourceVerse: 'Evaṃ passaṃ, bhikkhave, sutavā ariyasāvako rūpasmimpi nibbindati, vedanāyapi nibbindati, saññāyapi nibbindati, saṅkhāresupi nibbindati, viññāṇasmimpi nibbindati.',
-    sourceKo: '비구들이여, 이와 같이 보는 잘 배운 성스러운 제자는 물질에 대해서도 싫어하여 떠나고, 느낌에 대해서도, 인식에 대해서도, 형성들에 대해서도, 의식에 대해서도 싫어하여 떠난다.',
+    sourceKo: '비구들이여, 이와 같이 보는 잘 배운 성스러운 제자는 물질에 대해서도 염오하고, 느낌에 대해서도, 인식에 대해서도, 형성들에 대해서도, 의식에 대해서도 염오한다.',
     words: [
       { pali: 'khandha', ko: '무더기, 온(蘊)', grammar: '남성명사 — pañcakkhandhā 다섯 무더기', pronKo: '칸다' },
       { pali: 'rūpa', ko: '물질, 색(色)', grammar: '중성명사 — rūpasmiṃ 물질에 대해 (단수 처소격)', pronKo: '루-빠', root: '√rup (변하다, 부서지다)' },
@@ -38,7 +38,7 @@ export const VOCAB_DATA2: Record<string, VocabLessonData> = {
     title: '때·곳을 나타내는 낱말 (idha, tatra, yadā, atha …)',
     source: 'Dhammapada 277 (Dhp 277)',
     sourceVerse: '‘‘Sabbe saṅkhārā aniccā’’ti, yadā paññāya passati;\nAtha nibbindati dukkhe, esa maggo visuddhiyā.',
-    sourceKo: '‘모든 형성된 것은 무상하다’고 지혜로 볼 때,\n그때 괴로움에 대해 싫어하여 떠난다. 이것이 청정에 이르는 길이다.',
+    sourceKo: '‘모든 형성된 것은 무상하다’고 지혜로 볼 때,\n그때 괴로움에 대해 염오한다. 이것이 청정에 이르는 길이다.',
     words: [
       { pali: 'yadā', ko: '~할 때', grammar: '불변화사 (때) — 뒤의 atha·tadā(그때)와 짝을 이룸 (Dhp 277)', pronKo: '야다-' },
       { pali: 'atha', ko: '그때, 그러면, 그리고', grammar: '불변화사 — atha kho: 그런데 그때 (경의 이야기 이어 가기)', pronKo: '아타' },

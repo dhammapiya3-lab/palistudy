@@ -108,7 +108,7 @@ export const GRAMMAR_CASE: Record<string, GrammarLessonData> = {
     explanation: [
       { title: '소유격 (~의)', content: '-a 어간 단수 -assa, 복수 -ānaṃ\nAnāthapiṇḍikassa ārāme = 아나타삔디까의 원림에서\nkurūnaṃ nigamo = 꾸루 사람들의 마을\nsattānaṃ = 중생들의\n\n행위를 나타내는 명사 앞에서는 ‘~을’로 옮겨요.\nAsevanā ca bālānaṃ = 어리석은 자들을 가까이하지 않음 (Snp 2.4)\nPūjā ca pūjaneyyānaṃ = 공양받을 만한 분들께 공양함' },
       { title: '처소격의 모양', content: '-a 어간 단수: -e 또는 -smiṃ·-mhi\nJetavane, ārāme, kāye\nimasmiṃ kāye (이 몸에)\n\n여성 -ī 어간 단수: -iyaṃ\nSāvatthī → Sāvatthiyaṃ (사왓티에)\n\n복수: -esu, -ūsu\nsabbabhūtesu, dhammesu, kurūsu' },
-      { title: '처소격의 쓰임', content: '① 곳 (~에서, ~에)\nbhagavā kurūsu viharati = 세존께서 꾸루 나라에 머무셨다\n\n② 때 (~에)\npaṭhamasmiṃ gimhe = 첫 여름에 (Khp 6)\n\n③ 대상 (~에 대해)\nsabbabhūtesu … mānasaṃ bhāvaye = 모든 존재에 대해 마음을 닦으라 (Khp 9)\nrūpasmimpi nibbindati = 물질에 대해서도 싫어하여 떠난다 (SN 22.59)\n\n④ 처소격 절대구(evaṃ vutte)는 ‘문장 구조’에서 따로 배워요.' },
+      { title: '처소격의 쓰임', content: '① 곳 (~에서, ~에)\nbhagavā kurūsu viharati = 세존께서 꾸루 나라에 머무셨다\n\n② 때 (~에)\npaṭhamasmiṃ gimhe = 첫 여름에 (Khp 6)\n\n③ 대상 (~에 대해)\nsabbabhūtesu … mānasaṃ bhāvaye = 모든 존재에 대해 마음을 닦으라 (Khp 9)\nrūpasmimpi nibbindati = 물질에 대해서도 염오한다 (SN 22.59)\n\n④ 처소격 절대구(evaṃ vutte)는 ‘문장 구조’에서 따로 배워요.' },
     ],
     table: {
       headers: ['낱말', '격', '쓰임', '뜻'],
