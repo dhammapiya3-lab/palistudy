@@ -40,7 +40,7 @@ export const VOCAB_DATA7: Record<string, VocabLessonData> = {
       { pali: 'rasā', ko: '맛들', grammar: 'rasa(남성명사)의 복수 주격 — 혀의 대상', pronKo: '라사-' },
       { pali: 'kāyo', ko: '몸', grammar: 'kāya(남성명사)의 단수 주격', pronKo: '까-요-' },
       { pali: 'phoṭṭhabbā', ko: '감촉들', grammar: 'phoṭṭhabba(닿아져야 할 것, √phus의 미래수동분사(의무분사))의 남성 복수 주격 — 몸의 대상', pronKo: '폿탑바-' },
-      { pali: 'mano', ko: '마노, 마음', grammar: 'manas(남성/중성명사, -as 어간)의 단수 주격', pronKo: '마노-' },
+      { pali: 'mano', ko: '마음, 마노', grammar: 'manas(남성/중성명사, -as 어간)의 단수 주격', pronKo: '마노-' },
       { pali: 'dhammā', ko: '법들', grammar: 'dhamma(남성명사)의 복수 주격 — 마노의 대상', pronKo: '담마-' },
       { pali: 'vuccati', ko: '불린다, ~라고 한다', grammar: 'vadati(말하다)의 수동태 현재 3인칭 단수 — idaṃ vuccati 이것을 ~라 한다', pronKo: '웃짜띠', root: '√vac (말하다)' },
     ],
