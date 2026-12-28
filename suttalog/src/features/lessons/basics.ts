@@ -39,7 +39,7 @@ export const BASIC_SKILLS: BasicSkill[] = [
       { kind: 'vocab', id: 'bojjhanga', title: '일곱 깨달음 요소 (sati, dhammavicaya, vīriya …)', desc: 'DN 22 sattasu bojjhaṅgesu' },
       { kind: 'vocab', id: 'satipatthana', title: '네 가지 마음챙김의 확립 (kāya, vedanā, citta, dhamma)', desc: 'DN 22 kāye kāyānupassī viharati' },
       { kind: 'vocab', id: 'appamanna', title: '네 가지 한량없는 마음 (mettā, karuṇā, muditā, upekkhā)', desc: 'DN 13 mettāsahagatena cetasā' },
-      { kind: 'vocab', id: 'mula', title: '해로운 뿌리·유익한 뿌리 (lobha, dosa, moha)', desc: 'AN 3.69 Lobho akusalamūlaṃ' },
+      { kind: 'vocab', id: 'mula', title: '불선한 뿌리·선한 뿌리 (lobha, dosa, moha)', desc: 'AN 3.69 Lobho akusalamūlaṃ' },
       { kind: 'vocab', id: 'paticca', title: '연기의 열두 고리 (avijjā, saṅkhārā, viññāṇa …)', desc: 'SN 12.1 Avijjāpaccayā saṅkhārā' },
       { kind: 'vocab', id: 'ariya-puggala', title: '네 부류의 성자 (sotāpanna, sakadāgāmī, anāgāmī, arahā)', desc: 'AN 8.59 aṭṭha puggalā' },
       { kind: 'vocab', id: 'gati', title: '다섯 갈 곳 (niraya, tiracchānayoni, pettivisaya …)', desc: 'MN 12 Pañca kho imā gatiyo' },

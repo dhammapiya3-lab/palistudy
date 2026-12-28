@@ -130,7 +130,7 @@ const READING_BASE: Record<string, ReadingLessonData> = {
       {
         pali: 'kusalassa upasampadā;',
         wordByWord: [
-          { word: 'kusalassa', meaning: '유익함(선)의 (중성 단수 소유격)' },
+          { word: 'kusalassa', meaning: '선함의, 유익함의 (중성 단수 소유격)' },
           { word: 'upasampadā', meaning: '갖춤, 이룸 (여성명사 단수 주격)' },
         ],
         translation: '선(善)을 갖추며,',

@@ -1,4 +1,4 @@
-// 기초 단어 추가 과 — 네 가지 마음챙김의 확립, 네 가지 한량없는 마음, 해로운 뿌리·유익한 뿌리 (vocab.ts의 VOCAB_DATA에 합쳐짐)
+// 기초 단어 추가 과 — 네 가지 마음챙김의 확립, 네 가지 한량없는 마음, 불선한 뿌리·선한 뿌리 (vocab.ts의 VOCAB_DATA에 합쳐짐)
 // 예문은 VRI 6차 결집본에서 확인:
 //   DN 22 Mahāsatipaṭṭhānasutta 서문 (M 2.0231, 단락 373)
 //   DN 13 Tevijjasutta 범천 세계로 가는 길 (M 1.0234, 단락 556)
@@ -45,19 +45,19 @@ export const VOCAB_DATA5: Record<string, VocabLessonData> = {
     ],
   },
   mula: {
-    title: '해로운 뿌리·유익한 뿌리 (lobha, dosa, moha)',
-    source: 'Aṅguttara Nikāya 3.69 해로운 뿌리 경 (AN 3.69)',
+    title: '불선한 뿌리·선한 뿌리 (lobha, dosa, moha)',
+    source: 'Aṅguttara Nikāya 3.69 불선한 뿌리 경 (AN 3.69)',
     sourceVerse: 'Tīṇimāni, bhikkhave, akusalamūlāni. Katamāni tīṇi? Lobho akusalamūlaṃ, doso akusalamūlaṃ, moho akusalamūlaṃ.',
-    sourceKo: '비구들이여, 해로운 뿌리는 이 셋이다. 무엇이 셋인가? 탐욕이 해로운 뿌리이고, 성냄이 해로운 뿌리이고, 어리석음이 해로운 뿌리이다.',
+    sourceKo: '비구들이여, 불선한 뿌리는 이 셋이다. 무엇이 셋인가? 탐욕이 불선한 뿌리이고, 성냄이 불선한 뿌리이고, 어리석음이 불선한 뿌리이다.',
     words: [
       { pali: 'tīṇi', ko: '셋', grammar: '수사 ti(3)의 중성 복수 주격 — 중성명사 mūla에 맞춘 꼴 (남성은 tayo)', pronKo: '띠-니' },
       { pali: 'imāni', ko: '이것들은', grammar: '지시대명사 ayaṃ/idaṃ의 중성 복수 주격 — Tīṇimāni = tīṇi + imāni', pronKo: '이마-니' },
       { pali: 'katamāni', ko: '어떤 것들이', grammar: '의문대명사 katama의 중성 복수 주격', pronKo: '까따마-니' },
-      { pali: 'akusalamūlaṃ', ko: '해로운 뿌리', grammar: '복합어 akusala(해로운) + mūla(뿌리), 중성 단수 주격 — 복수는 akusalamūlāni', pronKo: '아꾸살라물-랑' },
+      { pali: 'akusalamūlaṃ', ko: '불선한 뿌리', grammar: '복합어 akusala(불선한, 해로운) + mūla(뿌리), 중성 단수 주격 — 복수는 akusalamūlāni', pronKo: '아꾸살라물-랑' },
       { pali: 'lobho', ko: '탐욕', grammar: 'lobha(남성명사)의 단수 주격', pronKo: '로-보-', root: '√lubh (탐내다)' },
       { pali: 'doso', ko: '성냄', grammar: 'dosa(남성명사)의 단수 주격', pronKo: '도-소-', root: '√dus (성내다, 망가지다)' },
       { pali: 'moho', ko: '어리석음', grammar: 'moha(남성명사)의 단수 주격', pronKo: '모-호-', root: '√muh (어리석다, 헷갈리다)' },
-      { pali: 'kusalamūlaṃ', ko: '유익한 뿌리', grammar: '복합어 kusala(유익한) + mūla(뿌리), 중성 단수 주격 — Alobho kusalamūlaṃ (같은 경)', pronKo: '꾸살라물-랑' },
+      { pali: 'kusalamūlaṃ', ko: '선한 뿌리', grammar: '복합어 kusala(선한, 유익한) + mūla(뿌리), 중성 단수 주격 — Alobho kusalamūlaṃ (같은 경)', pronKo: '꾸살라물-랑' },
       { pali: 'alobho', ko: '탐욕 없음', grammar: 'alobha(남성명사)의 단수 주격 — a(없음) + lobha. adoso 성냄 없음, amoho 어리석음 없음도 같은 짜임', pronKo: '알로-보-' },
     ],
   },

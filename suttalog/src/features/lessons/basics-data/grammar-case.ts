@@ -76,7 +76,7 @@ export const GRAMMAR_CASE: Record<string, GrammarLessonData> = {
       { title: '탈격의 모양', content: '-a 어간 단수: -ā (또는 -asmā·-amhā)\npādatala → pādatalā (발바닥으로부터)\nkesamatthaka → kesamatthakā (머리카락 끝으로부터)\n\n대명사: -smā·-mhā\nta → tasmā, tamhā (그것으로부터, 그러므로)\n\n복수: -ehi (도구격과 같은 꼴)\nkāmehi, akusalehi dhammehi' },
       { title: '① 출발점 (~으로부터)', content: 'uddhaṃ pādatalā adho kesamatthakā\n= 발바닥에서 위로, 머리카락 끝에서 아래로 (DN 22)\n\ntamhā tamhā sattanikāyā cuti\n= 이런저런 중생의 무리로부터 떠남 (DN 22)' },
       { title: '② 떨어짐 (~으로부터 떠나)', content: 'Āratī viratī pāpā\n= 악에서 멀리하고 삼감 (Snp 2.4)\n\nvivicceva kāmehi vivicca akusalehi dhammehi\n= 감각적 쾌락들에서 떨어지고, 불선한 법들에서 떨어져 (SN 45.8)\n→ kāmehi, dhammehi는 모양은 도구격과 같지만 여기서는 탈격이에요.' },
-      { title: '③ 까닭 (~때문에, ~으로)', content: 'Vitakkavicārānaṃ vūpasamā\n= 일으킨 생각과 지속적 고찰이 가라앉음으로 (SN 45.8)\n\nTasmātiha, bhikkhave\n= 그러므로, 비구들이여 (SN 22.59)\ntasmā = 그것 때문에 → 그러므로\n\n참고: ‘~보다’(비교)도 탈격으로 나타내요.' },
+      { title: '③ 까닭 (~때문에, ~으로)', content: 'Vitakkavicārānaṃ vūpasamā\n= 사유와 고찰이 가라앉음으로 (SN 45.8)\n\nTasmātiha, bhikkhave\n= 그러므로, 비구들이여 (SN 22.59)\ntasmā = 그것 때문에 → 그러므로\n\n참고: ‘~보다’(비교)도 탈격으로 나타내요.' },
     ],
     table: {
       headers: ['낱말', '나누어 보기', '쓰임', '뜻'],
