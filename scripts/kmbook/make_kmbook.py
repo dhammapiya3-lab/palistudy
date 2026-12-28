@@ -187,9 +187,9 @@ def book_txt(lessons, ed, edition):
             if 'label' in b:
                 t += ['', f'[{b["label"]}]']; continue
             v = b['verse']
-            t += ['', 'ပါဠိ ' + v['pali'], '한국어 ' + v['ko']]
+            t += ['', 'ပါဠိ ' + v['pali'], '한국어 ' + v['ko'].replace('\n', ' ')]   # 사이트 kmbook.js 가 한 줄씩 읽으므로 TXT 에서는 번역 속 줄바꿈을 띄어쓰기로
             if VAR != 'pitaka':
-                t.append('မြန်မာ ' + (v['mm'] or '(미얀마어 번역 없음 · 확인 필요)'))
+                t.append('မြန်မာ ' + (v['mm'].replace('\n', ' ') if v['mm'] else '(미얀마어 번역 없음 · 확인 필요)'))
             if VAR != 'easy':
                 t.append('ပိဋကတ် မြန်မာပြန် ' + v['tr'])
             if b['words']:

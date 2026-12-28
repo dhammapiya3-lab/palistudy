@@ -1170,7 +1170,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
                   <p className="pali-font leading-relaxed whitespace-pre-line" lang="pi" style={{ fontSize: fitWordSize(step.verseLine, 'calc(var(--pali-fontsize, 18px) * 0.85)') }}>
                     {renderContextLine(step.verseLine, ranges)}
                   </p>
-                  {step.verseLineKo && <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>{step.verseLineKo}</p>}
+                  {step.verseLineKo && <p className="text-xs mt-1 whitespace-pre-line" style={{ color: 'var(--color-text-secondary)' }}>{step.verseLineKo}</p>}
                 </div>
               )}
               {/* 원형·형태·불교 해설 — '쉽게'(기본)에서는 접어 둠 */}
@@ -1260,7 +1260,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
                 </div>
               )}
               <p className="text-xs mt-2" style={{ color: 'var(--color-primary)', opacity: 0.8 }}>🗣️ {step.pronKo}</p>
-              <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>{step.translation}</p>
+              <p className="text-xs mt-1 whitespace-pre-line" style={{ color: 'var(--color-text-secondary)' }}>{step.translation}</p>
               {!wordNote && verseRanges(step.pali, step.highlight).length > 0 && (
                 <p className="text-[11px] mt-2" style={{ color: 'var(--color-text-tertiary)' }}>💡 색칠된 낱말을 누르면 뜻을 다시 볼 수 있어요</p>
               )}
@@ -1284,7 +1284,7 @@ function LessonPlayer({ lid, rawSteps, learned, onReload }: { lid: string; rawSt
             <div className="rounded-2xl p-5 w-full" style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
               <p className="pali-font font-semibold whitespace-pre-line" lang="pi" style={{ color: 'var(--color-primary)', fontSize: fitWordSize(step.pali, 'calc(var(--pali-fontsize, 18px) * 0.95)') }}>{step.pali}</p>
               <p className="text-sm mt-2 font-medium">{step.pronKo}</p>
-              {step.translation && <p className="text-sm mt-1.5" style={{ color: 'var(--color-text-secondary)' }}>{step.translation}</p>}
+              {step.translation && <p className="text-sm mt-1.5 whitespace-pre-line" style={{ color: 'var(--color-text-secondary)' }}>{step.translation}</p>}
               {(markBtn || memoBtn) && <div className="flex justify-center gap-2 mt-3">{markBtn}{memoBtn}</div>}
             </div>
             <div className="mt-5 flex gap-3 w-full">

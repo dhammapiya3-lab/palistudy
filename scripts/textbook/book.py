@@ -77,7 +77,7 @@ class Book:
         if self.mode == 'inline':
             h += notes
         if s.get('verseLine'):
-            h += f'<div class="ex"><span class="pali">{esc(s["verseLine"])}</span><br><span class="exk">{esc(s.get("verseLineKo"))}</span></div>'
+            h += f'<div class="ex"><span class="pali">{esc(s["verseLine"])}</span><br><span class="exk">{esc(s.get("verseLineKo")).replace(chr(10), "<br>")}</span></div>'
         return h + '</div>'
 
     def verse(self, s):

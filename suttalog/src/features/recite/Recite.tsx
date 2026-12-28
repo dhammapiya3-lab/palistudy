@@ -135,7 +135,7 @@ export default function Recite() {
             {words.map(renderWord)}
           </p>
           {stage === 0 && line.pronKo && <p className="text-sm mt-2" style={{ color: 'var(--color-text-secondary)' }}>[{line.pronKo}]</p>}
-          {(stage === 0 || lineDone) && <p className="text-sm mt-3 pt-3" style={{ borderTop: '1px solid var(--color-border-light)' }}>{line.ko}</p>}
+          {(stage === 0 || lineDone) && <p className="text-sm mt-3 pt-3 whitespace-pre-line" style={{ borderTop: '1px solid var(--color-border-light)' }}>{line.ko}</p>}
           {canSpeak && (
             <button onClick={() => speakPali(line.pali)} className="mt-3 text-sm font-semibold py-1.5" style={{ color: 'var(--color-accent)' }}>
               🔊 이 줄 듣기
