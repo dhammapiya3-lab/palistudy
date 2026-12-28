@@ -40,7 +40,7 @@ export const LESSON_META: Record<string, GeneratedLessonMeta> = {
   "lesson-iti": { stepCount: 12, search: "iti\n~라고, 이와 같이\npajanati\n분명히 안다" },
   "lesson-passive": { stepCount: 14, search: "vuccati\n불린다, ~라고 한다\nlabbhati\n얻어진다, 가능하다\ndiyati\n주어진다\nkariyati\n행해진다" },
   "lesson-consonant-stem": { stepCount: 14, search: "atta\n자아, 자기\nattano\n자기의, 자신에게\nranno\n왕의, 왕에게\nmanasa\n마음으로\ncetasa\n마음으로" },
-  "lesson-conditional": { stepCount: 11, search: "abhavissa\n~였더라면\nsamvatteyya\n이끌 것이다\nabadhaya\n병으로, 괴로움으로" },
+  "lesson-conditional": { stepCount: 11, search: "abhavissa\n~였더라면\nsamvatteyya\n이끌 것이다, 나아갈 것이다, 이어질 것이다\nabadhaya\n병으로, 괴로움으로" },
   "lesson-numerals": { stepCount: 15, search: "dve\n둘, 두 가지\ncattaro\n넷, 네 가지\ndvinnam\n둘의, 두 가지 중\ndutiyampi\n두 번째에도" },
   "lesson-prefix": { stepCount: 13, search: "anupassi\n따라 관찰하는, 따라 관찰하는 이\nviharati\n머문다, 지낸다\nnisidati\n앉는다\nsampajano\n분명히 아는, 바르게 아는" },
   "lesson-comparison": { stepCount: 13, search: "seyyo\n더 나은\nsettha\n가장 뛰어난, 으뜸인\nuttama\n최상의, 최상인" },
