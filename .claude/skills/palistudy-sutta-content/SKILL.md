@@ -235,6 +235,8 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
   - 보충(2026-12-17, 운영자 결정): 대념처경 늙음·죽음 대목 sattānaṃ 2장에 「분석 경」 주석(SA 2.10~12, '데와닷따의 늙음…' 예), 세속적·비세속적 느낌 구절 pajānāti 6장에 '또 다른 앎의 방식'(DA 2.365, 앞 구절에만 있던 것), ariyasaccesu에 진리 대목을 시작한 까닭(DA 2.386), 도 분별경 vibhajissāmi에 「분석 경」 복주석서 풀이(SṬ 2.13, '분석하겠다' = 자세한 설법)를 더함.
   - 같은 날 끝 낱말 카드 3곳도 고침: 대념처경 sokaparidevadukkhadomanassupāyāsāpi(빠졌던 dukkha·pi 카드 넣고 upāyāsa → 경전 속 꼴 upāyāsā), rukkhamūlagato(빠졌던 끝 낱말 gato 넣음), 초전법륜경 nirodhadhammanti(dhamma → dhammaṃ, 빠졌던 ti 넣음).
 
+- **소단원 위치와 과의 단계 수는 빌드 때 자동으로 센다**(2026-12-29, `suttalog/scripts/gen-lesson-steps.mts` → `src/utils/lesson-steps.generated.ts`). 카드를 넣고 빼도 고칠 것이 없다. 다만 소제목(`intro`) 단계를 넣거나 빼면 `src/utils/lesson-sections.ts`의 '몇 번째 소제목' 번호와 업적(`MILESTONES`)을 맞춘다.
+
 ## 3. 용어(두 앱 공통)
 
 - **장애인을 낮추는 말을 쓰지 않는다**(운영자 결정 2026-12-29). 번역·카드 뜻·해설·문법 예문·확인 문제·단순 화면·교재 모두 해당한다.

@@ -7,30 +7,11 @@
 //   suttalog-posat-<id>    : 위치를 마지막으로 옮긴 시각 — 기기 사이에는 더 늦게 공부한 쪽 위치를 따름
 //   suttalog-last-studied  : { id, at } — 실제로 공부한 마지막 과(잠깐 열어 본 과는 빼고)
 // total 키가 없으면 레슨 데이터의 원본 스텝 수(RAW_TOTALS)를 쓴다.
-// 레슨 데이터(약 2MB)를 홈에서 불러오지 않으려고 스텝 수만 상수로 둔다.
+// 레슨 데이터(약 2MB)를 홈에서 불러오지 않으려고 스텝 수만 따로 둔다(빌드 때 자동으로 셈).
 import { LESSON_ORDER, LESSON_META } from './lessons-meta'
+import { RAW_TOTALS } from './lesson-steps.generated'
 
-export const RAW_TOTALS: Record<string, number> = {
-  'namo': 15,
-  'trisarana': 36,
-  'pancasila': 40,
-  'atthasila': 62,
-  'tisarana-guna': 101,
-  'sn45-8': 300,
-  'mangala': 203,
-  'sn56-11': 511,
-  'metta': 223,
-  'sn22-59': 291,
-  'ratana': 357,
-  'mn10': 1653,
-  'sn35-28': 338,
-}
-
-/** 과마다 낱말 카드(teach) 수 — '배운 낱말 n / 약 m' 표시용 */
-export const TEACH_TOTALS: Record<string, number> = {
-  'namo': 7, 'trisarana': 19, 'pancasila': 24, 'atthasila': 44, 'tisarana-guna': 85, 'sn45-8': 262, 'mangala': 179,
-  'sn56-11': 420, 'metta': 200, 'sn22-59': 249, 'ratana': 322, 'mn10': 1453, 'sn35-28': 282,
-}
+export { RAW_TOTALS }
 
 /** 한 단계에 드는 평균 시간(초) — 분량 표시용 어림값 */
 export const SECONDS_PER_STEP = 12

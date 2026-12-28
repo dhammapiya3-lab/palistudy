@@ -8,7 +8,7 @@
     "build": "node ../scripts/sync-shared.mjs && npm run gen:search && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "gen:search": "tsx scripts/gen-search-index.mts"
+    "gen:search": "tsx scripts/gen-lesson-steps.mts && tsx scripts/gen-search-index.mts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
