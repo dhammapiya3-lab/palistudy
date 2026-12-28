@@ -29,6 +29,8 @@ const NAMES: Record<string, string> = {
   Nidd1A: '마하닛데사 주석서',
   PugA: '뿍갈라빤냣띠 주석서',
   JA: '자따까 주석서',
+  ItA: '이띠웃따까 주석서',
+  'AbhavṬ': '아비담마아와따라 새 복주석서',
 }
 
 const pages = (s: string) => s.replace(/(\d+)\.(\d+)(?:[–-](\d+))?/g, (_, v: string, p: string, q?: string) => {

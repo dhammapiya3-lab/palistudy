@@ -10,7 +10,7 @@ from pathlib import Path
 
 # 출처 약어 → VRI 파일 (commentary-src.ts 의 약어와 같음). 권 번호로 파일을 고름
 FILES = {
-    'KhpA': ['s0501a.att'], 'SnA': ['s0505a.att'], 'UdA': ['s0503a.att'], 'ThagA': ['s0508a1.att', 's0508a2.att'],
+    'KhpA': ['s0501a.att'], 'ItA': ['s0504a.att'], 'AbhavṬ': ['abh08t.nrf'], 'SnA': ['s0505a.att'], 'UdA': ['s0503a.att'], 'ThagA': ['s0508a1.att', 's0508a2.att'],
     'DA': ['s0101a.att', 's0102a.att', 's0103a.att'], 'DṬ': ['s0101t.tik', 's0102t.tik', 's0103t.tik'],
     'MA': ['s0201a.att', 's0202a.att', 's0203a.att'], 'MṬ': ['s0201t.tik', 's0202t.tik', 's0203t.tik'],
     'SA': ['s0301a.att', 's0302a.att', 's0303a.att', 's0304a.att', 's0305a.att'],
