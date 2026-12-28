@@ -16,7 +16,7 @@ FILES = {
     'SA': ['s0301a.att', 's0302a.att', 's0303a.att', 's0304a.att', 's0305a.att'],
     'SṬ': ['s0301t.tik', 's0302t.tik', 's0303t.tik', 's0304t.tik', 's0305t.tik'],
     'AA': ['s0401a.att', 's0402a.att', 's0403a.att', 's0404a.att', 's0405a.att', 's0406a.att', 's0407a.att', 's0408a.att', 's0409a.att', 's0410a.att', 's0411a.att'],
-    'DhsA': ['abh01a.att'], 'VibhA': ['abh02a.att'], 'VibhṬ': ['abh02t.tik'], 'Mohavicchedanī': ['abh09t.nrf'],
+    'DhsA': ['abh01a.att'], 'DhsAnuṬ': ['abh04t.nrf'], 'VibhA': ['abh02a.att'], 'VibhṬ': ['abh02t.tik'], 'Mohavicchedanī': ['abh09t.nrf'],
     'Vism': ['e0101n.mul', 'e0102n.mul'], 'VismṬ': ['e0103n.att', 'e0104n.att'],
     'VinA': ['vin01a.att', 'vin02a1.att', 'vin02a2.att', 'vin02a3.att', 'vin02a4.att'],
     'Sārattha': ['vin01t1.tik', 'vin01t2.tik', 'vin02t.tik'], 'Vimati': ['vin07t.nrf'], 'Vajira': ['vin06t.nrf'], 'KkvAbhṬ': ['vin09t.nrf'],
