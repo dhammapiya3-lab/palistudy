@@ -1,4 +1,8 @@
 [
+ {"src": "SnA 1.88", "key": "대상으로서의 감각욕망(vatthukāma)과", "spans": [["SnA 1.88", "Tattha kāmāti dve kāmā", "sabbepi rāgappabhedā."]]},
+ {"src": "DhsA 0.104", "key": "대상으로서의 감각욕망은 세 영역의", "spans": [["DhsA 0.104", "Tatrāyaṃ vacanattho – uddānato dve", "itaro pana kāmiyatīti kāmo."]]},
+ {"src": "SA 3.328 · Vajira 0.402", "key": "'감각욕망(kāma)'이라는 말이 두 번 나온다", "spans": [["SA 3.328", "Yo cāyaṃ kāmesu", "sukhassa anuyogo."], ["Vajira 0.402", "ettha kāmesūti vatthukāmo", "kāmasukhaṃ nāma."]]},
+ {"src": "Sārattha 1.207", "key": "일어나는 토대(vatthu)이기 때문에", "spans": [["Sārattha 1.207", "Kilesakāmassa vatthubhūtattā", "kāmaguṇā vatthukāmo"]]},
  {"src": "SA 3.327", "key": "범천의 청을 받아 부처의 눈으로", "spans": [["SA 3.327", "satta sattāhāni bodhimaṇḍe", "dhammacakkaṃ pavattetukāmo āmantesi."]]},
  {"src": "SA 3.327", "key": "그런 이름을 가진 도시에서", "spans": [["SA 3.327", "bārāṇasiyanti evaṃnāmake", "nagare."]]},
  {"src": "SA 3.327", "key": "내려오고 날아오르는(patana)", "spans": [["SA 3.327", "Isipatane migadāyeti isīnaṃ", "evaṃladdhanāme"], ["SA 3.327", "Ettha hi uppannuppannā", "‘‘isipatana’’nti vuccati."]]},
@@ -24,7 +28,7 @@
  {"src": "SA 3.328 · Sārattha 3.179", "key": "있는 그대로 아는 앎을 '진리에 대한 앎", "spans": [["SA 3.328", "Ettha hi ‘‘idaṃ dukkhaṃ", "saccañāṇaṃ nāma."], ["Sārattha 3.179", "Ettha ca ‘‘idaṃ dukkhaṃ", "saccañāṇaṃ nāma."]]},
  {"src": "SA 3.328 · Sārattha 3.179–180", "key": "해야 할 일을 아는 앎을", "spans": [["SA 3.328", "Tesuyeva ‘‘pariññeyyaṃ", "kiccañāṇaṃ nāma."], ["Sārattha 3.179-180", "Tesuyeva ‘‘pariññeyyaṃ", "kiccañāṇaṃ nāma."]]},
  {"src": "SA 3.328 · Sārattha 3.180", "key": "이미 마쳤음을 아는 앎을", "spans": [["SA 3.328", "‘‘Pariññātaṃ pahīna’’nti", "katañāṇaṃ nāma."], ["Sārattha 3.180", "‘‘Pariññātaṃ pahīnaṃ sacchikataṃ", "katañāṇaṃ nāma."]]},
- {"src": "SA 3.328 · SṬ 2.540", "key": "번뇌로서의 욕망과 결합된 즐거움", "spans": [["SA 3.328", "Yo cāyaṃ kāmesu", "sukhassa anuyogo."], ["SṬ 2.540", "Kilesakāmasukhassāti", "Anuyogoti anubhavo."]]},
+ {"src": "SA 3.328 · SṬ 2.540", "key": "번뇌로서의 감각욕망과 결합된 즐거움", "spans": [["SA 3.328", "Yo cāyaṃ kāmesu", "sukhassa anuyogo."], ["SṬ 2.540", "Kilesakāmasukhassāti", "Anuyogoti anubhavo."]]},
  {"src": "SA 3.328 · SṬ 2.540", "key": "마을 사람들이 즐기는", "spans": [["SA 3.328", "Gammoti", "santako."], ["SṬ 2.540", "Gāmavāsīhi sevitabbattā", "gāmavāsīnaṃ santako."]]},
  {"src": "SA 3.328 · SṬ 2.540", "key": "자기(atta)를 지치게 하는 데 몰두함", "spans": [["SA 3.328", "Attakilamathānuyogoti", "dukkhakaraṇanti attho."], ["SṬ 2.540", "Attanoti attabhāvassa.", "attā, attabhāvo."]]},
  {"src": "SA 3.328–329", "key": "'법륜'이란 꿰뚫음의 지혜와", "spans": [["SA 3.328-329", "Dhammacakketi paṭivedhañāṇe", "patiṭṭhite ca pavattitaṃ nāma."]]},
