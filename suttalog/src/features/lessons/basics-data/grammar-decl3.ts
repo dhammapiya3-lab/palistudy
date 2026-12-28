@@ -6,7 +6,7 @@ export const GRAMMAR_DECL3: Record<string, GrammarLessonData> = {
     title: '-ant 어간 (bhagavant, arahant)',
     source: '예경문 (VRI 각 권 첫머리)',
     verse: 'Namo tassa bhagavato arahato sammāsambuddhassa',
-    verseKo: '저 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다',
+    verseKo: '그분 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다',
     explanation: [
       { title: '-ant 어간이란', content: 'bhagavant(세존), arahant(아라한), sīlavant(계를 지닌) 처럼 어간이 -ant(-vant, -mant)로 끝나는 낱말입니다.\n주격 단수는 -ā, -aṃ으로 짧아집니다: bhagavā, arahaṃ(arahā)\n그래서 사전에서는 bhagavant로 찾아야 해요.' },
       { title: '예경문 나누어 보기', content: 'Namo (경배)\ntassa (저분께 — ta의 단수 여격)\nbhagavato (세존께 — bhagavant 단수 여격)\narahato (아라한께 — arahant 단수 여격)\nsammāsambuddhassa (완전하게 스스로 깨달으신 분께 — -a 어간 단수 여격)\n\n-ato가 -ant 어간의 단수 여격·소유격 표지입니다.' },

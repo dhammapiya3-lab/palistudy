@@ -3,11 +3,11 @@
 import type { StepWithoutId } from './types'
 
 const V_SARANA = 'Namo tassa bhagavato arahato sammāsambuddhassa.'
-const V_SARANA_K = '저 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.'
+const V_SARANA_K = '그분 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.'
 
 export const LESSON_05: StepWithoutId[] = [
   // === 도입 ===
-  { type: 'intro', title: '5과: 남성명사 여격 (Dative)', subtitle: 'Catutthī vibhatti (Dative)', description: '여격은 수여·목적·대상을 나타냅니다.\n~에게, ~를 위하여, ~를 목적으로\n\n경전: "Namo tassa bhagavato"\n(저 세존께 경배합니다)', icon: '🎁' },
+  { type: 'intro', title: '5과: 남성명사 여격 (Dative)', subtitle: 'Catutthī vibhatti (Dative)', description: '여격은 수여·목적·대상을 나타냅니다.\n~에게, ~를 위하여, ~를 목적으로\n\n경전: "Namo tassa bhagavato"\n(그분 세존께 경배합니다)', icon: '🎁' },
 
   // === 경전 구절 ===
   { type: 'verse', pali: V_SARANA, pronKo: '나모- 땃사 바가와또- 아라하또- 삼마-삼붓닷사', translation: V_SARANA_K, highlight: ['tassa', 'bhagavato', 'arahato', 'sammāsambuddhassa'], note: 'tassa = ta(그)의 여격 "저 ~께"\nbhagavato = bhagavant(세존)의 여격\narahato = arahant(아라한)의 여격\nsammāsambuddhassa = sammāsambuddha + ssa(여격)\n※ 여격과 소유격 형태 유사!' },
@@ -57,5 +57,5 @@ export const LESSON_05: StepWithoutId[] = [
   { type: 'quiz', question: '10. Dārakā makkaṭānaṃ phale āharanti.', options: ['아이들은 원숭이들에게 과일들을 가져온다', '아이들은 원숭이들로부터 과일들을 받는다', '아이는 원숭이들에게 과일들을 가져온다', '아이들은 원숭이들과 함께 과일들을 먹는다'], answer: 0, hint: 'makkaṭānaṃ=원숭이들에게(복수 여격), phale=과일들을' },
 
   // === 마무리 ===
-  { type: 'speak', pali: 'Namo tassa bhagavato arahato sammāsambuddhassa', pronKo: '나모- 땃사 바가와또- 아라하또- 삼마-삼붓닷사', translation: '저 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.' },
+  { type: 'speak', pali: 'Namo tassa bhagavato arahato sammāsambuddhassa', pronKo: '나모- 땃사 바가와또- 아라하또- 삼마-삼붓닷사', translation: '그분 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.' },
 ]

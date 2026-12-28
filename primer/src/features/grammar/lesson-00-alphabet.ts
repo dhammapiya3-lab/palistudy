@@ -327,7 +327,7 @@ export const LESSON_00: StepWithoutId[] = [
     pali: 'Namo tassa bhagavato arahato sammāsambuddhassa.',
     pronKo: '나모- 땃사 바가와또- 아라하또- 삼마-삼붓닷사',
     translation:
-      '저 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.',
+      '그분 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.',
     highlight: ['Namo', 'tassa', 'bhagavato', 'arahato', 'sammāsambuddhassa'],
     note:
       '예경문(vandanā). 삼귀의 앞에 3번 읊습니다.\n' +
@@ -371,7 +371,7 @@ export const LESSON_00: StepWithoutId[] = [
     fixedId: 'lesson-00-speak-1',
     type: 'speak',
     pali: 'Namo tassa bhagavato arahato sammāsambuddhassa',
-    pronKo: '나모- 땃사 바가와또- 아라하또- 삼마-삼붓닷사', translation: '저 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.',
+    pronKo: '나모- 땃사 바가와또- 아라하또- 삼마-삼붓닷사', translation: '그분 세존, 아라한, 완전하게 스스로 깨달으신 분께 경배드립니다.',
   },
 
   // ════════ 더 알아보기 (평소에는 건너뜀 — 과 끝 화면·목차에서 열 수 있음) ════════
