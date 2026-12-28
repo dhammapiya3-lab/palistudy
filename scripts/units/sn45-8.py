@@ -47,7 +47,7 @@ UNITS = [
     ('Vitakkavicārānaṃ vūpasamā ajjhattaṃ sampasādanaṃ cetaso ekodibhāvaṃ avitakkaṃ avicāraṃ samādhijaṃ pītisukhaṃ dutiyaṃ jhānaṃ upasampajja viharati.',
      '일으킨 생각과 지속적 고찰이 가라앉아, 안으로 고요하고 마음이 하나로 모이며, 일으킨 생각도 지속적 고찰도 없고, 삼매에서 생긴 희열과 행복이 있는 제2선에 들어 머문다.', []),
     ('Pītiyā ca virāgā upekkhako ca viharati sato ca sampajāno, sukhañca kāyena paṭisaṃvedeti, yaṃ taṃ ariyā ācikkhanti – ‘upekkhako satimā sukhavihārī’ti tatiyaṃ jhānaṃ upasampajja viharati.',
-     '희열이 빛바래어 평정하게 머물고, 마음챙기며 분명히 알아차리고, 몸으로 행복을 경험한다. 성자들이 ‘평정하고 마음챙기며 행복하게 머문다’라고 말하는 제3선에 들어 머문다.', []),
+     '희열이 빛바래어 평정하게 머물고, 마음챙기고 분명히 알며, 몸으로 행복을 경험한다. 성자들이 ‘평정하고 마음챙기며 행복하게 머문다’라고 말하는 제3선에 들어 머문다.', []),
     ('Sukhassa ca pahānā dukkhassa ca pahānā pubbeva somanassadomanassānaṃ atthaṅgamā adukkhamasukhaṃ upekkhāsatipārisuddhiṃ catutthaṃ jhānaṃ upasampajja viharati – ayaṃ vuccati, bhikkhave, sammāsamādhī’’ti.',
      '행복도 버리고 괴로움도 버려, 이전에 이미 기쁨과 근심이 사라졌으므로, 괴롭지도 즐겁지도 않으며 평정으로 마음챙김이 청정한 제4선에 들어 머문다. 비구들이여, 이것을 정정이라 한다.”', []),
 ]
