@@ -20,7 +20,7 @@ export const VOCAB_DATA5: Record<string, VocabLessonData> = {
       { pali: 'citte', ko: '마음에서', grammar: 'citta(중성명사)의 단수 처소격 — cittānupassī 마음을 관찰하는 자', pronKo: '찟떼-' },
       { pali: 'dhammesu', ko: '법들에서', grammar: 'dhamma(남성명사)의 복수 처소격 — dhammānupassī 법을 관찰하는 자', pronKo: '담메-수' },
       { pali: 'ātāpī', ko: '열성적인, 정진하는', grammar: '형용사 ātāpin, -in 어간 남성 단수 주격 (ātāpa 열기, 번뇌를 태우는 정진)', pronKo: '아-따-삐-' },
-      { pali: 'sampajāno', ko: '분명히 알아차리는', grammar: '형용사 sampajāna, 남성 단수 주격', pronKo: '삼빠자-노-', root: 'saṃ + pa + √ñā (알다)' },
+      { pali: 'sampajāno', ko: '분명히 아는, 바르게 아는', grammar: '형용사 sampajāna, 남성 단수 주격', pronKo: '삼빠자-노-', root: 'saṃ + pa + √ñā (알다)' },
       { pali: 'satimā', ko: '마음챙기는', grammar: '형용사 satimant(마음챙김을 지닌), -mant 어간 남성 단수 주격', pronKo: '사띠마-' },
       { pali: 'vineyya', ko: '제거하면서, 제거하고서', grammar: 'vineti(제거하다)의 절대분사 (-ya 꼴)', pronKo: '위네이야' },
       { pali: 'abhijjhādomanassaṃ', ko: '탐욕과 근심을', grammar: '병렬 복합어(집합) abhijjhā(탐욕) + domanassa(근심), 중성 단수 목적격 — 둘을 한 덩어리로 묶어 중성 단수 (목갈라나 문법 3.20 Samāhāre napuṃsakaṃ)', pronKo: '아빗자-도-마낫상' },
