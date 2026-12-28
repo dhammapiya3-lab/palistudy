@@ -126,14 +126,14 @@ L['consonant-stem'] = ('자음 어간 명사 (-an, -as)', 'attā·rājā·brahm�
 L['conditional'] = ('조건법 (-issa)', '~했더라면 ~했을 텐데', '🔀', 'LESSON_CONDITIONAL', [
     intro('조건법', '~했더라면 ~했을 텐데', '사실과 반대되는 가정을 나타냅니다.\n"만약 ~했더라면 (그러나 실제로는 아니다)"\n\n무아상경의 핵심 논증이 이 조건법으로 되어 있습니다.', '🔀'),
     tg('조건법 만드는 법', 'a + bhav + issa → abhavissa\na + kar + issa → akarissa\na + gam + issa → agamissa', '(그것이) ~였더라면\n(그가) 했더라면\n(그가) 갔더라면', '앞에 a- (과거형처럼) + 어간 + -issa\n\n• 3인칭 단수: -issa (-issā)\n• 3인칭 복수: -issaṃsu\n\n미래형 -issati와 모양이 비슷하지만\n앞에 a-가 붙고 어미가 짧습니다.'),
-    tg('조건법 문장 읽기', 'attā abhavissa, … na saṃvatteyya', '자아였더라면, … 이끌지 않을 것이다', '앞부분 (조건법): 사실과 반대되는 가정\n  "물질이 자아였더라면"\n뒷부분 (원망형 -eyya 등): 그 결과\n  "병으로 이끌지 않을 것이다"\n\n실제로는 물질이 병으로 이끄므로\n→ 물질은 자아가 아니다 (무아)'),
+    tg('조건법 문장 읽기', 'attā abhavissa, … na saṃvatteyya', '자아였더라면, … 이어지지 않을 것이다', '앞부분 (조건법): 사실과 반대되는 가정\n  "물질이 자아였더라면"\n뒷부분 (원망형 -eyya 등): 그 결과\n  "괴롭힘으로 이어지지 않을 것이다"\n\n실제로는 물질이 괴롭힘으로 이어지므로\n→ 물질은 자아가 아니다 (무아)'),
     teach('abhavissa', '~였더라면', '🔀', '조건법, 3인칭 단수', 'bhavati (있다, 되다)'),
-    teach('saṃvatteyya', '이끌 것이다, 나아갈 것이다, 이어질 것이다', '➡️', '원망형, 3인칭 단수', 'saṃvattati (이끌다, 되다)', 'ābādhāya saṃvatteyya = 병으로 이끌 것이다'),
-    teach('ābādhāya', '병으로, 괴로움으로', '🤒', '남성명사, 단수 여격 (목적)', 'ābādha (병, 괴로움)'),
-    verse('Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya.', '비구들이여, 만약 이 물질이 자아였더라면, 이 물질은 병으로 이끌지 않을 것이다.', ['abhavissa', 'saṃvatteyya'], '무아상경(SN 22.59)\nabhavissa = 조건법 (사실과 반대되는 가정)\nnayidaṃ = na + idaṃ (연성)'),
+    teach('saṃvatteyya', '이끌 것이다, 나아갈 것이다, 이어질 것이다', '➡️', '원망형, 3인칭 단수', 'saṃvattati (이끌다, 되다)', 'ābādhāya saṃvatteyya = 괴롭힘으로 이어질 것이다'),
+    teach('ābādhāya', '병고로, 괴롭힘으로', '🤒', '남성명사, 단수 여격 (목적)', 'ābādha (병고, 괴롭힘)'),
+    verse('Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya.', '비구들이여, 만약 이 물질이 자아였더라면, 이 물질은 괴롭힘으로 이어지지 않을 것이다.', ['abhavissa', 'saṃvatteyya'], '무아상경(SN 22.59)\nabhavissa = 조건법 (사실과 반대되는 가정)\nnayidaṃ = na + idaṃ (연성)'),
     quiz('"abhavissa"의 뜻은?', ['~였더라면', '~일 것이다', '~였다', '~이어라'], 0, 'a- + 어간 + -issa', 'abhavissa는 bhavati의 조건법입니다.'),
     quiz('조건법과 미래형의 차이는?', ['조건법은 앞에 a-가 붙고 어미가 -issa', '조건법은 -tvā로 끝남', '둘은 같은 형태', '미래형에 a-가 붙음'], 0, 'abhavissa / bhavissati', '조건법: a-bhav-issa / 미래형: bhav-issati'),
-    quiz('무아상경의 이 조건법 문장이 말하려는 것은?', ['물질은 자아가 아니다', '물질은 자아이다', '물질은 병이 없다', '물질은 영원하다'], 0, '사실과 반대되는 가정', '"자아였더라면 병들지 않을 텐데, 병드니 자아가 아니다"라는 논증입니다.'),
+    quiz('무아상경의 이 조건법 문장이 말하려는 것은?', ['물질은 자아가 아니다', '물질은 자아이다', '물질은 병이 없다', '물질은 영원하다'], 0, '사실과 반대되는 가정', '"자아였더라면 괴롭힘으로 이어지지 않을 텐데, 괴롭힘으로 이어지니 자아가 아니다"라는 논증입니다.'),
     speak('Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya.'),
 ])
 
