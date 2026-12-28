@@ -187,10 +187,10 @@ const READING_BASE: Record<string, ReadingLessonData> = {
         pali: 'saṃkhittena pañcupādānakkhandhā dukkhā.',
         wordByWord: [
           { word: 'saṃkhittena', meaning: '간추려 말하면 (과거분사 중성 단수 도구격, 부사처럼 쓰임)' },
-          { word: 'pañcupādānakkhandhā', meaning: '다섯 가지 취착의 무더기 (pañca + upādāna + khandhā, 남성 복수 주격)' },
+          { word: 'pañcupādānakkhandhā', meaning: '다섯 취착 무더기 (pañca + upādāna + khandhā, 남성 복수 주격)' },
           { word: 'dukkhā', meaning: '괴로운 (남성 복수 주격)' },
         ],
-        translation: '간추려 말하면 다섯 가지 취착의 무더기가 괴로움이다.',
+        translation: '간추려 말하면 다섯 취착 무더기가 괴로움이다.',
       },
     ],
   },
