@@ -8,6 +8,7 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
 저장소: `dhammapiya3-lab/palistudy`
 - 경전으로 배우기: `suttalog/src/features/lessons/lesson-data-<과 id>.ts`, 원문 파일 `suttalog/text/제N과. ….txt`
 - 빠알리 프라이머: `primer/src/features/grammar/lesson-*.ts`
+- **번역·낱말 뜻·용어를 고치면 단순 화면·미얀마인용 교재·미얀마어 사이트까지 함께 맞춘다**(운영자 결정 2026-12-29). 올리기 전에 `scripts/kmbook/tools/sync_check.py --since <고치기 전 커밋>` 이 '고칠 곳 0'이어야 끝난 것이다. 순서는 `palistudy-work-routine` 「네 곳에 함께 반영」.
 - **단순 화면(시각장애인용, `suttalog/simple/`·`src/simple/`)도 이 지침을 그대로 따른다.** 단순 화면은 일반 화면의 과·카드 데이터를 그대로 읽어 쓰고, 따로 글을 베껴 두지 않는다. 단순 화면에만 새로 쓰는 글(문법 설명·소리 내는 법·문제 보기·낭독기 안내)도 아래 용어·격 이름·성→수→격 순서·뜻/문법 칸 구분·한글 표기 원칙을 똑같이 지킨다. 다른 점은 낭독기에 넘기는 글의 장음 읽기 하나뿐이다(계획 문서 참고).
 - 카드 한 장 = 한 줄 JSON. `verse`(구절), `speak`(따라 읽기), `teach`(낱말). 이루는 낱말 카드는 `label`이 '이루는 낱말 · …'로 시작하는 카드(🧩 그림으로 가리지 않는다)
 

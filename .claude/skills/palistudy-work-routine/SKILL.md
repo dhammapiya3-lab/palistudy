@@ -54,6 +54,32 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 - **새 판 올린 직후 하얀 화면 막기**(2026-12-13): 사이트(GitHub Pages)는 첫 화면(index.html)을 브라우저에 10분 남겨 두고, 새 판을 올리면 예전 프로그램 파일(`assets/main-*.js`)은 지워진다. 그래서 두 앱 `sw.js`의 화면(navigate) 받기는 꼭 `fetch(req, { cache: 'no-store' })`로 하고, 두 앱 `index.html` 머리의 '못 받으면 한 번만 새로 받기' 스크립트(`palistudy-chunk-reload`, 1분 안에 되풀이 안 함)를 지우지 않는다.
 - **찾기(낱말 카드·경전 구절·문법 검색, 2026-12-13)**: 두 앱 첫 화면 머리줄의 돋보기 단추(운영자가 고른 자리 — 큰 검색 칸은 두지 않음) → `/search` 화면. 공용 코드 `shared/search/`(SearchPage·SearchResults·SearchButton·search-core·search-prefs·build-index). 찾기 자료는 빌드할 때 `npm run gen:search`(`scripts/gen-search-index.mts`)가 과 데이터에서 `public/search-index.json`으로 만들어(git에 안 올림) 사이트 `/primer/search-index.json`·`/suttalog/search-index.json`이 되고, 두 앱이 서로의 파일도 받아 '두 앱 모두' 찾음. 과를 더하거나 낱말을 고치면 다음 빌드에 저절로 들어감. 결과를 누르면 `?step=원본 단계 번호`로 그 카드·구절로 감(다른 앱이면 그 앱 주소로). 부호 없이(dukkha), 한글 발음(둑카, 장음 '-' 무시), 뜻(괴로움)으로 찾음. 같은 꼴·같은 뜻 낱말은 하나로 묶고 '나오는 곳 n곳'. 최근 찾은 말 `palistudy-search-recent`, 범위 `palistudy-search-scope`(두 앱 모두 / 이 앱만). 경전 앱은 경전 과 다음에 기초 다지기 과도 넣음(2026-12-13, `suttalog/scripts/basics-search-src.mts`): 과 id는 '종류/과'(vocab/refuge) → `/suttalog/learn/종류/과?step=N`. 단계 번호 약속 — 낱말 0 구절·N 번째 낱말 카드(1부터, `VocabLesson`이 그 카드로 시작), 독해 N 번째 구절(0부터, 구절의 낱말 분석도 같은 번호), 문법 0 예문·과 이름·N 번째 설명(1부터), 알파벳 0 구절; 독해·문법 화면은 `basic-step.ts`의 `useScrollToStep`으로 그 칸(`seg-N`·`exp-N`)까지 굴러가 잠깐 테두리를 칠함. 기초 다지기 데이터 모양을 바꾸면 이 파일도 맞춘다. 학습 화면에서 찾기로 가는 길(2026-12-13, 운영자가 시안 ①-A·②-A를 고름): 머리줄 목차 단추 바로 옆 돋보기(`shared/search/StudySearchIcon.tsx` — 경전 앱 `ScriptureLearn` 머리줄, 프라이머 `LearnHeader`의 `onSearch`). 낱말 카드 아래 '🔍 이 낱말이 나오는 곳 보기' 줄은 운영자 요청으로 없앰(2026-12-13) — 다시 넣지 않는다. `/search?q=낱말` 주소로 여는 길(SearchPage `initialQuery`)은 남아 있음. 단순 화면 짝은 아래 '단순 화면 찾기'. **해설 찾기(2026-12-21, 운영자 요청 — 두 앱)**: 표제어만이 아니라 해설 글에서도 찾음. 찾기 자료의 `notes`([낱말·제목, 뜻, 해설 글, 과 id, 단계 번호]) — `build-index.ts` `noteText`가 낱말 카드의 문법 칸 둘째 줄부터·`formNote`(문법 더 보기)·`buddhism`·`cmt[].text`(뜻 깊이 이해하기, 우리말 풀이만 — 빠알리 원문 orig는 넣지 않음), 문법 단계의 `explanation`·`detail`, 기초 다지기 독해 구절 `cmt`·문법 설명 `content`(`basics-search-src.mts`)를 한 줄로 모음. 같은 과의 같은 글은 한 번만. 결과는 맨 뒤 '해설' 묶음·'해설' 단추(찾은 말 앞뒤 36글자, 칠함), 두 글자 이상일 때만, 최대 40개, 여러 과에 같은 낱말·같은 글이면 처음 나온 곳 하나. **구절 카드 아래 메모(`note`)와 과·묶음 소개 글(`intro`의 `subtitle`·`description`)도 해설로 찾음**(2026-12-28 운영자 요청 — 화면에 보이는데 찾기에 안 나오던 글. 새 글 칸을 화면에 더하면 `noteText`에도 넣는다). 맞추기는 `search-core.ts` `foldChars`(로마자 부호만 없애고 한글 그대로, 글자 위치가 원래 글과 같음 — 자료마다 한 번만 만들어 `WeakMap`에 둠). 단순 화면은 `find-views.ts` `noteLine`('해설: 낱말, 뜻. 앞뒤 글. 자리'). 경전 앱 자료가 약 5MB(압축 약 0.9MB)로 커짐.
 
+## 네 곳에 함께 반영 — 번역·낱말 뜻·용어를 고칠 때마다 (운영자 결정 2026-12-29)
+
+앱에서 고친 것은 단순 화면·미얀마인용 교재·미얀마어 사이트에도 확실히 들어가야 한다. 하나라도 빠지면 끝난 것이 아니다.
+
+| 곳 | 저절로 되는 것 | 손으로 맞출 것 |
+|---|---|---|
+| 단순 화면(시각장애인용) | 과·낱말·번역은 일반 화면과 같은 자료를 읽음 | 베껴 둔 글: 점자 11과의 삼귀의·오계 뜻(`shared/simple/braille/lessons.ts`). 빠알리 글이 바뀌었으면 녹음(`palistudy-pronunciation`) |
+| 미얀마인용 교재 PDF·Word·TXT | 빠알리·한국어 번역·낱말 한국어 뜻 | 아래 「교재에서 고칠 파일」 |
+| 미얀마어 사이트 `/my/learn/` | palistudy 배포가 끝나면 새 TXT·index.json 을 화면이 스스로 읽어 다시 그림(dhammadana 를 따로 올리지 않아도 됨) | TXT 모양을 바꿨으면 dhammadana `public/assets/kmbook.js`, 일러두기 한국어를 바꿨으면 dhammadana `content/my-ui.json` 의 `km_notes` |
+
+**교재에서 고칠 파일** (`scripts/kmbook/`)
+1. `mm/<과>.json` `verses` — 구절의 `ko`(앱과 똑같이)·`mm`(쉬운 미얀마어), `words` 의 `ko`·`mm`. 종교성 번역 `tr` 은 손대지 않음. 문장을 바꿀 때는 **옛 문장을 지우고** 새 문장을 넣는다(보배경 후렴에서 옛 문장이 남아 같은 말이 두 번 나온 일, 2026-12-29).
+2. 같은 파일 `grammar`(예문)·`vocab`(이 과의 한국어 낱말) — **자동 확인(check.txt)이 보지 않아 가장 잘 빠지는 곳**.
+3. `sent/<과>.json` — 문장 `ko`·`mm`, 대역 `nis`, 낱말 `v`, 문법 `g`, 메모 `note`. 고친 뒤 `tools/sent_repeat.py` 로 다시 나온 낱말 `va` 를 맞춘다. 같은 문장이 다른 과에도 있는지 본다(오계 ↔ 팔계).
+4. `sent/_vocab.json`·`sent/_grammar.json` — 모든 과가 함께 쓰는 낱말 풀이와 문법 보기.
+
+**검사** (올리기 전에 꼭, 처음 한 번 `cd suttalog && npm ci`)
+```bash
+python3 scripts/kmbook/tools/sync_check.py --since <고치기 전 커밋>
+```
+- '고칠 곳'이 **0** 이 될 때까지 고치고 다시 돌린다. check.txt 가 0 이라고 끝내지 않는다.
+- '눈으로 볼 곳'은 하나씩 읽는다: [5] 한국어만 바뀐 곳 — 미얀마어가 새 뜻을 다 담는지(뜻이 하나 늘었으면 미얀마어에도), [6] 구절과 문장 대역의 미얀마어가 새로 달라진 곳 — 겹치거나 빠진 문장이 없는지.
+- 사전 꼴(취하다)로 적힌 낱말표는 도구가 놓칠 수 있으니, 고친 과의 `grammar`·`vocab` 은 직접 한 번 읽는다.
+- 올린 뒤 배포 기록에서 '미얀마어 확인 필요: 0곳'과 교재 쪽수가 찍혔는지 본다. 연달아 올려 앞 배포가 cancelled 되면 마지막 배포가 success 인지 본다.
+- 운영자께 알릴 때 네 곳을 하나씩 말한다. 새로 쓴 미얀마어는 AI 번역이라 미얀마 분의 검토가 필요하다고 적는다.
+
 ## 3. 검사
 
 1. 두 앱 모두 `npm ci`(처음 한 번) → `npm run build`. 타입 오류가 하나라도 있으면 배포가 멈춘다.
@@ -127,6 +153,7 @@ description: "palistudy(빠알리 프라이머·경전으로 배우기) 저장�
 
 ## 4. 올리기
 
+- 번역·낱말 뜻·용어를 고쳤으면 먼저 위 「네 곳에 함께 반영」 검사를 '고칠 곳 0'으로 마친다.
 0. **스킬도 같이 고친다.** 작업 방법·규칙·파일 위치·운영자 결정이 바뀌었으면 같은 커밋에서 `.claude/skills/`의 해당 스킬(SKILL.md·scripts)도 고친다. 저장소의 스킬이 원본이다. 목록 `.claude/skills/README.md`는 올리면 자동으로 다시 만들어진다(`scripts/build-skills-index.mjs`). 목록에 '⚠️ 점검 필요'가 붙은 스킬이 있으면 그 스킬을 읽고 바뀐 코드와 맞춘다.
 1. 커밋 메시지는 한국어로 무엇을 왜 바꿨는지 쓰고, 끝에 Claude 표기 줄을 붙인다.
 2. `git push origin main` → `Deploy to GitHub Pages`가 자동 실행된다(1~2분). `gh run list -R dhammapiya3-lab/palistudy -L 1`로 결과를 확인한다.
