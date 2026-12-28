@@ -3,7 +3,7 @@ EIGHT = 'sammādiṭṭhi sammāsaṅkappo sammāvācā sammākammanto sammāāj
 EFFORT = 'chandaṃ janeti vāyamati vīriyaṃ ārabhati cittaṃ paggaṇhāti padahati'
 EFFORT_K = '의욕을 일으키고, 정진하고, 힘을 내고, 마음을 다잡고, 애쓴다'
 SATI = 'viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ'
-SATI_K = '머문다. 열심히, 분명히 알아차리며, 마음챙기면서 세상에 대한 탐욕과 근심을 버린다'
+SATI_K = '머문다. 열심히, 분명히 알고, 마음챙기며, 세상에 대한 탐욕과 근심을 버린다'
 
 UNITS = [
     # Sāvatthinidānaṃ — 사왓티 인연담 정형구 복원
