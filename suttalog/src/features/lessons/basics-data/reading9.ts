@@ -38,7 +38,7 @@ export const READING_DATA9: Record<string, ReadingLessonData> = {
           { word: 'bhaññamāne', meaning: '설해지고 있을 때 (bhaññati의 현재분사, 중성 단수 처소격 — 처소격 절대구)' },
           { word: 'pañcavaggiyānaṃ', meaning: '다섯 무리의 (남성 복수 소유격)' },
           { word: 'bhikkhūnaṃ', meaning: '비구들의 (남성 복수 소유격)' },
-          { word: 'anupādāya', meaning: '집착하지 않고 (an + upādāya, 절대분사 -ya 꼴)' },
+          { word: 'anupādāya', meaning: '취착 없이, 집착 없이 (an + upādāya, 절대분사 -ya 꼴)' },
           { word: 'āsavehi', meaning: '번뇌들로부터 (āsava, 남성 복수 도구격·탈격)' },
           { word: 'cittāni', meaning: '마음들이 (citta, 중성 복수 주격)' },
           { word: 'vimucciṃsūti', meaning: '해탈하였다 (vimucciṃsu + iti, 과거형 3인칭 복수)' },
