@@ -57,7 +57,7 @@ function count(r: SearchResult): number { return r.words.length + r.lines.length
 
 function statusText(): string {
   if (!indexes) return '찾기 자료를 받는 중입니다.'
-  if (!q.trim() || !result) return '두 앱의 낱말 카드, 경전 구절, 문법 설명, 해설 글에서 찾습니다. 빠알리 낱말은 부호 없이 써도 되고, 한글 발음이나 뜻으로도 찾습니다. 찾을 말을 넣으면 아래에 결과가 나오고, 아래 화살표로 결과에 들어갑니다.'
+  if (!q.trim() || !result) return '두 앱의 낱말 카드, 경전 구절, 문법 설명, 해설 글, 구절 메모, 과 소개 글에서 찾습니다. 빠알리 낱말은 부호 없이 써도 되고, 한글 발음이나 뜻으로도 찾습니다. 찾을 말을 넣으면 아래에 결과가 나오고, 아래 화살표로 결과에 들어갑니다.'
   if (!count(result)) return '찾은 것이 없습니다. 낱말의 앞부분만 쓰거나 뜻으로 찾아 보세요.'
   const parts = [result.words.length && `낱말 ${result.words.length}개`, result.lines.length && `구절 ${result.lines.length}개`, result.grammar.length && `문법 ${result.grammar.length}개`, result.notes.length && `해설 ${result.notes.length}개`].filter(Boolean)
   return `${parts.join(', ')}를 찾았습니다. 아래 화살표로 결과에 들어갑니다.`

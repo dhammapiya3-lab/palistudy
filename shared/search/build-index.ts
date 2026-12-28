@@ -8,7 +8,7 @@ export type IdxWord = [string, string, string, string, string, string, number]
 export type IdxLine = [string, string, string, number, string]
 /** 문법 설명: [제목, 예문, 과 id, 단계 번호] */
 export type IdxGram = [string, string, string, number]
-/** 해설: [낱말·제목, 뜻, 해설 글(문법 설명·뜻 깊이 이해하기 등), 과 id, 단계 번호] */
+/** 해설: [낱말·제목, 뜻, 해설 글(문법 설명·뜻 깊이 이해하기·구절 메모·과 소개 등), 과 id, 단계 번호] */
 export type IdxNote = [string, string, string, string, number]
 
 export interface SearchIndex {
@@ -27,20 +27,25 @@ export interface IndexSource { id: string; title: string; steps: LooseStep[] }
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
 
-/** 문법 설명은 결과 줄에 보일 첫 부분만 (긴 설명은 카드에서 봄) */
-function shortGrammar(g: string): string {
-  const first = g.split('\n')[0].trim()
+/** 긴 글(문법 설명·구절 번역)은 결과 줄에 보일 첫 부분만 (나머지는 카드에서 봄) */
+function shortLine(g: string): string {
+  const first = g.trim().split('\n')[0].trim()
   return first.length > 70 ? first.slice(0, 68) + '…' : first
 }
 
 type Cmt = { text?: unknown }
-/** 카드 한 장의 해설 글 — 문법 칸 둘째 줄부터·문법 설명·불교 해설·뜻 깊이 이해하기(우리말 풀이만) */
+/** 카드 한 장의 해설 글 — 문법 칸 둘째 줄부터·문법 설명·불교 해설·뜻 깊이 이해하기(우리말 풀이만)
+ *  구절 카드는 구절 아래 메모, 소개 카드는 작은 제목·소개 글 (운영자 요청 2026-12-28 — 화면에 보이는데 찾기에 안 나오던 글) */
 function noteText(s: LooseStep): string {
   const parts: string[] = []
   if (s.type === 'teach') {
     parts.push(str(s.grammar).split('\n').slice(1).join('\n'), str(s.formNote), str(s.buddhism))
   } else if (s.type === 'teach-grammar') {
     parts.push(str(s.explanation), str(s.detail))
+  } else if (s.type === 'verse') {
+    parts.push(str(s.note))
+  } else if (s.type === 'intro') {
+    parts.push(str(s.subtitle), str(s.description))
   }
   if (Array.isArray(s.cmt)) parts.push(...(s.cmt as Cmt[]).map(c => str(c?.text)))
   // 줄바꿈·겹친 빈칸은 한 칸으로 (찾기 결과에는 앞뒤 글만 한 줄로 보임)
@@ -67,7 +72,7 @@ export function buildSearchIndex(app: SearchIndex['app'], sources: IndexSource[]
       if (note && !seenNote.has(note)) {
         seenNote.add(note)
         const head = str(s.word).trim() || str(s.title).trim() || str(s.pali).trim().split('\n')[0]
-        idx.notes!.push([head, str(s.meaning).trim() || str(s.translation).trim(), note, src.id, raw])
+        idx.notes!.push([head, str(s.meaning).trim() || shortLine(str(s.translation)), note, src.id, raw])
       }
       if (s.type === 'teach') {
         const w = str(s.word).trim(), m = str(s.meaning).trim()
@@ -76,7 +81,7 @@ export function buildSearchIndex(app: SearchIndex['app'], sources: IndexSource[]
         const key = `${w}\u0000${m}`
         if (seen.has(key)) return
         seen.add(key)
-        idx.words.push([w, m, str(s.pronKo), shortGrammar(str(s.grammar)), str(s.baseForm).trim(), src.id, raw])
+        idx.words.push([w, m, str(s.pronKo), shortLine(str(s.grammar)), str(s.baseForm).trim(), src.id, raw])
       } else if (lineKinds.includes(s.type)) {
         const pali = str(s.pali).trim()
         if (!pali) return

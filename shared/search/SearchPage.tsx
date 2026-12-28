@@ -87,7 +87,7 @@ export default function SearchPage({ app, goInApp, onBack, onSpeak, initialQuery
       {!shownQ.trim() && (
         <div className="flex flex-col gap-5 mt-3">
           <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-            ā·ṃ 같은 부호 없이 쳐도, 한글 발음(둑카)이나 뜻(괴로움)으로 쳐도 찾아요. 문법 설명·뜻 깊이 이해하기 같은 해설 글에서도 찾아요.
+            ā·ṃ 같은 부호 없이 쳐도, 한글 발음(둑카)이나 뜻(괴로움)으로 쳐도 찾아요. 문법 설명·뜻 깊이 이해하기 같은 해설 글과 구절 아래 메모, 과 소개 글에서도 찾아요.
           </p>
           {recent.length > 0 && (
             <section>
