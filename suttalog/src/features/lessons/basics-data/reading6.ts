@@ -101,9 +101,9 @@ export const READING_DATA6: Record<string, ReadingLessonData> = {
       {
         pali: 'Idaṃ kho pana, bhikkhave, dukkhanirodhaṃ ariyasaccaṃ –',
         wordByWord: [
-          { word: 'dukkhanirodhaṃ', meaning: '괴로움의 사라짐 (dukkha + nirodha, 중성 단수 주격 — ariyasaccaṃ에 맞춤)' },
+          { word: 'dukkhanirodhaṃ', meaning: '괴로움의 소멸 (dukkha + nirodha, 중성 단수 주격 — ariyasaccaṃ에 맞춤)' },
         ],
-        translation: '비구들이여, 이것이 괴로움의 사라짐이라는 성스러운 진리이다.',
+        translation: '비구들이여, 이것이 괴로움의 소멸이라는 성스러운 진리이다.',
       },
       {
         pali: 'yo tassāyeva taṇhāya asesavirāganirodho cāgo paṭinissaggo mutti anālayo.',
@@ -111,21 +111,21 @@ export const READING_DATA6: Record<string, ReadingLessonData> = {
           { word: 'yo', meaning: '~인 것 (관계대명사 남성 단수 주격 — 뒤의 -o 낱말들과 맞춤)' },
           { word: 'tassāyeva', meaning: '바로 그 (tassā + eva, y를 끼워 넣은 연성 — 여성 단수 소유격)' },
           { word: 'taṇhāya', meaning: '갈애의 (taṇhā, 여성 단수 소유격)' },
-          { word: 'asesavirāganirodho', meaning: '남김 없는 빛바램과 사라짐 (asesa + virāga + nirodha, 남성 단수 주격)' },
+          { word: 'asesavirāganirodho', meaning: '남김 없는 빛바램과 소멸 (asesa + virāga + nirodha, 남성 단수 주격)' },
           { word: 'cāgo', meaning: '버림 (cāga, 남성 단수 주격)' },
           { word: 'paṭinissaggo', meaning: '놓아 버림 (paṭinissagga, 남성 단수 주격)' },
           { word: 'mutti', meaning: '벗어남 (여성 -i 어간 단수 주격)' },
           { word: 'anālayo', meaning: '집착 없음 (an + ālaya, 남성 단수 주격)' },
         ],
-        translation: '그것은 바로 그 갈애가 남김 없이 빛바래 사라짐, 버림, 놓아 버림, 벗어남, 집착 없음이다.',
+        translation: '그것은 바로 그 갈애가 남김 없이 빛바래 소멸함, 버림, 놓아 버림, 벗어남, 집착 없음이다.',
       },
       {
         pali: 'Idaṃ kho pana, bhikkhave, dukkhanirodhagāminī paṭipadā ariyasaccaṃ –',
         wordByWord: [
-          { word: 'dukkhanirodhagāminī', meaning: '괴로움의 사라짐으로 이끄는 (dukkhanirodha + gāminī, 여성 단수 주격 — paṭipadā에 맞춤)' },
+          { word: 'dukkhanirodhagāminī', meaning: '괴로움의 소멸로 이끄는 (dukkhanirodha + gāminī, 여성 단수 주격 — paṭipadā에 맞춤)' },
           { word: 'paṭipadā', meaning: '길, 실천 (여성 -ā 어간 단수 주격)' },
         ],
-        translation: '비구들이여, 이것이 괴로움의 사라짐으로 이끄는 길이라는 성스러운 진리이다.',
+        translation: '비구들이여, 이것이 괴로움의 소멸로 이끄는 길이라는 성스러운 진리이다.',
       },
       {
         pali: 'ayameva ariyo aṭṭhaṅgiko maggo, seyyathidaṃ – sammādiṭṭhi sammāsaṅkappo sammāvācā sammākammanto sammāājīvo sammāvāyāmo sammāsati sammāsamādhi.',
