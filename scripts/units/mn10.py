@@ -62,7 +62,7 @@ for gi in range(len(GROUPS)):
 
 # 수행 기간 (…pe… 복원)
 FRUIT = 'tassa dvinnaṃ phalānaṃ aññataraṃ phalaṃ pāṭikaṅkhaṃ diṭṭheva dhamme aññā; sati vā upādisese anāgāmitā'
-FRUIT_K = '그에게는 두 가지 결과 가운데 하나가 기대된다. 지금 여기에서 구경의 지혜를 얻거나, 집착의 남음이 있으면 불환과를 얻는다'
+FRUIT_K = '그에게는 두 가지 결과 가운데 하나가 기대된다. 지금 여기에서 구경의 지혜를 얻거나, 집착의 남음이 있으면 아나함과를 얻는다'
 PRACT = 'Yo hi koci, bhikkhave, ime cattāro satipaṭṭhāne evaṃ bhāveyya'
 PRACT_K = '누구든지 이 네 가지 마음챙김의 확립을 이와 같이'
 
