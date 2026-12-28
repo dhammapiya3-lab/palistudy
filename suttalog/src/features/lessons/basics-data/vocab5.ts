@@ -11,7 +11,7 @@ export const VOCAB_DATA5: Record<string, VocabLessonData> = {
     title: '네 가지 마음챙김의 확립 (kāya, vedanā, citta, dhamma)',
     source: 'Dīgha Nikāya 22 대념처경 — 서문 (DN 22)',
     sourceVerse: 'Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ',
-    sourceKo: '비구들이여, 여기 비구는 몸에서 몸을 관찰하며 머문다. 열성적이고, 분명히 알아차리고, 마음챙기며, 세상에 대한 탐욕과 근심을 제거하면서.',
+    sourceKo: '비구들이여, 여기 비구는 몸에서 몸을 관찰하며 머문다. 열심히, 분명히 알고, 마음챙기며, 세상에 대한 탐욕과 근심을 제거하면서.',
     words: [
       { pali: 'satipaṭṭhānā', ko: '마음챙김의 확립들', grammar: 'satipaṭṭhāna의 남성 복수 주격(cattāro에 맞춤) — sati(마음챙김) + paṭṭhāna(확립). cattāro satipaṭṭhānā 네 가지 마음챙김의 확립', pronKo: '사띠빳타-나-' },
       { pali: 'kāye', ko: '몸에서', grammar: 'kāya(남성명사)의 단수 처소격', pronKo: '까-예-' },
