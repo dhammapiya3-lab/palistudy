@@ -106,7 +106,7 @@ const VOCAB_BASE: Record<string, VocabLessonData> = {
       { pali: 'samādhi', ko: '삼매, 집중', grammar: '남성명사 (-i 어간)', pronKo: '사마-디', root: 'saṃ + ā + √dhā (모아 두다)' },
       { pali: 'paññā', ko: '통찰지, 지혜', grammar: '여성명사 (-ā 어간)', pronKo: '빤냐-', root: 'pa + √ñā (알다)' },
       { pali: 'vimutti', ko: '해탈', grammar: '여성명사 (-i 어간)', pronKo: '위뭇띠', root: 'vi + √muc (풀려나다)' },
-      { pali: 'sati', ko: '마음챙김', grammar: '여성명사 (-i 어간)', pronKo: '사띠', root: '√sar (기억하다)' },
+      { pali: 'sati', ko: '마음챙김, 새김, 알아차림', grammar: '여성명사 (-i 어간)', pronKo: '사띠', root: '√sar (기억하다)' },
       { pali: 'dāna', ko: '보시, 베풂', grammar: '중성명사', pronKo: '다-나', root: '√dā (주다)' },
       { pali: 'bhāvanā', ko: '수행, 닦음', grammar: '여성명사', pronKo: '바-와나-', root: '√bhū (되다)의 사역 — 있게 함, 키움' },
       { pali: 'kusala', ko: '선한, 유익한, 선(善)', grammar: '형용사 / 중성명사', pronKo: '꾸살라' },

@@ -50,7 +50,7 @@ export const VOCAB_DATA4: Record<string, VocabLessonData> = {
     words: [
       { pali: 'bojjhaṅga', ko: '깨달음의 요소, 각지(覺支)', grammar: '남성명사 — bodhi(깨달음) + aṅga(부분). sattasu bojjhaṅgesu 일곱 깨달음 요소들에서 (복수 처소격)', pronKo: '봇장가' },
       { pali: 'sambojjhaṅgo', ko: '깨달음의 요소', grammar: 'sambojjhaṅga(남성명사)의 단수 주격 — saṃ(완전한) + bojjhaṅga. 앞에 각 요소 이름이 붙음', pronKo: '삼봇장고-' },
-      { pali: 'sati', ko: '마음챙김', grammar: '여성명사 (-i 어간) — satisambojjhaṅgo 마음챙김이라는 깨달음의 요소', pronKo: '사띠', root: '√sar (기억하다)' },
+      { pali: 'sati', ko: '마음챙김, 새김, 알아차림', grammar: '여성명사 (-i 어간) — satisambojjhaṅgo 마음챙김이라는 깨달음의 요소', pronKo: '사띠', root: '√sar (기억하다)' },
       { pali: 'dhammavicaya', ko: '법 간택, 법을 살펴 가려냄', grammar: '남성명사 — dhamma(법) + vicaya(살펴 가려냄)', pronKo: '담마위짜야' },
       { pali: 'vīriya', ko: '정진, 힘써 애씀', grammar: '중성명사 — vīriyasambojjhaṅgo 정진이라는 깨달음의 요소', pronKo: '위-리야' },
       { pali: 'pīti', ko: '희열', grammar: '여성명사 (-i 어간) — pītisambojjhaṅgo 희열이라는 깨달음의 요소', pronKo: '삐-띠' },
