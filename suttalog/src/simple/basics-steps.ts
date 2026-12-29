@@ -9,6 +9,7 @@ import { READING_DATA } from '../features/lessons/basics-data/reading'
 import { GRAMMAR_DATA } from '../features/lessons/basics-data/grammar'
 import { ALPHABET_DATA } from '../features/lessons/basics-data/alphabet'
 import { toHangul } from '../shared/pali-hangul'
+import { simpleCmt } from './cmt-ko'
 
 type Step = { type: string; at?: number } & Record<string, unknown>
 
@@ -48,7 +49,7 @@ export function basicSteps(kind: BasicKind, id: string, desc: string): Step[] {
       intro(desc, `${l.title}. 출처: ${l.source}. 구절마다 낱말 풀이와 함께 읽습니다.`),
       ...l.segments.flatMap((g, i): Step[] => [
         ...g.wordByWord.map((w): Step => ({ type: 'teach', at: i, word: w.word, pronKo: toHangul(w.word), meaning: noEnglish(w.meaning) })),
-        verse(i, g.pali, g.translation, g.cmt?.map(c => `${c.text} (${c.src})`).join('\n'), g.cmt),
+        verse(i, g.pali, g.translation, g.cmt && simpleCmt(g.cmt).map(c => `${c.text} (${c.src})`).join('\n'), g.cmt && simpleCmt(g.cmt)),
       ]),
     ]
   }

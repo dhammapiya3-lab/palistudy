@@ -8,6 +8,7 @@ import { library } from '../utils/library'
 import { getSyncUser, initSync, initSyncOnStart, syncLogin, syncLoginLibrary, syncLogout } from '../utils/sync'
 import { suttaProgress } from './progress'
 import { BASIC_LESSONS } from './basics'
+import { simpleSteps } from './cmt-ko'
 
 initSyncOnStart() // 로그인한 적이 있으면 진도·책갈피를 다른 기기와 맞춤
 
@@ -18,7 +19,7 @@ const lessons: LessonDef[] = LESSON_ORDER.map((id, i) => {
   const sutta = g?.key === 'sutta'
   return {
     id, no: i + 1, title: LESSON_META[id].title, group: g?.title,
-    load: () => loadLesson(id),
+    load: async () => simpleSteps(await loadLesson(id)),
     // 오계·팔계는 '첫째 계', 경전은 '구절 1', 나머지 독송문은 '문장 1'
     partName: sila ? silaName : sutta ? (n: number) => `구절 ${n}` : undefined,
     partsTitle: sila ? `${id === 'pancasila' ? '다섯' : '여덟'} 계 차례로 배우기` : sutta ? '구절 차례로 배우기' : undefined,
