@@ -1,6 +1,8 @@
 [
  {"src": "KhpA 0.75", "key": "이 경을 이 자리에 둔 까닭", "spans": [["KhpA 0.75", "Idāni kumārapañhānantaraṃ", "suttānusārena veditabboti dassanatthaṃ vuttaṃ."]]},
  {"src": "KhpA 0.86", "key": "'이와 같이'라는 말로 이런 뜻을", "spans": [["KhpA 0.86", "Tattha ākāratthena evaṃ-saddena", "mayāpi ekenākārena sutanti."]]},
+ {"src": "KhpA 0.87", "key": "me가 '나에 의해(mayā)'라는 뜻이면", "spans": [["KhpA 0.87", "Tattha yadā me-saddassa mayāti attho", "upadhāraṇa’’nti yujjati."]]},
+ {"src": "DṬ 1.38", "key": "여기서 suta라는 말에는 수동(kamma)과", "spans": [["DṬ 1.38", "Kammabhāvasādhanāni idha suta-sadde", "sāminiddeso, tadā."]]},
  {"src": "KhpA 0.86", "key": "me라는 말은", "spans": [["KhpA 0.86", "Me-saddo tīsu atthesu dissati.", "atthadvaye yujjati."]]},
  {"src": "KhpA 0.87", "key": "'들었다'는 듣지 못한 것이 아님을", "spans": [["KhpA 0.87", "Sutanti assavanabhāvappaṭikkhepato", "anūnānadhikāviparītaggahaṇanidassanaṃ."], ["KhpA 0.87", "Meti attanidassanaṃ.", "Sutanti dhammanidassanaṃ."]]},
  {"src": "KhpA 0.89", "key": "'어느 한 때'는 때를 정하지 않고", "spans": [["KhpA 0.89", "Ekaṃ samayanti aniyamitaparidīpanaṃ", "aniyamitaparidīpanaṃ."]]},
