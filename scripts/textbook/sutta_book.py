@@ -10,6 +10,12 @@ import html, re
 from book import Book, esc, fmt
 
 UI_NOTE = re.compile(r'[^.!?]*(탭해서|눌러서|복습하세요)[^.!?]*[.!?]?')
+# '〔이 낱말이 들어 있는 '…'에 대한 해설〕' 머리말 — 같은 해설인지 볼 때는 떼고 견줌 (머리말만 다른 같은 글이 되풀이되지 않게)
+IN_WORD = re.compile(r'^〔이 낱말이 들어 있는 .*?에 대한 해설〕\s*')
+
+
+def ckey(c):
+    return IN_WORD.sub('', c['text'])
 
 
 class SuttaBook(Book):
@@ -41,14 +47,14 @@ class SuttaBook(Book):
         """이 과 앞 카드에 이미 나온 뜻 해설은 참고 줄로 — (새 해설, 참고 줄, 이 카드 자리)"""
         new, refs = [], {}
         for c in cmts:
-            if c['text'] in self.cmt_at:
-                at, w = self.cmt_at[c['text']]
+            if ckey(c) in self.cmt_at:
+                at, w = self.cmt_at[ckey(c)]
                 refs.setdefault(at, [w, 0])[1] += 1
             else:
                 new.append(c)
         aid = f'cw{self.lidx}_{len(self.cmt_at)}'
         for c in new:
-            self.cmt_at[c['text']] = (aid, word)
+            self.cmt_at[ckey(c)] = (aid, word)
         lines = [f'→ 앞 <span class="pali">{esc(w)}</span> 해설{f" {n}개" if n > 1 else ""} 참고 '
                  f'(<a class="pref" href="#{at}"></a>쪽)' for at, (w, n) in refs.items()]
         return new, lines, aid if new else ''
@@ -97,9 +103,9 @@ class SuttaBook(Book):
         self.seen[key] = wid
         cmts = s.get('cmt') or []
         if part:  # 바로 앞 복합어 카드에 이미 나온 뜻 해설은 뺌
-            cmts = [c for c in cmts if c['text'] not in self.whole_cmt]
+            cmts = [c for c in cmts if ckey(c) not in self.whole_cmt]
         else:
-            self.whole_cmt = {c['text'] for c in cmts}
+            self.whole_cmt = {ckey(c) for c in cmts}
         notes = self.note([
             ('문법', esc(s.get('grammar'))),
             ('원형', esc(s.get('baseForm'))),

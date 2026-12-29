@@ -29,6 +29,7 @@ li { margin: 0.05em 0; }
 .ct3 { font: 12pt "Noto Sans CJK KR"; margin-top: 18mm; color: #4a423b; }
 .cv { font: 10pt "Noto Sans CJK KR"; margin-top: 4mm; color: #8a7f72; }
 .cby { font: 10pt "Noto Sans CJK KR"; margin-top: 60mm; color: #4a423b; line-height: 1.8; }
+.cover.tall .cby { margin-top: 38mm; } /* 제목이 세 줄인 표지(대념처경 제외) — 엮은이가 다음 쪽으로 밀리지 않게 */
 
 .front, .toc { page-break-after: always; }
 .toc ol { list-style: none; padding: 0; margin: 0; columns: 1; }

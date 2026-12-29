@@ -67,7 +67,7 @@ def full_doc(book, edition, a):
     css = open(os.path.join(HERE, 'textbook.css'), encoding='utf-8').read()
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{a['name']} ({kind})</title>
 <style>{css}</style></head><body class="{book.mode}">
-<section class="cover"><div class="ct1">{a.get('cover', a['name'])}</div><div class="ct2">{a['en']}</div>
+<section class="cover{' tall' if a.get('cover', '').count('<br>') > 1 else ''}"><div class="ct1">{a.get('cover', a['name'])}</div><div class="ct2">{a['en']}</div>
 <div class="ct3">앱 교재 · {kind}</div><div class="cv">{esc(edition)}</div>
 <div class="cby">혜통, 담마삐야 엮음<br>palistudy.dhammadana.kr</div></section>
 <section class="front"><h1 class="lt">일러두기</h1>
