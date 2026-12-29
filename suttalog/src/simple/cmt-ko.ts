@@ -14,7 +14,6 @@ const SUTTA: Record<string, string> = {
 /** 'KhpA 0.114 · Snp 3.3' → '쿳다까빠타 주석서 114쪽 · 숫따니빠따 3.3' (쪽 범위의 –는 낭독기가 '부터'로 읽는 ~로) */
 export function simpleSource(src: string): string {
   return commentarySource(src)
-    .replace(/DhsṬ (\d+)/g, '담마상가니 근본복주석서 $1쪽') // 책 이름표(commentary-src.ts)에 없는 약어
     .replace(/(^|[\s(])([A-Z][A-Za-z]*)(?= \d)/g, (m, pre: string, ab: string) => SUTTA[ab] ? pre + SUTTA[ab] : m)
     .replace(/(\d)–(?=\d)/g, '$1~')
 }

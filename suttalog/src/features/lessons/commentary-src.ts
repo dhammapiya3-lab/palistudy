@@ -22,6 +22,7 @@ const NAMES: Record<string, string> = {
   PsA: '빠띠삼비다막가 주석서',
   ThagA: '장로게 주석서',
   DhsA: '담마상가니 주석서',
+  'DhsṬ': '담마상가니 근본복주석서',
   'DhsAnuṬ': '담마상가니 아누띠까',
   Vism: '청정도론',
   'VismṬ': '청정도론 복주석서',
@@ -46,7 +47,7 @@ export function commentarySource(src: string): string {
   return src.split(/(\s*[·;]\s*)/).map((seg) => {
     if (/^\s*[·;]\s*$/.test(seg)) return seg
     const m = seg.match(/^(\S+)\s+(.+)$/)
-    if (m && NAMES[m[1]]) { named = true; return `${NAMES[m[1]]} ${pages(m[2])}` }
+    if (m && NAMES[m[1]]) { named = true; return `${NAMES[m[1]]} ${/^\d+$/.test(m[2]) ? `${m[2]}쪽` : pages(m[2])}` } // 'DhsṬ 47'처럼 권 없이 쪽수만 적은 것도
     if (!m && NAMES[seg]) { named = true; return NAMES[seg] }
     // '1.264'처럼 쪽수만 이어 쓴 것은 앞의 주석서 쪽수로 읽음
     if (named && /^[\d.–-]+$/.test(seg)) return pages(seg)
