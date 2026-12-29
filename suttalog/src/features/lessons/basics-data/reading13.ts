@@ -91,7 +91,7 @@ export const READING_DATA13: Record<string, ReadingLessonData> = {
           { word: 'vimuttamiti', meaning: '‘해탈했다’라는 (vimuttaṃ + iti, 연성으로 m이 이어짐)' },
           { word: 'ñāṇaṃ hoti', meaning: '앎이 있다 (ñāṇa 단수 주격 + hoti)' },
         ],
-        translation: '염오하면서 탐욕이 빛바래고, 빛바램으로부터 해탈한다. 해탈했을 때 ‘해탈했다’는 앎이 있다.',
+        translation: '염오하면서 탐욕이 빛바래고, 탐욕이 빛바래므로 해탈한다. 해탈하면 ‘해탈했다’는 앎이 있다.',
       },
     ],
   },
