@@ -5,8 +5,8 @@
 @font-face { font-family: PaliB; src: url(../textbook/fonts/noto-serif-latin-ext-700-normal.woff2); font-weight: 700; }
 
 @page { size: 182mm 257mm; margin: 20mm 16mm 18mm 16mm;
-  @top-center { content: string(lesson); font-size: 7.5pt; color: #8a7f74; }
-  @bottom-center { content: counter(page); font-size: 8pt; color: #8a7f74; } }
+  @top-center { content: string(lesson); font-size: 7.5pt; color: #5f564e; }
+  @bottom-center { content: counter(page); font-size: 8pt; color: #5f564e; } }
 @page cover { @top-center { content: none; } @bottom-center { content: none; } }
 
 html { font-family: PaliA, PaliB, "Noto Serif CJK KR", "Noto Sans Myanmar", "Padauk", serif; font-size: 9.5pt; line-height: 1.6; color: #2b2622; }
@@ -19,7 +19,7 @@ html { font-family: PaliA, PaliB, "Noto Serif CJK KR", "Noto Sans Myanmar", "Pad
 .cover .meta { margin-top: 40mm; font-size: 9pt; color: #6b625a; line-height: 1.9; }
 h1 { string-set: lesson content(text); font-size: 15pt; color: #7a4a2a; border-bottom: 1.5pt solid #c9a27e; padding-bottom: 2mm; margin: 0 0 1mm; }
 .lesson { page-break-before: always; }
-.src { color: #8a7f74; font-size: 8.5pt; margin-bottom: 4mm; }
+.src { color: #5f564e; font-size: 8.5pt; margin-bottom: 4mm; }
 h2 { font-size: 11.5pt; color: #5b3a22; margin: 6mm 0 2mm; page-break-after: avoid; }
 .label { font-weight: 700; color: #7a4a2a; margin: 5mm 0 1mm; font-size: 10pt; page-break-after: avoid; }
 .verse { border-left: 3pt solid #c9a27e; background: #faf6f0; padding: 2mm 3mm; margin: 3mm 0 1.5mm; orphans: 2; widows: 2; }
@@ -27,9 +27,9 @@ h2 { font-size: 11.5pt; color: #5b3a22; margin: 6mm 0 2mm; page-break-after: avo
 .verse > div.pali { page-break-after: avoid; }
 .verse div { margin: 0.6mm 0; padding-left: 15mm; text-indent: -15mm; }
 .verse div .k { text-indent: 0; }
-.verse .k { display: inline-block; width: 15mm; color: #8a7f74; font-size: 7.5pt; vertical-align: top; }
+.verse .k { display: inline-block; width: 15mm; color: #5f564e; font-size: 7.5pt; vertical-align: top; }
 .verse .pali { font-weight: 700; }
-.verse .tr { color: #8a7f74; font-size: 8pt; }
+.verse .tr { color: #5f564e; font-size: 8pt; }
 .verse .tr .k { width: 15mm; }
 .miss { color: #b4442c; }
 table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; font-size: 8.5pt; }
@@ -40,7 +40,7 @@ table.v th:nth-child(1) { width: 22%; } table.v th:nth-child(2) { width: 22%; } 
 table.c th:nth-child(1) { width: 25%; } table.c th:nth-child(2) { width: 45%; }
 td { overflow-wrap: break-word; }
 th { background: #efe6da; font-weight: 700; text-align: left; padding: 0.8mm 1.5mm; }
-td { border-bottom: 0.4pt solid #e2d8cc; padding: 0.8mm 1.5mm; vertical-align: top; }
+td { border-bottom: 0.5pt solid #b0a08e; padding: 0.8mm 1.5mm; vertical-align: top; }
 td.p { font-weight: 700; }
 tr { page-break-inside: avoid; }
 .flag { color: #b4442c; font-size: 7pt; }
@@ -54,27 +54,28 @@ tr { page-break-inside: avoid; }
 .toc a::after { content: leader('.') attr(data-p); }
 .front { page-break-after: always; }
 .rom { color: #5b3a22; font-size: 8.5pt; }
-.rom .coda { color: #c0392b; }
+/* 받침은 색 없이 밑줄만 — 흑백 인쇄에서도 보이게 (운영자 결정 2026-12-30) */
+.rom .coda { text-decoration: underline; text-decoration-thickness: 0.6pt; text-underline-offset: 1.2pt; }
 /* 문장마다 풀이 (2026-12-20 — dhammadana.kr/my/talk/ 방식) */
 .sents { margin: 2mm 0 4mm; }
 .sub0 { font-weight: 700; color: #7a4a2a; font-size: 9.5pt; margin: 3mm 0 0; page-break-after: avoid; }
 .sent { border-top: 1.2pt solid #c9a27e; margin: 3mm 0 2mm; padding-top: 2mm; }
 .sh { font-weight: 700; color: #7a4a2a; font-size: 10.5pt; page-break-after: avoid; }
-.sh .of { color: #a89a8c; font-weight: 400; font-size: 8.5pt; }
+.sh .of { color: #6b625a; font-weight: 400; font-size: 8.5pt; }
 .star { margin-left: 3mm; background: #fff1c9; color: #8a5a00; font-size: 8pt; padding: 0.3mm 2mm; border-radius: 2mm; }
 .pl { color: #6b625a; font-style: italic; font-size: 8.8pt; margin: 1mm 0; page-break-after: avoid; }
 .sent > .ko { font-size: 12pt; font-weight: 700; margin: 1mm 0; line-height: 1.5; page-break-after: avoid; }
 .sent > .rom { margin: 0.5mm 0; padding-left: 15mm; text-indent: -15mm; }
-.sent > .rom .k, .st .rom .k { display: inline-block; width: 15mm; text-indent: 0; color: #8a7f74; font-size: 7.5pt; }
+.sent > .rom .k, .st .rom .k { display: inline-block; width: 15mm; text-indent: 0; color: #5f564e; font-size: 7.5pt; }
 .mm { margin: 1mm 0 2mm; font-size: 9.5pt; }
 .sub { font-weight: 700; color: #5b3a22; font-size: 9pt; margin: 3mm 0 1mm; page-break-after: avoid; }
 .nis { line-height: 1.2; }
-.ch { display: inline-block; vertical-align: top; border: 0.5pt solid #e2d0bc; border-radius: 1.2mm; background: #fffdf9; margin: 0 1mm 1.2mm 0; padding: 0.6mm 1.6mm; }
+.ch { display: inline-block; vertical-align: top; border: 0.5pt solid #b0a08e; border-radius: 1.2mm; background: #fffdf9; margin: 0 1mm 1.2mm 0; padding: 0.6mm 1.6mm; }
 .ch .a { display: block; font-weight: 700; font-size: 9.5pt; }
 .ch .b { display: block; font-size: 8pt; color: #5b3a22; line-height: 1.7; }
 table.vc { table-layout: fixed; } table.vc td.w { width: 26%; }
 table.vc td { padding: 1.2mm 1.5mm; }
-table.vc .pos { font-size: 7.5pt; color: #8a7f74; } table.vc .rom { font-size: 7.8pt; }
+table.vc .pos { font-size: 7.5pt; color: #5f564e; } table.vc .rom { font-size: 7.8pt; }
 table.vc .mean { font-weight: 700; color: #5b3a22; }
 table.vc .form { font-size: 8.3pt; color: #4b433c; margin: 0.3mm 0; }
 table.vc .ex { font-size: 8.3pt; color: #4b433c; line-height: 1.8; }
@@ -82,9 +83,9 @@ table.vc .ex { font-size: 8.3pt; color: #4b433c; line-height: 1.8; }
 .gram[id] .h { page-break-after: avoid; }
 .gram[id] .my { font-size: 8.8pt; }
 .gref, .sref { font-size: 8.8pt; margin: 1mm 0; padding-left: 2.5mm; }
-.gref .to, .sref .to { color: #8a7f74; font-size: 8pt; }
+.gref .to, .sref .to { color: #5f564e; font-size: 8pt; }
 .nt { background: #f3efe9; font-size: 8.3pt; padding: 1.2mm 2mm; margin: 2.5mm 0 1mm; }
-.stars { border: 1pt solid #e8c66a; background: #fffaea; padding: 2.5mm 3mm; margin: 6mm 0 4mm; }
+.stars { border: 1pt solid #c39a2e; background: #fffaea; padding: 2.5mm 3mm; margin: 6mm 0 4mm; }
 .sh2 { font-weight: 700; color: #8a5a00; margin-bottom: 1.5mm; }
 .st { margin: 1.5mm 0 2.5mm; page-break-inside: avoid; } .st .ko { font-weight: 700; font-size: 10.5pt; } .st .my { font-size: 9pt; }
 .vsame .pali, .vsame div { color: #6b625a; }
@@ -97,14 +98,14 @@ a.pref::after { content: attr(data-p) "쪽"; }
 table.vc tr.rep td { padding: 0.6mm 1.5mm; font-size: 8.5pt; }
 table.vc tr.rep .rom { font-size: 7.3pt; }
 table.vc tr.rep .form { display: inline; margin: 0; }
-table.vc tr.rep .to { color: #8a7f74; font-size: 7.8pt; }
+table.vc tr.rep .to { color: #5f564e; font-size: 7.8pt; }
 /* 연습 문제 (2026-12-20) */
 .ex { margin-top: 6mm; padding: 3mm 4mm; border: 0.4mm solid #c9a27e; border-radius: 2mm; background: #fffdf8; break-inside: auto; }
 .ex h2 { margin-top: 0; }
 .ex .exh { font-weight: 700; color: #5b3a22; margin: 3mm 0 1mm; break-after: avoid; }
 .ex ol.exq { margin: 0 0 0 5mm; padding: 0; }
 .ex ol.exq li { margin: 1.6mm 0; break-inside: avoid; }
-.ex .rom { font-size: 7.8pt; color: #8a7f74; }
+.ex .rom { font-size: 7.8pt; color: #5f564e; }
 .ex .opts { display: flex; flex-wrap: wrap; gap: 1mm 5mm; margin-top: 0.8mm; font-size: 9pt; }
 .ex .hint { font-size: 8.3pt; color: #6b6158; }
 .ex .exm { margin: 1mm 0 2mm 2mm; break-inside: avoid; }

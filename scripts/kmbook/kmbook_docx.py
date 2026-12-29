@@ -1,7 +1,7 @@
 # 「경전으로 배우는 한국어」 Word(.docx) 판 — make_kmbook.py 가 PDF·TXT 와 함께 부름 (운영자 결정 2026-12-19)
 # 미얀마어는 글꼴을 docx 안에 넣는다(embed_myanmar_font) — 운영자 컴퓨터에서 Pyidaungsu 이름만 정했을 때 미얀마 글자가 깨짐(2026-12-19).
 #   미얀마어 Noto Sans Myanmar(fonts/, OFL — 넣어 퍼뜨려도 됨), 한국어 맑은 고딕, 빠알리·로마자 Times New Roman(이름만)
-# 모양은 PDF(kmbook.css)와 비슷하게: B5 쪽, 구절은 회색 바탕 표, 받침 빨간 글자, 종교성 번역 작은 회색 글씨
+# 모양은 PDF(kmbook.css)와 비슷하게: B5 쪽, 구절은 회색 바탕 표, 받침 밑줄, 종교성 번역 작은 회색 글씨
 import os, re, sys, uuid, zipfile, shutil
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -14,7 +14,7 @@ from kpron import roman
 import kmbook_ex as EX
 
 F_MM, F_KO, F_LAT = 'Noto Sans Myanmar', 'Malgun Gothic', 'Times New Roman'
-BROWN, GREY, RED, DARK = RGBColor(0x7a, 0x4a, 0x2a), RGBColor(0x8a, 0x7f, 0x74), RGBColor(0xc0, 0x39, 0x2b), RGBColor(0x2b, 0x26, 0x22)
+BROWN, GREY, RED, DARK = RGBColor(0x7a, 0x4a, 0x2a), RGBColor(0x5f, 0x56, 0x4e), RGBColor(0xc0, 0x39, 0x2b), RGBColor(0x2b, 0x26, 0x22)
 WC = 'https://getartcraft.com/apps/wordcraft'
 DOCX_NOTE_MM = f'ဤဖိုင်ကို 한워드 (Hancom Office) ဖြင့် ဖွင့်ပါက မြန်မာစာလုံးများ ပျက်ပါသည်။ MS Word သို့မဟုတ် WordCraft ({WC}) ကို အသုံးပြုပါ။'
 DOCX_NOTE_KO = f'한워드(한컴오피스)는 미얀마어 글자가 깨집니다. MS 워드나 워드크래프트(WordCraft — {WC})를 이용해 주세요.'
@@ -32,7 +32,7 @@ def _fonts(run, name, ea=None):
     rf.set(qn('w:eastAsia'), ea or name)
 
 
-def add(p, text, size=None, bold=False, color=None, italic=False):
+def add(p, text, size=None, bold=False, color=None, italic=False, underline=False):
     """글을 글자 종류(미얀마어 / 그 밖)로 나눠 run 마다 맞는 글꼴을 줌"""
     for i, part in enumerate(SEG.split(text or '')):
         if not part:
@@ -42,6 +42,7 @@ def add(p, text, size=None, bold=False, color=None, italic=False):
         if size: r.font.size = Pt(size)
         if bold: r.bold = True
         if italic: r.italic = True
+        if underline: r.underline = True
         if color is not None: r.font.color.rgb = color
     return p
 
@@ -63,7 +64,7 @@ def add_roman(p, text, size=9):
             for n, (syl, coda) in enumerate(w):
                 add(p, ('-' if n else '') + syl, size=size, color=BROWN)
                 if coda:
-                    add(p, coda, size=size, color=RED)
+                    add(p, coda, size=size, color=BROWN, underline=True)
 
 
 def shade(cell, fill):
@@ -101,7 +102,7 @@ def table(doc, widths_mm, header=None, rows=(), head_fill='EFE6DA'):
     tblpr = t._element.tblPr
     b = OxmlElement('w:tblBorders')
     for side in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
-        e = OxmlElement(f'w:{side}'); e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '4'); e.set(qn('w:color'), 'E2D8CC'); b.append(e)
+        e = OxmlElement(f'w:{side}'); e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '4'); e.set(qn('w:color'), 'B0A08E'); b.append(e)
     nxt = next((e for e in tblpr if e.tag in {qn('w:shd'), qn('w:tblLayout'), qn('w:tblCellMar'), qn('w:tblLook')}), None)
     nxt.addprevious(b) if nxt is not None else tblpr.append(b)   # 스키마 순서: tblBorders 는 tblLook 등보다 앞
     doc.add_paragraph().paragraph_format.space_after = Pt(2)

@@ -60,7 +60,7 @@ def grid(doc, widths, rows, fill=None):
             if fill: shade(c, fill)
     tb = OxmlElement('w:tblBorders')
     for side in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
-        x = OxmlElement(f'w:{side}'); x.set(qn('w:val'), 'single'); x.set(qn('w:sz'), '4'); x.set(qn('w:color'), 'E2D8CC'); tb.append(x)
+        x = OxmlElement(f'w:{side}'); x.set(qn('w:val'), 'single'); x.set(qn('w:sz'), '4'); x.set(qn('w:color'), 'B0A08E'); tb.append(x)
     pr = t._element.tblPr
     nxt = next((x for x in pr if x.tag in {qn('w:shd'), qn('w:tblLayout'), qn('w:tblCellMar'), qn('w:tblLook')}), None)
     nxt.addprevious(tb) if nxt is not None else pr.append(tb)

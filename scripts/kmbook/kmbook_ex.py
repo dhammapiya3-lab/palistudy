@@ -228,7 +228,7 @@ def html_(L, ex, part=None):
     pm = f' — 마디 {part["n"]}' if part else ''
     h = [f'<div class="ex{" expart" if part else ""}"><h2>✎ {T_EX[0]}{pm} · <span class="my">{T_EX[1]}</span></h2>']
     for n, (k, (ko, my)) in enumerate(secs(ex), 1):
-        h.append(f'<div class="exh">[{n}] {ko} · <span class="my">{my}</span></div><ol class="exq">')
+        h.append(f'<div class="exh">[{n}] {ko} · <span class="my">{my}</span></div>' + ('' if k == 'match' else '<ol class="exq">'))  # 빈 목록이 끼면 제목만 앞쪽에 남음
         if k == 'mean':
             for q in ex['mean']:
                 h.append(f'<li><b>{_e(q["q"])}</b> <span class="rom">{_e(q["rom"])}</span><div class="opts my">' +
@@ -239,10 +239,11 @@ def html_(L, ex, part=None):
                          '<div class="opts">' + ''.join(f'<span>{NUM[i]} {_e(o)}</span>' for i, o in enumerate(q['opts'])) + '</div></li>')
         else:
             m = ex['match']
-            h.append(f'</ol><div class="exm"><div><b>{_e(m["ko"])}</b></div><div class="my">{_e(m["mm"])}</div><table class="exmt"><tr><td><ol>' +
+            h.append(f'<div class="exm"><div><b>{_e(m["ko"])}</b></div><div class="my">{_e(m["mm"])}</div><table class="exmt"><tr><td><ol>' +
                      ''.join(f'<li>{_e(a)} ( &nbsp;&nbsp; )</li>' for a, _ in m['pairs']) + '</ol></td><td class="my">' +
-                     ''.join(f'<div>{LET[i]} {_e(o)}</div>' for i, o in enumerate(m['opts'])) + '</td></tr></table></div><ol class="exq">')
-        h.append('</ol>')
+                     ''.join(f'<div>{LET[i]} {_e(o)}</div>' for i, o in enumerate(m['opts'])) + '</td></tr></table></div>')
+        if k != 'match':
+            h.append('</ol>')
     h.append(f'<div class="exa"><b>{T_ANS[0]} · <span class="my">{T_ANS[1]}</span></b><br>' + '<br>'.join(_e(a) for a in answers(ex)) + '</div></div>')
     return ''.join(h)
 
@@ -270,7 +271,7 @@ def docx_(doc, L, ex, W, part=None):
                 add(p, '     '.join(f'{NUM[j]} {o}' for j, o in enumerate(q['opts'])), size=9)
         else:
             m = ex['match']
-            p = doc.add_paragraph(); spacing(p, 2, 0); p.paragraph_format.left_indent = Mm(3)
+            p = doc.add_paragraph(); spacing(p, 2, 0); p.paragraph_format.left_indent = Mm(3); p.paragraph_format.keep_with_next = True
             add(p, m['ko'], size=10, bold=True); p.add_run().add_break(); add(p, m['mm'], size=8.5, color=GREY)
             t = doc.add_table(rows=max(len(m['pairs']), len(m['opts'])), cols=2); t.autofit = False
             for r, row in enumerate(t.rows):
