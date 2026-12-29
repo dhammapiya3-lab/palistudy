@@ -184,6 +184,7 @@ description: palistudy(빠알리 프라이머·경전으로 배우기)의 경전
     2. 관계·소속 — Dhammadāyādā me, bhikkhave, bhavatha (장부 주석서 'mamāti attho', 제1권 28쪽).
     3. 과거분사의 행위자 — sādhu sammato bahujanassa, suppaṭividdhā buddhānaṃ dhammadhātu (『목갈라나 문법』 2.39 'Kitakappayoge kattukammesu bahulaṃ sambandhavacanicchāyaṃ chaṭṭhī', M 82쪽).
        - **Evaṃ me sutaṃ의 mama sutaṃ은 '나의 들음'**(운영자 결정 2026-12-29). '나의 들은 바·들은 것'으로 쓰지 않는다. mayā면 sutaṃ = upadhāritaṃ(수동, 나에 의해 들린 것), mama면 sutaṃ = upadhāraṇaṃ(동작 bhāva, 능동 아님) — KhpA 0.86–87, DṬ 1.38 'Kammabhāvasādhanāni idha suta-sadde sambhavanti'. -ta의 세 가지 쓰임(수동·능동·동작) 카드는 프라이머 19과 `lesson-18-teach-grammar-three-uses`.
+       - **sampanna 복합어(vijjācaraṇasampanno·sīlasampanno)의 도구격은 행위자가 아니라 갖춘 내용**(운영자 결정 2026-12-29): '~에 의해 갖추어진'이 아니라 '~을 갖춘', 분사는 능동. 근거와 설명은 프라이머 19과 `lesson-18-teach-grammar-instr-not-agent`.
     4. 행위명사·kita 낱말의 목적어 — asevanā ca bālānaṃ, avisaṃvādako lokassa (같은 곳). 뜻 칸은 '어리석은 자들의 (=> 어리석은 자들을)'(기존 원칙).
     5. 기억하는 대상 — sarati rajjassa (『목갈라나 문법』 2.39 'Chaṭṭhī sambandhe', M 81쪽).
   - **여격**으로 적는 자리:
