@@ -20,35 +20,55 @@ EMPTY = re.compile(r'\(\s*쪽\)|\(\?+쪽\)|앞\s+쪽과 같|စာမျက်�
 flat = lambda s: re.sub(r'\s+', '', unicodedata.normalize('NFC', s))
 
 
-def printed(page):
+def printed(page, tp):
     """쪽 아래 번호 — 없으면 None"""
     r = page.rect
-    ws = [w for w in page.get_text('words', clip=pymupdf.Rect(0, r.height - FOOT, r.width, r.height)) if w[4].isdigit()]
+    ws = [w for w in page.get_text('words', clip=pymupdf.Rect(0, r.height - FOOT, r.width, r.height), textpage=tp) if w[4].isdigit()]
     ws = [w for w in ws if abs((w[0] + w[2]) / 2 - r.width / 2) < 12]
     return int(max(ws, key=lambda w: w[3])[4]) if ws else None
 
 
-def links(page):
+def links(page, tp):
     """쪽 안의 연결 — 같은 자리에 겹쳐 그려진 것은 하나로. [(가리키는 쪽 순번, 적힌 숫자, 자리)]"""
-    out = {}
+    out, lines, seen = {}, [], set()
+    for b in page.get_text('rawdict', textpage=tp)['blocks']:   # 글자 자리를 한 번만 뽑아 둠
+        for ln in b.get('lines', ()):
+            lines.append((ln['bbox'], [((c['bbox'][0] + c['bbox'][2]) / 2, c['c']) for s in ln['spans'] for c in s['chars']]))
+
+    def text_in(r):
+        return '\n'.join(''.join(c for x, c in cs if r.x0 - .5 <= x <= r.x1 + .5) for bb, cs in lines if r.y0 <= (bb[1] + bb[3]) / 2 <= r.y1)
     for l in page.get_links():
         if l.get('page', -1) < 0 or l['kind'] not in (pymupdf.LINK_GOTO, pymupdf.LINK_NAMED):
             continue
-        t = page.get_textbox(l['from'] + (-0.5, 0, 0.5, 0))
+        if (l['page'], tuple(l['from'])) in seen:
+            continue
+        seen.add((l['page'], tuple(l['from'])))
+        t = text_in(l['from'])
         m = re.findall(r'\d+', t)
         r = l['from']
         # 차례 줄은 제목·점선 조각마다 연결이 또 있음 → 같은 줄·같은 곳이면 가장 넓은 것(줄 전체)만
         k = (l['page'], round(r.y1), '' if '....' in t else round(r.x0))
         if k not in out or r.width > out[k][3].width:
-            out[k] = (l['page'], int(m[-1]) if m else None, t.strip(), r)
+            head = ''
+            if re.match(r'[wg]\d+-\d+$', l.get('nameddest') or ''):   # 미얀마인용 교재: 다시 나온 낱말(w)·문법(g) — 그 줄 맨 앞의 이름
+                row = sorted((bb[0], ''.join(c for x, c in cs if x < r.x0)) for bb, cs in lines if bb[1] < r.y1 - 3 and bb[3] > r.y0 + 3 and bb[0] < r.x0)
+                if l['nameddest'][0] == 'w' and row and row[0][0] > 120:   # 칸 안에서 줄이 바뀐 곳 — 낱말은 바로 윗줄 왼쪽 칸에
+                    up = [(bb[3], ''.join(c for x, c in cs)) for bb, cs in lines if bb[0] < 120 and r.y0 - 40 < bb[1] < r.y0]
+                    row = [(0, max(up)[1])] if up else row
+                head = re.split('→', row[0][1])[0] if row else ''
+                # 미얀마 글자는 깨져 뽑혀 쪽마다 다르게 나오므로 한글로 된 앞부분만
+                head = (re.match(r'[가-힣ㄱ-ㆎ\d\s()/~,.\-]+', head) or [''])[0].rstrip(' (')
+            out[k] = (l['page'], int(m[-1]) if m else None, t.strip(), r, flat(head))
     return list(out.values())
 
 
 def check(path):
     doc, bad, cnt = pymupdf.open(path), [], collections.Counter()
     name = os.path.basename(path)
-    nums = [printed(p) for p in doc]
-    texts = [p.get_text() for p in doc]
+    nums, texts, lks = [], [], []
+    for p in doc:   # 쪽의 글은 한 번만 뽑아 함께 씀 (링크마다 뽑으면 큰 책이 몇 분씩 걸림)
+        tp = p.get_textpage()
+        nums.append(printed(p, tp)); texts.append(p.get_text(textpage=tp)); lks.append(links(p, tp))
     fl = [flat(t) for t in texts]
     where = {}
     for i, n in enumerate(nums):
@@ -58,18 +78,22 @@ def check(path):
             continue
         where[n] = i
         if n != i + 1: bad.append(f'{name} 파일 {i + 1}째 쪽: 쪽 아래 번호가 {n}')
-    for i, p in enumerate(doc):
-        for tgt, n, t, r in links(p):
+    for i in range(len(doc)):
+        for tgt, n, t, r, head in lks[i]:
             if n is None:
                 continue  # 차례 줄의 제목 부분처럼 숫자 없는 조각
             is_toc = '....' in t
-            if not is_toc and re.search(r'[^\d\s쪽()과စာမျက်နှာ]', t):
-                continue  # 숫자가 든 제목 조각(제12과 …) — 숫자까지 든 줄에서 따로 봄
+            if not is_toc and re.search(r'[가-힣]', t.replace('쪽', '')):
+                continue  # 숫자가 든 제목 조각(제12과 …) — 줄 전체에서 따로 봄. 미얀마 글자는 PDF에서 깨져 뽑히므로 한글로만 가림
             cnt['차례' if is_toc else '참고 쪽수'] += 1
             if nums[tgt] != n:
                 bad.append(f'{name} {nums[i]}쪽: "{t[:40]}" — 적힌 {n}, 실제 {nums[tgt]}쪽')
             elif not is_toc and tgt > i:
                 bad.append(f'{name} {nums[i]}쪽: 앞을 가리켜야 하는데 뒤({n}쪽)를 가리킴')
+            if head:
+                cnt['낱말·문법 확인'] += 1
+                if head not in fl[tgt]:
+                    bad.append(f'{name} {nums[i]}쪽: "{head[:30]}" → {n}쪽 — 그 쪽에 없음')
         # 글로 확인
         body = texts[i].replace('‘앞에서 배움 (쪽)’', '').replace('참고 (쪽)’', '')   # 일러두기의 설명 글
         for m in EMPTY.finditer(body):
