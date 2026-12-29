@@ -143,6 +143,8 @@ def main():
     for ip in glob.glob(os.path.join(root, '**', 'index.json'), recursive=True):
         walk(json.load(open(ip, encoding='utf-8')), os.path.dirname(ip))
     for b in allbad[:60]: print('✗', b)
+    broken = sum('\ufffd' in b for b in allbad)   # 글자가 깨져 뽑혀 낱말을 못 찾은 것 — 쪽수 잘못과 나눠 셈
+    if broken: total['잘못 가운데 글자 깨짐'] = broken
     msg = f'PDF {len(pages)}개 {sum(pages.values())}쪽 — ' + ', '.join(f'{k} {v}' for k, v in total.items()) + f' · 잘못 {len(allbad)}'
     print(msg)
     if os.environ.get('GITHUB_ACTIONS'):  # 배포 기록 첫 화면에 한 줄로

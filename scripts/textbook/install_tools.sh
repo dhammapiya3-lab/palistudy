@@ -4,6 +4,7 @@
 # 여러 단계에서 불러도 한 번만 깐다(표시 파일).
 #   install_tools.sh       → 한국어 글꼴 + weasyprint·pypdf (교재 PDF)
 #   install_tools.sh km    → 위 + 미얀마 글꼴 + python-docx (미얀마인용 교재)
+# 배포 컴퓨터는 ubuntu-24.04 고정(deploy.yml) — 26.04의 글자 배치 프로그램은 빠알리 글자를 복사·찾기에서 깨뜨림 (2026-12-30)
 set -e
 mark=/tmp/.textbook-tools
 if [ ! -f $mark ]; then

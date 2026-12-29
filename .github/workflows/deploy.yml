@@ -33,7 +33,9 @@ concurrency:
 # 작업을 나누면 사이에 틈이 생기고, 그래도 실패하면 1분 쉬고 한 번 더 내보낸다.
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # 24.04로 고정(2026-12-30) — ubuntu-latest(26.04)의 새 글자 배치 프로그램으로 만든 교재 PDF는 보이는 글자는 같아도
+    # 빠알리 글자(m·ā·ṃ)가 복사·찾기·낭독에서 깨짐. 올리려면 먼저 교재를 만들어 check_pdf_pages.py '잘못 0'을 확인할 것
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -133,7 +135,7 @@ jobs:
         run: |
           test -f textbook-suttalog.json || (cd suttalog && npx tsx scripts/export-textbook-data.mts ../textbook-suttalog.json)
           # 빠알리 글꼴은 scripts/textbook/fonts/ 를 같이 씀
-          IN="textbook-suttalog.json scripts/kmbook scripts/textbook/fonts scripts/textbook/pagerefs.py"
+          IN="textbook-suttalog.json scripts/kmbook scripts/textbook/fonts scripts/textbook/pagerefs.py scripts/textbook/install_tools.sh"
           if ! python3 scripts/textbook/reuse_prev.py fetch site/suttalog/kmbook $IN; then
             scripts/textbook/install_tools.sh km
             # 번역 하나만 실은 판 4개 PDF(쉬운 번역만·종교성 번역만, 운영자 요청 2026-12-20)를 본판과 동시에 만든 뒤 index.json 에 합침
