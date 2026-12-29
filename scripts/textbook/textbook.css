@@ -35,7 +35,7 @@ li { margin: 0.05em 0; }
 .toc ol { list-style: none; padding: 0; margin: 0; columns: 1; }
 .toc li { font: 9.5pt "Noto Sans CJK KR"; margin: 0.25em 0; }
 .toc a { color: inherit; text-decoration: none; }
-.toc a::after { content: leader('.') target-counter(attr(href), page); color: #8a7f72; }
+.toc a::after { content: leader('.') attr(data-p); color: #8a7f72; }
 .toc-ans { margin-top: 0.8em !important; font-weight: 700; }
 
 /* 과 */
@@ -145,4 +145,4 @@ h1.pt { font: 700 22pt "Noto Sans CJK KR"; color: #2b2622; margin-top: 4mm; }
 .solo-unit { page: solo; page-break-before: always; }
 .cref { color: #6f655a; }  /* 앞 카드 해설 참고 줄 — 쪽수는 그릴 때 채움 */
 a.pref { color: inherit; text-decoration: none; }
-a.pref::after { content: target-counter(attr(href url), page); }
+a.pref::after { content: attr(data-p); }

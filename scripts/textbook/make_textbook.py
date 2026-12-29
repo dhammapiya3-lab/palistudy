@@ -9,9 +9,9 @@
 #   과별 파일은 만들지 않고 primer 목록(index.json)의 brief 칸에 더함 — primer 다음에 돌림
 # --app=basics: 경전으로 배우기 '기초 다지기'를 따로 한 권 + 과별 파일(basics-<과>.pdf)로 — 경전 교재 목록(index.json)의 basics 칸에 더함
 import datetime, json, os, sys
-from weasyprint import HTML
 from pypdf import PdfReader, PdfWriter
 from book import Book, HERE, esc
+from pagerefs import render
 from sutta_book import SuttaBook
 from basics_book import BasicsBook
 
@@ -134,19 +134,20 @@ def main():
     os.makedirs(outdir, exist_ok=True)
 
     full_path = os.path.join(outdir, a['full'])
-    full = HTML(string=full_doc(make_book(a, data, mode, opt), edition, a), base_url=HERE).render()
+    full = render(full_doc(make_book(a, data, mode, opt), edition, a), HERE)
     full.write_pdf(full_path)
     index = {'edition': edition, 'built': now.isoformat(timespec='seconds'),
              'full': {'file': a['full'], 'pages': len(full.pages), 'bytes': os.path.getsize(full_path)},
              'lessons': []}
     print(f'전체 교재: {len(full.pages)}쪽')
+    del full  # 과별 파일을 그리기 전에 메모리를 비움 (전체판은 2천 쪽 가까이 됨)
     if a.get('solo') is False:  # 한 권만 — 과별 파일은 전체 경전 교재 것을 같이 씀
         merge_index(outdir, a, edition, dict(index['full'], count=len(data)))
         return
     if 'no-solo' in opt:
         return
 
-    solo = HTML(string=solo_doc(make_book(a, data, mode, opt), edition, a), base_url=HERE).render()
+    solo = render(solo_doc(make_book(a, data, mode, opt), edition, a), HERE, solo=r'S\d+')
     starts = [next(n for n, pg in enumerate(solo.pages) if f'S{i}' in pg.anchors) for i in range(len(data))]
     starts.append(len(solo.pages))
     # 한 파일로 저장한 뒤 쪽 단위로 자름 (PDF를 저장할 때마다 글꼴 처리에 10초쯤 걸려서)

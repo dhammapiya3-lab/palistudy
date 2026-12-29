@@ -10,6 +10,8 @@ from kpron import roman_html, roman_plain
 from kmbook_sent import load as load_sent
 from kmbook_sent_html import Ctx, verse_status, verse_anchor, same_html, sents_html, stars_html, lesson_txt
 import kmbook_ex as EX
+sys.path.append(os.path.join(HERE, '..', 'textbook'))
+from pagerefs import render   # 적힌 쪽수가 실제 쪽과 꼭 맞게 그림 (한국어 교재와 같은 도구)
 
 SENT = load_sent()  # 문장마다 풀이 자료 (sent/, 운영자 요청 2026-12-20)
 
@@ -214,7 +216,6 @@ def opt(name):
 
 
 def main():
-    from weasyprint import HTML
     from pypdf import PdfReader
     src, out = sys.argv[1], sys.argv[2]
     if src == '--merge':  # make_kmbook.py --merge <출력 폴더>
@@ -237,7 +238,7 @@ def main():
             continue
         ls = [L for L in lessons if L['no'] in ed[3] and L['id'] not in (ed[4] if len(ed) > 4 else ())]
         pdf, txt = os.path.join(out, ed[0] + '.pdf'), os.path.join(out, ed[0] + '.txt')
-        HTML(string=book_html(ls, ed, edition), base_url=HERE + '/').write_pdf(pdf)
+        render(book_html(ls, ed, edition), HERE + '/').write_pdf(pdf)
         with open(txt, 'w', encoding='utf-8') as f:
             f.write(book_txt(ls, ed, edition))
         try:  # Word 판(운영자 결정 2026-12-19) — 실패해도 PDF·TXT 는 그대로

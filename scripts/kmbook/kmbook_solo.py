@@ -6,7 +6,6 @@ import make_kmbook as M
 
 def solo_pdfs(lessons, out, edition, suffix=''):
     """과마다 PDF — 파일 korean-myanmar-lesson-NN<suffix>.pdf. 돌려주는 것: [(과 순번, 파일 이름 앞부분, 쪽 수, 크기)]"""
-    from weasyprint import HTML
     from pypdf import PdfReader, PdfWriter
     css = open(os.path.join(M.HERE, 'kmbook.css'), encoding='utf-8').read() + (
         '.solo-unit { page: solo; page-break-before: always; } .solo-unit .lesson { page-break-before: auto; } .solo-top { font-size: 8pt; color: #8a7f74; margin-bottom: 4mm; }'
@@ -14,8 +13,8 @@ def solo_pdfs(lessons, out, edition, suffix=''):
     vn = f' · {M.VARIANTS[M.VAR][0]} · <span class="my">{M.VARIANTS[M.VAR][1]}</span>' if M.VAR else ''  # 번역 하나 판이면 머리에 판 이름
     body = ''.join(f'<div class="solo-unit"><div class="solo-top">{M.T_KO} · <span class="my">{M.T_MM}</span>{vn} · {edition} 판 · dhammadana.kr/my/learn/</div>'
                    f'{M.lesson_html(L, i)}</div>' for i, L in enumerate(lessons))
-    doc = HTML(string=f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>',
-               base_url=M.HERE + '/').render()
+    doc = M.render(f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>',
+                   M.HERE + '/', solo=r'L\d+')
     starts = {}
     for n, pg in enumerate(doc.pages):
         for a in pg.anchors:

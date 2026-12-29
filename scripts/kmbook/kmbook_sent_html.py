@@ -6,7 +6,7 @@ from kmbook_sent import ns, split_ko, POS_MY, base_rom, words, REP_MY, REP_TXT
 from kpron import roman_html, roman_plain
 
 e = lambda s: html.escape(s or '')
-REF = lambda a: f'<a class="pref" href="#{a}"></a>'   # CSS 가 쪽 번호를 그림(target-counter)
+REF = lambda a: f'<a class="pref" href="#{a}"></a>'   # 쪽 번호는 textbook/pagerefs.py 가 data-p 에 적음
 
 
 class Ctx:

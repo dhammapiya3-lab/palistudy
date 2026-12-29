@@ -7,13 +7,12 @@ import make_kmbook as M
 def variant_pdfs(lessons, out, edition, v):
     """번역 하나만 실은 판 — 판 4개의 PDF(<판>-easy.pdf·<판>-pitaka.pdf)와 과마다 PDF(korean-myanmar-lesson-NN-easy.pdf …,
     운영자 요청 2026-12-20). Word·TXT 도 번역별로(운영자 요청 2026-12-21). 목록은 variant-<v>.json"""
-    from weasyprint import HTML
     from pypdf import PdfReader
     M.VAR, res = v, []
     for ed in M.EDITIONS:
         ls = [L for L in lessons if L['no'] in ed[3] and L['id'] not in (ed[4] if len(ed) > 4 else ())]
         name = f'{ed[0]}-{v}.pdf'
-        HTML(string=M.book_html(ls, ed, edition), base_url=M.HERE + '/').write_pdf(os.path.join(out, name))
+        M.render(M.book_html(ls, ed, edition), M.HERE + '/').write_pdf(os.path.join(out, name))
         res.append({'key': ed[0], 'pdf': name, 'pages': len(PdfReader(os.path.join(out, name)).pages), 'bytes': os.path.getsize(os.path.join(out, name))})
         res[-1].update(word_txt(ls, ed, edition, out, f'{ed[0]}-{v}', v))
         print(f'{M.T_KO} · {ed[1]} · {M.VARIANTS[v][0]}: {res[-1]["pages"]}쪽')
