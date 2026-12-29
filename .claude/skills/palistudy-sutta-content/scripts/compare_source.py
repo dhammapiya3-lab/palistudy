@@ -4,7 +4,7 @@
 # 새 과를 넣으면 아래 M(과 id → 원문 파일 번호)에 한 줄 추가
 import json,re,sys,unicodedata,difflib,glob,os
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else 'suttalog')
-M={'namo':'제1과','trisarana':'제2과','pancasila':'제3과','atthasila':'제4과','tisarana-guna':'제5과','sn45-8':'제6과','mangala':'제7과','sn56-11':'제8과','metta':'제9과','sn22-59':'제10과','ratana':'제11과','mn10':'제12과','sn35-28':'제13과'}
+M={'namo':'제1과','trisarana':'제2과','pancasila':'제3과','atthasila':'제4과','tisarana-guna':'제5과','sn45-8':'제6과','mangala':'제7과','sn56-11':'제8과','metta':'제9과','sn22-59':'제10과','ratana':'제11과','sn35-28':'제12과','mn10':'제13과'}
 # 목록이 실제 파일과 어긋나면 먼저 알림 (과를 새로 넣어 번호가 밀린 경우 등)
 _files=sorted(glob.glob('text/제*과.*')); _nums={re.match(r'text/(제\d+과)',f).group(1) for f in _files}
 _lids={re.sub(r'.*lesson-data-(.*)\.ts',r'\1',f) for f in glob.glob('src/features/lessons/lesson-data-*.ts')}

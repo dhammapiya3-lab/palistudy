@@ -1,4 +1,4 @@
-// 13과: 불타오름 경 (SN 35.28) — VRI 6차 결집본 대조: 전문(…pe… 중략은 율장 마하왁가 54의 같은 설법대로 복원) + 모든 단어 형태 학습
+// 12과: 불타오름 경 (SN 35.28) — VRI 6차 결집본 대조: 전문(…pe… 중략은 율장 마하왁가 54의 같은 설법대로 복원) + 모든 단어 형태 학습
 // 해설(cmt)은 scripts/commentary/sn35-28.json에서 넣음 (scripts/inject-commentary.py)
 import type { StepType } from './lesson-data-sn56-11'
 

@@ -10,9 +10,10 @@ export type LessonMeta = {
 
 // 학습맵 순서(제1과 → 제13과) — 과 ID는 그대로 두고 보여 주는 순서·번호만 정함.
 // 귀에 익은 독송문을 먼저(제1~8과), 이어서 경전 읽기(제9~13과).
+// 가장 긴 대념처경을 맨 끝에 — 제12과 불타오름 경, 제13과 대념처경 (운영자 결정 2026-12-29).
 export const LESSON_ORDER = [
   'namo', 'trisarana', 'pancasila', 'atthasila', 'tisarana-guna', 'metta', 'mangala', 'ratana',
-  'sn45-8', 'sn56-11', 'sn22-59', 'mn10', 'sn35-28',
+  'sn45-8', 'sn56-11', 'sn22-59', 'sn35-28', 'mn10',
 ] as const
 
 /** 학습맵의 두 갈래 묶음 */
@@ -20,7 +21,7 @@ export const LESSON_GROUPS: { key: string; title: string; desc: string; icon: st
   { key: 'chant', title: '독송문 먼저', icon: '🙏', desc: '예불 때 귀에 익은 글부터 — 뜻을 알고 외워요',
     ids: ['namo', 'trisarana', 'pancasila', 'atthasila', 'tisarana-guna', 'metta', 'mangala', 'ratana'] },
   { key: 'sutta', title: '경전 읽기', icon: '📜', desc: '부처님 말씀을 처음부터 끝까지 빠짐없이',
-    ids: ['sn45-8', 'sn56-11', 'sn22-59', 'mn10', 'sn35-28'] },
+    ids: ['sn45-8', 'sn56-11', 'sn22-59', 'sn35-28', 'mn10'] },
 ]
 
 /** 독송문 과 — '외우기' 모드가 있는 과 */
