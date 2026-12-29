@@ -139,3 +139,10 @@ python3 scripts/textbook/make_textbook.py /tmp/tb.json /tmp/tbfn --footnote     
 - **경전 구절 상자의 긴 'အသံထွက်' 줄은 없음**(운영자 요청 2026-12-20) — 발음은 문장마다 풀이와 낱말 표에.
 - 한국어 발음 칸은 **로마자**로 넣었다(운영자 결정 2026-12-17): 과 낱말 표 발음 칸과 문장마다 풀이(문장마다 'အသံထွက်' 줄) — **경전 구절 상자의 긴 'အသံထွက်' 줄은 뺐다**(운영자 요청 2026-12-20, PDF·Word·TXT·도서관 화면 모두 — 문장마다 풀이와 겹침), `kpron.roman_html`/`roman_plain`. 아래 미얀마 글자 표기는 옛 초안(쓰지 않음):
 - (옛 초안) 한국어 발음 칸(미얀마 글자): 변환 `scripts/kmbook/kpron.py`(`pron_plain`·`pron_html` 받침 `<span class="coda">`·`hangul_sound` 검토용 한글 소리), 검토 견본 `python3 scripts/kmbook/tools/kpron_sample.py <출력 폴더>`(대응표·1과·9과 첫 문장·질문 5개, PDF+TXT; `--roman`이면 로마자 견본 — `kpron.roman_plain`). 검토 답을 받으면 규칙을 고친 뒤 `make_kmbook.py`에 칸을 넣는다.
+
+## 쪽수 검사 (운영자 요청 2026-12-29)
+
+- 교재에 적힌 쪽수(차례, '앞에서 배움 (N쪽)', '→ 앞 ○○ 해설 참고 (N쪽)', 미얀마인용 교재의 '앞 N쪽과 같음'·'စာမျက်နှာ N')는 PDF를 그릴 때 저절로 계산되므로, 과 차례나 내용을 바꾸면 모두 새 쪽수로 바뀐다. 손으로 고치는 쪽수는 없다.
+- 완성된 PDF를 여는 검사: `python3 scripts/check_pdf_pages.py <교재 폴더>` → '잘못 0'이어야 한다(`pip install pymupdf`). 전체·과마다·나눈 판·index.json 의 쪽 수까지 본다.
+- 교재를 새로 만든 배포에서는 저절로 돌고 결과 한 줄('교재 쪽수 검사')이 배포 기록에 남는다: `gh api repos/dhammapiya3-lab/palistudy/check-runs/<job id>/annotations`. 과 차례·교재 모양을 바꾼 뒤에는 이 줄을 꼭 본다.
+- 이 도구는 교재 만드는 폴더(`scripts/textbook`·`scripts/kmbook`) 밖에 둔다 — 안에 두면 도구만 고쳐도 교재를 모두 다시 만든다.
