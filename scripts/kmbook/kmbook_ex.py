@@ -178,13 +178,13 @@ def part_label(part):
 
 
 def answers(ex):
-    a = []
+    a, no = [], {k: n for n, (k, _) in enumerate(secs(ex), 1)}  # 번호는 문제 제목(secs)과 같게 — 빠진 문제가 있으면 당겨짐
     if ex['mean']:
-        a.append('[1] ' + '  '.join(f'{i}. {NUM[q["a"]]}' for i, q in enumerate(ex['mean'], 1)))
+        a.append(f'[{no["mean"]}] ' + '  '.join(f'{i}. {NUM[q["a"]]}' for i, q in enumerate(ex['mean'], 1)))
     if ex['part']:
-        a.append('[2] ' + '  '.join(f'{i}. {NUM[q["a"]]} {q["opts"][q["a"]]}' for i, q in enumerate(ex['part'], 1)))
+        a.append(f'[{no["part"]}] ' + '  '.join(f'{i}. {NUM[q["a"]]} {q["opts"][q["a"]]}' for i, q in enumerate(ex['part'], 1)))
     if ex['match']:
-        a.append('[3] ' + '  '.join(f'{i}-{LET[x]}' for i, x in enumerate(ex['match']['a'], 1)))
+        a.append(f'[{no["match"]}] ' + '  '.join(f'{i}-{LET[x]}' for i, x in enumerate(ex['match']['a'], 1)))
     return a
 
 
