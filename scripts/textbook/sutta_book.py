@@ -2,6 +2,7 @@
 # · 뜻 깊이 이해하기(cmt, 주석서 해설)  · 이루는 낱말(label)  · 소단원(두 번째 이후 intro)
 # · 같은 과에서 앞에 나온 낱말 카드(반복 카드)는 한 줄로 줄임 — 문법·뜻 해설은 처음 나온 카드에만 (운영자 결정 2026-12-13)
 #   그 줄에 처음 나온 쪽 '앞에서 배움 (N쪽)' (운영자 결정 2026-12-19)
+#   다만 그 자리에만 있는 새 뜻 해설(같은 과 앞에 안 나온 글)은 그 줄 아래에 붙임 (운영자 결정 2027-01-02)
 # · 이루는 낱말 카드의 뜻 해설(뜻 깊이 이해하기) 중 바로 앞 복합어 카드에 같은 글이 있으면 뺌 (운영자 결정 2026-12-17)
 # · 같은 과에서 앞 카드에 이미 나온 뜻 해설은 '→ 앞 ○○ 해설 참고 (N쪽)' 한 줄로 — 쪽수는 그릴 때 자동 (운영자 결정 2026-12-19)
 # · 낱말마다 붙은 경전 구절(verseLine)은 구절이 바뀔 때 한 번만 '이 구절의 낱말' 머리줄로
@@ -94,11 +95,13 @@ class SuttaBook(Book):
         tag = f'<span class="ptag">{esc(s["label"])}</span>' if part else ''
         line = (f'<span class="pali wb">{esc(s["word"])}</span><span class="pron">{esc(s["pronKo"])}</span>'
                 f'<span class="mean">{esc(s["meaning"])}</span>')
-        if key in self.seen:  # 반복 카드 — 한 줄, 해설 없음, 처음 나온 쪽수 (운영자 결정 2026-12-19)
-            if not part:  # 복합어가 한 줄이면 해설이 안 보이므로 이루는 낱말에서 빼지 않음
-                self.whole_cmt = set()
+        if key in self.seen:  # 반복 카드 — 한 줄, 처음 나온 쪽수 (운영자 결정 2026-12-19) + 앞에 없던 뜻 해설만 (2027-01-02)
+            fresh = [c for c in s.get('cmt') or [] if ckey(c) not in self.cmt_at]
+            if not part:  # 이루는 낱말에서는 이 복합어 줄에 실제로 보인 해설만 뺌
+                self.whole_cmt = {ckey(c) for c in fresh}
+            new, _, aid = self.split_seen(fresh, s['word'])
             return (f'{head}<div class="{cls} rep"><div class="wl">{line}<span class="again">앞에서 배움 '
-                    f'(<a class="pref" href="#{self.seen[key]}"></a>쪽)</span></div></div>')
+                    f'(<a class="pref" href="#{self.seen[key]}"></a>쪽)</span></div>{self.cmt_html(new, (), aid)}</div>')
         wid = f'w{self.lidx}_{len(self.seen)}'
         self.seen[key] = wid
         cmts = s.get('cmt') or []
